@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { isNoun, label, type Topic } from "@/data/vocab";
+import { useMemo, useState } from "react";
+import { isNoun, kind, label, lessons, plural, type Topic, type Word } from "@/data/vocab";
 import { grade, isKnown, useProgress } from "@/lib/vocabProgress";
 import { shuffle, speak } from "@/lib/speak";
 import SpeakButton from "./SpeakButton";
@@ -9,69 +9,182 @@ import { genderBorder, genderText } from "./gender";
 
 type Mode = "list" | "cards" | "quiz" | "gender";
 
+const STEPS: { id: Mode; n: number; label: string; hint: string }[] = [
+  { id: "list", n: 1, label: "Read & listen", hint: "Meet the words" },
+  { id: "cards", n: 2, label: "Flashcards", hint: "Learn them" },
+  { id: "quiz", n: 3, label: "Quiz", hint: "Test yourself" },
+  { id: "gender", n: 4, label: "der · die · das", hint: "Genders" },
+];
+
 export default function Trainer({ topic }: { topic: Topic }) {
+  const progress = useProgress();
+  const chunks = useMemo(() => lessons(topic.words), [topic.words]);
+  const [lesson, setLesson] = useState(0);
   const [mode, setMode] = useState<Mode>("list");
   const [run, setRun] = useState(0); // bump to restart a session
-  const hasNouns = topic.words.some(isNoun);
 
-  const tabs: { id: Mode; label: string; hint: string }[] = [
-    { id: "list", label: "Word list", hint: "Read & listen" },
-    { id: "cards", label: "Flashcards", hint: "Learn" },
-    { id: "quiz", label: "Quiz", hint: "Test yourself" },
-    ...(hasNouns ? [{ id: "gender" as Mode, label: "der · die · das", hint: "Genders" }] : []),
-  ];
+  const words = chunks[lesson];
+  const lessonTopic: Topic = { ...topic, words };
+  const hasNouns = words.some(isNoun);
+  const steps = STEPS.filter((s) => s.id !== "gender" || hasNouns);
+  const stepIdx = steps.findIndex((s) => s.id === mode);
+  const nextStep = steps[stepIdx + 1];
+
+  const go = (m: Mode) => {
+    setMode(m);
+    setRun((r) => r + 1);
+    document.getElementById("trainer")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  const pickLesson = (i: number) => {
+    setLesson(i);
+    go("list");
+  };
 
   return (
-    <div>
-      <div role="tablist" className="flex gap-1 overflow-x-auto rounded-xl bg-tint p-1">
-        {tabs.map((t) => (
-          <button
-            key={t.id}
-            role="tab"
-            aria-selected={mode === t.id}
-            onClick={() => {
-              setMode(t.id);
-              setRun((r) => r + 1);
-            }}
-            className={`flex-1 min-w-max rounded-lg px-4 py-2 text-sm transition-colors ${
-              mode === t.id ? "bg-surface font-semibold shadow-sm" : "text-muted hover:text-ink"
-            }`}
-          >
-            {t.label}
-            <span className="hidden sm:block text-xs font-normal text-muted">{t.hint}</span>
-          </button>
-        ))}
+    <div id="trainer" className="scroll-mt-20">
+      {/* Lesson picker */}
+      <div>
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-sm font-semibold">Lessons</h2>
+          <span className="text-xs text-muted">{chunks.length} lessons · about 12 words each</span>
+        </div>
+        <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+          {chunks.map((c, i) => {
+            const known = c.filter((w) => isKnown(progress, w.id)).length;
+            const done = known === c.length;
+            const active = i === lesson;
+            return (
+              <button
+                key={i}
+                onClick={() => pickLesson(i)}
+                aria-current={active}
+                className={`shrink-0 w-24 rounded-xl border p-3 text-left transition-colors ${
+                  active ? "border-ink bg-surface" : "border-line bg-surface hover:border-ink/30"
+                }`}
+              >
+                <span className="flex items-center justify-between text-sm font-semibold">
+                  {i + 1}
+                  {done && <span className="text-good" aria-label="Done">✓</span>}
+                </span>
+                <span className="mt-2 block h-1 rounded-full bg-tint overflow-hidden">
+                  <span className="block h-full bg-good" style={{ width: `${(known / c.length) * 100}%` }} />
+                </span>
+                <span className="mt-1.5 block text-[11px] text-muted">{known}/{c.length}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
+      {/* Steps */}
+      <ol className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {steps.map((s) => {
+          const active = s.id === mode;
+          return (
+            <li key={s.id}>
+              <button
+                onClick={() => go(s.id)}
+                aria-current={active}
+                className={`w-full rounded-xl border px-3 py-2.5 text-left transition-colors ${
+                  active ? "border-accent bg-accent-soft" : "border-line bg-surface hover:border-ink/30"
+                }`}
+              >
+                <span className={`text-xs font-semibold ${active ? "text-accent" : "text-muted"}`}>Step {s.n}</span>
+                <span className="block text-sm font-semibold">{s.label}</span>
+                <span className="block text-xs text-muted">{s.hint}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+
       <div className="mt-8">
-        {mode === "list" && <WordList topic={topic} />}
-        {mode === "cards" && <Flashcards key={run} topic={topic} onRestart={() => setRun((r) => r + 1)} />}
-        {mode === "quiz" && <Quiz key={run} topic={topic} onRestart={() => setRun((r) => r + 1)} />}
-        {mode === "gender" && <GenderGame key={run} topic={topic} onRestart={() => setRun((r) => r + 1)} />}
+        {mode === "list" && <WordList words={words} />}
+        {mode === "cards" && <Flashcards key={run} topic={lessonTopic} onRestart={() => setRun((r) => r + 1)} />}
+        {mode === "quiz" && <Quiz key={run} topic={lessonTopic} pool={topic.words} onRestart={() => setRun((r) => r + 1)} />}
+        {mode === "gender" && <GenderGame key={run} topic={lessonTopic} onRestart={() => setRun((r) => r + 1)} />}
+      </div>
+
+      {/* Guided next step */}
+      <div className="mt-8 flex flex-col sm:flex-row gap-3">
+        {nextStep ? (
+          <button onClick={() => go(nextStep.id)} className="flex-1 rounded-xl bg-ink px-5 py-3.5 font-medium text-paper hover:opacity-90">
+            Next: {nextStep.label} →
+          </button>
+        ) : lesson < chunks.length - 1 ? (
+          <button onClick={() => pickLesson(lesson + 1)} className="flex-1 rounded-xl bg-accent px-5 py-3.5 font-medium text-paper hover:opacity-90">
+            Lesson {lesson + 2} →
+          </button>
+        ) : (
+          <p className="flex-1 rounded-xl bg-good-soft px-5 py-3.5 text-center font-medium text-good">
+            Last lesson of this topic. Come back tomorrow to review.
+          </p>
+        )}
       </div>
     </div>
   );
 }
 
 /* ---------------- Word list ---------------- */
-function WordList({ topic }: { topic: Topic }) {
+function WordList({ words }: { words: Word[] }) {
   const progress = useProgress();
+  const [hide, setHide] = useState(false);
+  const [shown, setShown] = useState<Set<string>>(new Set());
+  const reveal = (id: string) => setShown((s) => new Set(s).add(id));
+
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-surface">
-      <ul className="divide-y divide-line">
-        {topic.words.map((w) => (
-          <li key={w.id} className="flex items-center gap-3 px-4 py-3 sm:px-5">
-            <SpeakButton text={label(w)} />
-            <div className="flex-1 min-w-0">
-              <p className={`font-semibold ${genderText(w)}`}>{label(w)}</p>
-              {w.extra && <p className="text-sm text-muted">{w.extra}</p>}
-            </div>
-            <p className="text-right text-muted max-w-[45%]">{w.en}</p>
-            <span className="w-5 text-center text-good" aria-label={isKnown(progress, w.id) ? "Known" : undefined}>
-              {isKnown(progress, w.id) ? "✓" : ""}
-            </span>
-          </li>
-        ))}
+    <div>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-muted">Tap 🔊 and repeat each word out loud.</p>
+        <label className="flex cursor-pointer items-center gap-2 rounded-lg bg-tint px-3 py-1.5 text-sm">
+          <input
+            type="checkbox"
+            checked={hide}
+            onChange={(e) => {
+              setHide(e.target.checked);
+              setShown(new Set());
+            }}
+            className="accent-[var(--accent)]"
+          />
+          Hide English (test yourself)
+        </label>
+      </div>
+
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {words.map((w) => {
+          const k = kind(w);
+          const pl = plural(w);
+          const covered = hide && !shown.has(w.id);
+          return (
+            <li key={w.id} className="rounded-2xl border border-line bg-surface p-4">
+              <div className="flex items-start gap-2">
+                <div className="flex-1 min-w-0">
+                  <p className={`text-lg font-semibold leading-tight ${genderText(w)}`}>
+                    {w.art && w.art !== "pl" && <span className="font-normal opacity-80">{w.art} </span>}
+                    {w.art === "pl" && <span className="font-normal opacity-80">die </span>}
+                    {w.word}
+                  </p>
+                  {k === "noun" && pl && <p className="mt-1 text-sm text-muted">Plural: <span className="text-ink">{pl}</span></p>}
+                  {k === "noun" && w.art === "pl" && <p className="mt-1 text-sm text-muted">Plural only</p>}
+                  {k === "noun" && isNoun(w) && !pl && <p className="mt-1 text-sm text-muted">No plural</p>}
+                  {k === "verb" && <p className="mt-1 text-sm text-muted">Perfekt: <span className="text-ink">{w.extra}</span></p>}
+                  {k === "other" && w.extra && <p className="mt-1 text-sm text-muted">{w.extra}</p>}
+                </div>
+                <SpeakButton text={label(w)} />
+              </div>
+              <div className="mt-3 flex items-center justify-between gap-2 border-t border-line pt-3">
+                {covered ? (
+                  <button onClick={() => reveal(w.id)} className="text-sm font-medium text-accent hover:underline">
+                    Show meaning
+                  </button>
+                ) : (
+                  <p className="text-[0.95rem]">{w.en}</p>
+                )}
+                {isKnown(progress, w.id) && <span className="text-xs font-medium text-good">✓ known</span>}
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
@@ -172,14 +285,14 @@ export function Flashcards({ topic, onRestart, limit = 20 }: { topic: Topic; onR
 }
 
 /* ---------------- Quiz ---------------- */
-function Quiz({ topic, onRestart }: { topic: Topic; onRestart: () => void }) {
+function Quiz({ topic, pool, onRestart }: { topic: Topic; pool?: Word[]; onRestart: () => void }) {
   const [questions] = useState(() =>
     shuffle(topic.words)
       .slice(0, 10)
       .map((w) => ({
         w,
         toEnglish: Math.random() < 0.5,
-        options: shuffle([w, ...shuffle(topic.words.filter((x) => x.id !== w.id)).slice(0, 3)]),
+        options: shuffle([w, ...shuffle((pool ?? topic.words).filter((x) => x.id !== w.id)).slice(0, 3)]),
       })),
   );
   const [i, setI] = useState(0);

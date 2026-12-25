@@ -16,3 +16,38 @@ export function label(w: Word) {
 }
 
 export const isNoun = (w: Word) => ["der", "die", "das"].includes(w.art);
+
+// Turn short plural notation into the full plural: "-¨e" + "Bahnhof" → "die Bahnhöfe".
+const UMLAUT: Record<string, string> = { a: "ä", o: "ö", u: "ü", A: "Ä", O: "Ö", U: "Ü" };
+function umlaut(word: string) {
+  // the last a/o/u (au → äu) in the word gets the umlaut
+  const m = word.match(/^(.*?)(au|a|o|u)([^aou]*)$/i);
+  if (!m) return word;
+  const [, pre, v, post] = m;
+  const changed = v.toLowerCase() === "au" ? (v[0] === "A" ? "Äu" : "äu") : UMLAUT[v];
+  return pre + changed + post;
+}
+
+export function plural(w: Word): string | null {
+  if (!isNoun(w) || !w.extra) return null;
+  const e = w.extra.trim();
+  if (e === "-") return `die ${w.word}`;
+  if (e === "-¨") return `die ${umlaut(w.word)}`;
+  if (e.startsWith("-¨")) return `die ${umlaut(w.word)}${e.slice(2)}`;
+  if (e.startsWith("-")) return `die ${w.word}${e.slice(1)}`;
+  return `die ${e.replace(/^die\s+/, "")}`; // full irregular form, e.g. "Museen"
+}
+
+export const kind = (w: Word): "noun" | "verb" | "other" =>
+  isNoun(w) || w.art === "pl" ? "noun" : /^(hat|ist) /.test(w.extra) ? "verb" : "other";
+
+// Split a topic into lessons of ~12 words (a short last chunk joins the previous one).
+export function lessons(words: Word[], size = 12): Word[][] {
+  const out: Word[][] = [];
+  for (let i = 0; i < words.length; i += size) out.push(words.slice(i, i + size));
+  if (out.length > 1 && out[out.length - 1].length < 6) {
+    const last = out.pop()!;
+    out[out.length - 1].push(...last);
+  }
+  return out;
+}
