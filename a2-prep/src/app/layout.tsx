@@ -26,6 +26,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/lesen" className="rounded-md px-3 py-1.5 hover:bg-tint">
                 Lesen
               </Link>
+              <Link href="/vocab" className="rounded-md px-3 py-1.5 hover:bg-tint">
+                Wörter
+              </Link>
               <span className="rounded-md px-3 py-1.5 text-muted/60 hidden sm:inline" title="Coming soon">
                 Hören
               </span>

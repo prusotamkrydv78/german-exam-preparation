@@ -13,6 +13,10 @@
   --good-soft: #e8f5ed;
   --bad: #b42a2f;
   --bad-soft: #fbeceb;
+  --der: #2459b8;
+  --die: #b42a2f;
+  --das: #1d7a46;
+  --pl: #8a5a00;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -29,6 +33,10 @@
     --good-soft: #1b3326;
     --bad: #f07a72;
     --bad-soft: #3a2224;
+    --der: #7aa7ff;
+    --die: #f07a72;
+    --das: #5cc98a;
+    --pl: #e0b04f;
   }
 }
 
@@ -45,6 +53,10 @@
   --color-good-soft: var(--good-soft);
   --color-bad: var(--bad);
   --color-bad-soft: var(--bad-soft);
+  --color-der: var(--der);
+  --color-die: var(--die);
+  --color-das: var(--das);
+  --color-pl: var(--pl);
   --font-sans: var(--font-geist-sans);
   --font-serif: var(--font-serif);
 }

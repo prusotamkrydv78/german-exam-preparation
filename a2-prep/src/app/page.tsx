@@ -27,6 +27,18 @@ export default function Home() {
         </Link>
       </section>
 
+      <Link
+        href="/vocab"
+        className="mb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-6 hover:border-accent transition-colors"
+      >
+        <div>
+          <p className="text-sm font-medium text-accent">Wortschatz</p>
+          <h2 className="mt-1 text-xl font-semibold">Vocabulary, topic by topic</h2>
+          <p className="mt-1 text-muted">18 topics with audio, flashcards, quizzes and a der/die/das game.</p>
+        </div>
+        <span className="font-medium text-accent">Learn words →</span>
+      </Link>
+
       <section className="pb-20">
         <h2 className="text-sm font-medium text-muted mb-4">The four modules</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
