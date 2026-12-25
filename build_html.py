@@ -73,8 +73,8 @@ for f in sorted(src.rglob("*.md")):
 groups = {}
 for rel, title, folder in pages:
     groups.setdefault(folder, []).append((rel, title))
-order = [".", "reports"] + sorted(k for k in groups if k not in (".", "reports"))
-names = {".": "Study plan", "reports": "Reports (start here)"}
+order = ["plan", ".", "reports"] + sorted(k for k in groups if k not in ("plan", ".", "reports"))
+names = {"plan": "Full study plan (start here)", ".": "Short study plan", "reports": "Reports (start here)"}
 sections = ""
 for k in order:
     if k not in groups: continue
