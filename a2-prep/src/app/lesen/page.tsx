@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LESEN_OVERVIEW, TEILE } from "@/data/lesen";
+import { Container, PageHeader } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Lesen (Reading)" };
 
 export default function LesenPage() {
   return (
-    <div className="mx-auto max-w-3xl px-5 py-12">
-      <p className="text-sm font-medium text-accent">Module 1 of 4</p>
-      <h1 className="mt-2 text-4xl font-semibold tracking-tight">Lesen</h1>
-      <p className="mt-2 text-lg text-muted">Reading · the first part of the written exam</p>
+    <Container size="sm">
+      <PageHeader
+        crumbs={[{ label: "Home", href: "/" }, { label: "Lesen" }]}
+        eyebrow="Module 1 · Reading"
+        title="Lesen"
+        description="The first part of the written exam. Learn how each part works, then practise with explained answers."
+      />
 
-      <dl className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {LESEN_OVERVIEW.facts.map((f) => (
           <div key={f.label} className="rounded-xl border border-line bg-surface p-4">
             <dt className="text-xs text-muted">{f.label}</dt>
@@ -56,6 +60,6 @@ export default function LesenPage() {
           <li key={r}>{r}</li>
         ))}
       </ul>
-    </div>
+    </Container>
   );
 }

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { TOPICS, getTopic } from "@/data/vocab";
 import Trainer from "@/components/vocab/Trainer";
 import TopicProgress from "@/components/vocab/TopicProgress";
+import { Container, PageHeader } from "@/components/ui";
 
 export function generateStaticParams() {
   return TOPICS.map((t) => ({ topic: t.id }));
@@ -23,19 +24,16 @@ export default async function TopicPage({ params }: PageProps<"/vocab/[topic]">)
   const next = TOPICS[idx + 1];
 
   return (
-    <div className="mx-auto max-w-3xl px-5 py-12">
-      <Link href="/vocab" className="text-sm text-muted hover:text-ink">← All topics</Link>
+    <Container size="sm">
+      <PageHeader
+        crumbs={[{ label: "Home", href: "/" }, { label: "Wörter", href: "/vocab" }, { label: t.title }]}
+        eyebrow={`Topic ${idx + 1} of ${TOPICS.length}`}
+        title={t.title}
+        description={`${t.words.length} words`}
+        aside={<span className="text-5xl" aria-hidden>{t.icon}</span>}
+      />
 
-      <div className="mt-6 flex items-start justify-between gap-4">
-        <div>
-          <p className="text-sm font-medium text-accent">Topic {idx + 1} of {TOPICS.length}</p>
-          <h1 className="mt-1 text-4xl font-semibold tracking-tight">{t.title}</h1>
-          <p className="mt-2 text-muted">{t.words.length} words · tap the speaker to listen</p>
-        </div>
-        <span className="text-5xl" aria-hidden>{t.icon}</span>
-      </div>
-
-      <div className="mt-6 max-w-sm"><TopicProgress ids={t.words.map((w) => w.id)} /></div>
+      <div className="max-w-sm"><TopicProgress ids={t.words.map((w) => w.id)} /></div>
 
       <div className="mt-8"><Trainer topic={t} /></div>
 
@@ -53,6 +51,6 @@ export default async function TopicPage({ params }: PageProps<"/vocab/[topic]">)
           </Link>
         )}
       </nav>
-    </div>
+    </Container>
   );
 }

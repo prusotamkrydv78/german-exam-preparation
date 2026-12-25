@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TEILE, getTeil } from "@/data/lesen";
 import BestScore from "@/components/BestScore";
+import { Container, PageHeader } from "@/components/ui";
 
 export function generateStaticParams() {
   return TEILE.map((t) => ({ teil: t.slug }));
@@ -41,13 +42,15 @@ export default async function TeilPage({ params }: PageProps<"/lesen/[teil]">) {
   const next = TEILE[idx + 1];
 
   return (
-    <div className="mx-auto max-w-3xl px-5 py-12">
-      <Link href="/lesen" className="text-sm text-muted hover:text-ink">← Lesen</Link>
-      <p className="mt-6 text-sm font-medium text-accent">Teil {t.number} of 4</p>
-      <h1 className="mt-2 text-4xl font-semibold tracking-tight">{t.name}</h1>
-      <p className="mt-2 text-lg text-muted italic">{t.german}</p>
+    <Container size="sm">
+      <PageHeader
+        crumbs={[{ label: "Home", href: "/" }, { label: "Lesen", href: "/lesen" }, { label: `Teil ${t.number}` }]}
+        eyebrow={`Teil ${t.number} of 4`}
+        title={t.name}
+        description={<span className="italic">{t.german}</span>}
+      />
 
-      <dl className="mt-8 grid gap-3 sm:grid-cols-3">
+      <dl className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-xl border border-line bg-surface p-4">
           <dt className="text-xs text-muted">Text</dt>
           <dd className="mt-1 text-sm font-medium">{t.textType}</dd>
@@ -96,6 +99,6 @@ export default async function TeilPage({ params }: PageProps<"/lesen/[teil]">) {
           <span className="font-medium">Teil {next.number}: {next.name} →</span>
         </Link>
       )}
-    </div>
+    </Container>
   );
 }

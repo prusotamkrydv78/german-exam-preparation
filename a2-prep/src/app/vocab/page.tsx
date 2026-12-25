@@ -4,6 +4,7 @@ import { GROUPS, TOPICS } from "@/data/vocab";
 import TopicProgress from "@/components/vocab/TopicProgress";
 import Overall from "@/components/vocab/Overall";
 import Search from "@/components/vocab/Search";
+import { Container, PageHeader } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Vocabulary" };
 
@@ -13,15 +14,15 @@ export default function VocabPage() {
   let n = 0;
 
   return (
-    <div className="mx-auto max-w-5xl px-5 py-12">
-      <p className="text-sm font-medium text-accent">Wortschatz</p>
-      <h1 className="mt-2 text-4xl font-semibold tracking-tight">Vocabulary</h1>
-      <p className="mt-3 max-w-2xl text-lg text-muted leading-relaxed">
-        {total.toLocaleString()} words for the A2 exam in {TOPICS.length} topics. Learn one topic a
-        day: read the list, learn with flashcards, then test yourself.
-      </p>
+    <Container>
+      <PageHeader
+        crumbs={[{ label: "Home", href: "/" }, { label: "Wörter" }]}
+        eyebrow="Wortschatz"
+        title="Vocabulary"
+        description={`${total.toLocaleString()} words for the A2 exam in ${TOPICS.length} topics. Each topic is split into short lessons of about 12 words.`}
+      />
 
-      <div className="mt-8"><Overall ids={allIds} /></div>
+      <div><Overall ids={allIds} /></div>
 
       <div className="mt-6"><Search /></div>
 
@@ -78,6 +79,6 @@ export default function VocabPage() {
         </a>
         .
       </p>
-    </div>
+    </Container>
   );
 }

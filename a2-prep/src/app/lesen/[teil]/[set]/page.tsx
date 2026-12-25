@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TEILE, getSet } from "@/data/lesen";
 import Practice from "@/components/Practice";
+import { Container, PageHeader } from "@/components/ui";
 
 export function generateStaticParams() {
   return TEILE.flatMap((t) => t.sets.map((s) => ({ teil: t.slug, set: s.slug })));
@@ -21,15 +21,18 @@ export default async function SetPage({ params }: PageProps<"/lesen/[teil]/[set]
   const { teil: t, set: s } = found;
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-10">
-      <Link href={`/lesen/${t.slug}`} className="text-sm text-muted hover:text-ink">
-        ← Teil {t.number}: {t.name}
-      </Link>
-      <div className="mt-4 mb-8">
-        <p className="text-sm font-medium text-accent">Lesen · Teil {t.number} · {s.topic}</p>
-        <h1 className="mt-1 text-3xl font-semibold tracking-tight">{s.title}</h1>
-      </div>
+    <Container size="lg">
+      <PageHeader
+        crumbs={[
+          { label: "Home", href: "/" },
+          { label: "Lesen", href: "/lesen" },
+          { label: `Teil ${t.number}`, href: `/lesen/${t.slug}` },
+          { label: s.title },
+        ]}
+        eyebrow={`Lesen · Teil ${t.number} · ${s.topic}`}
+        title={s.title}
+      />
       <Practice id={`${t.slug}/${s.slug}`} set={s} teilNumber={t.number} />
-    </div>
+    </Container>
   );
 }

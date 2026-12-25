@@ -38,3 +38,14 @@ export function useBest(id: string): number | null {
     () => null,
   );
 }
+
+let allCache: { raw: string | null; value: Record<string, number> } = { raw: null, value: {} };
+const EMPTY: Record<string, number> = {};
+function readAll() {
+  const raw = localStorage.getItem(KEY);
+  if (raw !== allCache.raw) allCache = { raw, value: read() };
+  return allCache.value;
+}
+export function useAllBest(): Record<string, number> {
+  return useSyncExternalStore(subscribe, readAll, () => EMPTY);
+}
