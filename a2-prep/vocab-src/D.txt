@@ -1,0 +1,801 @@
+## time | Time, days & dates | 🕒
+die|Zeit|-en|time
+die|Uhr|-en|clock; o'clock
+die|Stunde|-n|hour; lesson
+die|Minute|-n|minute
+die|Sekunde|-n|second
+die|Viertelstunde|-n|quarter of an hour
+der|Tag|-e|day
+die|Woche|-n|week
+das|Wochenende|-n|weekend
+der|Monat|-e|month
+das|Jahr|-e|year
+das|Jahrhundert|-e|century
+das|Datum|Daten|date
+der|Termin|-e|appointment
+der|Kalender|-|calendar
+der|Montag|-e|Monday
+der|Dienstag|-e|Tuesday
+der|Mittwoch|-e|Wednesday
+der|Donnerstag|-e|Thursday
+der|Freitag|-e|Friday
+der|Samstag|-e|Saturday
+der|Sonntag|-e|Sunday
+der|Januar||January
+der|Februar||February
+der|März||March
+der|April||April
+der|Mai||May
+der|Juni||June
+der|Juli||July
+der|August||August
+der|September||September
+der|Oktober||October
+der|November||November
+der|Dezember||December
+der|Frühling|-e|spring
+der|Sommer|-|summer
+der|Herbst|-e|autumn
+der|Winter|-|winter
+die|Jahreszeit|-en|season
+der|Morgen|-|morning
+der|Vormittag|-e|late morning (before noon)
+der|Mittag|-e|noon, midday
+der|Nachmittag|-e|afternoon
+der|Abend|-e|evening
+die|Nacht|-¨e|night
+die|Mitternacht||midnight
+|morgens||in the morning(s)
+|vormittags||in the late morning(s)
+|mittags||at noon
+|nachmittags||in the afternoon(s)
+|abends||in the evening(s)
+|nachts||at night
+|montags||on Mondays
+|heute||today
+|morgen||tomorrow
+|übermorgen||the day after tomorrow
+|gestern||yesterday
+|vorgestern||the day before yesterday
+|jetzt||now
+|gerade||just now; right now
+|sofort||immediately
+|bald||soon
+|später||later
+|früher||earlier; in the past
+|damals||back then
+|vorher||before, beforehand
+|nachher||afterwards
+|danach||after that
+|zuerst||first (of all)
+|dann||then
+|zuletzt||last, finally
+|schließlich||finally, in the end
+|endlich||at last
+|lange||for a long time
+|pünktlich||on time
+|spät||late
+|früh||early
+|halb||half (halb drei = 2:30)
+|Viertel nach||quarter past
+|Viertel vor||quarter to
+|immer||always
+|oft||often
+|manchmal||sometimes
+|selten||rarely
+|nie||never
+|meistens||mostly, usually
+|normalerweise||normally
+|regelmäßig||regularly
+|täglich||daily
+|wöchentlich||weekly
+|monatlich||monthly
+|jährlich||yearly
+|ab und zu||now and then
+|einmal||once
+|zweimal||twice
+|wieder||again
+|noch einmal||once more
+|seit||since, for (+ Dativ)
+|ab||from (a time on)
+|bis||until
+|während||during (+ Genitiv)
+|wann||when (question)
+|wie spät||what time (Wie spät ist es?)
+|wie lange||how long
+|wie oft||how often
+|letzte||last (letzte Woche)
+|nächste||next (nächste Woche)
+|vorbei||over, past
+|zurzeit||at the moment
+|heutzutage||nowadays
+das|Mal|-e|time (occasion), e.g. das erste Mal
+der|Moment|-e|moment
+die|Pause|-n|break
+die|Verspätung|-en|delay
+der|Anfang|-¨e|beginning
+das|Ende|-n|end
+die|Zukunft||future
+die|Vergangenheit||past
+## numbers | Numbers & amounts | 🔢
+die|Zahl|-en|number
+die|Nummer|-n|number (phone, room)
+|null||zero
+|eins||one
+|zwei||two
+|drei||three
+|vier||four
+|fünf||five
+|sechs||six
+|sieben||seven
+|acht||eight
+|neun||nine
+|zehn||ten
+|elf||eleven
+|zwölf||twelve
+|dreizehn||thirteen
+|sechzehn||sixteen
+|siebzehn||seventeen
+|zwanzig||twenty
+|einundzwanzig||twenty-one
+|dreißig||thirty
+|vierzig||forty
+|fünfzig||fifty
+|sechzig||sixty
+|siebzig||seventy
+|achtzig||eighty
+|neunzig||ninety
+|hundert||hundred
+|tausend||thousand
+die|Million|-en|million
+die|Milliarde|-n|billion
+|erste||first
+|zweite||second
+|dritte||third
+|vierte||fourth
+|siebte||seventh
+|zwanzigste||twentieth
+die|Hälfte|-n|half
+das|Viertel|-|quarter
+das|Drittel|-|third (fraction)
+das|Prozent|-e|percent
+das|Kilo|-s|kilo
+das|Kilogramm|-e|kilogram
+das|Gramm|-e|gram
+das|Pfund|-e|pound (500 g)
+der|Liter|-|litre
+der|Meter|-|metre
+der|Zentimeter|-|centimetre
+der|Kilometer|-|kilometre
+der|Quadratmeter|-|square metre
+der|Grad|-e|degree
+das|Stück|-e|piece
+die|Packung|-en|pack, packet
+die|Flasche|-n|bottle
+die|Dose|-n|can, tin
+das|Glas|-¨er|glass, jar
+die|Tasse|-n|cup
+der|Euro|-s|euro
+der|Cent|-s|cent
+der|Preis|-e|price
+die|Menge|-n|amount, quantity
+das|Paar|-e|pair
+|ein paar||a few
+|viel||much, a lot
+|viele||many
+|wenig||little (amount)
+|wenige||few
+|mehr||more
+|am meisten||most
+|weniger||less
+|genug||enough
+|einzeln||single, individual
+|doppelt||double
+|plus||plus
+|minus||minus
+|ungefähr||approximately
+|etwa||about, roughly
+|circa||approximately (ca.)
+|fast||almost
+|mindestens||at least
+|höchstens||at most
+|wie viel||how much
+|wie viele||how many
+|zählen|hat gezählt|to count
+|rechnen|hat gerechnet|to calculate
+|kosten|hat gekostet|to cost
+|wiegen|hat gewogen|to weigh
+## verbs | Common verbs | ✳️
+|sein|ist gewesen|to be
+|haben|hat gehabt|to have
+|werden|ist geworden|to become; will (future)
+|können|hat gekonnt|can, to be able to
+|müssen|hat gemusst|must, to have to
+|dürfen|hat gedurft|may, to be allowed to
+|sollen|hat gesollt|should, to be supposed to
+|wollen|hat gewollt|to want
+|mögen|hat gemocht|to like
+|möchten||would like
+|machen|hat gemacht|to do, to make
+|tun|hat getan|to do
+|geben|hat gegeben|to give
+|es gibt||there is / there are
+|nehmen|hat genommen|to take
+|bringen|hat gebracht|to bring
+|mitbringen|hat mitgebracht|to bring along
+|holen|hat geholt|to fetch
+|abholen|hat abgeholt|to pick up
+|brauchen|hat gebraucht|to need
+|bekommen|hat bekommen|to get, to receive
+|kriegen|hat gekriegt|to get (colloquial)
+|finden|hat gefunden|to find; to think (opinion)
+|suchen|hat gesucht|to look for
+|glauben|hat geglaubt|to believe, to think
+|denken|hat gedacht|to think
+|meinen|hat gemeint|to mean; to think
+|wissen|hat gewusst|to know (a fact)
+|kennen|hat gekannt|to know (be familiar with)
+|kennenlernen|hat kennengelernt|to get to know
+|helfen|hat geholfen|to help (+ Dativ)
+|vergessen|hat vergessen|to forget
+|versuchen|hat versucht|to try
+|lernen|hat gelernt|to learn
+|verstehen|hat verstanden|to understand
+|sagen|hat gesagt|to say
+|sprechen|hat gesprochen|to speak
+|reden|hat geredet|to talk
+|erzählen|hat erzählt|to tell (a story)
+|fragen|hat gefragt|to ask
+|antworten|hat geantwortet|to answer
+|erklären|hat erklärt|to explain
+|zeigen|hat gezeigt|to show
+|sehen|hat gesehen|to see
+|hören|hat gehört|to hear
+|lesen|hat gelesen|to read
+|schreiben|hat geschrieben|to write
+|gehen|ist gegangen|to go, to walk
+|kommen|ist gekommen|to come
+|bleiben|ist geblieben|to stay
+|laufen|ist gelaufen|to run; to walk
+|fahren|ist gefahren|to go (by vehicle), to drive
+|stehen|hat gestanden|to stand
+|sitzen|hat gesessen|to sit
+|liegen|hat gelegen|to lie (be lying)
+|stellen|hat gestellt|to put (upright)
+|legen|hat gelegt|to lay, to put (flat)
+|setzen|hat gesetzt|to set, to put
+|sich setzen|hat sich gesetzt|to sit down
+|hängen|hat gehangen / gehängt|to hang
+|stecken|hat gesteckt|to put in, to stick
+|lassen|hat gelassen|to let, to leave
+|halten|hat gehalten|to hold; to stop
+|tragen|hat getragen|to carry; to wear
+|ziehen|hat gezogen|to pull
+|drücken|hat gedrückt|to press, to push
+|öffnen|hat geöffnet|to open
+|aufmachen|hat aufgemacht|to open
+|schließen|hat geschlossen|to close
+|zumachen|hat zugemacht|to close
+|anfangen|hat angefangen|to begin
+|beginnen|hat begonnen|to begin
+|aufhören|hat aufgehört|to stop
+|enden|hat geendet|to end
+|dauern|hat gedauert|to last, to take (time)
+|warten|hat gewartet|to wait
+|passieren|ist passiert|to happen
+|gehören|hat gehört|to belong to (+ Dativ)
+|gefallen|hat gefallen|to please, to like (+ Dativ)
+|schmecken|hat geschmeckt|to taste
+|passen|hat gepasst|to fit, to suit
+|stimmen|hat gestimmt|to be correct
+|fehlen|hat gefehlt|to be missing
+|klappen|hat geklappt|to work out
+|funktionieren|hat funktioniert|to work, to function
+|benutzen|hat benutzt|to use
+|verwenden|hat verwendet|to use
+|ändern|hat geändert|to change
+|wechseln|hat gewechselt|to change, to exchange
+|bauen|hat gebaut|to build
+|stören|hat gestört|to disturb
+|leben|hat gelebt|to live
+|wohnen|hat gewohnt|to live, to reside
+|lieben|hat geliebt|to love
+|hoffen|hat gehofft|to hope
+|wünschen|hat gewünscht|to wish
+|sich wünschen|hat sich gewünscht|to wish for
+|danken|hat gedankt|to thank (+ Dativ)
+|bitten|hat gebeten|to ask, to request
+|entschuldigen|hat entschuldigt|to excuse
+|sich entschuldigen|hat sich entschuldigt|to apologize
+|sich freuen|hat sich gefreut|to be glad
+|sich ärgern|hat sich geärgert|to be annoyed
+|sich interessieren|hat sich interessiert|to be interested (für)
+|sich fühlen|hat sich gefühlt|to feel
+|sich kümmern|hat sich gekümmert|to take care of (um)
+|sich treffen|hat sich getroffen|to meet
+|treffen|hat getroffen|to meet
+|besuchen|hat besucht|to visit
+|einladen|hat eingeladen|to invite
+|sich beeilen|hat sich beeilt|to hurry
+|sich erinnern|hat sich erinnert|to remember (an)
+|sich vorstellen|hat sich vorgestellt|to introduce oneself; to imagine
+|sich entscheiden|hat sich entschieden|to decide
+|entscheiden|hat entschieden|to decide
+|sich unterhalten|hat sich unterhalten|to chat
+|sich beschweren|hat sich beschwert|to complain
+|sich anmelden|hat sich angemeldet|to register
+|sich ausruhen|hat sich ausgeruht|to rest
+|sich bewegen|hat sich bewegt|to move
+|erlauben|hat erlaubt|to allow
+|verbieten|hat verboten|to forbid
+|empfehlen|hat empfohlen|to recommend
+|vorschlagen|hat vorgeschlagen|to suggest
+|bestellen|hat bestellt|to order
+|schicken|hat geschickt|to send
+|bezahlen|hat bezahlt|to pay
+|verlieren|hat verloren|to lose
+|gewinnen|hat gewonnen|to win
+|vorbereiten|hat vorbereitet|to prepare
+|erreichen|hat erreicht|to reach
+|mitmachen|hat mitgemacht|to take part
+|teilnehmen|hat teilgenommen|to take part (an)
+|aussehen|hat ausgesehen|to look (appear)
+|ankommen|ist angekommen|to arrive
+|weggehen|ist weggegangen|to go away
+|zurückkommen|ist zurückgekommen|to come back
+|mitkommen|ist mitgekommen|to come along
+|vorbeikommen|ist vorbeigekommen|to drop by
+|einkaufen|hat eingekauft|to shop
+|ausmachen|hat ausgemacht|to switch off; to arrange
+|anmachen|hat angemacht|to switch on
+|ausfüllen|hat ausgefüllt|to fill in
+|aufstehen|ist aufgestanden|to get up
+|sterben|ist gestorben|to die
+|wachsen|ist gewachsen|to grow
+|fallen|ist gefallen|to fall
+|werfen|hat geworfen|to throw
+|verdienen|hat verdient|to earn
+|kaufen|hat gekauft|to buy
+|verkaufen|hat verkauft|to sell
+|leihen|hat geliehen|to lend; to borrow
+|kontrollieren|hat kontrolliert|to check
+|prüfen|hat geprüft|to check, to test
+|vergleichen|hat verglichen|to compare
+|wiederholen|hat wiederholt|to repeat
+|beschreiben|hat beschrieben|to describe
+|bedeuten|hat bedeutet|to mean
+|heißen|hat geheißen|to be called; to mean
+|sorgen|hat gesorgt|to care (für)
+|achten|hat geachtet|to pay attention (auf)
+|aufpassen|hat aufgepasst|to watch out
+|merken|hat gemerkt|to notice
+|sich merken|hat sich gemerkt|to remember (memorize)
+## adjectives | Common adjectives | 🎨
+|groß||big, tall
+|klein||small
+|neu||new
+|alt||old
+|jung||young
+|gut||good
+|schlecht||bad
+|schön||beautiful, nice
+|hässlich||ugly
+|leicht||easy; light
+|schwer||difficult; heavy
+|einfach||simple, easy
+|schwierig||difficult
+|richtig||correct, right
+|falsch||wrong
+|wichtig||important
+|möglich||possible
+|unmöglich||impossible
+|nötig||necessary
+|notwendig||necessary
+|lang||long
+|kurz||short; briefly
+|hoch||high
+|niedrig||low
+|tief||deep
+|breit||wide
+|schmal||narrow
+|dick||thick, fat
+|dünn||thin
+|schnell||fast
+|langsam||slow
+|laut||loud
+|leise||quiet
+|hell||bright, light
+|dunkel||dark
+|warm||warm
+|kalt||cold
+|heiß||hot
+|kühl||cool
+|nass||wet
+|trocken||dry
+|sauber||clean
+|schmutzig||dirty
+|voll||full
+|leer||empty
+|offen||open
+|geschlossen||closed
+|billig||cheap
+|günstig||inexpensive, favourable
+|teuer||expensive
+|reich||rich
+|arm||poor
+|stark||strong
+|schwach||weak
+|gesund||healthy
+|krank||ill
+|müde||tired
+|wach||awake
+|fit||fit
+|froh||glad
+|glücklich||happy
+|traurig||sad
+|zufrieden||satisfied
+|lustig||funny
+|fröhlich||cheerful
+|nett||nice, kind
+|freundlich||friendly
+|unfreundlich||unfriendly
+|höflich||polite
+|lieb||dear, kind
+|ruhig||calm, quiet
+|nervös||nervous
+|böse||angry; bad
+|wütend||furious
+|sicher||safe; sure
+|gefährlich||dangerous
+|ehrlich||honest
+|fleißig||hard-working
+|faul||lazy
+|klug||clever
+|dumm||stupid
+|interessant||interesting
+|langweilig||boring
+|spannend||exciting
+|toll||great
+|super||super
+|prima||great
+|wunderbar||wonderful
+|schrecklich||terrible
+|furchtbar||awful
+|komisch||strange; funny
+|seltsam||strange
+|normal||normal
+|typisch||typical
+|besonders||special; especially
+|bekannt||well-known
+|berühmt||famous
+|beliebt||popular
+|fremd||foreign, strange
+|gleich||same, equal; in a moment
+|ähnlich||similar
+|anders||different(ly)
+|verschieden||different, various
+|ganz||whole; quite
+|allein||alone
+|zusammen||together
+|frei||free; vacant
+|besetzt||occupied, taken
+|kaputt||broken
+|fertig||finished, ready
+|bereit||ready, prepared
+|praktisch||practical
+|bequem||comfortable
+|modern||modern
+|privat||private
+|öffentlich||public
+|persönlich||personal(ly)
+|direkt||direct(ly)
+|herzlich||warm, cordial
+|schlimm||bad
+|ärgerlich||annoying
+|wahr||true
+|klar||clear
+|deutlich||clear, distinct
+|genau||exact
+|fest||firm, fixed
+|weich||soft
+|hart||hard
+|scharf||sharp; spicy
+|süß||sweet
+|sauer||sour; annoyed
+|salzig||salty
+|frisch||fresh
+|fern||far, distant
+|weit||far; wide
+|nah||near
+|kostenlos||free of charge
+|gratis||free of charge
+|zufällig||by chance
+|gültig||valid
+|ledig||single (not married)
+|verheiratet||married
+|geschieden||divorced
+|herrlich||marvellous
+|perfekt||perfect
+|schick||chic, smart
+|hübsch||pretty
+|ideal||ideal
+|kompliziert||complicated
+|verboten||forbidden
+|erlaubt||allowed
+## little | Small words | 🔗
+|wer||who
+|wen||whom (Akk.)
+|wem||to whom (Dat.)
+|was||what
+|wo||where
+|woher||where from
+|wohin||where to
+|wie||how
+|warum||why
+|wieso||why
+|weshalb||why
+|welcher||which
+|was für ein||what kind of
+|in||in, into (+ Akk/Dat)
+|an||at, on (+ Akk/Dat)
+|auf||on, onto (+ Akk/Dat)
+|über||over, above; about (+ Akk/Dat)
+|unter||under (+ Akk/Dat)
+|vor||in front of; before; ago (+ Akk/Dat)
+|hinter||behind (+ Akk/Dat)
+|neben||next to (+ Akk/Dat)
+|zwischen||between (+ Akk/Dat)
+|mit||with (+ Dativ)
+|nach||after; to (cities, countries) (+ Dativ)
+|aus||out of, from (+ Dativ)
+|zu||to (+ Dativ); too (zu teuer)
+|von||from, of (+ Dativ)
+|bei||at, near, with (+ Dativ)
+|gegenüber||opposite (+ Dativ)
+|für||for (+ Akk)
+|ohne||without (+ Akk)
+|gegen||against; around (time) (+ Akk)
+|um||around; at (time) (+ Akk)
+|durch||through (+ Akk)
+|entlang||along
+|wegen||because of (+ Genitiv)
+|trotz||despite (+ Genitiv)
+|statt||instead of
+|außer||except (+ Dativ)
+|pro||per
+|und||and
+|oder||or
+|aber||but
+|sondern||but rather (after nicht)
+|denn||because (main clause); then (in questions)
+|weil||because (verb at end)
+|dass||that (conjunction)
+|ob||whether, if
+|wenn||if; whenever
+|als||when (past, once); than
+|obwohl||although
+|damit||so that
+|bevor||before (conjunction)
+|nachdem||after (conjunction)
+|sobald||as soon as
+|deshalb||therefore
+|deswegen||that's why
+|darum||that's why
+|also||so, therefore
+|trotzdem||nevertheless
+|sonst||otherwise
+|außerdem||besides, moreover
+|zum Beispiel||for example
+|entweder ... oder||either ... or
+|weder ... noch||neither ... nor
+|sowohl ... als auch||both ... and
+|nicht nur ... sondern auch||not only ... but also
+|doch||yes (to a negative question); after all
+|ja||yes; (particle) indeed
+|nein||no
+|nicht||not
+|kein||no, not a
+|leider||unfortunately
+|eigentlich||actually
+|natürlich||of course
+|vielleicht||maybe
+|wahrscheinlich||probably
+|bestimmt||certainly
+|gern||gladly, like to
+|lieber||rather, prefer
+|am liebsten||most of all (preferred)
+|sehr||very
+|ziemlich||quite, rather
+|so||so, like this
+|auch||also
+|sogar||even
+|schon||already
+|erst||only (not until); first
+|noch||still; yet
+|noch nicht||not yet
+|nicht mehr||no longer
+|mal||just (particle); times (2 mal 3)
+|eben||just; simply
+|halt||just, simply (colloquial)
+|wohl||probably
+|überhaupt||at all
+|wirklich||really
+|vor allem||above all
+|zum Glück||luckily
+|hoffentlich||hopefully
+|plötzlich||suddenly
+|genauso||just as
+|ebenfalls||likewise
+|hier||here
+|da||there
+|dort||there
+|drinnen||inside
+|draußen||outside
+|oben||above, upstairs
+|unten||below, downstairs
+|vorne||at the front
+|hinten||at the back
+|links||left
+|rechts||right
+|geradeaus||straight ahead
+|überall||everywhere
+|irgendwo||somewhere
+|nirgends||nowhere
+|weg||away, gone
+|zurück||back
+|hin||there (direction away)
+|her||here (direction towards)
+|ich||I
+|du||you (informal)
+|er||he
+|sie||she; they
+|es||it
+|wir||we
+|ihr||you (plural informal); her, their (possessive)
+|Sie||you (formal)
+|man||one, people, you
+|sich||oneself, himself, herself
+|selbst||oneself; even
+|jemand||someone
+|niemand||nobody
+|etwas||something
+|nichts||nothing
+|alles||everything
+|alle||all, everybody
+|jeder||every, each
+|beide||both
+|einige||some
+|manche||some
+|mehrere||several
+|andere||other
+|dieser||this
+|jener||that
+|derselbe||the same
+|mein||my
+|dein||your (informal)
+|sein (Possessiv)||his, its
+|unser||our
+|euer||your (plural informal)
+|Ihr||your (formal)
+|einander||each other
+|bitte||please; you're welcome
+|danke||thank you
+## countries | Countries & languages | 🌍
+das|Land|-¨er|country
+das|Ausland||abroad
+der|Ausländer|-|foreigner (male)
+die|Ausländerin|-nen|foreigner (female)
+|ausländisch||foreign
+die|Heimat||home country
+die|Sprache|-n|language
+die|Muttersprache|-n|mother tongue
+die|Fremdsprache|-n|foreign language
+die|Staatsangehörigkeit|-en|nationality
+die|Nationalität|-en|nationality
+die|Welt|-en|world
+der|Kontinent|-e|continent
+|Europa||Europe
+|Asien||Asia
+|Afrika||Africa
+|Amerika||America
+|Australien||Australia
+|Nepal||Nepal
+der|Nepalese|-n|Nepali man
+die|Nepalesin|-nen|Nepali woman
+|nepalesisch||Nepali (adj.)
+|Nepali||Nepali (language)
+|Deutschland||Germany
+der|Deutsche|-n|German man (ein Deutscher)
+die|Deutsche|-n|German woman
+|deutsch||German (adj.)
+|Deutsch||German (language)
+|Österreich||Austria
+der|Österreicher|-|Austrian man
+die|Österreicherin|-nen|Austrian woman
+|österreichisch||Austrian
+die|Schweiz||Switzerland
+der|Schweizer|-|Swiss man
+die|Schweizerin|-nen|Swiss woman
+|schweizerisch||Swiss
+|Indien||India
+der|Inder|-|Indian man
+die|Inderin|-nen|Indian woman
+|indisch||Indian
+|Hindi||Hindi (language)
+|China||China
+|chinesisch||Chinese
+|Chinesisch||Chinese (language)
+|Japan||Japan
+|Japanisch||Japanese (language)
+|England||England
+|Englisch||English (language)
+|englisch||English (adj.)
+pl|USA||USA
+|Frankreich||France
+|Französisch||French (language)
+|Italien||Italy
+|Italienisch||Italian (language)
+|Spanien||Spain
+|Spanisch||Spanish (language)
+|Polen||Poland
+|Polnisch||Polish (language)
+|Russland||Russia
+|Russisch||Russian (language)
+die|Türkei||Turkey
+|Türkisch||Turkish (language)
+|Griechenland||Greece
+|Griechisch||Greek (language)
+|Arabisch||Arabic (language)
+|Bangladesch||Bangladesh
+|Pakistan||Pakistan
+|Tibet||Tibet
+## exam | Exam & instruction words | 📝
+die|Prüfung|-en|exam
+der|Test|-s|test
+die|Aufgabe|-n|task, exercise
+die|Übung|-en|exercise
+der|Teil|-e|part
+das|Beispiel|-e|example
+der|Text|-e|text
+die|Lösung|-en|solution, answer
+die|Antwort|-en|answer
+die|Frage|-n|question
+der|Antwortbogen|-¨|answer sheet
+das|Formular|-e|form
+das|Wort|-¨er|word
+der|Satz|-¨e|sentence
+die|Überschrift|-en|heading, title
+die|Anzeige|-n|advert
+die|Nachricht|-en|message; news
+die|Situation|-en|situation
+das|Thema|Themen|topic
+das|Bild|-er|picture
+der|Punkt|-e|point; full stop
+die|Note|-n|grade, mark
+das|Ergebnis|-se|result
+das|Zertifikat|-e|certificate
+die|Zeile|-n|line
+die|Seite|-n|page; side
+die|Lücke|-n|gap
+die|Information|-en|information
+die|Meinung|-en|opinion
+|ankreuzen|hat angekreuzt|to tick, to mark with a cross
+|markieren|hat markiert|to mark
+|ergänzen|hat ergänzt|to complete, to fill in
+|zuordnen|hat zugeordnet|to match
+|lösen|hat gelöst|to solve
+|wählen|hat gewählt|to choose
+|auswählen|hat ausgewählt|to select
+|notieren|hat notiert|to note down
+|eintragen|hat eingetragen|to enter (write in)
+|übertragen|hat übertragen|to transfer
+|unterstreichen|hat unterstrichen|to underline
+|bestehen|hat bestanden|to pass (exam)
+|durchfallen|ist durchgefallen|to fail (exam)
+|passend||suitable, matching
+|richtig / falsch||true / false
+|korrekt||correct
+|ja / nein||yes / no
+|Achtung||attention
+|zu jedem||for each
+

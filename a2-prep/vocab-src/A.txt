@@ -1,0 +1,524 @@
+## person | Person & family | 👪
+der|Name|-n|name
+der|Vorname|-n|first name
+der|Nachname|-n|surname
+der|Familienname|-n|family name
+das|Alter||age
+der|Geburtstag|-e|birthday
+das|Geburtsdatum|Geburtsdaten|date of birth
+der|Geburtsort|-e|place of birth
+|geboren||born
+|heißen|hat geheißen|to be called
+|wohnen|hat gewohnt|to live (reside)
+|kommen aus|ist gekommen|to come from
+die|Adresse|-n|address
+die|Telefonnummer|-n|phone number
+die|Postleitzahl|-en|postcode
+die|Staatsangehörigkeit|-en|nationality
+das|Land|-¨er|country
+die|Heimat||home country
+die|Sprache|-n|language
+der|Beruf|-e|profession
+die|Person|-en|person
+der|Mensch|-en|human being
+der|Mann|-¨er|man; husband
+die|Frau|-en|woman; wife; Mrs
+das|Kind|-er|child
+das|Baby|-s|baby
+der|Junge|-n|boy
+das|Mädchen|-|girl
+der|Erwachsene|-n|adult (male)
+die|Erwachsene|-n|adult (female)
+die|Familie|-n|family
+pl|Eltern||parents
+der|Vater|-¨|father
+die|Mutter|-¨|mother
+die|Mama|-s|mum
+der|Papa|-s|dad
+der|Sohn|-¨e|son
+die|Tochter|-¨|daughter
+der|Bruder|-¨|brother
+die|Schwester|-n|sister
+pl|Geschwister||siblings
+der|Großvater|-¨|grandfather
+die|Großmutter|-¨|grandmother
+der|Opa|-s|grandpa
+die|Oma|-s|grandma
+pl|Großeltern||grandparents
+der|Enkel|-|grandson
+die|Enkelin|-nen|granddaughter
+der|Onkel|-|uncle
+die|Tante|-n|aunt
+der|Cousin|-s|cousin (male)
+die|Cousine|-n|cousin (female)
+der|Neffe|-n|nephew
+die|Nichte|-n|niece
+der|Schwiegervater|-¨|father-in-law
+die|Schwiegermutter|-¨|mother-in-law
+der|Verwandte|-n|relative (male)
+die|Verwandte|-n|relative (female)
+der|Ehemann|-¨er|husband
+die|Ehefrau|-en|wife
+die|Ehe|-n|marriage
+der|Partner|-|partner (male)
+die|Partnerin|-nen|partner (female)
+der|Freund|-e|friend; boyfriend
+die|Freundin|-nen|friend; girlfriend
+der|Bekannte|-n|acquaintance (male)
+die|Bekannte|-n|acquaintance (female)
+der|Familienstand||marital status
+|ledig||single (not married)
+|verheiratet||married
+|geschieden||divorced
+|getrennt||separated
+|verwitwet||widowed
+|heiraten|hat geheiratet|to marry
+|sich verlieben|hat sich verliebt|to fall in love
+|sich scheiden lassen|hat sich scheiden lassen|to get divorced
+die|Hochzeit|-en|wedding
+|zusammen||together
+|allein||alone
+|jung||young
+|alt||old
+|älter||older
+|jünger||younger
+|männlich||male
+|weiblich||female
+|kennenlernen|hat kennengelernt|to get to know, to meet
+|vorstellen|hat vorgestellt|to introduce
+|aufwachsen|ist aufgewachsen|to grow up
+|leben|hat gelebt|to live
+|sterben|ist gestorben|to die
+die|Unterschrift|-en|signature
+|unterschreiben|hat unterschrieben|to sign
+das|Formular|-e|form
+|ausfüllen|hat ausgefüllt|to fill in
+der|Ausweis|-e|ID card
+der|Pass|-¨e|passport
+## body | Body & health | 🩺
+der|Körper|-|body
+der|Kopf|-¨e|head
+das|Haar|-e|hair
+das|Gesicht|-er|face
+das|Auge|-n|eye
+das|Ohr|-en|ear
+die|Nase|-n|nose
+der|Mund|-¨er|mouth
+der|Zahn|-¨e|tooth
+der|Hals|-¨e|neck; throat
+die|Schulter|-n|shoulder
+der|Arm|-e|arm
+die|Hand|-¨e|hand
+der|Finger|-|finger
+der|Bauch|-¨e|belly, stomach
+der|Magen|-¨|stomach
+der|Rücken|-|back
+das|Bein|-e|leg
+das|Knie|-|knee
+der|Fuß|-¨e|foot
+das|Herz|-en|heart
+die|Haut||skin
+das|Blut||blood
+die|Gesundheit||health
+|gesund||healthy
+|krank||ill, sick
+die|Krankheit|-en|illness
+der|Schmerz|-en|pain
+pl|Kopfschmerzen||headache
+pl|Bauchschmerzen||stomach ache
+pl|Zahnschmerzen||toothache
+pl|Halsschmerzen||sore throat
+|wehtun|hat wehgetan|to hurt
+das|Fieber||fever
+die|Erkältung|-en|cold
+|sich erkälten|hat sich erkältet|to catch a cold
+der|Schnupfen||runny nose
+der|Husten||cough
+|husten|hat gehustet|to cough
+die|Grippe||flu
+die|Allergie|-n|allergy
+die|Verletzung|-en|injury
+|sich verletzen|hat sich verletzt|to injure oneself
+|brechen|hat gebrochen|to break
+der|Unfall|-¨e|accident
+|bluten|hat geblutet|to bleed
+|müde||tired
+|schwach||weak
+|fit||fit
+|schlecht||bad; unwell
+|übel||sick, nauseous
+|sich fühlen|hat sich gefühlt|to feel
+der|Arzt|-¨e|doctor (male)
+die|Ärztin|-nen|doctor (female)
+der|Zahnarzt|-¨e|dentist (male)
+die|Zahnärztin|-nen|dentist (female)
+der|Hausarzt|-¨e|family doctor
+die|Praxis|Praxen|doctor's surgery
+die|Sprechstunde|-n|consultation hours
+der|Termin|-e|appointment
+die|Versichertenkarte|-n|health insurance card
+die|Krankenversicherung|-en|health insurance
+der|Patient|-en|patient (male)
+die|Patientin|-nen|patient (female)
+das|Krankenhaus|-¨er|hospital
+die|Klinik|-en|clinic
+der|Notarzt|-¨e|emergency doctor
+der|Notfall|-¨e|emergency
+der|Krankenwagen|-|ambulance
+der|Krankenpfleger|-|nurse (male)
+die|Krankenpflegerin|-nen|nurse (female)
+die|Untersuchung|-en|examination
+|untersuchen|hat untersucht|to examine
+die|Operation|-en|operation
+die|Apotheke|-n|pharmacy
+das|Medikament|-e|medicine
+die|Tablette|-n|tablet
+das|Rezept|-e|prescription
+die|Salbe|-n|ointment
+pl|Tropfen||drops
+die|Krankmeldung|-en|sick note
+|einnehmen|hat eingenommen|to take (medicine)
+|verschreiben|hat verschrieben|to prescribe
+|sich ausruhen|hat sich ausgeruht|to rest
+|liegen|hat gelegen|to lie
+|schwitzen|hat geschwitzt|to sweat
+|gute Besserung||get well soon
+|Gesundheit!||bless you!
+|messen|hat gemessen|to measure
+## feelings | Feelings & character | 🙂
+das|Gefühl|-e|feeling
+die|Liebe||love
+|lieben|hat geliebt|to love
+die|Angst|-¨e|fear
+|Angst haben|hat Angst gehabt|to be afraid
+die|Freude|-n|joy
+|sich freuen|hat sich gefreut|to be happy, look forward (auf)
+der|Spaß||fun
+der|Ärger||anger, trouble
+|sich ärgern|hat sich geärgert|to be annoyed
+die|Sorge|-n|worry
+|sich Sorgen machen|hat sich Sorgen gemacht|to worry
+die|Lust||desire, wanting to
+die|Laune|-n|mood
+das|Glück||luck, happiness
+|glücklich||happy
+|froh||glad
+|traurig||sad
+|fröhlich||cheerful
+|lustig||funny
+|böse||angry; evil
+|wütend||furious
+|sauer||annoyed (colloquial)
+|nervös||nervous
+|ruhig||calm, quiet (also of a flat)
+|zufrieden||satisfied
+|unzufrieden||dissatisfied
+|enttäuscht||disappointed
+|überrascht||surprised
+|einsam||lonely
+|langweilig||boring
+|interessant||interesting
+|stolz||proud
+|nett||nice
+|freundlich||friendly
+|unfreundlich||unfriendly
+|lieb||kind, dear
+|höflich||polite
+|unhöflich||impolite
+|ehrlich||honest
+|fleißig||hard-working
+|faul||lazy
+|klug||clever
+|intelligent||intelligent
+|dumm||stupid
+|laut||loud
+|schüchtern||shy
+|offen||open
+|sympathisch||likeable
+|unsympathisch||unlikeable
+|geduldig||patient
+|ungeduldig||impatient
+|pünktlich||punctual
+|ordentlich||tidy
+|komisch||strange, funny
+|toll||great
+|super||super
+|prima||great
+|schön||nice, beautiful
+|furchtbar||terrible
+|schrecklich||awful
+|wichtig||important
+|gefallen|hat gefallen|to please (es gefällt mir = I like it)
+|finden|hat gefunden|to find; to think (opinion)
+|mögen|hat gemocht|to like
+|meinen|hat gemeint|to mean, think
+|glauben|hat geglaubt|to believe
+|denken|hat gedacht|to think
+|hoffen|hat gehofft|to hope
+|lachen|hat gelacht|to laugh
+|weinen|hat geweint|to cry
+|lächeln|hat gelächelt|to smile
+|sich interessieren|hat sich interessiert|to be interested (für)
+|sich langweilen|hat sich gelangweilt|to be bored
+|vermissen|hat vermisst|to miss
+die|Meinung|-en|opinion
+|Recht haben|hat Recht gehabt|to be right
+|einverstanden||agreed
+|leider||unfortunately
+|gern||gladly, like to
+|lieber||rather, prefer
+## looks | Appearance & clothes | 👕
+die|Kleidung||clothing
+das|Kleid|-er|dress
+die|Hose|-n|trousers
+die|Jeans|-|jeans
+der|Rock|-¨e|skirt
+das|Hemd|-en|shirt
+die|Bluse|-n|blouse
+das|T-Shirt|-s|T-shirt
+der|Pullover|-|pullover
+der|Pulli|-s|jumper (colloquial)
+die|Jacke|-n|jacket
+der|Mantel|-¨|coat
+der|Anzug|-¨e|suit
+die|Krawatte|-n|tie
+der|Schuh|-e|shoe
+der|Stiefel|-|boot
+die|Socke|-n|sock
+der|Hut|-¨e|hat
+die|Mütze|-n|cap, woolly hat
+der|Schal|-s|scarf
+der|Handschuh|-e|glove
+der|Gürtel|-|belt
+die|Tasche|-n|bag; pocket
+die|Handtasche|-n|handbag
+die|Brille|-n|glasses
+die|Uhr|-en|watch; clock
+der|Schmuck||jewellery
+die|Kette|-n|necklace
+der|Ring|-e|ring
+die|Unterwäsche||underwear
+der|Schlafanzug|-¨e|pyjamas
+der|Badeanzug|-¨e|swimsuit
+die|Größe|-n|size
+|anziehen|hat angezogen|to put on
+|sich anziehen|hat sich angezogen|to get dressed
+|ausziehen|hat ausgezogen|to take off (clothes); move out (ist ausgezogen)
+|sich umziehen|hat sich umgezogen|to change clothes
+|tragen|hat getragen|to wear; to carry
+|anprobieren|hat anprobiert|to try on
+|passen|hat gepasst|to fit
+|stehen|hat gestanden|to suit (das steht dir)
+die|Farbe|-n|colour
+|weiß||white
+|schwarz||black
+|rot||red
+|blau||blue
+|grün||green
+|gelb||yellow
+|braun||brown
+|grau||grey
+|orange||orange
+|rosa||pink
+|lila||purple
+|bunt||colourful
+|hell||light, bright
+|dunkel||dark
+|groß||tall, big
+|klein||short, small
+|dick||fat, thick
+|dünn||thin
+|schlank||slim
+|hübsch||pretty
+|hässlich||ugly
+|attraktiv||attractive
+|blond||blond
+|lang||long
+|kurz||short
+|lockig||curly
+|glatt||straight (hair)
+der|Bart|-¨e|beard
+|aussehen|hat ausgesehen|to look (appearance)
+|modern||modern, fashionable
+|elegant||elegant
+|bequem||comfortable
+|eng||tight, cramped
+|weit||loose, wide
+|neu||new
+|kaputt||broken
+|sauber||clean
+|schmutzig||dirty
+## routine | Daily routine | ⏰
+der|Alltag||everyday life
+der|Tagesablauf|-¨e|daily routine
+der|Morgen|-|morning
+der|Vormittag|-e|late morning
+der|Mittag|-e|noon
+der|Nachmittag|-e|afternoon
+der|Abend|-e|evening
+die|Nacht|-¨e|night
+|aufwachen|ist aufgewacht|to wake up
+|aufstehen|ist aufgestanden|to get up
+der|Wecker|-|alarm clock
+|duschen|hat geduscht|to shower
+|baden|hat gebadet|to bathe
+|sich waschen|hat sich gewaschen|to wash oneself
+|sich die Zähne putzen|hat sich die Zähne geputzt|to brush one's teeth
+|sich kämmen|hat sich gekämmt|to comb one's hair
+|sich rasieren|hat sich rasiert|to shave
+|sich schminken|hat sich geschminkt|to put on make-up
+|frühstücken|hat gefrühstückt|to have breakfast
+das|Frühstück|-e|breakfast
+das|Mittagessen|-|lunch
+das|Abendessen|-|dinner
+|essen|hat gegessen|to eat
+|trinken|hat getrunken|to drink
+|kochen|hat gekocht|to cook
+|losgehen|ist losgegangen|to set off
+|gehen|ist gegangen|to go
+|fahren|ist gefahren|to drive, go
+|ankommen|ist angekommen|to arrive
+|arbeiten|hat gearbeitet|to work
+die|Arbeit|-en|work
+die|Pause|-n|break
+|nach Hause||(to) home
+|zu Hause||at home
+|einkaufen|hat eingekauft|to go shopping
+|putzen|hat geputzt|to clean
+|aufräumen|hat aufgeräumt|to tidy up
+|spülen|hat gespült|to wash up
+|abwaschen|hat abgewaschen|to wash the dishes
+|waschen|hat gewaschen|to wash
+die|Wäsche||laundry
+|bügeln|hat gebügelt|to iron
+|staubsaugen|hat gestaubsaugt|to vacuum
+|den Müll rausbringen|hat den Müll rausgebracht|to take out the rubbish
+|fernsehen|hat ferngesehen|to watch TV
+|lesen|hat gelesen|to read
+|sich entspannen|hat sich entspannt|to relax
+|ins Bett gehen|ist ins Bett gegangen|to go to bed
+|schlafen|hat geschlafen|to sleep
+|einschlafen|ist eingeschlafen|to fall asleep
+|träumen|hat geträumt|to dream
+|früh||early
+|spät||late
+|immer||always
+|meistens||mostly
+|oft||often
+|manchmal||sometimes
+|selten||rarely
+|nie||never
+|morgens||in the mornings
+|abends||in the evenings
+|täglich||daily
+|sich beeilen|hat sich beeilt|to hurry
+|abholen|hat abgeholt|to pick up
+|bringen|hat gebracht|to bring
+## home | Home & living | 🏠
+die|Wohnung|-en|flat, apartment
+das|Haus|-¨er|house
+das|Zimmer|-|room
+der|Raum|-¨e|room, space
+das|Wohnzimmer|-|living room
+das|Schlafzimmer|-|bedroom
+das|Kinderzimmer|-|children's room
+die|Küche|-n|kitchen
+das|Bad|-¨er|bathroom
+das|Badezimmer|-|bathroom
+die|Toilette|-n|toilet
+der|Flur|-e|hallway
+der|Balkon|-e|balcony
+die|Terrasse|-n|terrace
+der|Garten|-¨|garden
+der|Keller|-|cellar
+der|Stock||floor, storey
+das|Stockwerk|-e|floor, storey
+das|Erdgeschoss|-e|ground floor
+die|Treppe|-n|stairs
+der|Aufzug|-¨e|lift
+die|Tür|-en|door
+das|Fenster|-|window
+die|Wand|-¨e|wall
+der|Boden|-¨|floor
+die|Decke|-n|ceiling; blanket
+das|Dach|-¨er|roof
+die|Garage|-n|garage
+pl|Möbel||furniture
+der|Tisch|-e|table
+der|Stuhl|-¨e|chair
+das|Sofa|-s|sofa
+der|Sessel|-|armchair
+das|Bett|-en|bed
+der|Schrank|-¨e|cupboard, wardrobe
+das|Regal|-e|shelf
+der|Schreibtisch|-e|desk
+die|Lampe|-n|lamp
+der|Teppich|-e|carpet
+der|Vorhang|-¨e|curtain
+der|Spiegel|-|mirror
+das|Bild|-er|picture
+die|Pflanze|-n|plant
+der|Kühlschrank|-¨e|fridge
+der|Herd|-e|cooker
+der|Backofen|-¨|oven
+die|Mikrowelle|-n|microwave
+die|Spülmaschine|-n|dishwasher
+die|Waschmaschine|-n|washing machine
+die|Heizung|-en|heating
+die|Dusche|-n|shower
+die|Badewanne|-n|bathtub
+das|Waschbecken|-|washbasin
+der|Staubsauger|-|vacuum cleaner
+der|Müll||rubbish
+der|Mülleimer|-|rubbish bin
+der|Schlüssel|-|key
+das|Licht|-er|light
+der|Fernseher|-|TV set
+das|Kissen|-|cushion, pillow
+der|Topf|-¨e|pot
+die|Pfanne|-n|pan
+der|Teller|-|plate
+die|Tasse|-n|cup
+das|Glas|-¨er|glass
+die|Gabel|-n|fork
+das|Messer|-|knife
+der|Löffel|-|spoon
+die|Miete|-n|rent
+|mieten|hat gemietet|to rent
+|vermieten|hat vermietet|to let (to rent out)
+der|Mieter|-|tenant (male)
+die|Mieterin|-nen|tenant (female)
+der|Vermieter|-|landlord
+die|Vermieterin|-nen|landlady
+pl|Nebenkosten||additional costs (utilities)
+die|Kaution|-en|deposit
+der|Mietvertrag|-¨e|rental contract
+die|Anzeige|-n|advert
+der|Quadratmeter|-|square metre
+|möbliert||furnished
+|zentral||central
+|gemütlich||cosy
+|billig||cheap
+|teuer||expensive
+der|Umzug|-¨e|move (house)
+|umziehen|ist umgezogen|to move house
+|einziehen|ist eingezogen|to move in
+der|Nachbar|-n|neighbour (male)
+die|Nachbarin|-nen|neighbour (female)
+die|Hausordnung|-en|house rules
+der|Hausmeister|-|caretaker (male)
+die|Hausmeisterin|-nen|caretaker (female)
+die|WG|-s|shared flat
+das|Hochhaus|-¨er|high-rise building
+das|Einfamilienhaus|-¨er|detached house
+die|Klingel|-n|doorbell
+|klingeln|hat geklingelt|to ring (doorbell)
+|stellen|hat gestellt|to put (upright)
+|legen|hat gelegt|to put (flat)
+|hängen|hat gehängt|to hang (something)
+|einrichten|hat eingerichtet|to furnish
+|reparieren|hat repariert|to repair
+|öffnen|hat geöffnet|to open
+|schließen|hat geschlossen|to close
+|ausmachen|hat ausgemacht|to switch off
+|anmachen|hat angemacht|to switch on

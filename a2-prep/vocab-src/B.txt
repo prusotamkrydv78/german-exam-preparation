@@ -1,0 +1,519 @@
+## work | Work & jobs | 💼
+die|Arbeit|-en|work, job
+|arbeiten|hat gearbeitet|to work
+der|Arbeitgeber|-|employer (male)
+die|Arbeitgeberin|-nen|employer (female)
+der|Arbeitnehmer|-|employee (male)
+die|Arbeitnehmerin|-nen|employee (female)
+der|Arbeitsplatz|-¨e|workplace, job position
+|arbeitslos||unemployed
+die|Arbeitszeit|-en|working hours
+der|Beruf|-e|profession, occupation
+|beruflich||professional, for work
+|berufstätig||employed, working
+der|Job|-s|job
+die|Stelle|-n|position, job (opening)
+die|Firma|Firmen|company, firm
+der|Betrieb|-e|company, business, plant
+das|Büro|-s|office
+der|Chef|-s|boss (male)
+die|Chefin|-nen|boss (female)
+der|Kollege|-n|colleague (male)
+die|Kollegin|-nen|colleague (female)
+der|Mitarbeiter|-|staff member (male)
+die|Mitarbeiterin|-nen|staff member (female)
+das|Team|-s|team
+die|Besprechung|-en|meeting
+der|Termin|-e|appointment
+die|Pause|-n|break
+die|Mittagspause|-n|lunch break
+der|Feierabend|-e|end of the working day
+der|Urlaub|-e|holiday, leave (from work)
+die|Bewerbung|-en|job application
+|sich bewerben|hat sich beworben|to apply (um + Akk = for)
+der|Lebenslauf|-¨e|CV, résumé
+das|Zeugnis|-se|certificate, report (school or job reference)
+das|Vorstellungsgespräch|-e|job interview
+die|Erfahrung|-en|experience
+das|Gehalt|-¨er|salary
+der|Lohn|-¨e|wage
+|verdienen|hat verdient|to earn
+die|Ausbildung|-en|vocational training, apprenticeship
+der|Praktikant|-en|intern (male)
+die|Praktikantin|-nen|intern (female)
+das|Praktikum|Praktika|internship
+die|Kenntnis|-se|knowledge, skill (often plural)
+|selbstständig||self-employed, independent
+die|Teilzeit||part-time
+die|Vollzeit||full-time
+|kündigen|hat gekündigt|to quit, to give notice
+|anstellen|hat angestellt|to employ, hire
+der|Angestellte|-n|employee (male; ein Angestellter)
+die|Angestellte|-n|employee (female)
+der|Arzt|-¨e|doctor (male)
+die|Ärztin|-nen|doctor (female)
+der|Lehrer|-|teacher (male)
+die|Lehrerin|-nen|teacher (female)
+der|Koch|-¨e|cook (male)
+die|Köchin|-nen|cook (female)
+der|Verkäufer|-|salesperson (male)
+die|Verkäuferin|-nen|salesperson (female)
+der|Kellner|-|waiter
+die|Kellnerin|-nen|waitress
+der|Fahrer|-|driver (male)
+die|Fahrerin|-nen|driver (female)
+der|Polizist|-en|police officer (male)
+die|Polizistin|-nen|police officer (female)
+der|Ingenieur|-e|engineer (male)
+die|Ingenieurin|-nen|engineer (female)
+der|Mechaniker|-|mechanic (male)
+die|Mechanikerin|-nen|mechanic (female)
+der|Friseur|-e|hairdresser (male)
+die|Friseurin|-nen|hairdresser (female)
+der|Krankenpfleger|-|nurse (male)
+die|Krankenschwester|-n|nurse (female)
+der|Hausmann|-¨er|house husband
+die|Hausfrau|-en|housewife
+der|Handwerker|-|craftsman, tradesman
+der|Sekretär|-e|secretary (male)
+die|Sekretärin|-nen|secretary (female)
+der|Journalist|-en|journalist (male)
+die|Journalistin|-nen|journalist (female)
+der|Bauer|-n|farmer (male)
+die|Bäuerin|-nen|farmer (female)
+der|Rentner|-|pensioner (male)
+die|Rentnerin|-nen|pensioner (female)
+die|Rente|-n|pension
+der|Kunde|-n|customer (male)
+die|Kundin|-nen|customer (female)
+die|Aufgabe|-n|task
+das|Projekt|-e|project
+|erledigen|hat erledigt|to get done, to deal with
+die|Konferenz|-en|conference
+die|Schicht|-en|shift (work)
+die|Industrie|-n|industry
+die|Fabrik|-en|factory
+|leiten|hat geleitet|to lead, manage
+der|Leiter|-|head, manager (male)
+die|Leiterin|-nen|head, manager (female)
+
+## school | School & learning | 📚
+die|Schule|-n|school
+der|Schüler|-|pupil, student (male)
+die|Schülerin|-nen|pupil, student (female)
+der|Student|-en|university student (male)
+die|Studentin|-nen|university student (female)
+die|Universität|-en|university
+die|Uni|-s|uni (short)
+|studieren|hat studiert|to study (at university)
+das|Studium|Studien|university studies
+die|Klasse|-n|class, grade
+das|Klassenzimmer|-|classroom
+der|Unterricht||lessons, teaching
+die|Stunde|-n|lesson, hour
+das|Fach|-¨er|school subject
+die|Tafel|-n|blackboard
+der|Kurs|-e|course
+der|Kursleiter|-|course teacher (male)
+die|Kursleiterin|-nen|course teacher (female)
+der|Teilnehmer|-|participant (male)
+die|Teilnehmerin|-nen|participant (female)
+|teilnehmen|hat teilgenommen|to take part (an + Dat)
+|lernen|hat gelernt|to learn, study
+|lehren|hat gelehrt|to teach
+|unterrichten|hat unterrichtet|to teach
+|üben|hat geübt|to practise
+die|Übung|-en|exercise
+die|Hausaufgabe|-n|homework
+die|Prüfung|-en|exam
+der|Test|-s|test
+|bestehen|hat bestanden|to pass (an exam)
+|durchfallen|ist durchgefallen|to fail (an exam)
+die|Note|-n|grade, mark
+das|Ergebnis|-se|result
+das|Zertifikat|-e|certificate
+das|Diplom|-e|diploma
+|erklären|hat erklärt|to explain
+|verstehen|hat verstanden|to understand
+|wiederholen|hat wiederholt|to repeat, revise
+|buchstabieren|hat buchstabiert|to spell
+|schreiben|hat geschrieben|to write
+|lesen|hat gelesen|to read
+|rechnen|hat gerechnet|to calculate
+|ankreuzen|hat angekreuzt|to tick, mark with a cross
+|korrigieren|hat korrigiert|to correct
+der|Fehler|-|mistake
+|richtig||correct, right
+|falsch||wrong
+die|Frage|-n|question
+die|Antwort|-en|answer
+|fragen|hat gefragt|to ask
+|antworten|hat geantwortet|to answer
+das|Beispiel|-e|example
+die|Sprache|-n|language
+die|Fremdsprache|-n|foreign language
+die|Muttersprache|-n|mother tongue
+das|Wort|-¨er|word
+das|Wörterbuch|-¨er|dictionary
+der|Satz|-¨e|sentence
+der|Text|-e|text
+die|Grammatik|-en|grammar
+die|Bedeutung|-en|meaning
+das|Heft|-e|exercise book
+der|Kuli|-s|ballpoint pen
+der|Bleistift|-e|pencil
+das|Papier|-e|paper
+das|Blatt|-¨er|sheet (of paper), leaf
+die|Seite|-n|page
+das|Buch|-¨er|book
+die|Bibliothek|-en|library
+der|Kindergarten|-¨|kindergarten
+die|Grundschule|-n|primary school
+das|Gymnasium|Gymnasien|grammar school (academic secondary school)
+die|Volkshochschule|-n|adult education centre (VHS)
+die|Sprachschule|-n|language school
+pl|Ferien||school holidays
+|wissen|hat gewusst|to know (a fact)
+das|Wissen||knowledge
+|kennenlernen|hat kennengelernt|to get to know
+|sich merken|hat sich gemerkt|to remember, memorise
+|sich konzentrieren|hat sich konzentriert|to concentrate
+|vergessen|hat vergessen|to forget
+|schwierig||difficult
+|leicht||easy, light
+|fleißig||hard-working
+
+## services | Offices, bank & post | 🏛️
+das|Amt|-¨er|public office, authority
+die|Behörde|-n|authority (government)
+das|Rathaus|-¨er|town hall
+das|Formular|-e|form
+|ausfüllen|hat ausgefüllt|to fill in
+|unterschreiben|hat unterschrieben|to sign
+die|Unterschrift|-en|signature
+der|Ausweis|-e|ID card
+der|Personalausweis|-e|national identity card
+der|Pass|-¨e|passport
+das|Visum|Visa|visa
+die|Staatsangehörigkeit|-en|nationality
+|anmelden|hat angemeldet|to register
+die|Anmeldung|-en|registration, reception
+|abmelden|hat abgemeldet|to deregister, cancel registration
+der|Antrag|-¨e|application (official)
+|beantragen|hat beantragt|to apply for
+das|Dokument|-e|document
+die|Unterlagen|pl|documents, papers
+die|Bescheinigung|-en|certificate, confirmation
+der|Familienname|-n|surname
+der|Vorname|-n|first name
+der|Geburtsort|-e|place of birth
+das|Geburtsdatum|-daten|date of birth
+der|Wohnort|-e|place of residence
+die|Adresse|-n|address
+der|Familienstand||marital status
+|ledig||single, unmarried
+|verheiratet||married
+|geschieden||divorced
+die|Gebühr|-en|fee
+die|Wartenummer|-n|queue ticket number
+der|Schalter|-|counter (desk)
+die|Öffnungszeit|-en|opening hours (usually plural)
+die|Bank|-en|bank
+das|Konto|Konten|bank account
+die|Kontonummer|-n|account number
+das|Geld|-er|money
+|abheben|hat abgehoben|to withdraw (money)
+|einzahlen|hat eingezahlt|to deposit
+|überweisen|hat überwiesen|to transfer (money)
+die|Überweisung|-en|bank transfer
+der|Geldautomat|-en|cash machine, ATM
+die|Kreditkarte|-n|credit card
+die|EC-Karte|-n|bank debit card
+die|Geheimzahl|-en|PIN
+|wechseln|hat gewechselt|to change (money)
+die|Versicherung|-en|insurance
+die|Steuer|-n|tax
+die|Post||post office, mail
+die|Briefmarke|-n|stamp
+das|Paket|-e|parcel
+das|Päckchen|-|small parcel
+der|Brief|-e|letter
+der|Briefkasten|-¨|letterbox, postbox
+der|Umschlag|-¨e|envelope
+der|Absender|-|sender
+der|Empfänger|-|recipient
+die|Postleitzahl|-en|postcode
+|schicken|hat geschickt|to send
+|senden|hat gesendet|to send (also: broadcast)
+|abholen|hat abgeholt|to pick up, collect
+die|Polizei||police
+|verlieren|hat verloren|to lose
+|stehlen|hat gestohlen|to steal
+der|Dieb|-e|thief
+der|Unfall|-¨e|accident
+die|Botschaft|-en|embassy
+das|Konsulat|-e|consulate
+die|Ausländerbehörde|-n|immigration office
+|gültig||valid
+|verlängern|hat verlängert|to extend, renew
+|warten|hat gewartet|to wait
+der|Stock||floor (im 2. Stock)
+das|Fundbüro|-s|lost-property office
+
+## media | Communication & media | 📱
+das|Telefon|-e|telephone
+|telefonieren|hat telefoniert|to phone
+|anrufen|hat angerufen|to call (by phone)
+der|Anruf|-e|phone call
+das|Handy|-s|mobile phone
+das|Smartphone|-s|smartphone
+die|Telefonnummer|-n|phone number
+die|Nummer|-n|number
+der|Anrufbeantworter|-|answering machine
+die|Mailbox|-en|voicemail
+die|Nachricht|-en|message; news (plural)
+die|SMS|-|text message
+|zurückrufen|hat zurückgerufen|to call back
+|besetzt||engaged, busy (line)
+das|Internet||internet
+|online||online
+die|Webseite|-n|web page
+die|Homepage|-s|homepage, website
+die|E-Mail|-s|email
+|mailen|hat gemailt|to email
+der|Computer|-|computer
+der|Laptop|-s|laptop
+der|Drucker|-|printer
+|drucken|hat gedruckt|to print
+|ausdrucken|hat ausgedruckt|to print out
+der|Bildschirm|-e|screen
+die|Tastatur|-en|keyboard
+die|Datei|-en|file (computer)
+|speichern|hat gespeichert|to save
+|löschen|hat gelöscht|to delete
+|herunterladen|hat heruntergeladen|to download
+|klicken|hat geklickt|to click
+das|Passwort|-¨er|password
+das|Programm|-e|programme, program
+die|App|-s|app
+der|Fernseher|-|TV set
+das|Fernsehen||television
+|fernsehen|hat ferngesehen|to watch TV
+das|Radio|-s|radio
+die|Sendung|-en|programme, broadcast
+der|Film|-e|film
+die|Zeitung|-en|newspaper
+die|Zeitschrift|-en|magazine
+die|Werbung|-en|advertising
+die|Information|-en|information
+|informieren|hat informiert|to inform
+die|Karte|-n|card
+die|Postkarte|-n|postcard
+die|Einladung|-en|invitation
+|einladen|hat eingeladen|to invite
+|sich melden|hat sich gemeldet|to get in touch
+|grüßen|hat gegrüßt|to greet
+der|Gruß|-¨e|greeting (Viele Grüße)
+|liebe||dear (letter: Liebe Anna)
+|sehr geehrte||dear (formal letter)
+|mitteilen|hat mitgeteilt|to inform, tell
+|sprechen|hat gesprochen|to speak
+|sagen|hat gesagt|to say
+|erzählen|hat erzählt|to tell
+|diskutieren|hat diskutiert|to discuss
+das|Gespräch|-e|conversation
+|chatten|hat gechattet|to chat (online)
+das|Foto|-s|photo
+das|Video|-s|video
+die|Kamera|-s|camera
+der|Akku|-s|rechargeable battery
+das|Netz|-e|network, signal
+das|Medium|Medien|medium (media)
+das|Mikrofon|-e|microphone
+
+## shopping | Shopping & money | 🛍️
+|einkaufen|hat eingekauft|to shop
+|kaufen|hat gekauft|to buy
+|verkaufen|hat verkauft|to sell
+der|Einkauf|-¨e|purchase, shopping
+das|Geschäft|-e|shop; business
+der|Laden|-¨|shop
+der|Supermarkt|-¨e|supermarket
+das|Kaufhaus|-¨er|department store
+der|Markt|-¨e|market
+der|Kiosk|-e|kiosk, newsstand
+die|Bäckerei|-en|bakery
+die|Metzgerei|-en|butcher's
+die|Apotheke|-n|pharmacy
+die|Drogerie|-n|chemist's (toiletries)
+die|Buchhandlung|-en|bookshop
+der|Flohmarkt|-¨e|flea market
+das|Erdgeschoss|-e|ground floor
+das|Untergeschoss|-e|basement floor
+die|Etage|-n|floor, storey
+die|Rolltreppe|-n|escalator
+der|Aufzug|-¨e|lift, elevator
+die|Kasse|-n|till, checkout
+die|Abteilung|-en|department
+der|Preis|-e|price
+|kosten|hat gekostet|to cost
+|teuer||expensive
+|billig||cheap
+|günstig||good value, reasonably priced
+das|Angebot|-e|offer
+|im Angebot||on special offer
+der|Rabatt|-e|discount
+|bezahlen|hat bezahlt|to pay (for)
+|zahlen|hat gezahlt|to pay
+|bar||in cash
+das|Bargeld||cash
+die|Rechnung|-en|bill, invoice
+die|Quittung|-en|receipt
+der|Kassenbon|-s|till receipt
+der|Euro|-s|euro (zwei Euro)
+der|Cent|-s|cent
+die|Münze|-n|coin
+der|Schein|-e|banknote
+das|Kleingeld||small change
+|ausgeben|hat ausgegeben|to spend
+|sparen|hat gespart|to save (money)
+|umtauschen|hat umgetauscht|to exchange (goods)
+|zurückgeben|hat zurückgegeben|to give back, return
+|anprobieren|hat anprobiert|to try on
+die|Größe|-n|size
+|passen|hat gepasst|to fit
+|gefallen|hat gefallen|to please, to like (es gefällt mir)
+|aussuchen|hat ausgesucht|to choose, pick out
+|bestellen|hat bestellt|to order
+die|Bestellung|-en|order
+|liefern|hat geliefert|to deliver
+die|Lieferung|-en|delivery
+die|Tüte|-n|bag (plastic, paper)
+die|Tasche|-n|bag
+die|Packung|-en|packet
+die|Dose|-n|can, tin
+die|Flasche|-n|bottle
+das|Stück|-e|piece
+das|Kilo|-s|kilo
+das|Gramm|-|gram
+der|Liter|-|litre
+die|Ware|-n|goods, product
+das|Produkt|-e|product
+die|Qualität|-en|quality
+die|Marke|-n|brand
+die|Anzeige|-n|advert (small ad)
+der|Prospekt|-e|brochure, leaflet
+|geöffnet||open
+|geschlossen||closed
+|offen||open
+|brauchen|hat gebraucht|to need
+|möchten||would like
+|gratis||free of charge
+|kostenlos||free of charge
+|sonst||else (Sonst noch etwas?)
+die|Garantie|-n|guarantee
+|kaputt||broken
+|reklamieren|hat reklamiert|to complain about (a product)
+
+## city | City, places & directions | 🗺️
+die|Stadt|-¨e|town, city
+die|Großstadt|-¨e|big city
+das|Zentrum|Zentren|centre
+die|Innenstadt|-¨e|city centre
+die|Altstadt|-¨e|old town
+das|Dorf|-¨er|village
+das|Land|-¨er|country; countryside (auf dem Land)
+der|Ort|-e|place, small town
+der|Stadtteil|-e|district
+die|Gegend|-en|area, region
+die|Straße|-n|street, road
+die|Hauptstraße|-n|main street
+die|Kreuzung|-en|crossroads
+die|Ampel|-n|traffic lights
+die|Ecke|-n|corner
+der|Platz|-¨e|square; place, space
+der|Weg|-e|way, path
+die|Brücke|-n|bridge
+der|Park|-s|park
+der|Parkplatz|-¨e|car park, parking space
+das|Parkhaus|-¨er|multi-storey car park
+die|Haltestelle|-n|stop (bus, tram)
+der|Bahnhof|-¨e|railway station
+der|Hauptbahnhof|-¨e|main station
+der|Flughafen|-¨|airport
+die|Kirche|-n|church
+der|Tempel|-|temple
+das|Museum|Museen|museum
+das|Theater|-|theatre
+das|Kino|-s|cinema
+das|Krankenhaus|-¨er|hospital
+das|Hotel|-s|hotel
+das|Restaurant|-s|restaurant
+das|Café|-s|café
+das|Schwimmbad|-¨er|swimming pool
+der|Zoo|-s|zoo
+das|Gebäude|-|building
+das|Hochhaus|-¨er|high-rise building
+das|Schloss|-¨er|castle, palace
+der|Turm|-¨e|tower
+das|Denkmal|-¨er|monument
+die|Sehenswürdigkeit|-en|sight, place of interest
+der|Stadtplan|-¨e|city map
+die|Touristeninformation|-en|tourist information office
+die|Richtung|-en|direction
+|links||left
+|rechts||right
+|geradeaus||straight ahead
+|abbiegen|ist abgebogen|to turn (links abbiegen)
+|gehen|ist gegangen|to go, walk
+|fahren|ist gefahren|to drive, go (by vehicle)
+|überqueren|hat überquert|to cross
+|zeigen|hat gezeigt|to show
+|finden|hat gefunden|to find
+|suchen|hat gesucht|to look for
+|nah||near
+|weit||far
+|in der Nähe||nearby
+|entfernt||away, distant (2 km entfernt)
+|neben||next to
+|gegenüber||opposite
+|zwischen||between
+|vor||in front of
+|hinter||behind
+|an||at, on (am Bahnhof)
+|bis||as far as, until (bis zur Ampel)
+|entlang||along (die Straße entlang)
+|um||around (um die Ecke)
+|durch||through
+|über||over, across
+|bei||at, near (beim Rathaus)
+|zu||to (zum Bahnhof)
+|nach||to (places: nach Berlin); after
+|oben||up, upstairs
+|unten||down, downstairs
+|draußen||outside
+|drinnen||inside
+|hier||here
+|dort||there
+|da||there
+der|Norden||north
+der|Süden||south
+der|Osten||east
+der|Westen||west
+der|Einwohner|-|inhabitant
+die|Umgebung|-en|surroundings
+der|Verkehr||traffic
+der|Fußgänger|-|pedestrian
+die|Fußgängerzone|-n|pedestrian zone
+der|Bürgersteig|-e|pavement
+das|Feld|-er|field
+der|Wald|-¨er|forest
+der|Fluss|-¨e|river
+der|See|-n|lake
+der|Berg|-e|mountain
+|ruhig||quiet
+|laut||loud, noisy
+|sauber||clean
+|schmutzig||dirty
+|modern||modern
+|historisch||historic

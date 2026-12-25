@@ -1,0 +1,546 @@
+## food | Food & drink | 🍲
+das|Essen|-|food; meal
+|essen|hat gegessen|to eat
+|trinken|hat getrunken|to drink
+das|Getränk|-e|drink, beverage
+das|Frühstück|-e|breakfast
+|frühstücken|hat gefrühstückt|to have breakfast
+das|Mittagessen|-|lunch
+das|Abendessen|-|dinner, supper
+die|Mahlzeit|-en|meal
+das|Brot|-e|bread
+das|Brötchen|-|bread roll
+die|Butter||butter
+der|Käse|-|cheese
+die|Wurst|-¨e|sausage; cold meat
+der|Schinken|-|ham
+das|Ei|-er|egg
+die|Marmelade|-n|jam
+der|Honig||honey
+das|Müsli|-s|muesli
+die|Milch||milk
+der|Joghurt|-s|yoghurt
+die|Sahne||cream
+der|Quark||quark (soft white cheese)
+das|Fleisch||meat
+das|Rindfleisch||beef
+das|Schweinefleisch||pork
+das|Hähnchen|-|chicken (food)
+der|Fisch|-e|fish
+das|Steak|-s|steak
+das|Schnitzel|-|schnitzel, cutlet
+der|Reis||rice
+die|Nudel|-n|noodle, pasta
+die|Kartoffel|-n|potato
+pl|Pommes frites||French fries (pl, often "Pommes")
+der|Salat|-e|salad; lettuce
+die|Suppe|-n|soup
+die|Soße|-n|sauce, gravy
+das|Gemüse||vegetables
+die|Tomate|-n|tomato
+die|Gurke|-n|cucumber
+die|Zwiebel|-n|onion
+die|Karotte|-n|carrot
+die|Paprika|-s|pepper (vegetable)
+die|Bohne|-n|bean
+der|Pilz|-e|mushroom
+das|Obst||fruit
+der|Apfel|-¨|apple
+die|Birne|-n|pear
+die|Banane|-n|banana
+die|Orange|-n|orange
+die|Zitrone|-n|lemon
+die|Erdbeere|-n|strawberry
+die|Kirsche|-n|cherry
+die|Traube|-n|grape
+der|Kuchen|-|cake
+die|Torte|-n|gateau, layer cake
+das|Eis||ice cream; ice
+die|Schokolade|-n|chocolate
+der|Keks|-e|biscuit, cookie
+die|Süßigkeit|-en|sweet, candy
+der|Nachtisch|-e|dessert
+die|Vorspeise|-n|starter
+die|Hauptspeise|-n|main course
+die|Pizza|-s|pizza
+das|Salz||salt
+der|Pfeffer||pepper (spice)
+der|Zucker||sugar
+das|Öl|-e|oil
+das|Mehl||flour
+das|Gewürz|-e|spice
+das|Wasser||water
+das|Mineralwasser||mineral water
+der|Saft|-¨e|juice
+der|Apfelsaft|-¨e|apple juice
+der|Kaffee|-s|coffee
+der|Tee|-s|tea
+der|Kakao|-s|cocoa, hot chocolate
+die|Cola|-s|cola
+die|Limonade|-n|lemonade, soft drink
+das|Bier|-e|beer
+der|Wein|-e|wine
+der|Alkohol||alcohol
+|kochen|hat gekocht|to cook; to boil
+|backen|hat gebacken|to bake
+|braten|hat gebraten|to fry, to roast
+|schneiden|hat geschnitten|to cut
+|probieren|hat probiert|to try, to taste
+|schmecken|hat geschmeckt|to taste (good)
+das|Rezept|-e|recipe
+die|Küche|-n|kitchen; cuisine
+der|Topf|-¨e|pot
+die|Pfanne|-n|frying pan
+der|Teller|-|plate
+die|Tasse|-n|cup
+das|Glas|-¨er|glass
+die|Flasche|-n|bottle
+die|Dose|-n|can, tin
+die|Gabel|-n|fork
+das|Messer|-|knife
+der|Löffel|-|spoon
+die|Serviette|-n|napkin
+das|Restaurant|-s|restaurant
+das|Café|-s|café
+die|Kneipe|-n|pub, bar
+die|Kantine|-n|canteen
+die|Mensa|Mensen|university canteen
+die|Speisekarte|-n|menu
+das|Menü|-s|set meal
+das|Gericht|-e|dish (meal)
+der|Kellner|-|waiter
+die|Kellnerin|-nen|waitress
+|bestellen|hat bestellt|to order
+|bezahlen|hat bezahlt|to pay
+die|Rechnung|-en|bill
+das|Trinkgeld|-er|tip
+|reservieren|hat reserviert|to reserve
+der|Durst||thirst
+der|Hunger||hunger
+|durstig||thirsty
+|hungrig||hungry
+|lecker||delicious, tasty
+|süß||sweet
+|sauer||sour
+|salzig||salty
+|scharf||spicy, hot; sharp
+|bitter||bitter
+|frisch||fresh
+|warm||warm
+|kalt||cold
+|satt||full (after eating)
+|vegetarisch||vegetarian
+der|Appetit||appetite
+|Guten Appetit!||Enjoy your meal!
+|Prost!||Cheers!
+## freetime | Free time, sport & culture | ⚽
+die|Freizeit||free time
+das|Hobby|-s|hobby
+der|Sport||sport
+|Sport machen|hat Sport gemacht|to do sport
+|spielen|hat gespielt|to play
+der|Fußball|-¨e|football
+|Fußball spielen|hat Fußball gespielt|to play football
+der|Basketball|-¨e|basketball
+das|Tennis||tennis
+das|Volleyball||volleyball
+das|Tischtennis||table tennis
+der|Ball|-¨e|ball
+die|Mannschaft|-en|team
+das|Team|-s|team
+der|Spieler|-|player
+das|Spiel|-e|game, match
+das|Tor|-e|goal; gate
+|gewinnen|hat gewonnen|to win
+|verlieren|hat verloren|to lose
+der|Verein|-e|club, association
+das|Training|-s|training
+|trainieren|hat trainiert|to train
+das|Fitnessstudio|-s|gym
+|joggen|ist gejoggt|to jog
+|laufen|ist gelaufen|to run; to walk
+|schwimmen|ist geschwommen|to swim
+das|Schwimmbad|-¨er|swimming pool
+|wandern|ist gewandert|to hike
+|Rad fahren|ist Rad gefahren|to cycle
+|Ski fahren|ist Ski gefahren|to ski
+|tanzen|hat getanzt|to dance
+|singen|hat gesungen|to sing
+|malen|hat gemalt|to paint
+|zeichnen|hat gezeichnet|to draw
+|fotografieren|hat fotografiert|to take photos
+|lesen|hat gelesen|to read
+|fernsehen|hat ferngesehen|to watch TV
+|Musik hören|hat Musik gehört|to listen to music
+|sich treffen|hat sich getroffen|to meet
+|sich interessieren für|hat sich interessiert|to be interested in
+|sich ausruhen|hat sich ausgeruht|to rest
+|faulenzen|hat gefaulenzt|to laze about
+die|Musik||music
+das|Lied|-er|song
+das|Instrument|-e|instrument
+die|Gitarre|-n|guitar
+das|Klavier|-e|piano
+die|Geige|-n|violin
+die|Band|-s|band
+das|Konzert|-e|concert
+der|Sänger|-|singer
+das|Kino|-s|cinema
+der|Film|-e|film
+das|Theater|-|theatre
+das|Museum|Museen|museum
+die|Ausstellung|-en|exhibition
+die|Kunst|-¨e|art
+das|Bild|-er|picture
+die|Oper|-n|opera
+die|Vorstellung|-en|performance, show
+die|Eintrittskarte|-n|admission ticket
+der|Eintritt|-e|admission; entry
+die|Kasse|-n|ticket office, till
+das|Programm|-e|programme
+der|Schauspieler|-|actor
+das|Buch|-¨er|book
+der|Roman|-e|novel
+die|Zeitschrift|-en|magazine
+die|Zeitung|-en|newspaper
+das|Computerspiel|-e|computer game
+das|Brettspiel|-e|board game
+die|Karte|-n|card; ticket; map
+das|Schach||chess
+der|Kurs|-e|course
+die|Gruppe|-n|group
+der|Spaß||fun
+|Spaß machen|hat Spaß gemacht|to be fun
+|langweilig||boring
+|interessant||interesting
+|spannend||exciting
+|lustig||funny
+|toll||great
+|Lust haben|hat Lust gehabt|to feel like (doing)
+das|Wochenende|-n|weekend
+der|Ausflug|-¨e|excursion, outing
+der|Spaziergang|-¨e|walk
+|spazieren gehen|ist spazieren gegangen|to go for a walk
+der|Park|-s|park
+der|Sportplatz|-¨e|sports ground
+das|Stadion|Stadien|stadium
+das|Fest|-e|festival, celebration
+die|Disco|-s|disco
+## transport | Transport & traffic | 🚆
+der|Verkehr||traffic
+das|Verkehrsmittel|-|means of transport
+der|Zug|-¨e|train
+die|Bahn|-en|railway; train
+die|S-Bahn|-en|suburban train
+die|U-Bahn|-en|underground, metro
+die|Straßenbahn|-en|tram
+der|Bus|-se|bus
+das|Auto|-s|car
+der|Wagen|-|car; carriage
+das|Taxi|-s|taxi
+das|Fahrrad|-¨er|bicycle
+das|Rad|-¨er|bike; wheel
+das|Motorrad|-¨er|motorbike
+der|Lastwagen|-|lorry, truck
+das|Flugzeug|-e|aeroplane
+das|Schiff|-e|ship
+die|Fähre|-n|ferry
+der|Bahnhof|-¨e|railway station
+der|Hauptbahnhof|-¨e|main station
+das|Gleis|-e|platform, track
+der|Bahnsteig|-e|platform
+die|Haltestelle|-n|stop (bus, tram)
+der|Flughafen|-¨|airport
+der|Hafen|-¨|port, harbour
+die|Fahrkarte|-n|ticket
+das|Ticket|-s|ticket
+der|Fahrschein|-e|ticket
+der|Fahrkartenautomat|-en|ticket machine
+der|Automat|-en|machine
+der|Schalter|-|counter
+die|Auskunft|-¨e|information (desk)
+der|Fahrplan|-¨e|timetable
+die|Abfahrt|-en|departure
+die|Ankunft|-¨e|arrival
+|abfahren|ist abgefahren|to depart
+|ankommen|ist angekommen|to arrive
+|einsteigen|ist eingestiegen|to get on
+|aussteigen|ist ausgestiegen|to get off
+|umsteigen|ist umgestiegen|to change (trains)
+|fahren|ist gefahren|to go, to drive
+|fliegen|ist geflogen|to fly
+|abholen|hat abgeholt|to pick up
+|bringen|hat gebracht|to bring, to take
+|verpassen|hat verpasst|to miss
+die|Verspätung|-en|delay
+|pünktlich||on time
+|direkt||direct
+die|Rückfahrkarte|-n|return ticket
+die|einfache Fahrt||single journey
+die|Fahrt|-en|journey, ride
+der|Platz|-¨e|seat; place; square
+der|Sitzplatz|-¨e|seat
+die|Klasse|-n|class
+der|Fahrer|-|driver
+der|Fahrgast|-¨e|passenger
+der|Führerschein|-e|driving licence
+die|Straße|-n|street, road
+die|Autobahn|-en|motorway
+die|Kreuzung|-en|crossroads
+die|Ampel|-n|traffic light
+die|Ecke|-n|corner
+die|Brücke|-n|bridge
+der|Stau|-s|traffic jam
+der|Unfall|-¨e|accident
+die|Panne|-n|breakdown
+die|Tankstelle|-n|petrol station
+|tanken|hat getankt|to fill up (fuel)
+das|Benzin||petrol
+der|Parkplatz|-¨e|car park; parking space
+|parken|hat geparkt|to park
+die|Garage|-n|garage
+die|Werkstatt|-¨en|repair shop
+|reparieren|hat repariert|to repair
+die|Kontrolle|-n|check, inspection
+die|Polizei||police
+|langsam||slow
+|schnell||fast
+|links||left
+|rechts||right
+|geradeaus||straight ahead
+die|Richtung|-en|direction
+|abbiegen|ist abgebogen|to turn (off)
+|halten|hat gehalten|to stop, to hold
+|zu Fuß||on foot
+der|Fußgänger|-|pedestrian
+der|Weg|-e|way, path
+die|Linie|-n|line (bus etc.)
+der|Anschluss|-¨e|connection
+die|Durchsage|-n|announcement
+## travel | Travel & holidays | 🧳
+die|Reise|-n|journey, trip
+|reisen|ist gereist|to travel
+der|Urlaub|-e|holiday, vacation
+|Urlaub machen|hat Urlaub gemacht|to go on holiday
+pl|Ferien||holidays (school)
+das|Reisebüro|-s|travel agency
+die|Buchung|-en|booking
+|buchen|hat gebucht|to book
+die|Reservierung|-en|reservation
+das|Hotel|-s|hotel
+die|Pension|-en|guesthouse
+die|Jugendherberge|-n|youth hostel
+das|Zimmer|-|room
+das|Einzelzimmer|-|single room
+das|Doppelzimmer|-|double room
+die|Übernachtung|-en|overnight stay
+|übernachten|hat übernachtet|to stay overnight
+die|Halbpension||half board
+die|Vollpension||full board
+die|Rezeption|-en|reception
+der|Schlüssel|-|key
+der|Aufzug|-¨e|lift
+der|Gast|-¨e|guest
+das|Gepäck||luggage
+der|Koffer|-|suitcase
+die|Tasche|-n|bag
+der|Rucksack|-¨e|backpack
+|packen|hat gepackt|to pack
+der|Pass|-¨e|passport
+der|Reisepass|-¨e|passport
+der|Ausweis|-e|ID card
+das|Visum|Visa|visa
+die|Grenze|-n|border
+der|Zoll||customs
+das|Ausland||abroad, foreign countries
+der|Ausländer|-|foreigner
+der|Tourist|-en|tourist
+die|Sehenswürdigkeit|-en|sight, attraction
+|besichtigen|hat besichtigt|to visit, to see (sights)
+die|Stadtrundfahrt|-en|city tour
+die|Führung|-en|guided tour
+der|Stadtplan|-¨e|city map
+die|Landkarte|-n|map
+die|Touristeninformation|-en|tourist information
+der|Prospekt|-e|brochure
+das|Andenken|-|souvenir
+die|Postkarte|-n|postcard
+das|Foto|-s|photo
+der|Strand|-¨e|beach
+das|Meer|-e|sea
+der|See|-n|lake
+die|Insel|-n|island
+das|Zelt|-e|tent
+der|Campingplatz|-¨e|campsite
+|zelten|hat gezeltet|to camp (in a tent)
+die|Altstadt|-¨e|old town
+die|Burg|-en|castle (fortress)
+das|Schloss|-¨er|castle, palace
+die|Kirche|-n|church
+der|Dom|-e|cathedral
+der|Flug|-¨e|flight
+|landen|ist gelandet|to land
+|starten|ist gestartet|to take off
+|abfliegen|ist abgeflogen|to take off, to leave
+die|Abreise|-n|departure
+die|Anreise|-n|arrival (journey there)
+|abreisen|ist abgereist|to leave (trip)
+|verreisen|ist verreist|to go away (on a trip)
+|bleiben|ist geblieben|to stay
+|besuchen|hat besucht|to visit
+|sich erholen|hat sich erholt|to relax, to recover
+die|Erholung||rest, recovery
+|sich freuen auf|hat sich gefreut|to look forward to
+das|Ziel|-e|destination; goal
+die|Sonnencreme|-s|sun cream
+die|Sonnenbrille|-n|sunglasses
+|günstig||good value, cheap
+|teuer||expensive
+|billig||cheap
+|frei||free; vacant
+|besetzt||occupied
+|ruhig||quiet
+|international||international
+## nature | Weather, nature & animals | ⛅
+das|Wetter||weather
+der|Wetterbericht|-e|weather report
+die|Sonne||sun
+|scheinen|hat geschienen|to shine
+der|Regen||rain
+|regnen|hat geregnet|to rain
+der|Schnee||snow
+|schneien|hat geschneit|to snow
+der|Wind|-e|wind
+die|Wolke|-n|cloud
+das|Gewitter|-|thunderstorm
+der|Sturm|-¨e|storm
+der|Nebel|-|fog
+die|Temperatur|-en|temperature
+der|Grad|-e|degree
+|sonnig||sunny
+|bewölkt||cloudy
+|windig||windy
+|neblig||foggy
+|heiß||hot
+|kühl||cool
+|nass||wet
+|trocken||dry
+|schön||nice, beautiful
+|schlecht||bad
+die|Jahreszeit|-en|season
+der|Frühling|-e|spring
+der|Sommer|-|summer
+der|Herbst|-e|autumn
+der|Winter|-|winter
+die|Natur||nature
+die|Landschaft|-en|landscape
+der|Berg|-e|mountain
+das|Gebirge|-|mountain range
+der|Hügel|-|hill
+das|Tal|-¨er|valley
+der|Wald|-¨er|forest
+der|Fluss|-¨e|river
+die|Küste|-n|coast
+das|Feld|-er|field
+die|Wiese|-n|meadow
+das|Land|-¨er|country; countryside
+das|Dorf|-¨er|village
+der|Himmel|-|sky
+der|Mond|-e|moon
+der|Stern|-e|star
+die|Luft||air
+die|Erde||earth; soil
+die|Pflanze|-n|plant
+der|Baum|-¨e|tree
+die|Blume|-n|flower
+das|Blatt|-¨er|leaf; sheet
+das|Gras|-¨er|grass
+der|Garten|-¨|garden
+das|Tier|-e|animal
+das|Haustier|-e|pet
+der|Hund|-e|dog
+die|Katze|-n|cat
+das|Pferd|-e|horse
+die|Kuh|-¨e|cow
+das|Schwein|-e|pig
+das|Schaf|-e|sheep
+die|Ziege|-n|goat
+das|Huhn|-¨er|hen, chicken
+der|Vogel|-¨|bird
+die|Maus|-¨e|mouse
+der|Hase|-n|hare, rabbit
+der|Bär|-en|bear
+der|Elefant|-en|elephant
+der|Affe|-n|monkey
+der|Löwe|-n|lion
+die|Schlange|-n|snake; queue
+der|Zoo|-s|zoo
+der|Bauernhof|-¨e|farm
+die|Umwelt||environment
+der|Umweltschutz||environmental protection
+der|Müll||rubbish, waste
+|trennen|hat getrennt|to separate (rubbish)
+|schützen|hat geschützt|to protect
+|sauber||clean
+|schmutzig||dirty
+die|Energie|-n|energy
+das|Klima|-s|climate
+## events | Celebrations & invitations | 🎉
+|feiern|hat gefeiert|to celebrate
+die|Feier|-n|celebration, party
+die|Party|-s|party
+der|Geburtstag|-e|birthday
+die|Geburtstagsfeier|-n|birthday party
+die|Hochzeit|-en|wedding
+|heiraten|hat geheiratet|to marry
+das|Jubiläum|Jubiläen|anniversary
+der|Feiertag|-e|public holiday
+das|Weihnachten||Christmas
+der|Weihnachtsbaum|-¨e|Christmas tree
+das|Ostern||Easter
+das|Silvester||New Year's Eve
+das|Neujahr||New Year's Day
+der|Karneval|-s|carnival
+der|Fasching|-e|carnival (southern Germany)
+die|Einladung|-en|invitation
+|einladen|hat eingeladen|to invite
+die|Einladungskarte|-n|invitation card
+|zusagen|hat zugesagt|to accept (invitation)
+|absagen|hat abgesagt|to cancel, to decline
+|teilnehmen|hat teilgenommen|to take part
+|kommen|ist gekommen|to come
+das|Geschenk|-e|present, gift
+|schenken|hat geschenkt|to give (as a present)
+|bekommen|hat bekommen|to get, to receive
+|sich bedanken|hat sich bedankt|to say thank you
+|gratulieren|hat gratuliert|to congratulate
+der|Glückwunsch|-¨e|congratulations
+|wünschen|hat gewünscht|to wish
+der|Wunsch|-¨e|wish
+der|Blumenstrauß|-¨e|bouquet
+die|Kerze|-n|candle
+das|Feuerwerk|-e|fireworks
+die|Überraschung|-en|surprise
+|überraschen|hat überrascht|to surprise
+|vorbereiten|hat vorbereitet|to prepare
+|organisieren|hat organisiert|to organise
+|dekorieren|hat dekoriert|to decorate
+|Herzlichen Glückwunsch!||Congratulations! Happy birthday!
+|Alles Gute!||All the best!
+|Frohe Weihnachten!||Merry Christmas!
+|Frohe Ostern!||Happy Easter!
+|Gutes neues Jahr!||Happy New Year!
+|Viel Spaß!||Have fun!
+|Viel Glück!||Good luck!
+das|Glück||luck; happiness
+|glücklich||happy
+|herzlich||warm, cordial
+|froh||glad
+die|Braut|-¨e|bride
+der|Bräutigam|-e|bridegroom
+das|Paar|-e|couple
+die|Familie|-n|family
+der|Termin|-e|appointment, date
+|stattfinden|hat stattgefunden|to take place
+|mitbringen|hat mitgebracht|to bring along
+|anstoßen|hat angestoßen|to clink glasses, toast

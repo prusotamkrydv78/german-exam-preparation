@@ -104,8 +104,14 @@ function Progressbar({ i, n }: { i: number; n: number }) {
 }
 
 /* ---------------- Flashcards ---------------- */
-function Flashcards({ topic, onRestart }: { topic: Topic; onRestart: () => void }) {
-  const [deck] = useState(() => shuffle(topic.words));
+// A session is at most 20 cards: words you don't know yet come first.
+export function Flashcards({ topic, onRestart, limit = 20 }: { topic: Topic; onRestart: () => void; limit?: number }) {
+  const progress = useProgress();
+  const [deck] = useState(() => {
+    const fresh = shuffle(topic.words.filter((w) => !isKnown(progress, w.id)));
+    const known = shuffle(topic.words.filter((w) => isKnown(progress, w.id)));
+    return [...fresh, ...known].slice(0, limit);
+  });
   const [i, setI] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [knew, setKnew] = useState(0);
@@ -240,7 +246,7 @@ function Quiz({ topic, onRestart }: { topic: Topic; onRestart: () => void }) {
 
 /* ---------------- der / die / das ---------------- */
 function GenderGame({ topic, onRestart }: { topic: Topic; onRestart: () => void }) {
-  const [deck] = useState(() => shuffle(topic.words.filter(isNoun)));
+  const [deck] = useState(() => shuffle(topic.words.filter(isNoun)).slice(0, 20));
   const [i, setI] = useState(0);
   const [picked, setPicked] = useState<string | null>(null);
   const [score, setScore] = useState(0);

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { isDue, isKnown, useProgress } from "@/lib/vocabProgress";
 
 export default function Overall({ ids }: { ids: string[] }) {
@@ -15,6 +17,7 @@ export default function Overall({ ids }: { ids: string[] }) {
       <div className="rounded-xl border border-line bg-surface p-4">
         <dt className="text-xs text-muted">Due for review</dt>
         <dd className={`mt-1 text-2xl font-semibold ${due ? "text-accent" : ""}`}>{due}</dd>
+        {due > 0 && <Link href="/vocab/review" className="mt-1 inline-block text-sm font-medium text-accent hover:underline">Review now →</Link>}
       </div>
       <div className="rounded-xl border border-line bg-surface p-4">
         <dt className="text-xs text-muted">Goal per day</dt>
