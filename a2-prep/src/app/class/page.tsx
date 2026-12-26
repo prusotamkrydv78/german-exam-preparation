@@ -15,6 +15,14 @@ export default function ClassPage() {
         title="Class chapter words"
         description="Words from your course chapters. Learn them step by step, then take the writing test."
       />
+      <Link href="/class/meaning" className="mb-6 flex items-center gap-4 rounded-2xl border border-accent bg-accent-soft p-5 transition-colors hover:bg-tint">
+        <span className="text-4xl" aria-hidden>🗂️</span>
+        <span className="flex-1">
+          <span className="block font-semibold">Learn by meaning (all Kapitel)</span>
+          <span className="block text-sm text-muted">Small groups like feelings, money, offices and travel. Look, match, flip and write.</span>
+        </span>
+        <span aria-hidden className="text-xl">→</span>
+      </Link>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border border-dashed border-line p-5 text-muted">
           <p className="text-2xl" aria-hidden>📄</p>
