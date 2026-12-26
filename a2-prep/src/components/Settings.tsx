@@ -20,7 +20,7 @@ const LANGS: { id: Lang; label: string }[] = [
   { id: "en", label: "English" },
 ];
 const AUDIO = ALL_WORDS.flatMap((w) => [`w/${w.id}`, ...(isCore(w.id) ? [`s/${w.id}`] : [])]);
-const MB = Math.round(AUDIO.reduce((n, id) => n + (id[0] === "s" ? 11.5 : 5), 0) / 1024);
+const MB = Math.round(AUDIO.reduce((n, id) => n + (id[0] === "s" ? 9.5 : 4.3), 0) / 1024);
 
 function Block({ title, text, children }: { title: string; text?: ReactNode; children: ReactNode }) {
   return (
