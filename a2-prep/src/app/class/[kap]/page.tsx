@@ -5,6 +5,9 @@ import ClassTabs from "@/components/vocab/ClassTabs";
 import TopicProgress from "@/components/vocab/TopicProgress";
 import { Container, PageHeader } from "@/components/ui";
 
+// All params are prerendered; skip instant-navigation validation for this dynamic segment.
+export const instant = false;
+
 export function generateStaticParams() {
   return CLASS_TOPICS.map((t) => ({ kap: t.id }));
 }

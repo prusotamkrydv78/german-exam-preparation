@@ -5,6 +5,9 @@ import { TEILE, getTeil } from "@/data/lesen";
 import BestScore from "@/components/BestScore";
 import { Container, PageHeader } from "@/components/ui";
 
+// All params are prerendered; skip instant-navigation validation for this dynamic segment.
+export const instant = false;
+
 export function generateStaticParams() {
   return TEILE.map((t) => ({ teil: t.slug }));
 }

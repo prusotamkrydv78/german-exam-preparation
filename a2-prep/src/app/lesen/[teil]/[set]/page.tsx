@@ -4,6 +4,9 @@ import { TEILE, getSet } from "@/data/lesen";
 import Practice from "@/components/Practice";
 import { Container, PageHeader } from "@/components/ui";
 
+// All params are prerendered; skip instant-navigation validation for this dynamic segment.
+export const instant = false;
+
 export function generateStaticParams() {
   return TEILE.flatMap((t) => t.sets.map((s) => ({ teil: t.slug, set: s.slug })));
 }
