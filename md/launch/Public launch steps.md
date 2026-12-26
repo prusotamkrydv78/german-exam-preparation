@@ -16,6 +16,7 @@ You don't need all 838 to start. **Finish 100 words first**, about one or two to
 
 ## 3. Sound
 - [ ] Listen to 20 words and 20 sentences. A computer made the voice, and nobody has listened to it yet.
+- [ ] Start with the sentences for these words. A speech recogniser checked 488 of the 838 sentences and heard these differently: Film, Fernsehen, Hemd, joggen, Park, Suppe, Speisekarte, weinen, wehtun, Zahn, Größe, Verein, Schlafzimmer, Wetter, Milch, Hunger. It makes mistakes too, so trust your ears.
 - [ ] Note wrong ones with the flag in the app
 
 ## 4. Real phones
