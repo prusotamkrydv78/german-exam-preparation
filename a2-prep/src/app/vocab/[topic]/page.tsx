@@ -38,7 +38,7 @@ export default async function TopicPage({ params }: PageProps<"/vocab/[topic]">)
 
       <div className="max-w-sm"><TopicProgress ids={t.words.map((w) => w.id)} /></div>
 
-      <div className="mt-8"><Trainer topic={t} /></div>
+      <div className="mt-5"><Trainer topic={t} /></div>
 
       <nav className="mt-12 grid grid-cols-2 gap-3 text-sm">
         {prev ? (
