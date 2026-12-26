@@ -1,0 +1,195 @@
+# id | Nepali meaning | German sentence, the word marked with *stars*
+## food
+essen-das|खाना|Das *Essen* schmeckt mir sehr gut.
+getraenk-das|पेय पदार्थ|Welches *Getränk* möchten Sie zum Essen?
+brot-das|पाउरोटी, रोटी|Das *Brot* ist noch warm.
+broetchen-das|सानो गोलो पाउरोटी|Zum Kaffee esse ich ein *Brötchen*.
+butter-die|नौनी, बटर|Die *Butter* ist im Kühlschrank.
+kaese-der|चिज|Möchtest du *Käse* auf dein Brot?
+ei-das|अण्डा|Ich esse jeden Morgen ein *Ei*.
+milch-die|दूध|Trinkst du den Tee mit *Milch*?
+fleisch-das|मासु|Ich esse kein *Fleisch*.
+haehnchen-das|कुखुराको मासु|Heute gibt es *Hähnchen* mit Reis.
+fisch-der|माछा|Der *Fisch* ist ganz frisch.
+reis-der|चामल, भात|In Nepal essen viele zweimal am Tag *Reis*.
+nudel-die|चाउचाउ, पास्ता|Die Kinder essen am liebsten *Nudeln*.
+kartoffel-die|आलु|Eine *Kartoffel* ist noch hart.
+salat-der|सलाद|Zum Fisch nehme ich einen *Salat*.
+suppe-die|सुप|Vorsicht, die *Suppe* ist heiß!
+gemuese-das|तरकारी, सागसब्जी|Zum Reis gibt es frisches *Gemüse*.
+tomate-die|गोलभेँडा|In den Salat kommt noch eine *Tomate*.
+zwiebel-die|प्याज|Beim Schneiden der *Zwiebel* muss ich weinen.
+obst-das|फलफूल|Kinder sollen jeden Tag *Obst* essen.
+apfel-der|स्याउ|Nimm einen *Apfel* für die Pause mit.
+banane-die|केरा|Die *Banane* ist schon braun.
+kuchen-der|केक|Meine Oma hat einen *Kuchen* gebacken.
+eis-das|आइसक्रिम; बरफ|Im Sommer essen wir gern *Eis*.
+schokolade-die|चकलेट|Von der *Schokolade* ist nichts mehr da.
+nachtisch-der|खानापछि खाइने गुलियो वा फलफूल, डेजर्ट|Als *Nachtisch* gibt es Obst.
+salz-das|नुन|In der Suppe fehlt *Salz*.
+zucker-der|चिनी|Nehmen Sie *Zucker* in den Kaffee?
+wasser-das|पानी|Kann ich bitte ein Glas *Wasser* haben?
+saft-der|जुस|Die Kinder trinken am liebsten *Saft*.
+kaffee-der|कफी|Ohne *Kaffee* werde ich nicht wach.
+tee-der|चिया|Möchtest du eine Tasse *Tee*?
+bier-das|बियर|Er bestellt ein kleines *Bier*.
+schneiden|काट्नु|Kannst du bitte das Brot *schneiden*?
+probieren|चाखेर हेर्नु; प्रयास गर्नु|Möchten Sie diesen Käse *probieren*?
+schmecken|स्वाद लाग्नु|Diese Äpfel *schmecken* süß.
+speisekarte-die|मेनु, खानाको सूची|Können wir bitte die *Speisekarte* haben?
+gericht-das|परिकार; अदालत|Mein liebstes *Gericht* ist Dal Bhat.
+reservieren|रिजर्भ गर्नु (टेबल, सिट)|Ich möchte einen Tisch für vier Personen *reservieren*.
+durst-der|तिर्खा|Ich habe *Durst*, hast du Wasser?
+hunger-der|भोक|Wann essen wir? Ich habe *Hunger*!
+lecker|मीठो, स्वादिलो|Die Momos sind sehr *lecker*.
+suess|गुलियो; प्यारो|Der Kuchen ist mir zu *süß*.
+scharf|पिरो; धारिलो|Ist das Curry sehr *scharf*?
+frisch|ताजा|Das Gemüse vom Markt ist immer *frisch*.
+warm|न्यानो, तातो|Im Mai ist es schon *warm*.
+kalt|चिसो|Mach das Fenster zu, mir ist *kalt*.
+satt|अघाएको|Nein danke, ich bin *satt*.
+vegetarisch|शाकाहारी (खाना)|Ist diese Suppe *vegetarisch*?
+guten-appetit|राम्ररी खानुहोस् (खानुअघि भनिने)|Das Essen ist fertig. *Guten Appetit*!
+## freetime
+freizeit-die|फुर्सदको समय|Was machst du in deiner *Freizeit*?
+hobby-das|शौक|Mein *Hobby* ist Fotografieren.
+sport-der|खेलकुद, व्यायाम|Zweimal pro Woche mache ich *Sport*.
+spielen|खेल्नु; बजाउनु|Wollen wir heute Karten *spielen*?
+fussball-der|फुटबल|Am Samstag sehen wir *Fußball* im Fernsehen.
+mannschaft-die|टोली|Unsere *Mannschaft* hat das Spiel verloren.
+spiel-das|खेल|Das *Spiel* beginnt um drei Uhr.
+gewinnen|जित्नु|Heute wollen wir endlich *gewinnen*!
+verein-der|क्लब, सङ्घ|Er spielt Tennis in einem *Verein*.
+joggen|दौडनु (व्यायामका लागि)|Vor der Arbeit gehe ich eine halbe Stunde *joggen*.
+laufen|दौडनु; हिँड्नु|Mit diesen Schuhen kann ich nicht schnell *laufen*.
+schwimmen|पौडी खेल्नु|Meine Tochter lernt gerade *schwimmen*.
+wandern|पदयात्रा गर्नु|In den Bergen kann man wunderbar *wandern*.
+rad-fahren|साइकल चलाउनु|Bei Regen will ich nicht *Rad fahren*.
+tanzen|नाच्नु|Auf der Hochzeit haben alle Lust zu *tanzen*.
+singen|गाउनु|Im Auto *singen* wir oft zusammen.
+musik-hoeren|सङ्गीत सुन्नु|Beim Lernen kann ich keine *Musik hören*.
+sich-treffen|भेट्नु (आपसमा)|Wir können uns um sechs vor dem Kino *treffen*.
+musik-die|सङ्गीत|Welche *Musik* magst du?
+lied-das|गीत|Dieses *Lied* kenne ich aus dem Radio.
+konzert-das|सङ्गीत कार्यक्रम|Für das *Konzert* gibt es noch Karten.
+ausstellung-die|प्रदर्शनी|Die *Ausstellung* zeigt alte Fotos aus Nepal.
+eintrittskarte-die|प्रवेश टिकट|Eine *Eintrittskarte* kostet zwölf Euro.
+eintritt-der|प्रवेश; प्रवेश शुल्क|Am ersten Sonntag im Monat ist der *Eintritt* frei.
+gruppe-die|समूह|Wir lernen in einer kleinen *Gruppe*.
+spannend|रोमाञ्चक|Das Buch war so *spannend*, dass ich nicht schlafen konnte.
+lust-haben|मन लाग्नु|Zum Lernen muss man auch *Lust haben*.
+wochenende-das|सप्ताहान्त|Am *Wochenende* schlafe ich lange.
+ausflug-der|छोटो यात्रा, घुमघाम|Morgen machen wir einen *Ausflug* an den See.
+spazieren-gehen|टहलिन जानु|Nach dem Essen wollen wir *spazieren gehen*.
+fest-das|उत्सव, चाड|Dashain ist in Nepal ein großes *Fest*.
+## transport
+zug-der|रेल|Der *Zug* nach Köln fährt von Gleis drei.
+u-bahn-die|भूमिगत रेल|Mit der *U-Bahn* sind Sie in zehn Minuten da.
+bus-der|बस|Der *Bus* kommt alle zwanzig Minuten.
+auto-das|कार, गाडी|Das *Auto* steht in der Garage.
+taxi-das|ट्याक्सी|Es ist spät, wir nehmen ein *Taxi*.
+fahrrad-das|साइकल|Ich fahre mit dem *Fahrrad* zur Schule.
+flugzeug-das|हवाईजहाज|Das *Flugzeug* landet um Mitternacht.
+schiff-das|पानीजहाज|Mit dem *Schiff* dauert die Reise zwei Tage.
+gleis-das|रेलको प्लेटफर्म, लिक|Der Zug fährt heute von *Gleis* sieben ab.
+fahrkarte-die|यात्रा टिकट|Haben Sie schon eine *Fahrkarte*?
+automat-der|स्वचालित मेसिन|Getränke bekommen Sie am *Automaten*.
+auskunft-die|जानकारी, सोधपुछ|Können Sie mir eine *Auskunft* geben?
+fahrplan-der|समयतालिका (बस, रेल)|Im *Fahrplan* steht, dass der Bus um zehn fährt.
+abfahrt-die|प्रस्थान|Die *Abfahrt* ist um 8.15 Uhr.
+ankunft-die|आगमन|Nach der *Ankunft* rufe ich dich an.
+abfahren|प्रस्थान गर्नु, छुट्नु|Der Zug wird gleich *abfahren*.
+einsteigen|चढ्नु (सवारीमा)|In diesen Bus kann man nur vorne *einsteigen*.
+aussteigen|ओर्लनु|Am Rathaus müssen Sie *aussteigen*.
+umsteigen|अर्को सवारी फेर्नु|In Frankfurt müssen wir *umsteigen*.
+fliegen|उड्नु, हवाईजहाजमा जानु|Im Dezember will ich nach Nepal *fliegen*.
+verpassen|छुटाउनु|Lauf schneller, sonst *verpassen* wir den Zug!
+verspaetung-die|ढिलाइ|Der Zug hat zehn Minuten *Verspätung*.
+fahrt-die|यात्रा (सवारीमा)|Die *Fahrt* mit dem Bus war lang.
+fuehrerschein-der|ड्राइभिङ लाइसेन्स, सवारी चालक अनुमतिपत्र|Für diese Arbeit braucht man einen *Führerschein*.
+autobahn-die|द्रुतमार्ग|Auf der *Autobahn* fahren alle sehr schnell.
+stau-der|ट्राफिक जाम|Wir kommen später, wir stehen im *Stau*.
+tankstelle-die|पेट्रोल पम्प|Die nächste *Tankstelle* ist zehn Kilometer weg.
+parken|पार्क गर्नु (गाडी)|Hier dürfen Sie nicht *parken*.
+werkstatt-die|मर्मत केन्द्र, वर्कसप|Mein Auto ist in der *Werkstatt*.
+langsam|बिस्तारै, ढिलो|Können Sie bitte *langsam* sprechen?
+schnell|छिटो|Mit dem Zug geht es *schnell*.
+zu-fuss|पैदल|Zur Arbeit gehe ich *zu Fuß*.
+## travel
+reise-die|यात्रा|Wie war deine *Reise* nach Indien?
+reisen|यात्रा गर्नु|Ich möchte einmal um die Welt *reisen*.
+reisebuero-das|ट्राभल एजेन्सी|Im *Reisebüro* habe ich ein gutes Angebot bekommen.
+buchen|बुक गर्नु|Ich möchte ein Hotel für zwei Nächte *buchen*.
+einzelzimmer-das|एक जनाको कोठा|Haben Sie noch ein *Einzelzimmer* frei?
+doppelzimmer-das|दुई जनाको कोठा|Das *Doppelzimmer* kostet achtzig Euro.
+uebernachtung-die|रात बिताउने बास|Der Preis ist für eine *Übernachtung* mit Frühstück.
+uebernachten|रात बिताउनु|Wir können bei Freunden *übernachten*.
+gast-der|पाहुना|Heute Abend kommt ein *Gast* zum Essen.
+gepaeck-das|यात्राको सामान|Wo kann ich mein *Gepäck* lassen?
+koffer-der|सुटकेस|Mein *Koffer* ist zu schwer.
+rucksack-der|पिठ्युँमा बोक्ने झोला|In meinem *Rucksack* ist nur Wasser und Obst.
+packen|सामान प्याक गर्नु|Wir fahren morgen früh, ich muss noch *packen*.
+reisepass-der|राहदानी|Am Flughafen braucht man einen *Reisepass*.
+grenze-die|सिमाना|An der *Grenze* mussten wir lange warten.
+ausland-das|विदेश|Viele junge Leute arbeiten im *Ausland*.
+besichtigen|घुमेर हेर्नु|Am Vormittag wollen wir das Schloss *besichtigen*.
+strand-der|समुद्र किनार|Wir lagen den ganzen Tag am *Strand*.
+meer-das|समुद्र|Nepal hat kein *Meer*, aber hohe Berge.
+insel-die|टापु|Auf der *Insel* gibt es keine Autos.
+flug-der|उडान|Unser *Flug* geht um sieben Uhr morgens.
+bleiben|बस्नु, रहनु|Wie lange wollen Sie in Berlin *bleiben*?
+besuchen|भेट्न जानु|Im Sommer will ich meine Eltern *besuchen*.
+sich-erholen|आराम गरेर तन्दुरुस्त हुनु|Im Urlaub kann ich mich gut *erholen*.
+frei|खाली; स्वतन्त्र|Ist dieser Stuhl noch *frei*?
+## nature
+wetter-das|मौसम|Wie wird das *Wetter* morgen?
+sonne-die|घाम, सूर्य|Endlich scheint die *Sonne*!
+scheinen|चम्किनु|Am Wochenende soll die Sonne *scheinen*.
+regen-der|वर्षा|Bei *Regen* bleiben wir zu Hause.
+regnen|पानी पर्नु|Nimm einen Schirm mit, es soll *regnen*.
+schnee-der|हिउँ|In den Bergen liegt schon *Schnee*.
+schneien|हिउँ पर्नु|Morgen soll es im Norden *schneien*.
+wind-der|हावा, बतास|Am Meer ist immer viel *Wind*.
+wolke-die|बादल|Heute ist keine *Wolke* am Himmel.
+gewitter-das|चट्याङसहितको पानी|Am Abend gab es ein *Gewitter*.
+grad-der|डिग्री|Heute sind es nur zwei *Grad*.
+sonnig|घमाइलो|Am Sonntag bleibt es *sonnig* und trocken.
+heiss|धेरै गर्मी (मौसम); धेरै तातो|Heute ist es zu *heiß* für einen Spaziergang.
+nass|भिजेको|Meine Schuhe sind vom Regen ganz *nass*.
+trocken|सुक्खा|Die Wäsche ist noch nicht *trocken*.
+fruehling-der|वसन्त ऋतु|Im *Frühling* blühen die ersten Blumen.
+sommer-der|गर्मी याम|Im *Sommer* sind die Tage lang.
+herbst-der|शरद ऋतु|Im *Herbst* fallen die Blätter von den Bäumen.
+winter-der|जाडो याम|Im *Winter* fahren wir gern Ski.
+natur-die|प्रकृति|Am Wochenende bin ich gern in der *Natur*.
+himmel-der|आकाश|Am *Himmel* sieht man viele Sterne.
+luft-die|हावा (सास फेर्ने)|Die *Luft* in den Bergen ist sauber.
+baum-der|रुख|Vor unserem Haus steht ein großer *Baum*.
+blume-die|फूल|Diese *Blume* braucht viel Wasser.
+tier-das|जनावर|Welches *Tier* magst du am liebsten?
+hund-der|कुकुर|Unser *Hund* mag keine Katzen.
+katze-die|बिरालो|Die *Katze* schläft den ganzen Tag.
+kuh-die|गाई|Die *Kuh* gibt jeden Tag Milch.
+vogel-der|चरा|Im Garten singt ein *Vogel*.
+umwelt-die|वातावरण|Radfahren ist gut für die *Umwelt*.
+## events
+feiern|मनाउनु|Wir wollen meinen Geburtstag zu Hause *feiern*.
+party-die|पार्टी|Kommst du am Samstag zu meiner *Party*?
+feiertag-der|सार्वजनिक बिदा|Morgen ist *Feiertag*, alle Läden sind zu.
+weihnachten-das|क्रिसमस|An *Weihnachten* kommt die ganze Familie.
+zusagen|निम्तो स्वीकार गर्नु, आउँछु भन्नु|Kannst du mir bitte bis Freitag *zusagen*?
+absagen|रद्द गर्नु, आउन्न भन्नु|Ich bin krank und muss den Termin *absagen*.
+kommen|आउनु|Meine Freunde *kommen* um sieben.
+geschenk-das|उपहार|Ich suche noch ein *Geschenk* für meine Mutter.
+schenken|उपहार दिनु|Was willst du ihm zum Geburtstag *schenken*?
+bekommen|पाउनु|Zum Geburtstag will ich ein Fahrrad *bekommen*.
+sich-bedanken|धन्यवाद दिनु|Ich möchte mich für Ihre Hilfe *bedanken*.
+gratulieren|बधाई दिनु|Wir *gratulieren* dir zur Prüfung!
+wuenschen|शुभकामना दिनु; चाहनु|Wir *wünschen* Ihnen eine gute Reise.
+wunsch-der|चाहना, इच्छा|Haben Sie noch einen *Wunsch*?
+ueberraschung-die|अचम्मित पार्ने कुरा, सरप्राइज|Sag ihr nichts, es ist eine *Überraschung*!
+vorbereiten|तयारी गर्नु|Ich muss noch das Essen für die Feier *vorbereiten*.
+herzlichen-glueckwunsch|हार्दिक बधाई|*Herzlichen Glückwunsch* zum Geburtstag!
+viel-glueck|शुभकामना, सफल हुनू|Du hast morgen Prüfung? *Viel Glück*!
+stattfinden|हुनु (कार्यक्रम)|Das Konzert wird am Freitag *stattfinden*.
+mitbringen|साथमा लिएर आउनु|Soll ich etwas zu trinken *mitbringen*?

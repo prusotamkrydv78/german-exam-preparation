@@ -5,8 +5,17 @@ export type Word = { id: string; art: string; word: string; extra: string; en: s
 export type Topic = { id: string; title: string; icon: string; group: string; words: Word[] };
 export type Group = { id: string; title: string };
 
-export { TOPICS, GROUPS } from "./vocab.generated";
-import { TOPICS } from "./vocab.generated";
+export { GROUPS } from "./vocab.generated";
+export { plural } from "../lib/forms";
+import { TOPICS as RAW } from "./vocab.generated";
+import { core, isCore } from "./core";
+import { PUBLIC } from "../lib/edition";
+
+// Core words come first in every topic. The public edition has only core words.
+export const TOPICS: Topic[] = RAW.map((t) => ({
+  ...t,
+  words: [...t.words.filter((w) => isCore(w.id)), ...(PUBLIC ? [] : t.words.filter((w) => !isCore(w.id)))],
+})).filter((t) => t.words.length);
 
 export const getTopic = (id: string) => TOPICS.find((t) => t.id === id);
 
@@ -23,31 +32,11 @@ export const short = (en: string) => en.split(/[;(]/)[0].trim() || en;
 const meanings = (w: Word) => short(w.en).toLowerCase().split(/[,/]/).map((s) => s.trim()).filter(Boolean);
 export const sameMeaning = (a: Word, b: Word) => {
   const m = meanings(b);
-  return meanings(a).some((x) => m.includes(x));
+  const ne = core(a.id)?.ne;
+  return meanings(a).some((x) => m.includes(x)) || (!!ne && ne === core(b.id)?.ne);
 };
 
 export const isNoun = (w: Word) => ["der", "die", "das"].includes(w.art);
-
-// Turn short plural notation into the full plural: "-¨e" + "Bahnhof" → "die Bahnhöfe".
-const UMLAUT: Record<string, string> = { a: "ä", o: "ö", u: "ü", A: "Ä", O: "Ö", U: "Ü" };
-function umlaut(word: string) {
-  // the last a/o/u (au → äu) in the word gets the umlaut
-  const m = word.match(/^(.*?)(au|a|o|u)([^aou]*)$/i);
-  if (!m) return word;
-  const [, pre, v, post] = m;
-  const changed = v.toLowerCase() === "au" ? (v[0] === "A" ? "Äu" : "äu") : UMLAUT[v];
-  return pre + changed + post;
-}
-
-export function plural(w: Word): string | null {
-  if (!isNoun(w) || !w.extra) return null;
-  const e = w.extra.trim();
-  if (e === "-") return `die ${w.word}`;
-  if (e === "-¨") return `die ${umlaut(w.word)}`;
-  if (e.startsWith("-¨")) return `die ${umlaut(w.word)}${e.slice(2)}`;
-  if (e.startsWith("-")) return `die ${w.word}${e.slice(1)}`;
-  return `die ${e.replace(/^die\s+/, "")}`; // full irregular form, e.g. "Museen"
-}
 
 export const kind = (w: Word): "noun" | "verb" | "other" =>
   isNoun(w) || w.art === "pl" ? "noun" : /^(hat|ist) /.test(w.extra) ? "verb" : "other";

@@ -4978,10 +4978,10 @@ export const TOPICS: Topic[] = [
     "en": "document"
    },
    {
-    "id": "services-unterlagen-die",
-    "art": "die",
+    "id": "services-unterlagen-pl",
+    "art": "pl",
     "word": "Unterlagen",
-    "extra": "pl",
+    "extra": "",
     "en": "documents, papers"
    },
    {

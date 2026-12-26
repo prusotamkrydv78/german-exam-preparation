@@ -1,10 +1,10 @@
 // The learning rules, without React or storage, so they can be tested on their own.
 //
-// A word sits in one of 5 slots. Recalling it on the day it is due moves it one slot on;
+// A word sits in one of 5 slots (6 is "slot 5 again": a month until the next review). Recalling it on the day it is due moves it one slot on;
 // forgetting it sends it back to slot 1. Choosing from options or matching pairs is a
 // warm-up: it can be a lucky guess, so it never moves a word.
 
-export const INTERVALS = [0, 1, 2, 4, 8, 16]; // days until the next review, per slot
+export const INTERVALS = [0, 1, 2, 4, 8, 16, 30]; // days until the next review, per slot
 export const FINAL_WEEK = 6; // days before the exam: no new words, every word once more
 export const DEFAULT_PACE = 20;
 export const PACES = [10, 15, 20, 25, 30];
@@ -17,7 +17,7 @@ export type Entry = {
   met?: number; // day it was first learned
 };
 export type Progress = Record<string, Entry>;
-export type How = "recall" | "warmup";
+export type How = "recall" | "warmup" | "check"; // check: the quick "do you know this?" round
 
 // Entries saved before `days` existed: a word in slot 3+ had passed at least two review days.
 const recallDays = (e: Entry) => e.days ?? e.box - 1;
@@ -41,15 +41,17 @@ export function dueDay(e: Entry, id: string, exam: number, today: number): numbe
 
 export function applyAnswer(e: Entry | undefined, id: string, ok: boolean, how: How, exam: number, today: number): Entry {
   if (!e) {
+    // Known before the first lesson: come back once to make sure. It is not one of today's new words.
+    if (how === "check") return { box: 3, due: today + INTERVALS[3], days: 1, on: today };
     return how === "recall" && ok
       ? { box: 2, due: today + INTERVALS[2], days: 1, on: today, met: today } // knew it without a lesson
       : { box: 1, due: today + INTERVALS[1], days: 0, met: today };
   }
-  if (how === "warmup") return e;
+  if (how !== "recall") return e;
   if (!ok) return { ...e, box: 1, due: today + INTERVALS[1], days: 0, on: undefined };
   const next: Entry = { ...e, days: recallDays(e) + (e.on === today ? 0 : 1), on: today };
   if (dueDay(e, id, exam, today) <= today) {
-    next.box = Math.min(e.box + 1, 5);
+    next.box = Math.min(e.box + 1, INTERVALS.length - 1);
     next.due = today + INTERVALS[next.box];
   }
   return next;
@@ -65,4 +67,15 @@ export function newLeftToday(pace: number, daysLeft: number, newToday: number) {
 export function reachable(pace: number, daysLeft: number, newToday: number, unseen: number) {
   const later = Math.max(0, daysLeft - FINAL_WEEK - 1) * pace;
   return Math.min(unseen, later + newLeftToday(pace, daysLeft, newToday));
+}
+
+// ---- After a break: a fixed amount each day instead of a growing pile ----
+export const CATCH_UP_FROM = 80; // so many words waiting means the learner has fallen behind
+export const CATCH_UP_DAILY = 60;
+
+/** How many reviews to ask for today, and whether new words should wait. */
+export function reviewPlan(due: number, doneToday: number, daysLeft: number) {
+  const finalWeek = daysLeft > 0 && daysLeft <= FINAL_WEEK;
+  const behind = !finalWeek && due + doneToday > CATCH_UP_FROM && due > 20;
+  return { behind, left: behind ? Math.max(0, Math.min(due, CATCH_UP_DAILY - doneToday)) : due };
 }

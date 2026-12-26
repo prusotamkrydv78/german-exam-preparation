@@ -2,19 +2,21 @@
 
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { GROUPS, TOPICS, short } from "@/data/vocab";
+import { GROUPS, TOPICS } from "@/data/vocab";
 import { CLASS_TOPICS } from "@/data/classWords";
 import { ALL_WORDS, TOPIC_WORDS } from "@/data/allWords";
 import { TEILE } from "@/data/lesen";
-import { countNewToday, isDue, isKnown, isStarted, pickWeakest, useProgress } from "@/lib/vocabProgress";
-import { FINAL_WEEK, PACES, newLeftToday, reachable } from "@/lib/schedule";
+import { countNewToday, countReviewedToday, isDue, isKnown, isStarted, pickWeakest, useProgress } from "@/lib/vocabProgress";
+import { isCore } from "@/data/core";
+import { isStubborn, useMarks } from "@/lib/marks";
+import { FINAL_WEEK, PACES, newLeftToday, reachable, reviewPlan } from "@/lib/schedule";
 import { useAllBest } from "@/lib/scores";
 import { setExamDate, setPace, useDaysLeft, useExamDate, usePace } from "@/lib/examDate";
 import { useSession } from "./session/Session";
 import { LEARN_SIZE, lessonSize, mixedBatch } from "./session/build";
-import VoiceNote from "./VoiceNote";
 import { ArticleTab } from "./IndexCard";
 import Karteikasten from "./Karteikasten";
+import { Meaning } from "./Meaning";
 import { Bar, btn, panel } from "./ui";
 
 export default function Dashboard() {
@@ -22,6 +24,7 @@ export default function Dashboard() {
   const best = useAllBest();
   const pace = usePace();
   const days = useDaysLeft();
+  const marks = useMarks();
   const { open, node } = useSession();
 
   const met = ALL_WORDS.filter((w) => isStarted(p, w.id));
@@ -30,9 +33,16 @@ export default function Dashboard() {
 
   // Today's new words: the next ones from one topic in each part of the word list.
   const newToday = countNewToday(p);
-  const left = newLeftToday(pace, days ?? 0, newToday);
+  // After a break the reviews come back in daily portions, and new words wait until the pile is small.
+  const plan = reviewPlan(due.length, countReviewedToday(p), days ?? 0);
+  const left = plan.behind ? 0 : newLeftToday(pace, days ?? 0, newToday);
   const finalWeek = days !== null && days > 0 && days <= FINAL_WEEK;
-  const topics = GROUPS.flatMap((g) => TOPICS.find((t) => t.group === g.id && t.words.some((w) => !isStarted(p, w.id))) ?? []);
+  // Core words of all topics first, then the rest.
+  const nextTopic = (g: string, useful: boolean) => TOPICS.find((t) => t.group === g && t.words.some((w) => !isStarted(p, w.id) && (!useful || isCore(w.id))));
+  const useful = TOPIC_WORDS.some((w) => isCore(w.id) && !isStarted(p, w.id));
+  const topics = GROUPS.flatMap((g) => nextTopic(g.id, useful) ?? []);
+  const unsure = mixedBatch(TOPICS.map((t) => t.words.filter((w) => isCore(w.id))), p, 20);
+  const stubborn = met.filter((w) => isStubborn(marks, w.id));
   const lessonOf = (n: number) => mixedBatch(topics.map((t) => t.words), p, n);
   const fresh = lessonOf(lessonSize(left));
   const from = topics.filter((t) => fresh.some((w) => t.words.includes(w))).map((t) => t.title);
@@ -42,17 +52,17 @@ export default function Dashboard() {
   const kapitel = CLASS_TOPICS.find((t) => t.words.some((w) => !isKnown(p, w.id)));
 
   // One next step: review first, then today's new words, then you are done.
-  const step = due.length > 0 ? "review" : fresh.length > 0 ? "learn" : "done";
-  const batch = step === "review" ? pickWeakest(due, p, 20) : step === "learn" ? fresh : pickWeakest(met, p, 20);
+  const step = plan.left > 0 ? "review" : fresh.length > 0 ? "learn" : "done";
+  const batch = step === "review" ? pickWeakest(due, p, Math.min(20, plan.left)) : step === "learn" ? fresh : pickWeakest(met, p, 20);
   const n = `${batch.length} ${batch.length === 1 ? "word" : "words"}`;
   const learn = (words: typeof fresh) => open({ title: "New words", mode: "learn", words, pool: TOPIC_WORDS });
   const view = {
-    review: { kicker: "First, before they fade", title: `Review ${n}`, note: `${due.length} due today, the weakest first`, button: "Start review", run: () => open({ title: "Review", mode: "review", words: batch, pool: ALL_WORDS }) },
+    review: { kicker: plan.behind ? "Welcome back" : "First, before they fade", title: `Review ${n}`, note: plan.behind ? `Only ${plan.left} today, the weakest first. The rest is spread over the next days, and new words wait` : `${due.length} due today, the weakest first`, button: "Start review", run: () => open({ title: "Review", mode: "review", words: batch, pool: ALL_WORDS }) },
     learn: { kicker: "New words", title: `Learn ${n}`, note: `A mix from ${from.join(", ")}`, button: "Start lesson", run: () => learn(fresh) },
     done: {
       kicker: finalWeek ? "Last week before the exam" : "Today",
       title: finalWeek ? "No new words now" : "Done for today",
-      note: finalWeek ? "Every word you learned comes back once more this week" : unseen === 0 ? "You have met every word. Reviews keep them fresh" : `${newToday} new words learned. They come back tomorrow`,
+      note: plan.behind ? "Enough reviews for one day. The next portion comes tomorrow" : finalWeek ? "Every word you learned comes back once more this week" : unseen === 0 ? "You have met every word. Reviews keep them fresh" : `${newToday} new words learned. They come back tomorrow`,
       button: "Practise weakest words",
       run: () => open({ title: "Weakest words", mode: "cards", words: met, pool: ALL_WORDS }),
     },
@@ -73,7 +83,7 @@ export default function Dashboard() {
             <h2 className="mt-1 text-2xl font-medium leading-tight">{view.title}</h2>
             <p className="mt-1.5 text-muted">{view.note}</p>
             {batch.length > 0 && <button onClick={view.run} className={`${step === "done" ? btn.secondary : btn.primary} mt-5 w-full sm:w-fit sm:px-8`}>{view.button}</button>}
-            {step === "done" && !finalWeek && unseen > 0 && (
+            {step === "done" && !finalWeek && !plan.behind && unseen > 0 && (
               <button onClick={() => learn(lessonOf(LEARN_SIZE))} className="mt-3 h-9 text-left text-sm text-muted underline underline-offset-4 hover:text-ink sm:w-fit">Learn 12 more anyway</button>
             )}
           </div>
@@ -84,7 +94,7 @@ export default function Dashboard() {
                   <div className="flex justify-end pr-3"><ArticleTab word={w} small /></div>
                   <div className="h-36 rounded-xl border border-line bg-surface px-4 py-2 shadow-[0_2px_8px_rgba(0,0,0,0.10)]">
                     <p className="font-serif text-xl font-medium leading-tight">{w.word}</p>
-                    {i === 2 && <p className="mt-1.5 border-t border-line pt-1.5 text-sm text-muted">{short(w.en)}</p>}
+                    {i === 2 && <div className="mt-1.5 border-t border-line pt-1.5"><Meaning w={w} className="text-[15px]" /></div>}
                   </div>
                 </div>
               ))}
@@ -96,9 +106,9 @@ export default function Dashboard() {
         <ExamPanel days={days} unseen={unseen} newToday={newToday} pace={pace} />
       </div>
 
-      <VoiceNote />
-
       <ul className={`${panel} divide-y divide-line overflow-hidden`}>
+        {stubborn.length > 0 && <Row onClick={() => open({ title: "Stubborn words", mode: "stubborn", words: stubborn.slice(0, 6), pool: ALL_WORDS })} kind="Help" title="Words you keep forgetting" meta={String(stubborn.length)} />}
+        {unsure.length > 0 && !finalWeek && <Row onClick={() => open({ title: "Quick check", mode: "check", words: unsure, pool: TOPIC_WORDS })} kind="Check" title="Skip words you already know" meta={`${unsure.length} cards`} />}
         {topics.length > 0 && <Row href={`/vocab/${topics[0].id}`} kind="Topic" title={topics[0].title} meta={`${topics[0].words.filter((w) => isKnown(p, w.id)).length} / ${topics[0].words.length} known`} />}
         {set && <Row href={`/lesen/${set.t.slug}/${set.s.slug}`} kind="Lesen" title={set.s.title} meta={best[set.id] === undefined ? `Teil ${set.t.number}` : `Best ${best[set.id]} / ${set.s.questions.length}`} />}
         {kapitel && <Row href={`/class/${kapitel.id}`} kind="Class" title={kapitel.title} meta={`${kapitel.words.filter((w) => isKnown(p, w.id)).length} / ${kapitel.words.length} known`} />}
@@ -147,7 +157,7 @@ function ExamPanel({ days, unseen, newToday, pace }: { days: number | null; unse
             </select>
           </label>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            At this pace you meet about <span className="font-medium tabular-nums text-ink">{about}</span> more words before the exam{pace >= 25 ? ". Reviews add up, so choose less if you fall behind" : ""}
+            At this pace you meet about <span className="font-medium tabular-nums text-ink">{about}</span> more words before the exam, the most useful first{pace >= 25 ? ". Reviews add up, so choose less if you fall behind" : ""}
           </p>
         </>
       ) : null}
@@ -161,15 +171,15 @@ function ExamPanel({ days, unseen, newToday, pace }: { days: number | null; unse
   );
 }
 
-function Row({ href, kind, title, meta }: { href: string; kind: string; title: string; meta: string }) {
-  return (
-    <li>
-      <Link href={href} className="flex min-h-14 items-center gap-3 px-5 py-2.5 transition-colors hover:bg-tint">
-        <span className="w-12 shrink-0 text-sm sm:w-20 text-muted">{kind}</span>
-        <span className="min-w-0 flex-1 font-medium leading-snug">{title}</span>
-        <span className="shrink-0 text-sm tabular-nums text-muted">{meta}</span>
-        <ChevronRight size={16} strokeWidth={1.5} className="shrink-0 text-muted" aria-hidden />
-      </Link>
-    </li>
+function Row({ href, onClick, kind, title, meta }: { href?: string; onClick?: () => void; kind: string; title: string; meta: string }) {
+  const cls = "flex min-h-14 w-full items-center gap-3 px-5 py-2.5 text-left transition-colors hover:bg-tint";
+  const inside = (
+    <>
+      <span className="w-12 shrink-0 text-sm sm:w-20 text-muted">{kind}</span>
+      <span className="min-w-0 flex-1 font-medium leading-snug">{title}</span>
+      <span className="shrink-0 text-sm tabular-nums text-muted">{meta}</span>
+      <ChevronRight size={16} strokeWidth={1.5} className="shrink-0 text-muted" aria-hidden />
+    </>
   );
+  return <li>{href ? <Link href={href} className={cls}>{inside}</Link> : <button onClick={onClick} className={cls}>{inside}</button>}</li>;
 }

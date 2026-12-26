@@ -5,19 +5,21 @@ import { categoriesFor } from "@/data/classCategories";
 import WordSet from "@/components/WordSet";
 import { Page, PageHead } from "@/components/ui";
 
-// All params are prerendered; skip instant-navigation validation for this dynamic segment.
-export const instant = false;
+type KapProps = { params: Promise<{ kap: string }> };
+
+// Every page is made at build time; any other address is a 404.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return CLASS_TOPICS.map((t) => ({ kap: t.id }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/class/[kap]">): Promise<Metadata> {
+export async function generateMetadata({ params }: KapProps): Promise<Metadata> {
   const { kap } = await params;
   return { title: getClassTopic(kap)?.title ?? "Class tests" };
 }
 
-export default async function KapitelPage({ params }: PageProps<"/class/[kap]">) {
+export default async function KapitelPage({ params }: KapProps) {
   const { kap } = await params;
   const t = getClassTopic(kap);
   if (!t) notFound();

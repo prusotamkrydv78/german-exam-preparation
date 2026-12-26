@@ -5,8 +5,8 @@ import { TOPICS, getTopic, lessons } from "@/data/vocab";
 import WordSet from "@/components/WordSet";
 import { Page, PageHead } from "@/components/ui";
 
-// All params are prerendered; skip instant-navigation validation for this dynamic segment.
-export const instant = false;
+// Every page is made at build time; any other address is a 404.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return TOPICS.map((t) => ({ topic: t.id }));

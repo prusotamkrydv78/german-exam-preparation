@@ -1,16 +1,22 @@
 import { isNoun, kind, sameMeaning, short, type Word } from "@/data/vocab";
-import { pickWeakest, type Progress } from "@/lib/vocabProgress";
+import { isCore } from "@/data/core";
+import { otherForm } from "@/lib/answer";
+import { isKnown, pickWeakest, type Progress } from "@/lib/vocabProgress";
 import { mixFrom, spreadGroups } from "@/lib/mix";
 import { shuffle } from "@/lib/speak";
 
-export type Mode = "learn" | "cards" | "match" | "write" | "articles" | "review" | "test";
+export type Mode = "learn" | "cards" | "match" | "write" | "articles" | "review" | "test" | "check" | "forms" | "gap" | "listen" | "stubborn";
 export type Step =
   | { k: "intro"; w: Word }
-  | { k: "card"; w: Word }
+  | { k: "card"; w: Word; check?: boolean }
   | { k: "choice"; w: Word; toEn: boolean; options: Word[] }
   | { k: "match"; words: Word[]; scored: boolean }
   | { k: "type"; w: Word }
-  | { k: "article"; w: Word };
+  | { k: "article"; w: Word }
+  | { k: "gap"; w: Word } // the word's sentence with a gap
+  | { k: "form"; w: Word } // plural or Perfekt
+  | { k: "hear"; w: Word }
+  | { k: "help"; w: Word };
 
 function choice(w: Word, pool: Word[], toEn: boolean): Step {
   const seen = new Set([short(w.en).toLowerCase()]);
@@ -68,8 +74,30 @@ export function build(mode: Mode, words: Word[], pool: Word[], p: Progress): Ste
       return shuffle(pickWeakest(words.filter(isNoun), p, 20)).map((w) => ({ k: "article", w }));
     case "test":
       return shuffle(words).map((w) => ({ k: "type", w }));
-    case "review":
-      // Always from memory: first the meaning, later the German word itself.
-      return words.map((w) => ((p[w.id]?.box ?? 0) >= 3 ? { k: "type", w } : { k: "card", w }));
+    case "review": {
+      // Always from memory. Slot 1 and 2: the meaning. Slot 3: write the word. Slot 4 and up: fill its sentence.
+      // Words outside the core only need to be understood, so they stay on meaning cards.
+      const main = words.map((w): Step => {
+        const box = p[w.id]?.box ?? 0;
+        if (box < 3 || !mustUse(w)) return { k: "card", w };
+        return box >= 4 && isCore(w.id) ? { k: "gap", w } : { k: "type", w };
+      });
+      // Plural and Perfekt only once the meaning holds, a few at a time.
+      const extra = shuffle(words.filter((w) => isKnown(p, w.id) && mustUse(w) && otherForm(w))).slice(0, 4);
+      return [...main, ...extra.map((w): Step => ({ k: "form", w }))];
+    }
+    case "check":
+      return words.map((w) => ({ k: "card", w, check: true }));
+    case "forms":
+      return shuffle(pickWeakest(words.filter(otherForm), p, 15)).map((w) => ({ k: "form", w }));
+    case "gap":
+      return shuffle(pickWeakest(words.filter((w) => isCore(w.id)), p, 15)).map((w) => ({ k: "gap", w }));
+    case "listen":
+      return shuffle(pickWeakest(words, p, 20)).map((w) => ({ k: "hear", w }));
+    case "stubborn":
+      return [...words.map((w): Step => ({ k: "help", w })), ...shuffle(words).map((w): Step => ({ k: "card", w }))];
   }
 }
+
+/** Words the learner should be able to say and write: the core words and the class words. */
+const mustUse = (w: Word) => isCore(w.id) || w.id.startsWith("class-");

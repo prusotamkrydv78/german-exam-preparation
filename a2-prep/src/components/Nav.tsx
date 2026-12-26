@@ -2,17 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpenText, CalendarCheck, GraduationCap, RotateCcw, WholeWord } from "lucide-react";
+import { BookOpenText, CalendarCheck, GraduationCap, RotateCcw, Settings, WholeWord } from "lucide-react";
 import { ALL_WORDS } from "@/data/allWords";
 import { isDue, useProgress } from "@/lib/vocabProgress";
 import { useDaysLeft } from "@/lib/examDate";
+import { PUBLIC } from "@/lib/edition";
 
 const ITEMS = [
   { href: "/", label: "Today", Icon: CalendarCheck },
   { href: "/vocab", label: "Words", Icon: WholeWord },
   { href: "/vocab/review", label: "Review", Icon: RotateCcw },
   { href: "/lesen", label: "Lesen", Icon: BookOpenText },
-  { href: "/class", label: "Class", Icon: GraduationCap },
+  ...(PUBLIC ? [] : [{ href: "/class", label: "Class", Icon: GraduationCap }]),
 ];
 
 function useNav() {
@@ -57,13 +58,16 @@ export function Sidebar() {
               >
                 <Icon size={18} strokeWidth={1.5} aria-hidden />
                 <span className="flex-1">{label}</span>
-                {due > 0 && <span className="text-sm tabular-nums text-muted" aria-label={`${due} due`}>{due}</span>}
+                {due > 0 && <span className="text-sm tabular-nums text-muted" aria-label={`${due} due`}>{due > 60 ? "60+" : due}</span>}
               </Link>
             </li>
           ))}
         </ul>
       </nav>
-      <p className="mt-auto px-2 text-sm text-muted">{days === null ? " " : `${days} days to the exam`}</p>
+      <Link href="/settings" className="mt-auto flex h-9 items-center gap-2.5 rounded-lg px-2 text-[15px] text-muted transition-colors hover:bg-tint hover:text-ink">
+        <Settings size={18} strokeWidth={1.5} aria-hidden />Settings
+      </Link>
+      <p className="mt-3 px-2 text-sm text-muted">{days === null ? " " : `${days} days to the exam`}</p>
     </aside>
   );
 }
@@ -73,7 +77,10 @@ export function MobileTop() {
   return (
     <header className="flex h-13 items-center justify-between border-b border-line px-4 md:hidden">
       <Logo />
-      <span className="text-sm tabular-nums text-muted">{days === null ? "" : `${days} days to go`}</span>
+      <span className="flex items-center gap-1">
+        <span className="text-sm tabular-nums text-muted">{days === null ? "" : `${days} days to go`}</span>
+        <Link href="/settings" aria-label="Settings" className="-mr-2.5 flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-tint hover:text-ink"><Settings size={20} strokeWidth={1.5} aria-hidden /></Link>
+      </span>
     </header>
   );
 }
@@ -82,7 +89,7 @@ export function BottomNav() {
   const items = useNav();
   return (
     <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden">
-      <ul className="grid grid-cols-5">
+      <ul className={`grid ${PUBLIC ? "grid-cols-4" : "grid-cols-5"}`}>
         {items.map(({ href, label, Icon, on, due }) => (
           <li key={href}>
             <Link href={href} aria-current={on ? "page" : undefined} className={`flex h-15 flex-col items-center justify-center gap-0.5 text-xs ${on ? "font-medium text-ink" : "text-muted"}`}>

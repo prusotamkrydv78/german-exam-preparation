@@ -1,0 +1,253 @@
+# id | Nepali meaning | German sentence, the word marked with *stars*
+## person
+name-der|नाम|Mein *Name* ist Maya Gurung.
+vorname-der|पहिलो नाम|Mein *Vorname* ist Anil.
+nachname-der|थर|Wie schreibt man Ihren *Nachnamen*?
+alter-das|उमेर|Bitte schreiben Sie Ihr *Alter* auf das Formular.
+geburtstag-der|जन्मदिन|Am Samstag hat meine Schwester *Geburtstag*.
+geboren|जन्मेको|Ich bin in Pokhara *geboren*.
+heissen|नाम हुनु, भनिनु|Wie *heißen* Sie?
+wohnen|बस्नु (घर, ठाउँमा)|Meine Eltern *wohnen* in einem Dorf.
+adresse-die|ठेगाना|Können Sie mir Ihre *Adresse* geben?
+telefonnummer-die|फोन नम्बर|Meine *Telefonnummer* hat sich geändert.
+land-das|देश|Nepal ist ein schönes *Land*.
+sprache-die|भाषा|Welche *Sprache* sprichst du zu Hause?
+beruf-der|पेशा|Was sind Sie von *Beruf*?
+mensch-der|मानिस|Jeder *Mensch* braucht Schlaf.
+mann-der|पुरुष; श्रीमान्|Der *Mann* mit dem Hut ist mein Lehrer.
+frau-die|महिला; श्रीमती|Die *Frau* an der Kasse ist sehr nett.
+kind-das|बच्चा|Unser *Kind* geht schon in die Schule.
+junge-der|केटा|Der *Junge* spielt im Garten.
+maedchen-das|केटी|Das *Mädchen* liest ein Buch.
+familie-die|परिवार|Am Sonntag isst die ganze *Familie* zusammen.
+eltern-pl|आमाबुबा|Meine *Eltern* leben in Nepal.
+vater-der|बुबा|Mein *Vater* arbeitet in einer Bank.
+mutter-die|आमा|Meine *Mutter* kocht sehr gut.
+sohn-der|छोरा|Ihr *Sohn* ist zehn Jahre alt.
+tochter-die|छोरी|Unsere *Tochter* lernt Deutsch.
+bruder-der|दाजु वा भाइ|Mein *Bruder* wohnt in Berlin.
+schwester-die|दिदी वा बहिनी|Meine *Schwester* ist älter als ich.
+geschwister-pl|दाजुभाइ र दिदीबहिनी|Hast du *Geschwister*?
+grossvater-der|हजुरबुबा|Mein *Großvater* erzählt gern von früher.
+grossmutter-die|हजुरआमा|Meine *Großmutter* wohnt bei uns.
+onkel-der|काका, मामा|Mein *Onkel* hat ein kleines Hotel.
+tante-die|काकी, फुपू, माइजू, सानीआमा, ठूलीआमा|Am Wochenende besuche ich meine *Tante*.
+freund-der|साथी (केटा); प्रेमी|Ich treffe heute einen *Freund*.
+freundin-die|साथी (केटी); प्रेमिका|Meine *Freundin* kommt um acht Uhr.
+ledig|अविवाहित|Bist du verheiratet oder *ledig*?
+verheiratet|विवाहित|Meine Schwester ist seit einem Jahr *verheiratet*.
+heiraten|विवाह गर्नु|Die beiden wollen im Sommer *heiraten*.
+zusammen|सँगै|Wir lernen oft *zusammen*.
+allein|एक्लै|Ich wohne nicht gern *allein*.
+jung|जवान, कम उमेरको|Für diesen Film bist du noch zu *jung*.
+alt|बूढो; पुरानो|Das Haus ist über hundert Jahre *alt*.
+kennenlernen|चिनजान गर्नु|Im Kurs kann man viele Leute *kennenlernen*.
+leben|बस्नु, जीवन बिताउनु; बाँच्नु|Viele Nepalesen *leben* im Ausland.
+unterschreiben|हस्ताक्षर गर्नु|Bitte *unterschreiben* Sie hier unten.
+formular-das|फारम|Haben Sie das *Formular* mitgebracht?
+ausfuellen|फारम भर्नु|Sie müssen dieses Formular *ausfüllen*.
+ausweis-der|परिचयपत्र|Zeigen Sie mir bitte Ihren *Ausweis*.
+## body
+koerper-der|शरीर|Sport ist gut für den *Körper*.
+kopf-der|टाउको|Mein *Kopf* tut weh.
+haar-das|कपाल|In meiner Suppe ist ein *Haar*!
+gesicht-das|अनुहार|Sie wäscht sich das *Gesicht*.
+auge-das|आँखा|Mein linkes *Auge* ist rot.
+ohr-das|कान|Das Kind hat Schmerzen im *Ohr*.
+mund-der|मुख|Machen Sie bitte den *Mund* auf.
+zahn-der|दाँत|Mir tut ein *Zahn* weh.
+hals-der|घाँटी|Mein *Hals* ist trocken.
+hand-die|हात|Er gibt mir die *Hand*.
+bauch-der|पेट|Mein *Bauch* ist voll.
+ruecken-der|ढाड|Vom langen Sitzen tut mir der *Rücken* weh.
+bein-das|खुट्टा (पूरै)|Er hat sich das *Bein* gebrochen.
+fuss-der|पाउ, खुट्टाको तल्लो भाग (जुत्ता लगाउने)|Der Schuh ist zu klein für meinen *Fuß*.
+gesundheit-die|स्वास्थ्य|Rauchen ist schlecht für die *Gesundheit*.
+gesund|स्वस्थ|Obst und Gemüse sind *gesund*.
+krank|बिरामी|Ich bin *krank* und bleibe im Bett.
+schmerz-der|दुखाइ|Wo genau ist der *Schmerz*?
+kopfschmerzen-pl|टाउको दुखाइ|Ich habe seit gestern *Kopfschmerzen*.
+wehtun|दुख्नु|Das kann ein bisschen *wehtun*.
+fieber-das|ज्वरो|Das Baby hat 39 Grad *Fieber*.
+erkaeltung-die|रुघाखोकी|Im Winter habe ich oft eine *Erkältung*.
+husten-der|खोकी|Gegen den *Husten* trinke ich Tee.
+unfall-der|दुर्घटना|Auf der Straße war ein *Unfall*.
+muede|थकित, निद्रा लागेको|Nach der Arbeit bin ich immer *müde*.
+schlecht|नराम्रो|Das Wetter ist heute *schlecht*.
+arzt-der|डाक्टर (पुरुष)|Der *Arzt* hat heute keine Zeit.
+aerztin-die|डाक्टर (महिला)|Die *Ärztin* fragt nach meinen Schmerzen.
+praxis-die|डाक्टरको क्लिनिक|Die *Praxis* ist am Mittwoch geschlossen.
+termin-der|भेट्ने तोकिएको समय|Ich möchte einen *Termin* beim Zahnarzt machen.
+krankenhaus-das|अस्पताल|Mein Opa liegt im *Krankenhaus*.
+apotheke-die|औषधि पसल|Die *Apotheke* ist gleich um die Ecke.
+medikament-das|औषधि|Dieses *Medikament* nehme ich nach dem Essen.
+tablette-die|औषधिको चक्की|Nehmen Sie jeden Morgen eine *Tablette*.
+rezept-das|डाक्टरको पुर्जा; खाना बनाउने विधि|Für dieses Medikament brauchen Sie ein *Rezept*.
+gute-besserung|छिट्टै निको हुनुहोस्|Du bist krank? *Gute Besserung*!
+## feelings
+gefuehl-das|भावना|Das ist ein gutes *Gefühl*.
+angst-haben|डराउनु|Vor der Prüfung muss man keine *Angst haben*.
+sich-freuen|खुसी हुनु|Meine Eltern werden *sich freuen*.
+spass-der|रमाइलो|Der Ausflug hat viel *Spaß* gemacht.
+sich-aergern|रिसाउनु|Du musst dich nicht *ärgern*.
+glueck-das|भाग्य; खुसी|Wir hatten *Glück* mit dem Wetter.
+gluecklich|सुखी, धेरै खुसी (जीवनमा)|Mit meiner Familie bin ich sehr *glücklich*.
+froh|खुसी, आनन्दित|Ich bin *froh*, dass du da bist.
+traurig|दुःखी|Sie ist *traurig*, weil ihr Hund weg ist.
+lustig|हँसाउने, रमाइलो|Der Film war sehr *lustig*.
+nervoes|घबराएको|Vor der Prüfung bin ich immer *nervös*.
+ruhig|शान्त|In unserer Straße ist es nachts *ruhig*.
+zufrieden|सन्तुष्ट|Der Chef ist mit meiner Arbeit *zufrieden*.
+ueberrascht|छक्क परेको|Er war *überrascht*, als wir kamen.
+langweilig|दिक्कलाग्दो|Ohne Internet ist es hier *langweilig*.
+interessant|रोचक|Das Buch ist sehr *interessant*.
+nett|राम्रो स्वभावको, असल|Unsere Nachbarn sind sehr *nett*.
+freundlich|मिलनसार|Die Verkäuferin war *freundlich* und hat mir geholfen.
+hoeflich|शिष्ट, नम्र|Bitte sei *höflich* zu den Gästen.
+laut|ठूलो आवाजको|Die Musik ist zu *laut*.
+puenktlich|समयमै, ठीक समयमा|Der Zug war heute *pünktlich*.
+toll|एकदम राम्रो|Dein neues Fahrrad ist *toll*!
+schoen|सुन्दर|Im Herbst ist es in den Bergen sehr *schön*.
+schrecklich|डरलाग्दो, अति नराम्रो|Das Essen im Hotel war *schrecklich*.
+wichtig|महत्त्वपूर्ण|Dieser Termin ist sehr *wichtig*.
+gefallen|मन पर्नु (कसैलाई केही)|Die Wohnung wird dir *gefallen*.
+finden|भेट्टाउनु; लाग्नु (विचार)|Ich kann meinen Schlüssel nicht *finden*.
+moegen|मन पराउनु|Kinder *mögen* Schokolade.
+meinen|भन्न खोज्नु; विचार राख्नु|Was *meinen* Sie damit?
+glauben|विश्वास गर्नु; लाग्नु|Das kann ich nicht *glauben*.
+denken|सोच्नु|Du musst auch an dich *denken*.
+hoffen|आशा गर्नु|Wir *hoffen*, dass es bald regnet.
+lachen|हाँस्नु|Über diesen Witz muss ich immer *lachen*.
+weinen|रुनु|Warum *weinen* die Kinder?
+sich-interessieren|चासो राख्नु|Viele Kinder *interessieren* sich für Tiere.
+vermissen|सम्झना आउनु, नभएको खल्लो लाग्नु|Ich werde euch alle sehr *vermissen*.
+meinung-die|विचार, राय|Was ist deine *Meinung* zu diesem Thema?
+recht-haben|सही हुनु (भनाइ)|Du kannst nicht immer *recht haben*.
+einverstanden|सहमत|Sind Sie mit dem Preis *einverstanden*?
+leider|दुर्भाग्यवश|Ich kann *leider* nicht kommen.
+gern|मन पराएर, खुसीसाथ|Ich höre *gern* Musik.
+lieber|बरु, बढी मन पराएर|Trinkst du *lieber* Tee oder Kaffee?
+## looks
+kleidung-die|लुगाफाटा|Für den Winter brauche ich warme *Kleidung*.
+kleid-das|महिलाको लामो पोशाक, ड्रेस|Zur Hochzeit trägt sie ein rotes *Kleid*.
+hose-die|पाइन्ट|Die *Hose* ist mir zu lang.
+hemd-das|सर्ट, कमिज|Er trägt im Büro ein weißes *Hemd*.
+pullover-der|स्वेटर|Zieh einen *Pullover* an, es ist kalt.
+jacke-die|ज्याकेट|Vergiss deine *Jacke* nicht!
+mantel-der|लामो कोट|Der *Mantel* hängt an der Tür.
+schuh-der|जुत्ता|Mein rechter *Schuh* ist kaputt.
+tasche-die|झोला; गोजी|Das Handy ist in meiner *Tasche*.
+brille-die|चस्मा|Ohne *Brille* kann ich nicht lesen.
+uhr-die|घडी|Meine *Uhr* geht fünf Minuten vor.
+groesse-die|आकार, साइज|Haben Sie das Hemd in meiner *Größe*?
+anziehen|लगाउनु (लुगा)|Heute will ich das blaue Kleid *anziehen*.
+ausziehen|फुकाल्नु (लुगा, जुत्ता)|Hier muss man die Schuhe *ausziehen*.
+tragen|लगाउनु (लुगा); बोक्नु|Können Sie mir helfen, den Koffer zu *tragen*?
+anprobieren|लगाएर हेर्नु|Kann ich diese Hose *anprobieren*?
+passen|ठीक आउनु (साइज, समय)|Die Schuhe *passen* mir nicht.
+farbe-die|रङ|Welche *Farbe* hat dein Auto?
+weiss|सेतो|Im Winter ist alles *weiß*.
+schwarz|कालो|Trinken Sie den Kaffee *schwarz*?
+rot|रातो|Die Ampel ist *rot*, du musst warten.
+blau|निलो|Der Himmel ist heute *blau*.
+gruen|हरियो|Im Frühling werden die Bäume *grün*.
+gelb|पहेँलो|Die Banane ist noch nicht *gelb*.
+hell|उज्यालो; हल्का रङको|Im Sommer ist es lange *hell*.
+dunkel|अँध्यारो; गाढा रङको|Im Dezember wird es früh *dunkel*.
+gross|ठूलो; अग्लो|Unser Garten ist nicht sehr *groß*.
+klein|सानो; होचो|Das Zimmer ist *klein*, aber gemütlich.
+lang|लामो|Der Weg zur Schule ist *lang*.
+kurz|छोटो|Die Pause war zu *kurz*.
+aussehen|देखिनु|Du möchtest auf dem Foto gut *aussehen*.
+modern|आधुनिक|Die Küche ist neu und *modern*.
+bequem|आरामदायी|Das Sofa ist sehr *bequem*.
+neu|नयाँ|Mein Handy ist ganz *neu*.
+kaputt|बिग्रेको, भाँचिएको|Der Aufzug ist wieder *kaputt*.
+sauber|सफा|Die Küche ist jetzt *sauber*.
+schmutzig|मैलो, फोहोर भएको|Nach dem Spiel waren die Schuhe *schmutzig*.
+## routine
+morgen-der|बिहान|Am *Morgen* trinke ich zuerst einen Tee.
+nachmittag-der|दिउँसो|Am *Nachmittag* gehe ich zum Deutschkurs.
+abend-der|साँझ, बेलुका|Am *Abend* sehen wir oft einen Film.
+nacht-die|रात|In der *Nacht* hat es geschneit.
+aufstehen|उठ्नु|Morgen muss ich um sechs Uhr *aufstehen*.
+duschen|नुहाउनु (सावरमा)|Nach dem Sport möchte ich *duschen*.
+sich-waschen|नुहाउनु, हातमुख धुनु|Vor dem Essen soll man sich die Hände *waschen*.
+fruehstueck-das|बिहानको खाना|Zum *Frühstück* esse ich Brot mit Käse.
+mittagessen-das|दिउँसोको खाना|Das *Mittagessen* ist um halb eins fertig.
+abendessen-das|बेलुकाको खाना|Nach dem *Abendessen* spülen wir zusammen.
+essen|खानु|Wir *essen* heute im Restaurant.
+trinken|पिउनु|Du musst mehr Wasser *trinken*.
+kochen|पकाउनु|Heute Abend will ich Reis *kochen*.
+gehen|जानु (हिँडेर)|Wir *gehen* jeden Tag zu Fuß.
+fahren|जानु (सवारीमा); चलाउनु|Im Sommer *fahren* wir ans Meer.
+ankommen|आइपुग्नु|Der Bus soll um neun Uhr *ankommen*.
+arbeiten|काम गर्नु|Am Wochenende muss ich nicht *arbeiten*.
+arbeit-die|काम|Ich fahre mit dem Rad zur *Arbeit*.
+pause-die|विश्राम, ब्रेक|Um zehn Uhr machen wir eine kurze *Pause*.
+zu-hause|घरमा|Am Sonntag bleibe ich gern *zu Hause*.
+nach-hause|घरतिर|Um fünf Uhr gehe ich *nach Hause*.
+einkaufen|किनमेल गर्नु|Im Supermarkt kann man bis zehn Uhr *einkaufen*.
+putzen|सफा गर्नु, पुछ्नु|Am Samstag muss ich das Bad *putzen*.
+aufraeumen|मिलाएर राख्नु (कोठा)|Am Samstag muss ich mein Zimmer *aufräumen*.
+waschen|धुनु|Ich muss heute meine Hosen *waschen*.
+fernsehen|टिभी हेर्नु|Die Kinder dürfen eine Stunde *fernsehen*.
+lesen|पढ्नु|Vor dem Schlafen möchte ich noch *lesen*.
+schlafen|सुत्नु|Bei diesem Lärm kann ich nicht *schlafen*.
+frueh|चाँडै, सबेरै|Ich stehe jeden Tag *früh* auf.
+spaet|ढिलो|Es ist schon *spät*, wir müssen gehen.
+immer|सधैँ|Er kommt *immer* zu spät.
+oft|धेरै पटक, प्रायः|Wie *oft* gehst du ins Kino?
+manchmal|कहिलेकाहीँ|*Manchmal* esse ich im Büro.
+selten|विरलै|Bei uns regnet es im Winter *selten*.
+nie|कहिल्यै होइन|Ich trinke *nie* Alkohol.
+sich-beeilen|हतार गर्नु|Der Bus kommt gleich, wir müssen uns *beeilen*!
+abholen|लिन जानु|Kannst du mich am Bahnhof *abholen*?
+bringen|ल्याउनु; पुर्‍याउनु|Können Sie uns bitte die Karte *bringen*?
+## home
+wohnung-die|फ्ल्याट, अपार्टमेन्ट|Unsere *Wohnung* hat drei Zimmer.
+haus-das|घर|Sie bauen ein *Haus* mit Garten.
+zimmer-das|कोठा|Mein *Zimmer* ist im ersten Stock.
+wohnzimmer-das|बैठक कोठा|Im *Wohnzimmer* steht ein großes Sofa.
+schlafzimmer-das|सुत्ने कोठा|Das *Schlafzimmer* ist ruhig und dunkel.
+kueche-die|भान्साकोठा|In der *Küche* riecht es gut.
+bad-das|नुहाउने कोठा, बाथरुम|Das *Bad* hat kein Fenster.
+toilette-die|शौचालय|Entschuldigung, wo ist die *Toilette*?
+balkon-der|बार्दली|Im Sommer frühstücken wir auf dem *Balkon*.
+garten-der|बगैँचा|Die Kinder spielen im *Garten*.
+keller-der|भुइँमुनिको तला|Die Fahrräder stehen im *Keller*.
+stock-der|तला|Das Büro ist im dritten *Stock*.
+treppe-die|भर्‍याङ|Der Aufzug ist kaputt, nehmen Sie die *Treppe*.
+aufzug-der|लिफ्ट|Mit dem Koffer nehme ich den *Aufzug*.
+tuer-die|ढोका|Mach bitte die *Tür* zu!
+fenster-das|झ्याल|Es ist warm, ich öffne das *Fenster*.
+moebel-pl|फर्निचर|Die *Möbel* sind alt, aber schön.
+tisch-der|टेबल|Das Essen steht auf dem *Tisch*.
+stuhl-der|कुर्सी|Dieser *Stuhl* ist nicht bequem.
+bett-das|ओछ्यान, खाट|Um elf Uhr gehe ich ins *Bett*.
+schrank-der|दराज|Die Jacken hängen im *Schrank*.
+lampe-die|बत्ती|Die *Lampe* über dem Tisch ist zu hell.
+bild-das|चित्र, तस्बिर|An der Wand hängt ein *Bild* von Kathmandu.
+kuehlschrank-der|फ्रिज|Die Milch ist im *Kühlschrank*.
+waschmaschine-die|लुगा धुने मेसिन|Die *Waschmaschine* ist sehr laut.
+heizung-die|कोठा तताउने प्रणाली, हिटर|Mir ist kalt, funktioniert die *Heizung*?
+muell-der|फोहोर (फाल्ने कुरा)|Wer bringt heute den *Müll* raus?
+schluessel-der|साँचो|Ich habe meinen *Schlüssel* verloren.
+licht-das|उज्यालो, बत्ती|Mach bitte das *Licht* aus.
+teller-der|थाल, प्लेट|Der *Teller* ist noch schmutzig.
+glas-das|गिलास; सिसा|Möchten Sie ein *Glas* Wasser?
+messer-das|चक्कु|Vorsicht, das *Messer* ist scharf!
+miete-die|घरभाडा|Die *Miete* kostet 600 Euro im Monat.
+mieten|भाडामा लिनु|Wir möchten eine kleine Wohnung *mieten*.
+vermieter-der|घरबेटी|Der *Vermieter* wohnt im selben Haus.
+anzeige-die|विज्ञापन (घर, जागिर आदिको); सूचना|Ich habe Ihre *Anzeige* im Internet gelesen.
+billig|सस्तो|Das Zimmer ist *billig*, aber sehr klein.
+teuer|महँगो|In München sind die Wohnungen *teuer*.
+umziehen|बसाइँ सर्नु|Nächsten Monat wollen wir nach Bonn *umziehen*.
+nachbar-der|छिमेकी|Mein *Nachbar* hat zwei Hunde.
+stellen|राख्नु (ठाडो)|Du kannst die Flasche auf den Tisch *stellen*.
+legen|राख्नु (तेर्सो)|Wohin soll ich das Buch *legen*?
+haengen|झुन्डिनु; झुन्ड्याउनु|Die Bilder *hängen* über dem Sofa.
+reparieren|मर्मत गर्नु|Kannst du mein Fahrrad *reparieren*?
+oeffnen|खोल्नु (औपचारिक)|Bitte *öffnen* Sie das Fenster.
+schliessen|बन्द हुनु; बन्द गर्नु|Die Geschäfte *schließen* um acht Uhr.

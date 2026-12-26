@@ -1,23 +1,31 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check, ChevronDown, Copy, PencilLine, Play, Puzzle, Volume2 } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Copy, Ear, PencilLine, Play, Puzzle, Shapes, TextCursorInput, Volume2 } from "lucide-react";
 import { isNoun, label, type Word } from "@/data/vocab";
 import { isKnown, isStarted, useProgress } from "@/lib/vocabProgress";
 import { useBest } from "@/lib/scores";
-import { speak, useGermanVoice } from "@/lib/speak";
-import { Forms, useSession, type SessionConfig } from "./session/Session";
+import { sayWord } from "@/lib/audio";
+import { isCore } from "@/data/core";
+import { otherForm } from "@/lib/answer";
+import { useMarks, type Marks } from "@/lib/marks";
+import { useSession, type SessionConfig } from "./session/Session";
+import { Forms } from "./session/parts";
 import { LEARN_SIZE, lessonSize, mixedBatch, type Mode } from "./session/build";
-import VoiceNote from "./VoiceNote";
 import { genderText } from "./IndexCard";
+import { Checked, Meaning, Sentence } from "./Meaning";
+import ReportButton from "./ReportButton";
 import { Bar, btn, panel } from "./ui";
 
 export type Unit = { id: string; title: string; words: Word[] };
 
 const PRACTICE: { mode: Mode; label: string; hint: string; Icon: typeof Copy }[] = [
   { mode: "cards", label: "Flashcards", hint: "Do you know the meaning?", Icon: Copy },
-  { mode: "match", label: "Match pairs", hint: "German and English", Icon: Puzzle },
+  { mode: "match", label: "Match pairs", hint: "Word and meaning", Icon: Puzzle },
   { mode: "write", label: "Write it", hint: "Spell the German word", Icon: PencilLine },
+  { mode: "gap", label: "Fill the sentence", hint: "Put the word in its gap", Icon: TextCursorInput },
+  { mode: "listen", label: "Listen", hint: "Understand it by ear", Icon: Ear },
+  { mode: "forms", label: "Plural and Perfekt", hint: "Haus, Häuser. Gehen, ist gegangen", Icon: Shapes },
 ];
 
 /** One set of words (a topic, a Kapitel …) split into small units, with one clear next step.
@@ -30,6 +38,7 @@ export default function WordSet({ name, units, testId, mix = false }: { name: st
   const known = all.filter((w) => isKnown(p, w.id)).length;
   const started = all.filter((w) => isStarted(p, w.id)).length;
   const nextIdx = units.findIndex((u) => u.words.some((w) => !isStarted(p, w.id)));
+  const cores = all.filter((w) => isCore(w.id)).length;
   const next = nextIdx >= 0 ? units[nextIdx] : null;
 
   const mixed = mix ? mixedBatch(units.map((u) => u.words), p, LEARN_SIZE) : [];
@@ -100,7 +109,6 @@ export default function WordSet({ name, units, testId, mix = false }: { name: st
       </div>
 
       <aside className="space-y-4 lg:sticky lg:top-8">
-        <VoiceNote />
         <section className={`${panel} p-5`}>
           <p className="flex items-baseline justify-between"><span className="text-muted">Known</span><span className="text-lg font-medium tabular-nums">{known}<span className="text-muted"> / {all.length}</span></span></p>
           <Bar value={known} total={all.length} className="mt-2.5" />
@@ -110,7 +118,7 @@ export default function WordSet({ name, units, testId, mix = false }: { name: st
         <section>
           <h2 className="mb-2 font-medium">Practise the whole set</h2>
           <ul className={`${panel} divide-y divide-line overflow-hidden`}>
-            {PRACTICE.map(({ mode, label: l, hint, Icon }) => (
+            {PRACTICE.filter((x) => (x.mode === "gap" ? cores > 0 : x.mode === "forms" ? all.some(otherForm) : true)).map(({ mode, label: l, hint, Icon }) => (
               <li key={mode}><PracticeRow onClick={() => practise(mode)} title={l} hint={hint} icon={<Icon size={18} strokeWidth={1.5} aria-hidden />} /></li>
             ))}
             {nouns > 0 && (
@@ -147,19 +155,48 @@ function TestPanel({ testId, count, onStart }: { testId: string; count: number; 
 }
 
 function WordTable({ words }: { words: Word[] }) {
-  const voice = useGermanVoice();
+  const p = useProgress();
+  const marks = useMarks();
   return (
     <ul className="border-t border-line bg-paper px-2 py-1.5 sm:px-4">
       {words.map((w) => (
-        <li key={w.id} className="grid grid-cols-[1fr_1fr] items-center gap-3 border-b border-line py-1 last:border-0">
-          <button onClick={() => speak(label(w))} aria-label={`Listen to ${label(w)}`} className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg px-2 text-left transition-colors hover:bg-tint">
-            {voice !== "no" && <Volume2 size={16} strokeWidth={1.5} className="shrink-0 text-muted" aria-hidden />}
-            <span className="min-w-0">
-              <span lang="de" className={`block font-serif text-[17px] font-medium leading-snug break-words ${genderText(w)}`}>{label(w)}</span>
-              <Forms w={w} className="block text-sm leading-snug" />
-            </span>
-          </button>
-          <span className="text-[15px] leading-snug">{w.en}</span>
+        <li key={w.id} className="border-b border-line py-1.5 last:border-0">
+          <div className="flex items-start gap-2">
+            <button onClick={() => void sayWord(w)} aria-label={`Listen to ${label(w)}`} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg px-2 text-left transition-colors hover:bg-tint">
+              <Volume2 size={16} strokeWidth={1.5} className="shrink-0 text-muted" aria-hidden />
+              <span className="min-w-0">
+                <span lang="de" className={`block font-serif text-[17px] font-medium leading-snug break-words ${genderText(w)}`}>{label(w)}</span>
+                <Forms w={w} className="block text-sm leading-snug" />
+              </span>
+            </button>
+            <span className="w-[42%] shrink-0 pt-1.5"><Meaning w={w} long className="text-[15px]" /></span>
+          </div>
+          <Sentence w={w} />
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2">
+            {isStarted(p, w.id) && <Skills w={w} known={isKnown(p, w.id)} m={marks[w.id] ?? {}} />}
+            <Checked w={w} />
+            <ReportButton w={w} className="-my-2 -mr-2 ml-auto" />
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** What already works for this word, and what still needs practice. */
+function Skills({ w, known, m }: { w: Word; known: boolean; m: Marks }) {
+  const list: [string, boolean][] = [
+    ["Meaning", known],
+    ["Writing", m.w === 1],
+    ...(isNoun(w) ? ([["Article", m.a === 1]] as [string, boolean][]) : []),
+    ...(otherForm(w) ? ([[w.art ? "Plural" : "Perfekt", m.f === 1]] as [string, boolean][]) : []),
+  ];
+  return (
+    <ul className="flex flex-wrap gap-x-3" aria-label="Your progress with this word">
+      {list.map(([name, ok]) => (
+        <li key={name} className={`inline-flex items-center gap-1 text-xs ${ok ? "text-good" : "text-muted"}`}>
+          {ok ? <Check size={12} strokeWidth={2} aria-hidden /> : <span aria-hidden className="h-2 w-2 rounded-full border border-current" />}
+          {name}<span className="sr-only">{ok ? ": yes" : ": not yet"}</span>
         </li>
       ))}
     </ul>

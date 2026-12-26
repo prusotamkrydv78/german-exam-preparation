@@ -3,14 +3,14 @@
 import { type Word } from "@/data/vocab";
 import { useProgress } from "@/lib/vocabProgress";
 
-const WHEN = ["tomorrow", "2 days", "4 days", "8 days", "16 days"];
+const WHEN = ["tomorrow", "2 days", "4 days", "8 days", "16+ days"];
 
 // The classic German index-card box: a card moves one slot to the right each time
 // you still know it, and back to slot 1 when you forget it.
 export default function Karteikasten({ words }: { words: Word[] }) {
   const p = useProgress();
   const slots = [0, 0, 0, 0, 0];
-  for (const w of words) if (p[w.id]) slots[p[w.id].box - 1]++;
+  for (const w of words) if (p[w.id]) slots[Math.min(p[w.id].box, 5) - 1]++;
   const max = Math.max(...slots, 1);
   return (
     <ol className="grid grid-cols-5 gap-1.5 sm:gap-2.5" aria-label="Your card box">

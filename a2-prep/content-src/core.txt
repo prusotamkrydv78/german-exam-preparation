@@ -1,0 +1,189 @@
+# id | Nepali meaning | German sentence, the word marked with *stars*
+## time
+zeit-die|समय|Hast du morgen *Zeit*?
+minute-die|मिनेट|Warten Sie bitte eine *Minute*.
+tag-der|दिन|Heute ist ein schöner *Tag*.
+woche-die|हप्ता|Nächste *Woche* habe ich Prüfung.
+monat-der|महिना|Der Kurs dauert einen *Monat*.
+jahr-das|वर्ष|Ich lerne seit einem *Jahr* Deutsch.
+datum-das|मिति|Schreiben Sie oben das *Datum*.
+heute|आज|*Heute* ist Montag.
+morgen|भोलि|Bis *morgen*, schlaf gut!
+uebermorgen|पर्सि|Heute ist Montag, *übermorgen* ist Mittwoch.
+gestern|हिजो|*Gestern* war ich im Kino.
+jetzt|अहिले|Ich muss *jetzt* gehen.
+gerade|भर्खर; अहिले नै|Sie telefoniert *gerade*, bitte warten Sie.
+sofort|तुरुन्तै|Kommen Sie bitte *sofort*!
+bald|चाँडै, केही समयपछि नै|Wir sehen uns *bald* wieder.
+spaeter|पछि|Ich rufe dich *später* an.
+frueher|पहिले|*Früher* gab es hier keine Autos.
+vorher|त्यसभन्दा अघि|Wir gehen essen, aber *vorher* muss ich duschen.
+danach|त्यसपछि|Zuerst essen wir, *danach* gehen wir spazieren.
+zuerst|सबैभन्दा पहिले|Was machst du *zuerst*, wenn du nach Hause kommst?
+dann|त्यसपछि, अनि|Erst arbeite ich, *dann* habe ich frei.
+endlich|बल्ल|Der Bus ist *endlich* da!
+halb|आधा; साढे (halb acht = साढे सात)|Wir treffen uns um *halb* acht.
+einmal|एक पटक|Ich war erst *einmal* in Wien.
+wieder|फेरि|Wann kommst du *wieder*?
+seit|देखि (विगतदेखि अहिलेसम्म)|Ich wohne *seit* zwei Jahren hier.
+ab|देखि (यो समयदेखि)|Der Kurs findet *ab* Mai am Abend statt.
+wann|कहिले|*Wann* beginnt der Film?
+letzte|गत; अन्तिम|Die *letzte* Woche war sehr kalt.
+naechste|अर्को, आउने|Der *nächste* Zug kommt in fünf Minuten.
+anfang-der|सुरु|Am *Anfang* war der Kurs schwer.
+ende-das|अन्त्य|Am *Ende* der Straße ist ein Park.
+zukunft-die|भविष्य|In der *Zukunft* möchte ich in Deutschland arbeiten.
+moment-der|क्षण, एकछिन|Einen *Moment* bitte, ich komme gleich.
+## numbers
+zahl-die|सङ्ख्या|Schreiben Sie die *Zahl* in Wörtern.
+haelfte-die|आधा भाग|Die *Hälfte* der Klasse ist krank.
+erste|पहिलो|Das ist mein *erstes* Fahrrad.
+zweite|दोस्रो|Nehmen Sie die *zweite* Straße links.
+ein-paar|केही, अलिकति|Ich bleibe nur *ein paar* Tage.
+viel|धेरै (गन्न नसकिने)|Ich habe heute *viel* Arbeit.
+viele|धेरै (गन्न सकिने)|Im Park sind heute *viele* Leute.
+wenig|थोरै|Ich habe leider *wenig* Zeit.
+mehr|अझ धेरै, बढी|Ich möchte *mehr* Deutsch sprechen.
+weniger|कम|Du solltest *weniger* Kaffee trinken.
+genug|पर्याप्त|Haben wir *genug* Brot für alle?
+ungefaehr|लगभग|Der Weg dauert *ungefähr* eine Stunde.
+fast|झन्डै|Es ist schon *fast* Mitternacht.
+mindestens|कम्तीमा|Man muss *mindestens* 18 Jahre alt sein.
+hoechstens|बढीमा|Der Koffer darf *höchstens* 20 Kilo wiegen.
+wie-viel|कति|*Wie viel* kostet die Fahrkarte?
+## verbs
+sein|हुनु|Du musst um acht Uhr hier *sein*.
+haben|सँग हुनु, भएको हुनु|Ich will später ein großes Haus *haben*.
+werden|हुनु, बन्नु|Meine Tochter möchte Ärztin *werden*.
+koennen|सक्नु|*Können* Sie mir bitte helfen?
+muessen|पर्नु (गर्नैपर्ने)|Wir *müssen* morgen früh aufstehen.
+duerfen|पाउनु (अनुमति हुनु)|*Dürfen* wir hier fotografieren?
+sollen|गर्नुपर्ने हुनु (अरूको भनाइमा)|Wann *sollen* wir morgen kommen?
+wollen|चाहनु|Wir *wollen* ein Haus kaufen.
+machen|गर्नु; बनाउनु|Was *machen* wir am Wochenende?
+geben|दिनु|Können Sie mir einen Stift *geben*?
+es-gibt|छ, पाइन्छ|Zum Frühstück *gibt es* frisches Brot.
+nehmen|लिनु|Welchen Bus sollen wir *nehmen*?
+holen|गएर लिएर आउनु|Ich will schnell noch Milch *holen*.
+kennen|चिन्नु|*Kennen* Sie Frau Sharma?
+helfen|सहयोग गर्नु|Kannst du mir beim Umzug *helfen*?
+versuchen|प्रयास गर्नु|Ich will es noch einmal *versuchen*.
+sehen|देख्नु, हेर्नु|Ohne Licht kann ich nichts *sehen*.
+hoeren|सुन्नु|Sprich lauter, ich kann dich nicht *hören*.
+sitzen|बसिरहनु (कुर्सीमा)|Möchten Sie am Fenster *sitzen*?
+sich-setzen|बस्नु (कुर्सीमा गएर)|Darf ich mich zu Ihnen *setzen*?
+lassen|छोड्नु; गर्न दिनु|Du kannst die Tasche hier *lassen*.
+aufmachen|खोल्नु (बोलचालमा)|Kannst du die Flasche *aufmachen*?
+zumachen|बन्द गर्नु (बोलचालमा)|Du musst nachts das Fenster *zumachen*.
+anfangen|सुरु गर्नु, सुरु हुनु|Wann können Sie bei uns *anfangen*?
+beginnen|सुरु हुनु|Die Ferien *beginnen* im Juli.
+aufhoeren|रोक्नु, छोड्नु (गरिरहेको काम)|Ich will mit dem Rauchen *aufhören*.
+dauern|लाग्नु (समय)|Wie lange wird die Prüfung *dauern*?
+passieren|हुनु, घट्नु (घटना)|So etwas kann jedem *passieren*.
+gehoeren|कसैको हुनु|Wem *gehören* diese Schuhe?
+fehlen|नहुनु, अनुपस्थित हुनु|In dem Formular *fehlen* noch zwei Angaben.
+funktionieren|चल्नु, काम गर्नु (मेसिन)|Ohne Strom kann das nicht *funktionieren*.
+benutzen|प्रयोग गर्नु|Darf ich kurz dein Handy *benutzen*?
+aendern|बदल्नु|Ich möchte meinen Termin *ändern*.
+bitten|अनुरोध गर्नु|Darf ich Sie um etwas *bitten*?
+sich-entschuldigen|माफी माग्नु|Ich möchte mich für den Fehler *entschuldigen*.
+sich-kuemmern|हेरचाह गर्नु, ख्याल राख्नु|Wer kann sich am Abend um die Kinder *kümmern*?
+treffen|भेट्नु|Morgen will ich meine alten Freunde *treffen*.
+sich-erinnern|सम्झिनु|Kannst du dich an unseren ersten Tag *erinnern*?
+sich-vorstellen|आफ्नो परिचय दिनु; कल्पना गर्नु|Guten Tag, ich möchte mich kurz *vorstellen*.
+sich-entscheiden|निर्णय गर्नु|Rot oder blau? Ich kann mich nicht *entscheiden*.
+sich-beschweren|गुनासो गर्नु|Das Essen war kalt, ich möchte mich *beschweren*.
+erlauben|अनुमति दिनु|Meine Eltern werden das nicht *erlauben*.
+empfehlen|सिफारिस गर्नु|Welches Gericht können Sie *empfehlen*?
+vorschlagen|प्रस्ताव राख्नु, सुझाव दिनु|Welchen Tag willst du *vorschlagen*?
+erreichen|सम्पर्क गर्न सक्नु; पुग्नु|Unter dieser Nummer können Sie mich immer *erreichen*.
+mitkommen|सँगै आउनु|Wir gehen ins Kino, willst du *mitkommen*?
+leihen|सापटी लिनु, सापटी दिनु|Kannst du mir zehn Euro *leihen*?
+vergleichen|तुलना गर्नु|Vor dem Kauf sollte man die Preise *vergleichen*.
+bedeuten|अर्थ हुनु|Dieses Wort kann zwei Dinge *bedeuten*.
+aufpassen|होसियार हुनु; हेरविचार गर्नु|Kannst du kurz auf meine Tasche *aufpassen*?
+## adjectives
+gut|राम्रो|Dein Deutsch ist schon *gut*.
+schwer|गह्रौँ; गाह्रो|Der Koffer ist sehr *schwer*.
+einfach|सजिलो|Das Rezept ist ganz *einfach*.
+moeglich|सम्भव|Ist ein Termin am Montag *möglich*?
+hoch|अग्लो, उच्च|Der Berg ist über 8000 Meter *hoch*.
+leise|सानो आवाजको, शान्त|Seid bitte *leise*, das Baby schläft.
+voll|भरिएको|Der Bus ist schon *voll*.
+leer|खाली, रित्तो (भित्र केही नभएको)|Die Flasche ist *leer*.
+stark|बलियो; कडा|Der Wind ist heute sehr *stark*.
+sicher|सुरक्षित; पक्का|Bist du *sicher*, dass er kommt?
+gefaehrlich|खतरनाक|Die Straße ist für Kinder *gefährlich*.
+bekannt|प्रसिद्ध, धेरैले चिनेको; परिचित|Der Sänger ist in Nepal sehr *bekannt*.
+beliebt|लोकप्रिय|Das Café ist bei Studenten sehr *beliebt*.
+gleich|उस्तै, बराबर; एकैछिनमा|Alle Zimmer sind *gleich* groß.
+anders|फरक तरिकाले, अर्कै|In Deutschland ist vieles *anders*.
+verschieden|फरक फरक, विभिन्न|Die beiden Brüder sind sehr *verschieden*.
+fertig|तयार, सकिएको|Bist du mit den Hausaufgaben *fertig*?
+praktisch|उपयोगी, सजिलो (प्रयोगमा)|Ein kleiner Rucksack ist sehr *praktisch*.
+verboten|मनाही, निषेधित|Hier ist Rauchen *verboten*.
+erlaubt|अनुमति भएको|Sind Hunde im Hotel *erlaubt*?
+## little
+wer|को|*Wer* kommt morgen mit?
+was|के|*Was* möchtest du essen?
+wo|कहाँ|*Wo* ist die nächste Apotheke?
+woher|कहाँबाट|*Woher* kommen Sie?
+wohin|कहाँ (तिर)|*Wohin* fährt dieser Bus?
+wie|कसरी; कस्तो|*Wie* komme ich zum Bahnhof?
+warum|किन|*Warum* lernst du Deutsch?
+welcher|कुन|*Welcher* Bus fährt zum Flughafen?
+mit|सँग; बाट (सवारी)|Ich fahre *mit* meinem Bruder nach Bonn.
+ohne|बिना|Sie geht nie *ohne* Handy aus dem Haus.
+fuer|का लागि|Dieses Geschenk ist *für* dich.
+gegen|विरुद्ध; तिर (समय)|Haben Sie etwas *gegen* Kopfschmerzen?
+wegen|का कारणले|Ich bleibe *wegen* meiner Erkältung im Bett.
+und|र|Ich nehme Brot *und* Käse.
+oder|वा|Möchten Sie Tee *oder* Kaffee?
+aber|तर|Das Zimmer ist klein, *aber* schön.
+denn|किनभने|Ich bleibe zu Hause, *denn* ich bin müde.
+weil|किनभने (क्रिया अन्तिममा)|Ich lerne Deutsch, *weil* ich in Deutschland arbeiten will.
+dass|कि (भन्ने कुरा)|Ich glaube, *dass* er recht hat.
+ob|कि, हो कि होइन|Weißt du, *ob* der Laden offen ist?
+wenn|यदि; जब|Ruf mich an, *wenn* du Hilfe brauchst.
+als|जब (विगतमा एक पटक); भन्दा|*Als* ich klein war, hatten wir einen Hund.
+obwohl|भए तापनि|Er arbeitet, *obwohl* er krank ist.
+deshalb|त्यसैले|Es regnet, *deshalb* nehmen wir den Bus.
+trotzdem|तैपनि|Es ist kalt, *trotzdem* gehen wir raus.
+ausserdem|त्यसबाहेक|Die Wohnung ist teuer und *außerdem* zu klein.
+zum-beispiel|उदाहरणका लागि|Ich mag Obst, *zum Beispiel* Äpfel.
+nicht|होइन, न- (क्रियालाई नकार्ने शब्द)|Ich kann heute *nicht* kommen.
+kein|कुनै पनि होइन, छैन|Das ist *kein* Problem.
+natuerlich|अवश्य, पक्कै|Kann ich mitkommen? Ja, *natürlich*!
+vielleicht|सायद|*Vielleicht* komme ich etwas später.
+wahrscheinlich|सम्भवतः (धेरै सम्भावना छ)|Morgen regnet es *wahrscheinlich*.
+sehr|निकै, धेरै (गुण जनाउँदा: sehr gut)|Das Essen war *sehr* gut.
+auch|पनि|Ich komme *auch* aus Nepal.
+schon|पहिल्यै, भइसक्यो|Ist es *schon* zehn Uhr?
+noch|अझै|Bist du *noch* im Büro?
+nicht-mehr|अब होइन, अब छैन (पहिले थियो)|Ich habe Fieber und kann *nicht mehr* arbeiten.
+wirklich|साँच्चै|Hast du das *wirklich* gesagt?
+hoffentlich|आशा छ|*Hoffentlich* wird das Wetter besser.
+ploetzlich|अचानक|*Plötzlich* war das Licht aus.
+ueberall|जताततै|Ich habe *überall* gesucht.
+zurueck|फिर्ता|Wann bist du wieder *zurück*?
+jemand|कोही|Ist da *jemand* an der Tür?
+niemand|कोही पनि होइन|Ich habe geklingelt, aber *niemand* war da.
+etwas|केही|Möchten Sie *etwas* trinken?
+nichts|केही पनि होइन|Danke, ich brauche *nichts*.
+alles|सबै कुरा|Haben Sie *alles* verstanden?
+jeder|हरेक|*Jeder* Tag beginnt mit einem Tee.
+beide|दुवै|Meine Schwestern sind *beide* verheiratet.
+einige|केही, कतिपय|Ich habe noch *einige* Fragen.
+bitte|कृपया|Einen Kaffee, *bitte*!
+danke|धन्यवाद|Nein *danke*, ich bin schon satt.
+## countries
+welt-die|संसार|Er möchte die ganze *Welt* sehen.
+nationalitaet-die|राष्ट्रियता|Welche *Nationalität* haben Sie?
+## exam
+loesung-die|समाधान; सही उत्तर|Die richtige *Lösung* steht auf Seite 90.
+antwortbogen-der|उत्तर लेख्ने पाना|Schreiben Sie Ihre Lösungen auf den *Antwortbogen*.
+thema-das|विषय|Unser *Thema* heute ist die Umwelt.
+ergaenzen|खाली ठाउँ भर्नु, थप्नु|Bitte *ergänzen* Sie die fehlenden Wörter.
+zuordnen|मिलाउनु, जोडी लगाउनु|Sie müssen jedem Text ein Bild *zuordnen*.
+auswaehlen|छान्नु|Aus drei Antworten müssen Sie eine *auswählen*.
+notieren|टिपोट गर्नु|Bitte *notieren* Sie die Telefonnummer.

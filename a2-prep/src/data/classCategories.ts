@@ -1,6 +1,6 @@
 // Meaning categories for the class words: learn words that belong together.
 import type { Word } from "./vocab";
-import { CLASS_TOPICS } from "./classWords";
+import { CLASS_TOPICS } from "@/data/classWords";
 
 export type Category = { id: string; title: string; icon: string; hint: string; words: string };
 

@@ -1,0 +1,98 @@
+// Tests of the learning rules, answers and content. Run: npm test
+import assert from "node:assert/strict";
+import { join } from "node:path";
+import { registerHooks } from "node:module";
+import { pathToFileURL } from "node:url";
+
+const src = pathToFileURL(join(import.meta.dirname, "../src/")).href;
+registerHooks({ resolve(s, c, n) {
+  if (s.startsWith("@/")) s = src + s.slice(2);
+  if (/^(\.|file:)/.test(s) && !/\.(m?ts|m?js|json)$/.test(s)) s += ".ts";
+  return n(s, c);
+} });
+const S = await import(src + "lib/schedule.ts");
+const V = await import(src + "data/vocab.ts");
+const { ALL_WORDS, TOPIC_WORDS } = await import(src + "data/allWords.ts");
+const { CORE } = await import(src + "data/core.generated.ts");
+const A = await import(src + "lib/answer.ts");
+const H = await import(src + "lib/hints.ts");
+const { spreadGroups } = await import(src + "lib/mix.ts");
+let n = 0;
+const test = (name, f) => { f(); n++; console.log("ok ", name); };
+const w = (id) => ALL_WORDS.find((x) => x.id === id);
+
+test("warm-up never moves a word; two days make it known", () => {
+  let e = S.applyAnswer(undefined, "a", true, "warmup", 1000, 1);
+  assert.equal(S.applyAnswer(e, "a", false, "warmup", 1000, 5), e);
+  e = S.applyAnswer(e, "a", true, "recall", 1000, 1);
+  assert.equal(S.known(e), false);
+  assert.equal(S.known(S.applyAnswer(e, "a", true, "recall", 1000, 2)), true);
+});
+test("quick check: comes back once in 4 days, not one of today's new words", () => {
+  const e = S.applyAnswer(undefined, "a", true, "check", 1000, 10);
+  assert.deepEqual([e.due, e.met, S.known(e)], [14, undefined, false]);
+  assert.equal(S.known(S.applyAnswer(e, "a", true, "recall", 1000, 14)), true);
+});
+test("after slot 5 a word waits 30 days, but never past the exam", () => {
+  const e = S.applyAnswer({ box: 5, due: 10, days: 5, on: 0 }, "a", true, "recall", 1000, 10);
+  assert.equal(e.due, 40);
+  const d = S.dueDay(e, "a", 30, 11);
+  assert.ok(d >= 24 && d < 30);
+});
+test("36 days at 20 a day: every word met returns in the final week", () => {
+  const p = {}, last = {}; let k = 0, seed = 7;
+  const lucky = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff) < 0.85;
+  for (let d = 0; d < 36; d++) {
+    for (const id in p) if (S.dueDay(p[id], id, 36, d) <= d) { p[id] = S.applyAnswer(p[id], id, lucky(), "recall", 36, d); last[id] = d; }
+    for (let i = S.newLeftToday(20, 36 - d, 0); i > 0; i--) { const id = "w" + k++; p[id] = S.applyAnswer(undefined, id, false, "recall", 36, d); last[id] = d; }
+  }
+  assert.equal(k, 600);
+  assert.ok(Object.values(last).every((d) => d >= 30));
+});
+test("catch-up: 60 a day after a break, never in the final week, normal days untouched", () => {
+  assert.deepEqual(S.reviewPlan(200, 0, 40), { behind: true, left: 60 });
+  assert.deepEqual(S.reviewPlan(140, 60, 40), { behind: true, left: 0 });
+  assert.deepEqual(S.reviewPlan(50, 0, 40), { behind: false, left: 50 });
+  assert.deepEqual(S.reviewPlan(200, 0, 4), { behind: false, left: 200 });
+});
+test("a wrong article counts for the meaning, but is marked", () => {
+  const v = A.checkGerman("die Tisch", w("home-tisch-der"));
+  assert.deepEqual([v.counts, v.art], [true, false]);
+  assert.equal(A.checkGerman("Tisch", w("home-tisch-der")).art, false);
+  assert.equal(A.checkGerman("der Tisch", w("home-tisch-der")).art, true);
+  assert.equal(A.checkGerman("der Stuhl", w("home-tisch-der")).counts, false);
+});
+test("every word accepts its own answer, form and sentence gap", () => {
+  for (const x of ALL_WORDS) assert.equal(A.checkGerman(V.label(x), x).counts, true, x.id);
+  for (const x of ALL_WORDS) if (A.otherForm(x)) assert.equal(A.checkForm(A.otherForm(x), x).state, "right", x.id);
+  for (const [id, c] of Object.entries(CORE)) {
+    const want = c[1].split("*").filter((_, i) => i % 2).join(" ");
+    assert.equal(A.checkGap(want, want, w(id)).state, "right", id);
+    assert.equal(A.checkGap("xyz", want, w(id)).counts, false, id);
+  }
+});
+test("forms: missing hat, wrong ist, singular instead of plural", () => {
+  assert.equal(A.checkForm("gewohnt", w("person-wohnen")).counts, true);
+  assert.equal(A.checkForm("ist gewohnt", w("person-wohnen")).counts, false);
+  assert.equal(A.checkForm("Häuser", w("home-haus-das")).state, "right");
+  assert.equal(A.checkForm("Haus", w("home-haus-das")).counts, false);
+});
+test("article reasons are true for every word they are shown on", () => {
+  let some = 0;
+  for (const x of TOPIC_WORDS) {
+    const r = H.articleReason(x);
+    if (!r) continue;
+    some++;
+    assert.ok(r.endsWith(`are ${x.art}`) || r.includes(`: ${x.art} `), `${x.id}: ${r}`);
+  }
+  assert.ok(some > 80);
+  assert.equal(H.articleReason(w("shopping-preis-der")), null);
+});
+test("core words come first in every topic, and no lesson loses a word", () => {
+  for (const t of V.TOPICS) {
+    const flags = t.words.map((x) => (x.id in CORE ? 1 : 0));
+    assert.deepEqual(flags, [...flags].sort((a, b) => b - a));
+    for (const l of V.lessons(t.words)) assert.equal(spreadGroups(l).flat().length, l.length);
+  }
+});
+console.log(`${n} tests passed`);

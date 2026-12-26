@@ -1,0 +1,230 @@
+# id | Nepali meaning | German sentence, the word marked with *stars*
+## work
+arbeitsplatz-der|काम गर्ने ठाउँ; जागिर|Mein *Arbeitsplatz* ist im zweiten Stock.
+arbeitslos|बेरोजगार|Er sucht eine Stelle, weil er *arbeitslos* ist.
+arbeitszeit-die|काम गर्ने समय|Die *Arbeitszeit* ist von acht bis vier Uhr.
+job-der|काम, जागिर|Neben dem Studium habe ich einen *Job* im Café.
+stelle-die|जागिर, पद|Ich habe eine neue *Stelle* gefunden.
+firma-die|कम्पनी|Die *Firma* hat fünfzig Mitarbeiter.
+buero-das|कार्यालय, अफिस|Ich bin bis fünf Uhr im *Büro*.
+chef-der|हाकिम (पुरुष)|Mein *Chef* ist diese Woche im Urlaub.
+chefin-die|हाकिम (महिला)|Die *Chefin* möchte mit Ihnen sprechen.
+kollege-der|सहकर्मी (पुरुष)|Mein *Kollege* hilft mir bei der Arbeit.
+kollegin-die|सहकर्मी (महिला)|Eine *Kollegin* hat heute Geburtstag.
+besprechung-die|बैठक, मिटिङ|Die *Besprechung* beginnt um neun.
+urlaub-der|बिदा (घुम्न, आराम गर्न)|Im August habe ich drei Wochen *Urlaub*.
+bewerbung-die|जागिरको आवेदन|Schicken Sie Ihre *Bewerbung* per E-Mail.
+sich-bewerben|जागिरका लागि आवेदन दिनु|Ich möchte mich um diese Stelle *bewerben*.
+lebenslauf-der|बायोडाटा|In Ihrem *Lebenslauf* fehlt ein Foto.
+zeugnis-das|प्रमाणपत्र, लब्धाङ्कपत्र|Bringen Sie bitte Ihr *Zeugnis* mit.
+vorstellungsgespraech-das|जागिरको अन्तर्वार्ता|Morgen habe ich ein *Vorstellungsgespräch* bei einer Bank.
+erfahrung-die|अनुभव|Haben Sie schon *Erfahrung* als Koch?
+gehalt-das|तलब (मासिक)|Am Monatsende kommt das *Gehalt*.
+verdienen|कमाउनु|In diesem Beruf kann man gut *verdienen*.
+ausbildung-die|व्यावसायिक तालिम|Sie macht eine *Ausbildung* zur Krankenpflegerin.
+praktikum-das|इन्टर्नसिप|Nach der Schule mache ich ein *Praktikum* im Hotel.
+kuendigen|जागिर वा सम्झौता छोड्नु|Ich möchte meinen Handyvertrag *kündigen*.
+lehrer-der|शिक्षक|Unser *Lehrer* spricht langsam und klar.
+lehrerin-die|शिक्षिका|Die *Lehrerin* erklärt die Aufgabe noch einmal.
+koch-der|भान्से|Der *Koch* macht die beste Suppe der Stadt.
+verkaeufer-der|विक्रेता (पुरुष)|Fragen Sie den *Verkäufer* nach dem Preis.
+verkaeuferin-die|विक्रेता (महिला)|Die *Verkäuferin* zeigt mir eine Hose.
+kellner-der|वेटर|Der *Kellner* bringt die Speisekarte.
+fahrer-der|चालक, ड्राइभर|Der *Fahrer* wartet vor dem Hotel.
+kunde-der|ग्राहक (पुरुष)|Der *Kunde* möchte das Gerät umtauschen.
+kundin-die|ग्राहक (महिला)|Eine *Kundin* wartet schon an der Kasse.
+aufgabe-die|काम, अभ्यास, प्रश्न|Diese *Aufgabe* ist leicht.
+erledigen|काम सक्नु, गरिसक्नु|Das kann ich morgen *erledigen*.
+## school
+schule-die|विद्यालय|Meine Kinder gehen gern in die *Schule*.
+schueler-der|विद्यार्थी, स्कुलको (केटा)|Jeder *Schüler* braucht ein Heft.
+student-der|विद्यार्थी, विश्वविद्यालयको|Als *Student* hat man wenig Geld.
+universitaet-die|विश्वविद्यालय|An der *Universität* gibt es eine große Bibliothek.
+studieren|विश्वविद्यालयमा पढ्नु|Meine Freundin will in Bonn Medizin *studieren*.
+klasse-die|कक्षा|In meiner *Klasse* sind zwanzig Schüler.
+unterricht-der|पढाइ, कक्षा|Der *Unterricht* beginnt um halb neun.
+stunde-die|घण्टा; पिरियड|Die Fahrt dauert eine *Stunde*.
+fach-das|विषय (पढाइको)|Mathematik war mein liebstes *Fach*.
+kurs-der|कोर्स|Der *Kurs* findet zweimal pro Woche statt.
+teilnehmer-der|सहभागी|Der Kurs hat nur noch Platz für einen *Teilnehmer*.
+teilnehmen|भाग लिनु|Möchten Sie an dem Kurs *teilnehmen*?
+lernen|सिक्नु, पढ्नु|Ich muss heute noch viele Wörter *lernen*.
+ueben|अभ्यास गर्नु|Vor der Prüfung sollten wir zusammen *üben*.
+uebung-die|अभ्यास|Machen Sie bitte die *Übung* auf Seite zehn.
+hausaufgabe-die|गृहकार्य|Hast du die *Hausaufgabe* schon gemacht?
+pruefung-die|परीक्षा|Die *Prüfung* ist Ende Januar.
+bestehen|पास गर्नु|Ich will die Prüfung unbedingt *bestehen*.
+note-die|ग्रेड, प्राप्ताङ्क|Im Test habe ich eine gute *Note* bekommen.
+ergebnis-das|नतिजा|Das *Ergebnis* bekommen Sie nach zwei Wochen.
+zertifikat-das|प्रमाणपत्र (कोर्स वा भाषा परीक्षाको)|Für das Visum brauche ich ein *Zertifikat*.
+erklaeren|बुझाउनु, व्याख्या गर्नु|Können Sie mir das Wort bitte *erklären*?
+verstehen|बुझ्नु|Entschuldigung, ich kann Sie nicht *verstehen*.
+ankreuzen|चिनो लगाउनु (उत्तरमा)|Sie sollen nur eine Antwort *ankreuzen*.
+wiederholen|दोहोर्‍याउनु|Können Sie den Satz bitte *wiederholen*?
+buchstabieren|हिज्जे भन्नु|Können Sie Ihren Namen *buchstabieren*?
+schreiben|लेख्नु|Ich muss noch eine E-Mail *schreiben*.
+fehler-der|गल्ती|In diesem Satz ist ein *Fehler*.
+richtig|सही|Ist diese Antwort *richtig*?
+falsch|गलत|Diese Antwort ist leider *falsch*.
+frage-die|प्रश्न|Ich habe noch eine *Frage*.
+antwort-die|उत्तर|Leider weiß ich die *Antwort* nicht.
+fragen|सोध्नु|Du kannst mich immer *fragen*.
+antworten|उत्तर दिनु|Bitte *antworten* Sie bis Freitag.
+beispiel-das|उदाहरण|Können Sie mir ein *Beispiel* geben?
+wort-das|शब्द|Dieses *Wort* kenne ich nicht.
+woerterbuch-das|शब्दकोश|Such das Wort doch im *Wörterbuch*.
+satz-der|वाक्य|Schreiben Sie einen *Satz* mit diesem Wort.
+bedeutung-die|अर्थ|Dieses Wort hat mehr als eine *Bedeutung*.
+heft-das|कापी|Schreibt die neuen Wörter in euer *Heft*.
+papier-das|कागज|Der Drucker hat kein *Papier* mehr.
+seite-die|पृष्ठ; पक्ष|Der Text steht auf *Seite* zwölf.
+buch-das|किताब|Dieses *Buch* möchte ich noch einmal lesen.
+bibliothek-die|पुस्तकालय|In der *Bibliothek* muss man leise sein.
+ferien-pl|स्कुलको लामो बिदा|In den *Ferien* fahren wir zu den Großeltern.
+wissen|थाहा हुनु|Woher soll ich das *wissen*?
+sich-merken|सम्झिराख्नु|Diese Nummer kann ich mir gut *merken*.
+vergessen|बिर्सनु|Du darfst den Termin nicht *vergessen*!
+schwierig|गाह्रो, अप्ठ्यारो|Die deutsche Grammatik ist manchmal *schwierig*.
+leicht|सजिलो; हलुका|Der Test war *leicht*, alle haben bestanden.
+## services
+amt-das|सरकारी कार्यालय|Das *Amt* öffnet um acht Uhr.
+rathaus-das|नगरपालिका भवन|Den neuen Pass bekommen Sie im *Rathaus*.
+personalausweis-der|राष्ट्रिय परिचयपत्र|Bringen Sie bitte Ihren *Personalausweis* mit.
+visum-das|भिसा|Mein *Visum* ist noch drei Monate gültig.
+anmelden|दर्ता गर्नु, नाम लेखाउनु|Ich möchte meinen Sohn im Kindergarten *anmelden*.
+anmeldung-die|दर्ता|Die *Anmeldung* für den Kurs ist im ersten Stock.
+antrag-der|निवेदन, आवेदन|Sie müssen zuerst einen *Antrag* stellen.
+unterlagen-pl|कागजात|Haben Sie alle *Unterlagen* dabei?
+gebuehr-die|शुल्क, दस्तुर|Die *Gebühr* für das Visum bezahlen Sie hier.
+schalter-der|काउन्टर; स्विच|Gehen Sie bitte zu *Schalter* drei.
+oeffnungszeit-die|खुल्ने समय|Die *Öffnungszeiten* stehen an der Tür.
+bank-die|बैंक; बेन्च|Ich hole Geld von der *Bank*.
+konto-das|बैंक खाता|Ich möchte ein *Konto* eröffnen.
+geld-das|पैसा|Ich habe kein *Geld* dabei.
+abheben|पैसा झिक्नु|Hier kann man rund um die Uhr Geld *abheben*.
+ueberweisen|बैंकबाट पैसा पठाउनु|Bitte *überweisen* Sie die Miete bis zum dritten Mai.
+geldautomat-der|एटिएम|Gibt es hier einen *Geldautomaten*?
+kreditkarte-die|क्रेडिट कार्ड|Kann ich mit *Kreditkarte* bezahlen?
+wechseln|साट्नु, फेर्नु|Können Sie mir fünfzig Euro *wechseln*?
+versicherung-die|बीमा|Für die Reise brauche ich eine *Versicherung*.
+post-die|हुलाक; चिठीपत्र|Ich bringe den Brief zur *Post*.
+briefmarke-die|हुलाक टिकट|Auf dem Brief fehlt eine *Briefmarke*.
+paket-das|पार्सल, पोको|Der Nachbar hat mein *Paket* angenommen.
+brief-der|चिठी|Meine Oma schreibt mir jeden Monat einen *Brief*.
+briefkasten-der|चिठी हाल्ने बाकस, लेटर बक्स|Im *Briefkasten* war nur Werbung.
+schicken|पठाउनु|Kannst du mir das Foto *schicken*?
+polizei-die|प्रहरी|Nach dem Unfall kam die *Polizei*.
+verlieren|हराउनु (सामान); हार्नु (खेल)|Pass auf, du darfst den Pass nicht *verlieren*.
+gueltig|मान्य, म्याद बाँकी भएको|Die Fahrkarte ist nur heute *gültig*.
+verlaengern|म्याद थप्नु, लम्ब्याउनु|Ich muss mein Visum *verlängern*.
+warten|पर्खनु|Wir *warten* schon eine Stunde auf den Bus.
+## media
+telefonieren|फोनमा कुरा गर्नु|Im Zug sollte man nicht laut *telefonieren*.
+anrufen|फोन गर्नु|Ich muss heute den Arzt *anrufen*.
+handy-das|मोबाइल फोन|Mein *Handy* ist schon wieder leer.
+nummer-die|नम्बर|Unter welcher *Nummer* kann ich Sie erreichen?
+nachricht-die|सन्देश; समाचार|Ich habe dir eine *Nachricht* geschickt.
+zurueckrufen|फर्काएर फोन गर्नु|Können Sie mich bitte später *zurückrufen*?
+besetzt|व्यस्त (फोन, सिट)|Entschuldigung, ist dieser Platz *besetzt*?
+internet-das|इन्टरनेट|Die Adresse finden Sie im *Internet*.
+e-mail-die|इमेल|Schreiben Sie uns eine *E-Mail*.
+computer-der|कम्प्युटर|Ich arbeite den ganzen Tag am *Computer*.
+drucker-der|प्रिन्टर|Der *Drucker* funktioniert nicht.
+ausdrucken|प्रिन्ट गर्नु|Soll ich dir das Formular *ausdrucken*?
+speichern|सेभ गर्नु|Vergiss nicht, den Text zu *speichern*.
+loeschen|मेटाउनु; निभाउनु|Diese alten Fotos kannst du *löschen*.
+herunterladen|डाउनलोड गर्नु|Sie können die App kostenlos *herunterladen*.
+passwort-das|पासवर्ड|Ich habe mein *Passwort* vergessen.
+fernsehen-das|टेलिभिजन|Im *Fernsehen* kommt heute ein guter Film.
+radio-das|रेडियो|Beim Kochen höre ich gern *Radio*.
+sendung-die|कार्यक्रम (टिभी, रेडियो)|Diese *Sendung* kommt jeden Montag.
+film-der|चलचित्र|Der *Film* dauert zwei Stunden.
+zeitung-die|पत्रिका, अखबार|Mein Vater liest jeden Morgen die *Zeitung*.
+werbung-die|विज्ञापन|Im Radio kommt zu viel *Werbung*.
+information-die|जानकारी|Diese *Information* steht auf der Webseite.
+einladung-die|निम्तो|Vielen Dank für die *Einladung* zur Party!
+einladen|निम्तो दिनु|Wen willst du zum Geburtstag *einladen*?
+sich-melden|सम्पर्क गर्नु|Ich werde mich morgen bei dir *melden*.
+gruss-der|अभिवादन|Einen schönen *Gruß* an deine Eltern!
+sprechen|बोल्नु, कुरा गर्नु|Kann ich bitte mit Frau Klein *sprechen*?
+sagen|भन्नु|Können Sie mir *sagen*, wo der Bahnhof ist?
+erzaehlen|सुनाउनु (कथा, कुरा)|Du musst mir von deiner Reise *erzählen*.
+gespraech-das|कुराकानी|Das *Gespräch* mit dem Chef war gut.
+foto-das|फोटो|Kannst du bitte ein *Foto* von uns machen?
+## shopping
+kaufen|किन्नु|Ich muss noch Brot *kaufen*.
+verkaufen|बेच्नु|Wir möchten unser altes Auto *verkaufen*.
+geschaeft-das|पसल; व्यापार|Dieses *Geschäft* hat auch am Sonntag offen.
+laden-der|सानो पसल|In diesem *Laden* gibt es frisches Obst.
+supermarkt-der|सुपरमार्केट|Der *Supermarkt* ist bis 22 Uhr geöffnet.
+kaufhaus-das|डिपार्टमेन्ट स्टोर|Im *Kaufhaus* findest du Kleidung und Spielzeug.
+markt-der|बजार|Auf dem *Markt* kaufe ich Gemüse.
+baeckerei-die|पाउरोटी पसल, बेकरी|Die *Bäckerei* macht schon um sechs auf.
+kasse-die|पैसा तिर्ने काउन्टर|Bitte bezahlen Sie an der *Kasse*.
+preis-der|मूल्य; पुरस्कार|Der *Preis* steht auf der Packung.
+kosten|पर्नु (मूल्य)|Wie viel *kosten* die Tomaten?
+guenstig|सस्तो, फाइदाजनक मूल्यको|Im Winter sind die Flüge *günstig*.
+angebot-das|अफर; प्रस्ताव|Diese Woche gibt es ein *Angebot* für Kaffee.
+bezahlen|पैसा तिर्नु|Wir möchten bitte *bezahlen*.
+bar|नगद|Möchten Sie *bar* oder mit Karte zahlen?
+rechnung-die|बिल|Entschuldigung, die *Rechnung* bitte!
+quittung-die|रसिद|Brauchen Sie eine *Quittung*?
+schein-der|नोट (पैसा); प्रमाणपत्र|Ich habe nur einen *Schein* und kein Kleingeld.
+kleingeld-das|चानचुन पैसा|Für den Automaten brauche ich *Kleingeld*.
+ausgeben|खर्च गर्नु|Ich möchte nicht so viel Geld *ausgeben*.
+sparen|बचत गर्नु|Für die Reise müssen wir noch *sparen*.
+umtauschen|साट्नु (किनेको सामान)|Kann ich die Hose *umtauschen*? Sie ist zu eng.
+zurueckgeben|फिर्ता दिनु|Das Buch musst du morgen *zurückgeben*.
+bestellen|अर्डर गर्नु|Möchten Sie schon etwas *bestellen*?
+liefern|घरसम्म पुर्‍याउनु|Wir *liefern* die Möbel nach Hause.
+tuete-die|झोला (कागज वा प्लास्टिकको)|Brauchen Sie eine *Tüte* für die Schuhe?
+packung-die|प्याकेट|Bring bitte eine *Packung* Nudeln mit.
+flasche-die|बोतल|Ich nehme eine *Flasche* Wasser mit.
+stueck-das|टुक्रा; थान|Möchtest du ein *Stück* Kuchen?
+geoeffnet|खुला|Das Museum ist täglich *geöffnet*.
+geschlossen|बन्द|Am Sonntag sind die Läden *geschlossen*.
+brauchen|चाहिनु|Wir *brauchen* noch Milch und Eier.
+moechten|चाहनु (शिष्ट)|Was *möchten* Sie trinken?
+kostenlos|निःशुल्क|Der Eintritt ist für Kinder *kostenlos*.
+## city
+stadt-die|सहर|Kathmandu ist eine große *Stadt*.
+zentrum-das|केन्द्र|Das Hotel liegt im *Zentrum*.
+dorf-das|गाउँ|In unserem *Dorf* kennt jeder jeden.
+ort-der|ठाउँ, स्थान|An diesem *Ort* war ich noch nie.
+strasse-die|सडक|Die Kinder dürfen nicht auf der *Straße* spielen.
+kreuzung-die|चोक|An der *Kreuzung* fahren Sie links.
+ampel-die|ट्राफिक बत्ती|Bei Rot muss man an der *Ampel* halten.
+ecke-die|कुना|Der Kiosk ist an der *Ecke*.
+platz-der|ठाउँ, सिट; चोक|Ist hier noch ein *Platz* frei?
+weg-der|बाटो|Können Sie mir den *Weg* zum Museum zeigen?
+bruecke-die|पुल|Gehen Sie über die *Brücke* und dann rechts.
+park-der|पार्क|Im *Park* kann man gut joggen.
+haltestelle-die|बस बिसौनी|Die *Haltestelle* ist direkt vor dem Haus.
+bahnhof-der|रेल स्टेसन|Der Zug steht schon im *Bahnhof*.
+flughafen-der|विमानस्थल|Wir fahren mit dem Taxi zum *Flughafen*.
+kirche-die|गिर्जाघर|Die alte *Kirche* steht mitten im Dorf.
+museum-das|सङ्ग्रहालय|Das *Museum* zeigt Bilder aus Asien.
+kino-das|सिनेमा घर|Heute Abend gehen wir ins *Kino*.
+restaurant-das|रेस्टुरेन्ट|Das *Restaurant* hat eine neue Speisekarte.
+gebaeude-das|भवन|Das *Gebäude* hat zehn Stockwerke.
+sehenswuerdigkeit-die|हेर्न लायक ठाउँ|Welche *Sehenswürdigkeit* möchtest du zuerst sehen?
+stadtplan-der|सहरको नक्सा|Auf dem *Stadtplan* finde ich die Straße nicht.
+links|बायाँ|Die Toilette ist gleich hier *links*.
+rechts|दायाँ|Gehen Sie nach der Ampel *rechts*.
+geradeaus|सिधा|Fahren Sie immer *geradeaus* bis zur Kirche.
+abbiegen|मोडिनु|An der nächsten Straße müssen Sie *abbiegen*.
+zeigen|देखाउनु|Kannst du mir deine Fotos *zeigen*?
+suchen|खोज्नु|Wir *suchen* eine Wohnung mit Balkon.
+in-der-naehe|नजिकै|Gibt es *in der Nähe* eine Apotheke?
+neben|छेउमा|Die Bank ist *neben* der Post.
+gegenueber|सामुन्ने, पारिपट्टि|Der Bäcker ist *gegenüber* vom Bahnhof.
+zwischen|बीचमा (दुई वटाको)|Das Café liegt *zwischen* der Bank und dem Kino.
+hinter|पछाडि|Der Parkplatz ist *hinter* dem Haus.
+oben|माथि|Meine Eltern wohnen *oben*, wir wohnen unten.
+draussen|बाहिर|Die Kinder spielen *draußen*.
+hier|यहाँ|Bitte warten Sie *hier*.
+dort|त्यहाँ|Siehst du das Haus *dort* am See?
+verkehr-der|यातायात, ट्राफिक|Am Morgen ist viel *Verkehr* auf den Straßen.
+fluss-der|नदी|Am *Fluss* gibt es einen schönen Weg.
+see-der|ताल|Im Sommer schwimmen wir im *See*.
+berg-der|पहाड, हिमाल|Der höchste *Berg* der Welt liegt in Nepal.

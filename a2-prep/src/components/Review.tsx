@@ -21,7 +21,7 @@ export default function Review() {
       <section className={`${panel} p-5 sm:p-6`}>
         {due.length > 0 ? (
           <>
-            <p className="text-4xl font-medium tabular-nums tracking-tight">{due.length} <span className="text-xl text-muted">{due.length === 1 ? "word" : "words"} due</span></p>
+            <p className="text-4xl font-medium tabular-nums tracking-tight">{due.length > 60 ? "60+" : due.length} <span className="text-xl text-muted">{due.length === 1 ? "word" : "words"} due</span></p>
             <p className="mt-1 text-muted">{due.length > CAP ? `Start with ${CAP}, the weakest first. The rest can wait.` : "The weakest come first"}</p>
             <button onClick={() => open({ title: "Review", mode: "review", words: batch, pool: ALL_WORDS })} className={`${btn.primary} mt-4 w-full sm:w-auto`}>Review {batch.length} {batch.length === 1 ? "word" : "words"}</button>
           </>

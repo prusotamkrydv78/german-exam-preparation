@@ -6,7 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "content": "node --experimental-strip-types --no-warnings scripts/build-content.mjs --flags",
+    "check-forms": "node --experimental-strip-types --no-warnings scripts/check-forms.mjs",
+    "sheet": "node --experimental-strip-types --no-warnings scripts/sheets.mjs export",
+    "import-checks": "node --experimental-strip-types --no-warnings scripts/sheets.mjs import",
+    "test": "node --experimental-strip-types --no-warnings scripts/test-rules.mjs",
+    "build:public": "node --experimental-strip-types --no-warnings scripts/build-public.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",
