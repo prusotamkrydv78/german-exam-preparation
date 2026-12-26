@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Check, Volume2, X, CircleAlert } from "lucide-react";
 import { kind, label, plural, sameMeaning, short, type Word } from "@/data/vocab";
-import { grade, useProgress } from "@/lib/vocabProgress";
+import { grade, logAnswer, useProgress } from "@/lib/vocabProgress";
 import { saveBest } from "@/lib/scores";
 import { checkGerman, type Verdict } from "@/lib/answer";
-import { shuffle, speak } from "@/lib/speak";
+import { shuffle, speak, useGermanVoice } from "@/lib/speak";
 import IndexCard, { genderText } from "../IndexCard";
 import { btn } from "../ui";
 import { build, type Mode, type Step } from "./build";
@@ -72,28 +72,43 @@ function Session({ cfg, onClose, onOpen }: { cfg: SessionConfig; onClose: () => 
   const step = queue[i];
   const finished = i >= queue.length;
 
-  const record = (w: Word, ok: boolean, given?: string) => {
-    if (asked.includes(w.id)) return; // only the first try counts
+  const shownAt = useRef(0);
+  useEffect(() => { shownAt.current = Date.now(); }, [i]);
+  const log = (w: Word, task: string, ok: boolean) => logAnswer(w.id, task, ok, Date.now() - shownAt.current);
+
+  // Count an answer for the score at the end. Only the first try counts.
+  const score = (w: Word, ok: boolean, given?: string) => {
+    if (asked.includes(w.id)) return false;
     setAsked((a) => (a.includes(w.id) ? a : [...a, w.id]));
-    grade(w.id, ok, cfg.mode === "learn" ? 1 : 2);
     if (!ok) setMisses((m) => [...m, { w, given }]);
+    return true;
   };
+  // Recalled from memory (card or typing): this is what moves a word.
+  const recall = (w: Word, ok: boolean, given?: string) => {
+    if (score(w, ok, given)) grade(w.id, ok, "recall");
+  };
+  // Save the answer that is on screen, depending on what kind of question it was.
+  const settle = (f: Feedback) => {
+    if (step?.k === "type") recall(f.w, f.v.counts);
+    else if (step?.k === "choice") grade(f.w.id, f.v.counts, "warmup");
+    else score(f.w, f.v.counts); // article practice doesn't change when the word comes back
+  };
+  const again = (s: Step) => setQueue((q) => [...q, s]);
 
   const next = () => {
     if (fb) {
-      record(fb.w, fb.v.counts);
-      if (!fb.v.counts && step) {
-        const again: Step = step.k === "choice" ? { ...step, options: shuffle(step.options) } : step;
-        setQueue((q) => [...q, again]);
-      }
+      settle(fb);
+      // In a lesson the recall round follows anyway, so missed choices don't come back there.
+      if (!fb.v.counts && step && step.k !== "choice") again(step);
     }
     setFb(null);
     setI((n) => n + 1);
   };
 
   const answer = (w: Word, v: Verdict, given?: string) => {
+    log(w, step.k === "choice" ? (step.toEn ? "choose-en" : "choose-de") : step.k, v.counts);
     if (test) {
-      record(w, v.counts, given);
+      recall(w, v.counts, given);
       if (i === queue.length - 1 && cfg.testId) {
         const wrong = misses.length + (v.counts ? 0 : 1);
         saveBest(cfg.testId, Math.round(((queue.length - wrong) / queue.length) * 100));
@@ -107,7 +122,7 @@ function Session({ cfg, onClose, onOpen }: { cfg: SessionConfig; onClose: () => 
 
   const leave = () => {
     if (test && i > 0 && !finished && !window.confirm("Stop the test? Your score won't be saved.")) return;
-    if (fb) record(fb.w, fb.v.counts);
+    if (fb) settle(fb);
     onClose();
   };
 
@@ -146,7 +161,10 @@ function Session({ cfg, onClose, onOpen }: { cfg: SessionConfig; onClose: () => 
       {finished ? (
         <Summary cfg={cfg} total={asked.length} misses={misses} onClose={onClose} onOpen={onOpen} />
       ) : (
-        <StepView key={i} step={step} test={test} pool={cfg.pool} fb={fb} onNext={next} onAnswer={answer} onMatched={(w, ok) => record(w, ok)} />
+        <StepView key={i} step={step} test={test} pool={cfg.pool} fb={fb} onNext={next} onAnswer={answer}
+          onRated={(w, ok) => { log(w, "card", ok); recall(w, ok); if (!ok) again(step); next(); }}
+          onMatched={(w, ok) => { log(w, "match", ok); if (step.k === "match" && step.scored) score(w, ok); }}
+        />
       )}
     </div>
   );
@@ -178,6 +196,7 @@ type ViewProps = {
   fb: Feedback | null;
   onNext: () => void;
   onAnswer: (w: Word, v: Verdict, given?: string) => void;
+  onRated: (w: Word, ok: boolean) => void;
   onMatched: (w: Word, ok: boolean) => void;
 };
 
@@ -205,6 +224,7 @@ export function Forms({ w, className = "" }: { w: Word; className?: string }) {
   return text ? <span className={`font-serif text-muted ${className}`}>{text}</span> : null;
 }
 function Listen({ w }: { w: Word }) {
+  if (useGermanVoice() === "no") return null;
   return (
     <button
       type="button"
@@ -246,12 +266,11 @@ function Intro({ w, onNext }: { w: Word; onNext: () => void }) {
   );
 }
 
-function Flip({ w, fb, onNext, onMatched }: { w: Word } & ViewProps) {
+function Flip({ w, onRated }: { w: Word } & ViewProps) {
   const [open, setOpen] = useState(false);
   const flip = () => { setOpen(true); speak(label(w)); };
-  const rate = (ok: boolean) => { onMatched(w, ok); onNext(); };
+  const rate = (ok: boolean) => onRated(w, ok);
   useKeys((e) => {
-    if (fb) return;
     if (!open && (e.key === " " || e.key === "Enter")) { e.preventDefault(); flip(); }
     else if (open && e.key === "1") rate(false);
     else if (open && e.key === "2") rate(true);
@@ -369,7 +388,7 @@ function Match({ step, onNext, onMatched }: { step: Extract<Step, { k: "match" }
     if (short(a.en) === short(b.en)) {
       setDone((x) => [...x, d]);
       setDoneEn((x) => [...x, e]);
-      if (step.graded) onMatched(a, !slips.includes(d));
+      onMatched(a, !slips.includes(d));
     } else {
       if (!sameMeaning(a, b)) setSlips((s) => [...s, d]);
       setBad([d, e]);
@@ -519,7 +538,7 @@ function Summary({ cfg, total, misses, onClose, onOpen }: { cfg: SessionConfig; 
       <div className="text-center">
         <p className="text-5xl font-medium tabular-nums tracking-tight">{right}<span className="text-muted"> / {total}</span></p>
         <p className="mt-2 text-muted">
-          {test ? `${Math.round((right / Math.max(total, 1)) * 100)}% correct` : "right on the first try"}
+          {test ? `${Math.round((right / Math.max(total, 1)) * 100)}% correct` : cfg.mode === "match" || cfg.mode === "articles" ? "right on the first try" : "remembered on the first try"}
           {misses.length === 0 && total > 0 ? ". Nothing to repeat" : ""}
         </p>
       </div>

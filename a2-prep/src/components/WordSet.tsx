@@ -5,9 +5,10 @@ import { ArrowRight, Check, ChevronDown, Copy, PencilLine, Play, Puzzle, Volume2
 import { isNoun, label, type Word } from "@/data/vocab";
 import { isKnown, isStarted, useProgress } from "@/lib/vocabProgress";
 import { useBest } from "@/lib/scores";
-import { speak } from "@/lib/speak";
+import { speak, useGermanVoice } from "@/lib/speak";
 import { Forms, useSession, type SessionConfig } from "./session/Session";
-import type { Mode } from "./session/build";
+import { LEARN_SIZE, lessonSize, mixedBatch, type Mode } from "./session/build";
+import VoiceNote from "./VoiceNote";
 import { genderText } from "./IndexCard";
 import { Bar, btn, panel } from "./ui";
 
@@ -19,8 +20,9 @@ const PRACTICE: { mode: Mode; label: string; hint: string; Icon: typeof Copy }[]
   { mode: "write", label: "Write it", hint: "Spell the German word", Icon: PencilLine },
 ];
 
-/** One set of words (a topic, a Kapitel …) split into small units, with one clear next step. */
-export default function WordSet({ name, units, testId }: { name: string; units: Unit[]; testId?: string }) {
+/** One set of words (a topic, a Kapitel …) split into small units, with one clear next step.
+    mix: units are groups of similar words, so new words are taken from several of them. */
+export default function WordSet({ name, units, testId, mix = false }: { name: string; units: Unit[]; testId?: string; mix?: boolean }) {
   const p = useProgress();
   const { open, node } = useSession();
   const [shown, setShown] = useState<string | null>(null);
@@ -30,6 +32,7 @@ export default function WordSet({ name, units, testId }: { name: string; units: 
   const nextIdx = units.findIndex((u) => u.words.some((w) => !isStarted(p, w.id)));
   const next = nextIdx >= 0 ? units[nextIdx] : null;
 
+  const mixed = mix ? mixedBatch(units.map((u) => u.words), p, LEARN_SIZE) : [];
   const learn = (i: number): SessionConfig => ({
     title: units[i].title,
     mode: "learn",
@@ -48,11 +51,11 @@ export default function WordSet({ name, units, testId }: { name: string; units: 
           {next ? (
             <>
               <p className="text-sm text-muted">{started ? "Continue with" : "Start here"}</p>
-              <h2 className="mt-0.5 text-xl font-medium">{next.title}</h2>
-              <p lang="de" className="mt-1 truncate font-serif text-muted">{next.words.map((w) => w.word).join(", ")}</p>
-              <button onClick={() => open(learn(nextIdx))} className={`${btn.primary} mt-4 w-full sm:w-auto`}>
+              <h2 className="mt-0.5 text-xl font-medium">{mix ? "New words from different groups" : next.title}</h2>
+              <p lang="de" className="mt-1 truncate font-serif text-muted">{(mix ? mixed : next.words).map((w) => w.word).join(", ")}</p>
+              <button onClick={() => open(mix ? { title: name, mode: "learn", words: mixed, pool: all } : learn(nextIdx))} className={`${btn.primary} mt-4 w-full sm:w-auto`}>
                 <Play size={18} strokeWidth={1.5} aria-hidden />
-                Learn {Math.min(12, next.words.length)} words
+                Learn {mix ? mixed.length : lessonSize(next.words.length)} words
               </button>
             </>
           ) : (
@@ -72,7 +75,7 @@ export default function WordSet({ name, units, testId }: { name: string; units: 
             return (
               <li key={u.id}>
                 <div className="flex items-center gap-3 px-4 py-2.5">
-                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm tabular-nums ${done ? "bg-good-soft text-good" : i === nextIdx ? "bg-mark text-[#1b1b1a]" : "bg-tint text-muted"}`}>
+                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm tabular-nums ${done ? "bg-good-soft text-good" : i === nextIdx && !mix ? "bg-mark text-[#1b1b1a]" : "bg-tint text-muted"}`}>
                     {done ? <Check size={16} strokeWidth={2} aria-label="Done" /> : i + 1}
                   </span>
                   <button onClick={() => setShown(isOpen ? null : u.id)} aria-expanded={isOpen} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 text-left">
@@ -97,10 +100,11 @@ export default function WordSet({ name, units, testId }: { name: string; units: 
       </div>
 
       <aside className="space-y-4 lg:sticky lg:top-8">
+        <VoiceNote />
         <section className={`${panel} p-5`}>
           <p className="flex items-baseline justify-between"><span className="text-muted">Known</span><span className="text-lg font-medium tabular-nums">{known}<span className="text-muted"> / {all.length}</span></span></p>
           <Bar value={known} total={all.length} className="mt-2.5" />
-          <p className="mt-2.5 text-sm text-muted">A word is known when you still remember it on a later day</p>
+          <p className="mt-2.5 text-sm text-muted">A word is known when you remember it on two different days. Choosing and matching are only a warm-up.</p>
         </section>
         {testId && <TestPanel testId={testId} count={all.length} onStart={() => open({ title: `Test: ${name}`, mode: "test", words: all, pool: all, testId })} />}
         <section>
@@ -143,12 +147,13 @@ function TestPanel({ testId, count, onStart }: { testId: string; count: number; 
 }
 
 function WordTable({ words }: { words: Word[] }) {
+  const voice = useGermanVoice();
   return (
     <ul className="border-t border-line bg-paper px-2 py-1.5 sm:px-4">
       {words.map((w) => (
         <li key={w.id} className="grid grid-cols-[1fr_1fr] items-center gap-3 border-b border-line py-1 last:border-0">
           <button onClick={() => speak(label(w))} aria-label={`Listen to ${label(w)}`} className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg px-2 text-left transition-colors hover:bg-tint">
-            <Volume2 size={16} strokeWidth={1.5} className="shrink-0 text-muted" aria-hidden />
+            {voice !== "no" && <Volume2 size={16} strokeWidth={1.5} className="shrink-0 text-muted" aria-hidden />}
             <span className="min-w-0">
               <span lang="de" className={`block font-serif text-[17px] font-medium leading-snug break-words ${genderText(w)}`}>{label(w)}</span>
               <Forms w={w} className="block text-sm leading-snug" />

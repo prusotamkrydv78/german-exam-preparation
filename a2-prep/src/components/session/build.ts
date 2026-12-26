@@ -1,5 +1,6 @@
 import { isNoun, kind, sameMeaning, short, type Word } from "@/data/vocab";
 import { pickWeakest, type Progress } from "@/lib/vocabProgress";
+import { mixFrom, spreadGroups } from "@/lib/mix";
 import { shuffle } from "@/lib/speak";
 
 export type Mode = "learn" | "cards" | "match" | "write" | "articles" | "review" | "test";
@@ -7,7 +8,7 @@ export type Step =
   | { k: "intro"; w: Word }
   | { k: "card"; w: Word }
   | { k: "choice"; w: Word; toEn: boolean; options: Word[] }
-  | { k: "match"; words: Word[]; graded: boolean }
+  | { k: "match"; words: Word[]; scored: boolean }
   | { k: "type"; w: Word }
   | { k: "article"; w: Word };
 
@@ -35,23 +36,32 @@ function groups<T>(items: T[], size: number, min: number): T[][] {
 }
 
 export const LEARN_SIZE = 12;
+/** Up to 15 words fit in one lesson, because a last lesson of 1 to 3 words isn't worth starting. */
+export const lessonSize = (n: number) => (n <= LEARN_SIZE + 3 ? n : LEARN_SIZE);
+
+/** The next new words from several units, mixed so similar ones don't arrive together. */
+export function mixedBatch(units: Word[][], p: Progress, n: number): Word[] {
+  return mixFrom(units.map((u) => u.filter((w) => !p[w.id])), n);
+}
 
 export function build(mode: Mode, words: Word[], pool: Word[], p: Progress): Step[] {
   switch (mode) {
     case "learn": {
-      // new words first, then the weakest; four at a time: meet them, match them, choose them
+      // New words first, then the weakest. Four at a time: meet them, match them, choose them.
+      // At the end, after a pause, recall all of them from memory: only that round counts.
       const fresh = words.filter((w) => !p[w.id]);
-      const batch = [...fresh, ...pickWeakest(words.filter((w) => p[w.id]), p, LEARN_SIZE)].slice(0, LEARN_SIZE);
-      return groups(batch, 4, 3).flatMap((g): Step[] => [
+      const batch = [...fresh, ...pickWeakest(words.filter((w) => p[w.id]), p, words.length)].slice(0, lessonSize(words.length));
+      const lesson = spreadGroups(batch).flatMap((g): Step[] => [
         ...g.filter((w) => !p[w.id]).map((w): Step => ({ k: "intro", w })),
-        ...(g.length > 2 ? [{ k: "match", words: g, graded: false } as Step] : []),
+        ...(g.length > 2 ? [{ k: "match", words: g, scored: false } as Step] : []),
         ...shuffle(g).map((w, i) => choice(w, pool, i % 2 === 0)),
       ]);
+      return [...lesson, ...shuffle(batch).map((w): Step => ({ k: "card", w }))];
     }
     case "cards":
       return shuffle(pickWeakest(words, p, 20)).map((w) => ({ k: "card", w }));
     case "match":
-      return groups(shuffle(pickWeakest(words, p, 20)), 5, 3).map((g) => ({ k: "match", words: g, graded: true }));
+      return groups(shuffle(pickWeakest(words, p, 20)), 5, 3).map((g) => ({ k: "match", words: g, scored: true }));
     case "write":
       return shuffle(pickWeakest(words, p, 15)).map((w) => ({ k: "type", w }));
     case "articles":
@@ -59,10 +69,7 @@ export function build(mode: Mode, words: Word[], pool: Word[], p: Progress): Ste
     case "test":
       return shuffle(words).map((w) => ({ k: "type", w }));
     case "review":
-      // the better a word is known, the harder the question
-      return words.map((w) => {
-        const box = p[w.id]?.box ?? 0;
-        return box >= 3 ? { k: "type", w } : choice(w, pool, box <= 1);
-      });
+      // Always from memory: first the meaning, later the German word itself.
+      return words.map((w) => ((p[w.id]?.box ?? 0) >= 3 ? { k: "type", w } : { k: "card", w }));
   }
 }

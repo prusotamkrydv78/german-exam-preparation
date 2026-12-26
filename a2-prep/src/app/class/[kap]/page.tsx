@@ -25,7 +25,7 @@ export default async function KapitelPage({ params }: PageProps<"/class/[kap]">)
   return (
     <Page>
       <PageHead back={{ href: "/class", label: "Class words" }} title={t.title} meta={`${t.words.length} words in ${units.length} groups by meaning`} />
-      <WordSet name={t.title} units={units} testId={`test/${t.id}`} />
+      <WordSet mix name={t.title} units={units} testId={`test/${t.id}`} />
     </Page>
   );
 }

@@ -10,7 +10,7 @@ export default function MeaningPage() {
   return (
     <Page>
       <PageHead back={{ href: "/class", label: "Class words" }} title="Class words by meaning" meta={`${ALL_CLASS_WORDS.length} words in ${units.length} groups that belong together`} />
-      <WordSet name="Class words" units={units} />
+      <WordSet mix name="Class words" units={units} />
     </Page>
   );
 }

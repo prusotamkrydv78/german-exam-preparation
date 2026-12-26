@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ChevronRight, Search, Volume2, X } from "lucide-react";
 import { GROUPS, TOPICS, label } from "@/data/vocab";
 import { isKnown, isStarted, useProgress } from "@/lib/vocabProgress";
-import { speak } from "@/lib/speak";
+import { speak, useGermanVoice } from "@/lib/speak";
 import { genderText } from "./IndexCard";
 import { Bar, SectionTitle, panel } from "./ui";
 
@@ -13,6 +13,7 @@ const norm = (s: string) => s.toLowerCase().replace(/ä/g, "a").replace(/ö/g, "
 const FILTERS = ["All", "In progress", "Not started"] as const;
 
 export default function TopicList() {
+  const voice = useGermanVoice();
   const p = useProgress();
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
@@ -51,7 +52,7 @@ export default function TopicList() {
           {results.length === 0 && <li className="p-5 text-muted">No word found for “{q}”</li>}
           {results.map(({ w, t }) => (
             <li key={w.id} className="flex items-center gap-2 px-2 py-1 sm:px-4">
-              <button onClick={() => speak(label(w))} aria-label={`Listen to ${label(w)}`} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-tint hover:text-ink"><Volume2 size={18} strokeWidth={1.5} aria-hidden /></button>
+              {voice !== "no" && <button onClick={() => speak(label(w))} aria-label={`Listen to ${label(w)}`} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-tint hover:text-ink"><Volume2 size={18} strokeWidth={1.5} aria-hidden /></button>}
               <span lang="de" className={`min-w-0 flex-1 font-serif text-[17px] font-medium break-words ${genderText(w)}`}>{label(w)}</span>
               <span className="min-w-0 flex-1 text-[15px]">{w.en}</span>
               <Link href={`/vocab/${t.id}`} className="hidden text-sm text-muted hover:text-ink sm:block">{t.title}</Link>

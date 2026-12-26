@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { DEFAULT_PACE, PACES } from "./schedule";
 
 const KEY = "a2prep:exam-date";
 const EVENT = "a2prep:exam-date";
@@ -29,4 +30,24 @@ export function useDaysLeft(): number | null {
   const now = useSyncExternalStore(noop, () => Math.floor(Date.now() / 60_000), () => null);
   if (now === null) return null;
   return Math.max(0, Math.ceil((new Date(exam).getTime() - now * 60_000) / 86_400_000));
+}
+
+// The exam as a day number, comparable with the day numbers in schedule.ts.
+export const examDay = () => Math.floor(new Date(localStorage.getItem(KEY) || DEFAULT_EXAM).getTime() / 86_400_000);
+
+// ---- New words per day, chosen by the learner ----
+const PACE_KEY = "a2prep:pace";
+export function setPace(n: number) {
+  localStorage.setItem(PACE_KEY, String(n));
+  window.dispatchEvent(new Event(EVENT));
+}
+export function usePace() {
+  return useSyncExternalStore(
+    subscribe,
+    () => {
+      const n = Number(localStorage.getItem(PACE_KEY));
+      return PACES.includes(n) ? n : DEFAULT_PACE;
+    },
+    () => DEFAULT_PACE,
+  );
 }

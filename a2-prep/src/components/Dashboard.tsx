@@ -2,15 +2,17 @@
 
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { TOPICS, lessons, short, type Word } from "@/data/vocab";
+import { GROUPS, TOPICS, short } from "@/data/vocab";
 import { CLASS_TOPICS } from "@/data/classWords";
 import { ALL_WORDS, TOPIC_WORDS } from "@/data/allWords";
 import { TEILE } from "@/data/lesen";
-import { DAILY_GOAL, isDue, isKnown, isStarted, pickWeakest, todayNumber, useActivity, useProgress } from "@/lib/vocabProgress";
+import { countNewToday, isDue, isKnown, isStarted, pickWeakest, useProgress } from "@/lib/vocabProgress";
+import { FINAL_WEEK, PACES, newLeftToday, reachable } from "@/lib/schedule";
 import { useAllBest } from "@/lib/scores";
-import { setExamDate, useDaysLeft, useExamDate } from "@/lib/examDate";
+import { setExamDate, setPace, useDaysLeft, useExamDate, usePace } from "@/lib/examDate";
 import { useSession } from "./session/Session";
-import { type Mode } from "./session/build";
+import { LEARN_SIZE, lessonSize, mixedBatch } from "./session/build";
+import VoiceNote from "./VoiceNote";
 import { ArticleTab } from "./IndexCard";
 import Karteikasten from "./Karteikasten";
 import { Bar, btn, panel } from "./ui";
@@ -18,7 +20,7 @@ import { Bar, btn, panel } from "./ui";
 export default function Dashboard() {
   const p = useProgress();
   const best = useAllBest();
-  const activity = useActivity();
+  const pace = usePace();
   const days = useDaysLeft();
   const { open, node } = useSession();
 
@@ -26,30 +28,40 @@ export default function Dashboard() {
   const due = met.filter((w) => isDue(p, w.id));
   const unseen = TOPIC_WORDS.filter((w) => !isStarted(p, w.id)).length;
 
-  let next: { topic: (typeof TOPICS)[number]; n: number; words: Word[] } | null = null;
-  for (const topic of TOPICS) {
-    const chunks = lessons(topic.words);
-    const i = chunks.findIndex((c) => c.some((w) => !isStarted(p, w.id)));
-    if (i >= 0) { next = { topic, n: i + 1, words: chunks[i] }; break; }
-  }
+  // Today's new words: the next ones from one topic in each part of the word list.
+  const newToday = countNewToday(p);
+  const left = newLeftToday(pace, days ?? 0, newToday);
+  const finalWeek = days !== null && days > 0 && days <= FINAL_WEEK;
+  const topics = GROUPS.flatMap((g) => TOPICS.find((t) => t.group === g.id && t.words.some((w) => !isStarted(p, w.id))) ?? []);
+  const lessonOf = (n: number) => mixedBatch(topics.map((t) => t.words), p, n);
+  const fresh = lessonOf(lessonSize(left));
+  const from = topics.filter((t) => fresh.some((w) => t.words.includes(w))).map((t) => t.title);
+
   const sets = TEILE.flatMap((t) => t.sets.map((s) => ({ t, s, id: `${t.slug}/${s.slug}` })));
   const set = sets.find((x) => best[x.id] === undefined) ?? sets.find((x) => best[x.id] < x.s.questions.length);
   const kapitel = CLASS_TOPICS.find((t) => t.words.some((w) => !isKnown(p, w.id)));
 
-  // One next step: review first, then new words.
-  const review = due.length > 0;
-  const batch = review ? pickWeakest(due, p, 20) : next?.words ?? [];
+  // One next step: review first, then today's new words, then you are done.
+  const step = due.length > 0 ? "review" : fresh.length > 0 ? "learn" : "done";
+  const batch = step === "review" ? pickWeakest(due, p, 20) : step === "learn" ? fresh : pickWeakest(met, p, 20);
+  const n = `${batch.length} ${batch.length === 1 ? "word" : "words"}`;
+  const learn = (words: typeof fresh) => open({ title: "New words", mode: "learn", words, pool: TOPIC_WORDS });
+  const view = {
+    review: { kicker: "First, before they fade", title: `Review ${n}`, note: `${due.length} due today, the weakest first`, button: "Start review", run: () => open({ title: "Review", mode: "review", words: batch, pool: ALL_WORDS }) },
+    learn: { kicker: "New words", title: `Learn ${n}`, note: `A mix from ${from.join(", ")}`, button: "Start lesson", run: () => learn(fresh) },
+    done: {
+      kicker: finalWeek ? "Last week before the exam" : "Today",
+      title: finalWeek ? "No new words now" : "Done for today",
+      note: finalWeek ? "Every word you learned comes back once more this week" : unseen === 0 ? "You have met every word. Reviews keep them fresh" : `${newToday} new words learned. They come back tomorrow`,
+      button: "Practise weakest words",
+      run: () => open({ title: "Weakest words", mode: "cards", words: met, pool: ALL_WORDS }),
+    },
+  }[step];
+
   const nouns = batch.filter((w) => ["der", "die", "das"].includes(w.art) && w.word.length < 13);
   // one card per article when the lesson has them
   const firsts = ["der", "die", "das"].flatMap((a) => nouns.find((w) => w.art === a) ?? []);
   const sample = [...firsts, ...nouns.filter((w) => !firsts.includes(w))].slice(0, 3);
-  const title = review ? `Review ${batch.length} ${batch.length === 1 ? "word" : "words"}` : next ? `${next.topic.title}, lesson ${next.n}` : "Every word met";
-  const start = () =>
-    review
-      ? open({ title: "Review", mode: "review", words: batch, pool: ALL_WORDS })
-      : next && open({ title: `${next.topic.title}, lesson ${next.n}`, mode: "learn" as Mode, words: next.words, pool: next.topic.words });
-
-  const answered = days === null ? 0 : (activity[String(todayNumber())] ?? 0);
 
   return (
     <div className="space-y-4">
@@ -57,10 +69,13 @@ export default function Dashboard() {
         {/* Next step */}
         <section className={`${panel} flex flex-col overflow-hidden sm:flex-row`}>
           <div className="flex flex-1 flex-col justify-center p-5 sm:p-7">
-            <p className="text-sm text-muted">{review ? "First, before they fade" : "Next lesson"}</p>
-            <h2 className="mt-1 text-2xl font-medium leading-tight">{title}</h2>
-            <p className="mt-1.5 text-muted">{review ? `${due.length} due today, the weakest first` : next ? `${next.words.length} new words, about 5 minutes` : "Keep your cards moving with Review"}</p>
-            {batch.length > 0 && <button onClick={start} className={`${btn.primary} mt-5 w-full sm:w-fit sm:px-8`}>{review ? "Start review" : "Start lesson"}</button>}
+            <p className="text-sm text-muted">{view.kicker}</p>
+            <h2 className="mt-1 text-2xl font-medium leading-tight">{view.title}</h2>
+            <p className="mt-1.5 text-muted">{view.note}</p>
+            {batch.length > 0 && <button onClick={view.run} className={`${step === "done" ? btn.secondary : btn.primary} mt-5 w-full sm:w-fit sm:px-8`}>{view.button}</button>}
+            {step === "done" && !finalWeek && unseen > 0 && (
+              <button onClick={() => learn(lessonOf(LEARN_SIZE))} className="mt-3 h-9 text-left text-sm text-muted underline underline-offset-4 hover:text-ink sm:w-fit">Learn 12 more anyway</button>
+            )}
           </div>
           {sample.length === 3 && (
             <div aria-hidden className="relative order-first h-40 shrink-0 overflow-hidden bg-mark sm:order-none sm:h-auto sm:min-h-64 sm:w-72">
@@ -78,11 +93,13 @@ export default function Dashboard() {
         </section>
 
         {/* Exam */}
-        <ExamPanel days={days} unseen={unseen} answered={answered} />
+        <ExamPanel days={days} unseen={unseen} newToday={newToday} pace={pace} />
       </div>
 
+      <VoiceNote />
+
       <ul className={`${panel} divide-y divide-line overflow-hidden`}>
-        {review && next && <Row href={`/vocab/${next.topic.id}`} kind="New" title={`${next.topic.title}, lesson ${next.n}`} meta={`${next.words.length} words`} />}
+        {topics.length > 0 && <Row href={`/vocab/${topics[0].id}`} kind="Topic" title={topics[0].title} meta={`${topics[0].words.filter((w) => isKnown(p, w.id)).length} / ${topics[0].words.length} known`} />}
         {set && <Row href={`/lesen/${set.t.slug}/${set.s.slug}`} kind="Lesen" title={set.s.title} meta={best[set.id] === undefined ? `Teil ${set.t.number}` : `Best ${best[set.id]} / ${set.s.questions.length}`} />}
         {kapitel && <Row href={`/class/${kapitel.id}`} kind="Class" title={kapitel.title} meta={`${kapitel.words.filter((w) => isKnown(p, w.id)).length} / ${kapitel.words.length} known`} />}
       </ul>
@@ -100,8 +117,11 @@ export default function Dashboard() {
   );
 }
 
-function ExamPanel({ days, unseen, answered }: { days: number | null; unseen: number; answered: number }) {
+function ExamPanel({ days, unseen, newToday, pace }: { days: number | null; unseen: number; newToday: number; pace: number }) {
   const exam = useExamDate();
+  const more = days === null ? 0 : reachable(pace, days, newToday, unseen);
+  const about = more > 50 ? Math.round(more / 10) * 10 : more;
+  const finalWeek = days !== null && days > 0 && days <= FINAL_WEEK;
   return (
     <section className={`${panel} flex flex-col p-5`}>
       <div className="flex items-start justify-between gap-3">
@@ -114,13 +134,29 @@ function ExamPanel({ days, unseen, answered }: { days: number | null; unseen: nu
           <input type="date" value={exam} onChange={(e) => e.target.value && setExamDate(e.target.value)} className="h-9 rounded-lg border border-line bg-paper px-2 text-ink" />
         </label>
       </div>
-      {days !== null && days > 0 && unseen > 0 && (
-        <p className="mt-4 text-[15px] leading-relaxed">To meet every word in time, learn about <span className="font-medium tabular-nums">{Math.ceil(unseen / days)}</span> new ones a day</p>
+      {days === 0 ? (
+        <p className="mt-4 text-[15px] leading-relaxed">Set the date of your next exam to get a plan</p>
+      ) : finalWeek ? (
+        <p className="mt-4 text-[15px] leading-relaxed">The last {FINAL_WEEK} days are only for reviews, so nothing new pushes out what you know</p>
+      ) : days !== null && unseen > 0 ? (
+        <>
+          <label className="mt-4 flex items-center justify-between gap-3 text-[15px]">
+            New words a day
+            <select value={pace} onChange={(e) => setPace(Number(e.target.value))} className="h-9 rounded-lg border border-line bg-paper px-2 tabular-nums">
+              {PACES.map((n) => <option key={n}>{n}</option>)}
+            </select>
+          </label>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            At this pace you meet about <span className="font-medium tabular-nums text-ink">{about}</span> more words before the exam{pace >= 25 ? ". Reviews add up, so choose less if you fall behind" : ""}
+          </p>
+        </>
+      ) : null}
+      {!finalWeek && (
+        <div className="mt-auto pt-4">
+          <p className="flex justify-between text-sm"><span className="text-muted">New words today</span><span className="tabular-nums">{newToday} / {pace}</span></p>
+          <Bar value={Math.min(newToday, pace)} total={pace} className="mt-2" />
+        </div>
       )}
-      <div className="mt-auto pt-4">
-        <p className="flex justify-between text-sm"><span className="text-muted">Answers today</span><span className="tabular-nums">{answered} / {DAILY_GOAL}</span></p>
-        <Bar value={Math.min(answered, DAILY_GOAL)} total={DAILY_GOAL} className="mt-2" />
-      </div>
     </section>
   );
 }
