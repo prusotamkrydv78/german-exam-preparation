@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Check, Languages, X } from "lucide-react";
 import { AD_OPTIONS, type Gloss, type PracticeSet, type Question } from "@/data/lesen";
 import { saveBest } from "@/lib/scores";
+import { countActivity } from "@/lib/activity";
 import Passage, { passageText } from "./Passage";
 import { btn, panel } from "./ui";
 
@@ -54,6 +55,7 @@ export default function Practice({ id, set, teilNumber, minutes, next }: Props) 
     setChecked(true);
     setTook(Math.max(1, Math.round((Date.now() - startedAt.current) / 60_000)));
     saveBest(id, score);
+    countActivity(set.questions.length);
     setView("questions");
     window.scrollTo({ top: 0 });
   };

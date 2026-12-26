@@ -1,6 +1,8 @@
 # A2 Prep Nepal
 
-German A2 words with Nepali meanings, plus Lesen practice. Everything runs in the browser and all progress stays there.
+The website: a German A2 course in 20 stages with Nepali meanings, study groups and a community. It needs the backend in `../a2-api` for accounts. Lessons also work without it and offline.
+
+Start both with `../start.cmd`. How to put it online: `../md/launch/Hosting the app.md`.
 
 | Command | What it does |
 |---|---|
@@ -10,16 +12,21 @@ German A2 words with Nepali meanings, plus Lesen practice. Everything runs in th
 | `npm run sheet` | Make the checking sheets for the German teacher and the Nepali reviewer |
 | `npm run import-checks -- file.csv "Name"` | Read a filled sheet back, then run `npm run content` |
 | `npm run check-forms` | Compare articles, plurals and Perfekt with Wikidata |
-| `npm run build:public` | Make the public edition in `out/` |
+| `npm run build` | Build the site (`API_URL` = address of the backend) and check that no class words are inside |
+| `npm run build:public` | The same, but ignore `.env.local` |
 
-**Two editions.** The normal one has everything, including our class handout. The public one has only core words and no class words. The build stops if a class word is found inside.
+**Two editions.** The normal one is public: only core words, no class handout. `NEXT_PUBLIC_EDITION=full` in `.env.local` shows everything on our own computer. Never set it on a host.
 
 **Where the content lives**
 - `vocab-src/*.txt`: all words, article, plural or Perfekt, English. Rebuild with `node scripts/build-vocab.mjs`.
 - `content-src/*.txt`: core words with Nepali meaning and sentence.
 - `content-src/checks.csv`: what people have checked. If a text changes, its check no longer counts.
+- `src/data/course.ts`: the 20 stages with grammar, writing and speaking.
+- `class-audio/`: recordings of class words, never public.
 - `public/audio/`: recordings. New ones: see the top of `scripts/make-audio.py`.
 
 **Learning rules:** `src/lib/schedule.ts`. The reasons are in `../md/reports/Vocabulary app ideas for Nepal.md`.
 
 Launch steps: `../md/launch/Public launch steps.md`.
+
+**Accounts and sync:** the device keeps a full copy. `src/lib/sync.ts` compares it with the backend, and the newer answer wins.

@@ -7,6 +7,10 @@ import { CLASS_TOPICS } from "@/data/classWords";
 import { ALL_WORDS, TOPIC_WORDS } from "@/data/allWords";
 import { TEILE } from "@/data/lesen";
 import { countNewToday, countReviewedToday, isDue, isKnown, isStarted, pickWeakest, useProgress } from "@/lib/vocabProgress";
+import { STAGES } from "@/data/course";
+import { PATH_WORDS, topicOf } from "@/data/path";
+import { useMe } from "@/lib/me";
+import { usePath } from "@/lib/path";
 import { isCore } from "@/data/core";
 import { isStubborn, useMarks } from "@/lib/marks";
 import { FINAL_WEEK, PACES, newLeftToday, reachable, reviewPlan } from "@/lib/schedule";
@@ -25,6 +29,7 @@ export default function Dashboard() {
   const pace = usePace();
   const days = useDaysLeft();
   const marks = useMarks();
+  const me = useMe();
   const { open, node } = useSession();
 
   const met = ALL_WORDS.filter((w) => isStarted(p, w.id));
@@ -43,9 +48,12 @@ export default function Dashboard() {
   const topics = GROUPS.flatMap((g) => nextTopic(g.id, useful) ?? []);
   const unsure = mixedBatch(TOPICS.map((t) => t.words.filter((w) => isCore(w.id))), p, 20);
   const stubborn = met.filter((w) => isStubborn(marks, w.id));
-  const lessonOf = (n: number) => mixedBatch(topics.map((t) => t.words), p, n);
+  // The course decides the order of the core words. Without any left, a mix of the other words follows.
+  const lessonOf = (n: number) => (useful ? PATH_WORDS.filter((w) => !isStarted(p, w.id)).slice(0, n) : mixedBatch(topics.map((t) => t.words), p, n));
   const fresh = lessonOf(lessonSize(left));
-  const from = topics.filter((t) => fresh.some((w) => t.words.includes(w))).map((t) => t.title);
+  const from = [...new Set(fresh.map(topicOf))].slice(0, 3);
+  const path = usePath();
+  const here = path.state(path.current);
 
   const sets = TEILE.flatMap((t) => t.sets.map((s) => ({ t, s, id: `${t.slug}/${s.slug}` })));
   const set = sets.find((x) => best[x.id] === undefined) ?? sets.find((x) => best[x.id] < x.s.questions.length);
@@ -58,7 +66,7 @@ export default function Dashboard() {
   const learn = (words: typeof fresh) => open({ title: "New words", mode: "learn", words, pool: TOPIC_WORDS });
   const view = {
     review: { kicker: plan.behind ? "Welcome back" : "First, before they fade", title: `Review ${n}`, note: plan.behind ? `Only ${plan.left} today, the weakest first. The rest is spread over the next days, and new words wait` : `${due.length} due today, the weakest first`, button: "Start review", run: () => open({ title: "Review", mode: "review", words: batch, pool: ALL_WORDS }) },
-    learn: { kicker: "New words", title: `Learn ${n}`, note: `A mix from ${from.join(", ")}`, button: "Start lesson", run: () => learn(fresh) },
+    learn: { kicker: "New words", title: `Learn ${n}`, note: useful ? `The next words of your course: ${from.join(", ")}` : `A mix from ${from.join(", ")}`, button: "Start lesson", run: () => learn(fresh) },
     done: {
       kicker: finalWeek ? "Last week before the exam" : "Today",
       title: finalWeek ? "No new words now" : "Done for today",
@@ -107,6 +115,7 @@ export default function Dashboard() {
       </div>
 
       <ul className={`${panel} divide-y divide-line overflow-hidden`}>
+        <Row href={`/learn/${path.current}`} kind="Course" title={`Stage ${path.current}: ${STAGES[path.current - 1].title}`} meta={`${here.count} / ${here.total}`} />
         {stubborn.length > 0 && <Row onClick={() => open({ title: "Stubborn words", mode: "stubborn", words: stubborn.slice(0, 6), pool: ALL_WORDS })} kind="Help" title="Words you keep forgetting" meta={String(stubborn.length)} />}
         {unsure.length > 0 && !finalWeek && <Row onClick={() => open({ title: "Quick check", mode: "check", words: unsure, pool: TOPIC_WORDS })} kind="Check" title="Skip words you already know" meta={`${unsure.length} cards`} />}
         {topics.length > 0 && <Row href={`/vocab/${topics[0].id}`} kind="Topic" title={topics[0].title} meta={`${topics[0].words.filter((w) => isKnown(p, w.id)).length} / ${topics[0].words.length} known`} />}
@@ -121,7 +130,7 @@ export default function Dashboard() {
         </div>
         <Karteikasten words={met} />
       </section>
-      <p className="text-sm text-muted">Progress is saved in this browser only. Listening, writing and speaking practice are not ready yet.</p>
+      <p className="text-sm text-muted">{me ? "Your progress is saved in your account" : <>Your progress is only on this device. <Link href="/join" className="underline underline-offset-4 hover:text-ink">Create a free account</Link> to keep it safe and learn with others.</>}</p>
       {node}
     </div>
   );

@@ -4,20 +4,24 @@ import { Page, PageHead } from "@/components/ui";
 export const metadata: Metadata = { title: "Privacy" };
 
 const EN = [
-  "You don't need an account. We never ask for your name, phone number or email.",
-  "Your words, answers, scores and settings are saved only in your own browser. They are not sent to us.",
-  "There are no advertisements and no tracking.",
-  "A backup, a weekly summary or a mistake report leaves your device only when you send it yourself.",
-  "The company that hosts this site sees technical data, such as your internet address, when you load a page. Every website works this way.",
-  "You can delete everything at any time in Settings, under “Delete my progress”.",
+  "You can learn without an account. Then your words, answers and scores stay only in your own browser.",
+  "With an account we store your username, the name you choose, your password in a scrambled form nobody can read, your learning progress, how many answers you give per day, and when you were last here. We don't ask for your email, phone number or real name.",
+  "What you write in the community can be read by every student with an account. Group messages can be read by the members of the group.",
+  "Members of your groups see your name, the days you practised this week, how many words you know, and if you are here now.",
+  "If someone reports a text, a moderator can read that text. The person who runs this site can technically see the data on the server.",
+  "There are no advertisements and no tracking. One cookie keeps you logged in.",
+  "The companies that host this site see technical data, such as your internet address. We use it for a short time to stop password guessing.",
+  "In Account you can delete your account with everything you wrote. In Settings you can clear this device.",
 ];
 const NE = [
-  "खाता बनाउनु पर्दैन। हामी तपाईंको नाम, फोन नम्बर वा इमेल कहिल्यै माग्दैनौँ।",
-  "तपाईंका शब्द, उत्तर, अङ्क र सेटिङ तपाईंकै ब्राउजरमा मात्र सुरक्षित हुन्छन्। ती हामीकहाँ पठाइँदैनन्।",
-  "यहाँ विज्ञापन छैन र तपाईंको गतिविधि पछ्याइँदैन।",
-  "ब्याकअप, साप्ताहिक विवरण वा गल्तीको सूचना तपाईं आफैँले पठाएपछि मात्र यस उपकरणबाट बाहिर जान्छ।",
-  "पेज खोल्दा यो साइट राख्ने होस्टिङ कम्पनीले तपाईंको इन्टरनेट ठेगाना (IP) जस्ता प्राविधिक जानकारी देख्छ। सबै वेबसाइटमा यस्तै हुन्छ।",
-  "Settings मा गएर “Delete my progress” थिचेर तपाईं जुनसुकै बेला सबै कुरा मेटाउन सक्नुहुन्छ।",
+  "खाता नबनाई पनि सिक्न सकिन्छ। त्यसो गर्दा तपाईंका शब्द, उत्तर र अङ्क तपाईंकै ब्राउजरमा मात्र रहन्छन्।",
+  "खाता बनाएमा हामी तपाईंको युजरनेम, तपाईंले रोजेको नाम, कसैले पढ्न नसक्ने रूपमा बदलिएको पासवर्ड, सिकाइको प्रगति, दिनमा दिएका उत्तरको सङ्ख्या र तपाईं अन्तिम पटक कहिले आउनुभयो भन्ने राख्छौँ। इमेल, फोन नम्बर वा वास्तविक नाम माग्दैनौँ।",
+  "Community मा लेखेको कुरा खाता भएका सबै विद्यार्थीले पढ्न सक्छन्। समूहका सन्देश समूहका सदस्यले पढ्न सक्छन्।",
+  "समूहका सदस्यले तपाईंको नाम, यो हप्ता अभ्यास गरेका दिन, जानेका शब्दको सङ्ख्या र तपाईं अहिले यहाँ हुनुहुन्छ कि हुनुहुन्न भन्ने देख्छन्।",
+  "कसैले लेखाइ रिपोर्ट गरेमा मोडरेटरले त्यो पढ्न सक्छन्। यो साइट चलाउने व्यक्तिले प्राविधिक रूपमा सर्भरको डाटा हेर्न सक्छ।",
+  "यहाँ विज्ञापन छैन र तपाईंको गतिविधि पछ्याइँदैन। एउटा कुकीले तपाईंलाई लगइन राख्छ।",
+  "साइट राख्ने होस्टिङ कम्पनीले तपाईंको इन्टरनेट ठेगाना (IP) जस्ता प्राविधिक जानकारी देख्छ। पासवर्ड अनुमान गर्नेलाई रोक्न हामी यसलाई छोटो समय प्रयोग गर्छौँ।",
+  "Account मा गएर खाता र आफूले लेखेका सबै कुरा मेटाउन सकिन्छ। Settings मा गएर यो उपकरण खाली गर्न सकिन्छ।",
 ];
 const List = ({ items }: { items: string[] }) => (
   <ul className="mt-2">{items.map((x) => <li key={x} className="border-b border-line py-3 leading-relaxed last:border-0">{x}</li>)}</ul>
@@ -26,7 +30,7 @@ const List = ({ items }: { items: string[] }) => (
 export default function PrivacyPage() {
   return (
     <Page>
-      <PageHead back={{ href: "/settings", label: "Settings" }} title="Privacy" meta="Short version: your learning data stays on your device" />
+      <PageHead back={{ href: "/settings", label: "Settings" }} title="Privacy" meta="No email, no advertisements, no tracking" />
       <div className="grid gap-10 lg:grid-cols-2">
         <section lang="ne"><h2 className="text-lg font-medium">नेपालीमा</h2><List items={NE} /></section>
         <section><h2 className="text-lg font-medium">In English</h2><List items={EN} /></section>

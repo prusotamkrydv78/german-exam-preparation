@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Flag } from "lucide-react";
 import { label, type Word } from "@/data/vocab";
-import { REPORT_EMAIL, reportText, reports, sendText, type Report } from "@/lib/reports";
+import { reports, sendReport, type Report } from "@/lib/reports";
 import { btn } from "./ui";
 
 const WHAT = ["Nepali meaning", "English meaning", "German word or article", "Sentence", "Sound", "Something else"];
@@ -15,10 +15,11 @@ export default function ReportButton({ w, className = "" }: { w: Word; className
   const [saved, setSaved] = useState<Report | null>(null);
   const [sent, setSent] = useState("");
   const open = () => { setWhat(""); setNote(""); setSaved(null); setSent(""); box.current?.showModal(); };
-  const save = () => {
-    const r = { id: w.id, word: label(w), what, note: note.trim(), at: new Date().toISOString().slice(0, 10) };
-    reports.set([...reports.get(), r]);
+  const save = async () => {
+    const r = { id: w.id, word: label(w), what, note: note.trim(), at: new Date().toISOString() };
     setSaved(r);
+    if (await sendReport(r)) setSent("It was sent to the people who look after the words.");
+    else { reports.set([...reports.get(), r]); setSent("You are offline. It will be sent when you have internet again."); }
   };
   return (
     <>
@@ -30,20 +31,12 @@ export default function ReportButton({ w, className = "" }: { w: Word; className
         <div className="p-5">
           {saved ? (
             <>
-              <h2 className="text-lg font-medium">Thank you, saved</h2>
-              <p className="mt-1 text-[15px] leading-relaxed text-muted">The report is on this device only. Send it so it can be fixed.</p>
-              {sent && <p role="status" className="mt-2 text-[15px]">{sent}</p>}
-              <div className="mt-4 flex gap-3">
-                <button onClick={() => box.current?.close()} className={`${btn.secondary} flex-1`}>Close</button>
-                {REPORT_EMAIL ? (
-                  <a href={`mailto:${REPORT_EMAIL}?subject=${encodeURIComponent("Mistake in a word")}&body=${encodeURIComponent(reportText([saved]))}`} className={`${btn.primary} flex-1`}>Send email</a>
-                ) : (
-                  <button onClick={async () => { const r = await sendText("Mistake in a word", reportText([saved])); setSent(r === "copied" ? "Copied. Paste it in a message." : ""); }} className={`${btn.primary} flex-1`}>Send</button>
-                )}
-              </div>
+              <h2 className="text-lg font-medium">Thank you</h2>
+              <p role="status" className="mt-1 text-[15px] leading-relaxed text-muted">{sent || "Sending"}</p>
+              <button onClick={() => box.current?.close()} className={`${btn.secondary} mt-4 w-full`}>Close</button>
             </>
           ) : (
-            <form onSubmit={(e) => { e.preventDefault(); if (what) save(); }}>
+            <form onSubmit={(e) => { e.preventDefault(); if (what) void save(); }}>
               <h2 className="text-lg font-medium">What is wrong with <span lang="de" className="font-serif">{label(w)}</span>?</h2>
               <div className="mt-3 grid gap-1">
                 {WHAT.map((x) => (
@@ -57,7 +50,7 @@ export default function ReportButton({ w, className = "" }: { w: Word; className
               </label>
               <div className="mt-4 flex gap-3">
                 <button type="button" onClick={() => box.current?.close()} className={`${btn.secondary} flex-1`}>Cancel</button>
-                <button disabled={!what} className={`${btn.primary} flex-1`}>Save</button>
+                <button disabled={!what} className={`${btn.primary} flex-1`}>Send</button>
               </div>
             </form>
           )}

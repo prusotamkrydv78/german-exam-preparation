@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Source_Serif_4 } from "next/font/google";
 import { BottomNav, MobileTop, Sidebar } from "@/components/Nav";
-import Offline from "@/components/Offline";
+import Offline, { Sync } from "@/components/Offline";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -9,7 +9,7 @@ const serif = Source_Serif_4({ variable: "--font-serif", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: "A2 Prep Nepal", template: "%s · A2 Prep Nepal" },
-  description: "Free German A2 words with Nepali meanings, for learners in Nepal.",
+  description: "Learn German A2 step by step and together, with Nepali meanings.",
   appleWebApp: { capable: true, title: "A2 Prep", statusBarStyle: "default" },
   icons: { icon: "/icon-192.png", apple: "/icon-192.png" },
 };
@@ -43,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </div>
         <BottomNav />
         <Offline />
+        <Sync />
       </body>
     </html>
   );

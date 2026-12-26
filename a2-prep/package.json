@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node --experimental-strip-types --no-warnings scripts/build.mjs",
     "start": "next start",
     "lint": "eslint",
     "content": "node --experimental-strip-types --no-warnings scripts/build-content.mjs --flags",
@@ -12,7 +12,7 @@
     "sheet": "node --experimental-strip-types --no-warnings scripts/sheets.mjs export",
     "import-checks": "node --experimental-strip-types --no-warnings scripts/sheets.mjs import",
     "test": "node --experimental-strip-types --no-warnings scripts/test-rules.mjs",
-    "build:public": "node --experimental-strip-types --no-warnings scripts/build-public.mjs"
+    "build:public": "node --experimental-strip-types --no-warnings scripts/build.mjs --public"
   },
   "dependencies": {
     "lucide-react": "^1.96.0",

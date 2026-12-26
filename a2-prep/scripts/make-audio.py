@@ -1,7 +1,7 @@
 """Makes one small MP3 per word and per sentence with a German voice that runs on this computer.
 
 Voice: Piper "de_DE-thorsten-medium", trained on the Thorsten-Voice recordings (CC0, public domain).
-Only new or changed texts are recorded again; public/audio/index.json remembers what was said.
+Only new or changed texts are recorded again; scripts/audio-index.json remembers what was said.
 
   pip install piper-tts      (and ffmpeg)
   node --experimental-strip-types scripts/audio-texts.mjs > texts.json
@@ -9,6 +9,7 @@ Only new or changed texts are recorded again; public/audio/index.json remembers 
 
 For a big batch, run parts side by side ("0/3", "1/3", "2/3" as a last argument),
 then once more without it to join them.
+Afterwards move new class-*.mp3 files to class-audio/, so they are never on a public site.
 """
 import io, json, subprocess, sys, wave
 from concurrent.futures import ThreadPoolExecutor
@@ -26,7 +27,7 @@ onnxruntime.InferenceSession = one_core
 
 texts = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
 out = Path(__file__).parent.parent / "public" / "audio"
-index = out / "index.json"
+index = Path(__file__).parent / "audio-index.json"
 part, parts = map(int, sys.argv[3].split("/")) if len(sys.argv) > 3 else (0, 1)
 done = {}
 for f in [index, *sorted(out.glob("part-*.json"))]:

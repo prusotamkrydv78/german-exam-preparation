@@ -1,4 +1,5 @@
 // Tests of the learning rules, answers and content. Run: npm test
+process.env.NEXT_PUBLIC_EDITION = "full"; // test all words
 import assert from "node:assert/strict";
 import { join } from "node:path";
 import { registerHooks } from "node:module";
@@ -96,3 +97,23 @@ test("core words come first in every topic, and no lesson loses a word", () => {
   }
 });
 console.log(`${n} tests passed`);
+{
+  const { STAGES } = await import(src + "data/course.ts");
+  const { STAGE_WORDS, PATH_WORDS } = await import(src + "data/path.ts");
+  const { TEILE } = await import(src + "data/lesen.ts");
+  test("course: every core word is in exactly one stage, tasks are complete", () => {
+    assert.equal(PATH_WORDS.length, Object.keys(CORE).length);
+    assert.equal(new Set(PATH_WORDS.map((x) => x.id)).size, PATH_WORDS.length);
+    assert.equal(STAGES.length, 20);
+    for (const l of STAGE_WORDS.flat()) assert.ok(l.length >= 9 && l.length <= 12, String(l.length));
+    const sets = TEILE.flatMap((t) => t.sets.map((s) => `${t.slug}/${s.slug}`));
+    assert.deepEqual(STAGES.flatMap((s) => s.read ?? []).sort(), sets.sort());
+    for (const s of STAGES) {
+      assert.equal(s.write.points.length, 3); assert.equal(s.speak.cards.length, 4);
+      for (const x of s.grammar.q) { assert.equal(x.s.split("___").length, 2); assert.equal(new Set(x.o).size, x.o.length); }
+      const n = s.write.sample.split(/\s+/).length;
+      assert.ok(s.write.kind === "SMS" ? n >= 20 && n <= 45 : n >= 30 && n <= 60, `${s.title}: ${n} words`);
+    }
+  });
+  console.log(`${n} tests with the course`);
+}

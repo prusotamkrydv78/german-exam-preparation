@@ -18,7 +18,7 @@ export type Step =
   | { k: "hear"; w: Word }
   | { k: "help"; w: Word };
 
-function choice(w: Word, pool: Word[], toEn: boolean): Step {
+export function choice(w: Word, pool: Word[], toEn: boolean): Step {
   const seen = new Set([short(w.en).toLowerCase()]);
   const others = shuffle(pool).filter((x) => {
     const e = short(x.en).toLowerCase();

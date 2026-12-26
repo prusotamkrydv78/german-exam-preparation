@@ -5,7 +5,7 @@ import { DEFAULT_PACE, PACES } from "./schedule";
 // Everything the learner has done, as one piece of text that can be sent to another phone.
 // The answer history is left out because it is large and only used on this device.
 const PREFIX = "A2P1.";
-const KEYS = ["a2prep:vocab", "a2prep:marks", "a2prep:lesen-best", "a2prep:exam-date", "a2prep:pace", "a2prep:lang"] as const;
+const KEYS = ["a2prep:vocab", "a2prep:marks", "a2prep:lesen-best", "a2prep:exam-date", "a2prep:pace", "a2prep:lang", "a2prep:path"] as const;
 const LAST = "a2prep:last-backup";
 
 async function squeeze(data: Uint8Array<ArrayBuffer>, how: CompressionStream | DecompressionStream) {
@@ -32,17 +32,18 @@ const CLEAN: Record<(typeof KEYS)[number], (raw: unknown) => string | null> = {
   "a2prep:vocab": (raw) => JSON.stringify(Object.fromEntries(Object.entries(record(raw)).flatMap(([id, v]) => {
     const e = obj(v);
     if (!isNum(e.box) || !isNum(e.due) || e.box < 1 || e.box > 6) return [];
-    const extra = Object.fromEntries(["days", "on", "met"].filter((k) => isNum(e[k])).map((k) => [k, e[k]]));
+    const extra = Object.fromEntries(["days", "on", "met", "t"].filter((k) => isNum(e[k])).map((k) => [k, e[k]]));
     return [[id, { box: Math.round(e.box), due: e.due, ...extra }]];
   }))),
   "a2prep:marks": (raw) => JSON.stringify(Object.fromEntries(Object.entries(record(raw)).map(([id, v]) => {
     const m = obj(v);
-    const nums = Object.fromEntries(["w", "a", "f", "m"].filter((k) => isNum(m[k])).map((k) => [k, m[k]]));
+    const nums = Object.fromEntries(["w", "a", "f", "m", "t"].filter((k) => isNum(m[k])).map((k) => [k, m[k]]));
     return [id, { ...nums, ...(typeof m.h === "string" ? { h: m.h.slice(0, 200) } : {}) }];
   }))),
   "a2prep:lesen-best": (raw) => JSON.stringify(Object.fromEntries(Object.entries(record(raw)).filter(([, v]) => isNum(v)))),
   "a2prep:exam-date": (raw) => (/^\d{4}-\d{2}-\d{2}$/.test(String(raw)) && !Number.isNaN(Date.parse(String(raw))) ? String(raw) : null),
   "a2prep:pace": (raw) => String(PACES.includes(Number(raw)) ? Number(raw) : DEFAULT_PACE),
+  "a2prep:path": (raw) => JSON.stringify(Object.fromEntries(Object.entries(record(raw)).filter(([k, v]) => /^\d+-[a-z]+$/.test(k) && isNum(v)))),
   "a2prep:lang": (raw) => (["both", "ne", "en"].includes(String(raw)) ? String(raw) : null),
 };
 
@@ -62,6 +63,7 @@ export async function readBackup(text: string) {
     restore: () => {
       for (const k of KEYS) localStorage.removeItem(k);
       for (const [k, v] of values) localStorage.setItem(k, v);
+      localStorage.removeItem("a2prep:sync"); // with an account: compare everything again
       location.reload();
     },
   };
@@ -70,8 +72,11 @@ export async function readBackup(text: string) {
 export const markBackup = () => localStorage.setItem(LAST, new Date().toISOString().slice(0, 10));
 export const lastBackup = () => localStorage.getItem(LAST);
 
-export async function deleteEverything() {
+export function clearLearning() {
   for (const k of Object.keys(localStorage)) if (k.startsWith("a2prep:")) localStorage.removeItem(k);
+}
+export async function deleteEverything() {
+  clearLearning();
   if ("caches" in window) for (const k of await caches.keys()) if (k.startsWith("a2prep-")) await caches.delete(k);
   location.reload();
 }

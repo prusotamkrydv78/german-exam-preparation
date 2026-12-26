@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { examDay } from "./examDate";
+import { countActivity } from "./activity";
 import { applyAnswer, dueDay, known, type How, type Progress } from "./schedule";
 
 export type { Progress } from "./schedule";
@@ -30,7 +31,7 @@ export function grade(id: string, ok: boolean, how: How) {
   const all = readProgress();
   const next = applyAnswer(all[id], id, ok, how, examDay(), today());
   if (next === all[id]) return;
-  localStorage.setItem(KEY, JSON.stringify({ ...all, [id]: next }));
+  localStorage.setItem(KEY, JSON.stringify({ ...all, [id]: { ...next, t: Date.now() } }));
   window.dispatchEvent(new Event(EVENT));
 }
 
@@ -46,6 +47,7 @@ export function readLog(): LogLine[] {
   });
 }
 export function logAnswer(id: string, task: string, ok: boolean, ms: number) {
+  countActivity();
   try {
     let log = (localStorage.getItem(LOG_KEY) ?? "") + `${Math.floor(Date.now() / 1000)},${id},${task},${ok ? 1 : 0},${Math.round(ms)}\n`;
     if (log.length > LOG_MAX) log = log.slice(log.indexOf("\n", LOG_MAX / 4) + 1);

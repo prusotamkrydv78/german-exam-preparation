@@ -15,6 +15,7 @@ export type Entry = {
   days?: number; // on how many different days the word was recalled since it was last forgotten
   on?: number; // last day it was recalled
   met?: number; // day it was first learned
+  t?: number; // when it last changed: the newer copy wins when two devices meet
 };
 export type Progress = Record<string, Entry>;
 export type How = "recall" | "warmup" | "check"; // check: the quick "do you know this?" round

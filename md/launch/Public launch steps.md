@@ -29,8 +29,8 @@ Test on 5 to 10 common Android phones and one iPhone:
 
 ## 5. Put it online
 - [ ] Choose an email address for mistake reports. Use a new one, because everyone will see it.
-- [ ] `REPORT_EMAIL=that@address npm run build:public`
-- [ ] Upload the folder `out/` to a static host. Cloudflare is free for static files.
+- [ ] Put the database, backend and website online: see `Hosting the app.md`
+- [ ] Reports of mistakes and of bad behaviour arrive in Account → For moderators
 - [ ] Leave "Goethe" out of the web address, the app name and the icon
 
 ## 6. Small test, one week

@@ -1,5 +1,6 @@
 // Lists every text that needs a recording, as JSON: { "w/<id>": "der Name", "s/<id>": "…" }
 // With --core only the core words (what the public edition ships).
+process.env.NEXT_PUBLIC_EDITION = "full"; // the class words too
 import { join } from "node:path";
 import { registerHooks } from "node:module";
 import { pathToFileURL } from "node:url";

@@ -1,0 +1,34 @@
+"use client";
+
+import { api } from "./api";
+import { clearLearning } from "./backup";
+import { createStore } from "./store";
+import { syncNow } from "./sync";
+
+export type Me = { id: string; username: string; name: string; moderator: boolean };
+// The last known student is kept, so pages show the right thing at once and offline.
+const store = createStore<Me | null>("a2prep:me", null, (raw) => JSON.parse(raw));
+export const useMe = store.use;
+export const readMe = store.get;
+export const setMe = store.set;
+
+const OWNER = "a2prep:owner"; // whose progress is on this device
+export const owner = () => localStorage.getItem(OWNER);
+
+/** After login: join this device's progress with the account, or start from the account alone. */
+export async function enter(me: Me, keepLocal: boolean) {
+  const before = owner();
+  if (before ? before !== me.id : !keepLocal) clearLearning();
+  if (before !== me.id) localStorage.removeItem("a2prep:sync");
+  localStorage.setItem(OWNER, me.id);
+  setMe(me);
+  await syncNow().catch(() => {});
+}
+/** Saves first, then clears the device, because the next person on it may be someone else. */
+export async function leave() {
+  await syncNow();
+  await api("auth/logout", {});
+  clearLearning();
+  // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+  location.assign("/"); // a full load, so nothing of this student stays in memory
+}

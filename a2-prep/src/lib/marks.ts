@@ -10,6 +10,7 @@ export type Marks = {
   f?: 0 | 1; // plural or Perfekt
   m?: number; // how often it was forgotten since it was last known
   h?: string; // the learner's own memory hook
+  t?: number; // when it last changed
 };
 export const STUBBORN = 3;
 
@@ -18,7 +19,7 @@ export const useMarks = store.use;
 export const readMarks = store.get;
 export function setMark(id: string, change: Partial<Marks>) {
   const all = store.get();
-  store.set({ ...all, [id]: { ...all[id], ...change } });
+  store.set({ ...all, [id]: { ...all[id], ...change, t: Date.now() } });
 }
 export function countMiss(id: string, ok: boolean, known: boolean) {
   const m = store.get()[id]?.m ?? 0;

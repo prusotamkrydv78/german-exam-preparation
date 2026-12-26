@@ -6,9 +6,10 @@ import { ChevronRight, Download } from "lucide-react";
 import { ALL_WORDS } from "@/data/allWords";
 import { isCore } from "@/data/core";
 import { TOPICS } from "@/data/vocab";
+import { api } from "@/lib/api";
 import { deleteEverything, lastBackup, makeBackup, markBackup, readBackup } from "@/lib/backup";
 import { canSave, saveAudio, savedState, savePages } from "@/lib/offline";
-import { REPORT_EMAIL, reportText, reports, sendText } from "@/lib/reports";
+import { sendText } from "@/lib/reports";
 import { lang, type Lang } from "@/lib/settings";
 import { weekSummary } from "@/lib/study";
 import { Meaning } from "./Meaning";
@@ -51,12 +52,11 @@ export default function Settings({ urls }: { urls: string[] }) {
       <Install />
       <Backup />
       <Group />
-      <Reports />
-      <Block title="Delete my progress" text="Removes every word, score, setting and saved file from this device. This cannot be undone, so make a backup first.">
-        <button onClick={() => { if (window.confirm("Delete all your progress on this device? This cannot be undone.")) void deleteEverything(); }} className={`${btn.secondary} text-bad`}>Delete everything</button>
+      <Block title="Clear this device" text="Removes every word, score, setting and saved file from this device and logs you out. To delete your account too, go to Account.">
+        <button onClick={() => { if (window.confirm("Clear everything on this device? Without an account this cannot be undone.")) void api("auth/logout", {}).catch(() => {}).then(deleteEverything); }} className={`${btn.secondary} text-bad`}>Clear this device</button>
       </Block>
       <ul className={`${panel} divide-y divide-line overflow-hidden`}>
-        {[["/privacy", "Privacy · गोपनीयता"], ["/credits", "How the word list was made, and credits"]].map(([href, label]) => (
+        {[["/account", "Account"], ["/rules", "Rules of the community"], ["/privacy", "Privacy · गोपनीयता"], ["/credits", "How the word list was made, and credits"]].map(([href, label]) => (
           <li key={href}><Link href={href} className="flex min-h-13 items-center justify-between px-5 transition-colors hover:bg-tint">{label}<ChevronRight size={16} strokeWidth={1.5} className="text-muted" aria-hidden /></Link></li>
         ))}
       </ul>
@@ -145,7 +145,7 @@ function Backup() {
     try { setFound(await readBackup(t)); } catch { setNote("This is not a complete backup code. Copy the whole text and try again."); }
   };
   return (
-    <Block title="Backup" text="Your progress is only on this device. A backup code brings it back after a lost phone, or moves it to a new one.">
+    <Block title="Backup" text="With an account your progress is saved for you. Without one it is only on this device, and a backup code brings it back after a lost phone.">
       <div className="flex flex-wrap gap-3">
         <button onClick={copy} className={btn.primary}>Copy backup code</button>
         <button onClick={file} className={btn.secondary}>Save as file</button>
@@ -180,33 +180,6 @@ function Group() {
           {note && <p role="status" className="mt-2 text-[15px]">{note}</p>}
         </>
       ) : <button onClick={() => setText(weekSummary())} className={btn.secondary}>Show my week</button>}
-    </Block>
-  );
-}
-
-function Reports() {
-  const list = reports.use();
-  const [note, setNote] = useState("");
-  return (
-    <Block title="Reported mistakes" text="Tap the flag on any word to report a mistake. Send the list so the words can be fixed.">
-      {list.length === 0 ? <p className="text-[15px] text-muted">None yet</p> : (
-        <>
-          <ul className="max-h-60 divide-y divide-line overflow-y-auto text-[15px]">
-            {list.map((r, i) => (
-              <li key={i} className="flex items-start justify-between gap-3 py-2">
-                <span><span lang="de" className="font-serif font-medium">{r.word}</span>: {r.what}{r.note && <span className="block text-muted">{r.note}</span>}</span>
-                <button onClick={() => reports.set(list.filter((_, n) => n !== i))} className="shrink-0 text-sm text-muted underline underline-offset-4 hover:text-ink">Remove</button>
-              </li>
-            ))}
-          </ul>
-          {REPORT_EMAIL ? (
-            <a href={`mailto:${REPORT_EMAIL}?subject=${encodeURIComponent("Mistakes in words")}&body=${encodeURIComponent(reportText(list))}`} className={`${btn.primary} mt-3`}>Send by email</a>
-          ) : (
-            <button onClick={async () => setNote((await sendText("Mistakes in words", reportText(list))) === "copied" ? "Copied. Paste it in a message." : "")} className={`${btn.primary} mt-3`}>Send {list.length}</button>
-          )}
-          {note && <p role="status" className="mt-2 text-[15px]">{note}</p>}
-        </>
-      )}
     </Block>
   );
 }
