@@ -1,71 +1,101 @@
 @import "tailwindcss";
 
+/* Paper index cards and a highlighter.
+   mark = the one accent (highlighter yellow). Red only ever means "die" or "wrong". */
 :root {
-  --paper: #fbfaf7;
+  color-scheme: light dark;
+  --paper: #f7f7f5;
   --surface: #ffffff;
-  --ink: #1c1f24;
-  --muted: #646b75;
-  --line: #e8e4dc;
-  --tint: #f4f1ea;
-  --accent: #b42a2f;
-  --accent-soft: #fbeceb;
-  --good: #1d7a46;
-  --good-soft: #e8f5ed;
-  --bad: #b42a2f;
-  --bad-soft: #fbeceb;
-  --der: #2459b8;
-  --die: #b42a2f;
-  --das: #1d7a46;
-  --pl: #8a5a00;
+  --tint: #eeeeeb;
+  --ink: #1b1b1a;
+  --muted: #62625e;
+  --line: #e1e1dc;
+  --mark: #ffd84a;
+  --mark-soft: #fff2bd;
+  --good: #1a7044;
+  --good-soft: #e3f3e9;
+  --bad: #b3261e;
+  --bad-soft: #fbe9e7;
+  --warn: #875000;
+  --warn-soft: #fdf0d9;
+  --der: #1d4fa8;
+  --die: #b3262f;
+  --das: #0b6b4f;
+  --pl: #7a5200;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #121417;
-    --surface: #1a1d21;
-    --ink: #e9e9e7;
-    --muted: #9aa1aa;
-    --line: #2a2e34;
-    --tint: #20242a;
-    --accent: #f07a72;
-    --accent-soft: #3a2224;
-    --good: #5cc98a;
-    --good-soft: #1b3326;
-    --bad: #f07a72;
-    --bad-soft: #3a2224;
-    --der: #7aa7ff;
-    --die: #f07a72;
-    --das: #5cc98a;
-    --pl: #e0b04f;
+    --paper: #141415;
+    --surface: #1c1c1e;
+    --tint: #29292c;
+    --ink: #ededeb;
+    --muted: #a3a3a0;
+    --line: #323235;
+    --mark: #f2c93a;
+    --mark-soft: #453a14;
+    --good: #62c792;
+    --good-soft: #1a3226;
+    --bad: #f28b82;
+    --bad-soft: #3b2120;
+    --warn: #efba62;
+    --warn-soft: #3a2d16;
+    --der: #8db4ff;
+    --die: #ff9a94;
+    --das: #63cfa9;
+    --pl: #e3b661;
   }
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-surface: var(--surface);
+  --color-tint: var(--tint);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
-  --color-tint: var(--tint);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
+  --color-mark: var(--mark);
+  --color-mark-soft: var(--mark-soft);
   --color-good: var(--good);
   --color-good-soft: var(--good-soft);
   --color-bad: var(--bad);
   --color-bad-soft: var(--bad-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
   --color-der: var(--der);
   --color-die: var(--die);
   --color-das: var(--das);
   --color-pl: var(--pl);
   --font-sans: var(--font-geist-sans);
   --font-serif: var(--font-serif);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body {
   background: var(--paper);
   color: var(--ink);
 }
-
+button:not(:disabled) {
+  cursor: pointer;
+}
 ::selection {
-  background: var(--accent-soft);
+  background: var(--mark);
+  color: #1b1b1a;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@keyframes rise {
+  from { transform: translateY(8px); opacity: 0; }
+}
+.rise {
+  animation: rise 220ms var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

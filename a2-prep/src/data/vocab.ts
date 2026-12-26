@@ -15,6 +15,17 @@ export function label(w: Word) {
   return w.art ? `${w.art} ${w.word}` : w.word;
 }
 
+// "to pass (an exam); bestehen aus = to consist of" → "to pass"
+export const short = (en: string) => en.split(/[;(]/)[0].trim() || en;
+
+// Do two words share a meaning? "room" and "room, space" do, so neither may count
+// as a wrong answer for the other.
+const meanings = (w: Word) => short(w.en).toLowerCase().split(/[,/]/).map((s) => s.trim()).filter(Boolean);
+export const sameMeaning = (a: Word, b: Word) => {
+  const m = meanings(b);
+  return meanings(a).some((x) => m.includes(x));
+};
+
 export const isNoun = (w: Word) => ["der", "die", "das"].includes(w.art);
 
 // Turn short plural notation into the full plural: "-¨e" + "Bahnhof" → "die Bahnhöfe".

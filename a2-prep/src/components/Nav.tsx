@@ -2,88 +2,98 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { BookOpenText, CalendarCheck, GraduationCap, RotateCcw, WholeWord } from "lucide-react";
+import { ALL_WORDS } from "@/data/allWords";
+import { isDue, useProgress } from "@/lib/vocabProgress";
+import { useDaysLeft } from "@/lib/examDate";
 
-type Item = { href: string; label: string; icon: ReactNode; soon?: boolean };
-
-const I = {
-  home: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
-  read: <><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z" /><path d="M8 7h6M8 11h6" /></>,
-  words: <><path d="M4 7V5h16v2" /><path d="M12 5v14" /><path d="M9 19h6" /></>,
-  review: <><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></>,
-  test: <><path d="M9 11l3 3 8-8" /><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" /></>,
-};
-const Icon = ({ d }: { d: ReactNode }) => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    {d}
-  </svg>
-);
-
-const MAIN: Item[] = [
-  { href: "/", label: "Home", icon: <Icon d={I.home} /> },
-  { href: "/lesen", label: "Lesen", icon: <Icon d={I.read} /> },
-  { href: "/vocab", label: "Wörter", icon: <Icon d={I.words} /> },
-  { href: "/vocab/review", label: "Review", icon: <Icon d={I.review} /> },
-  { href: "/class", label: "Class", icon: <Icon d={I.test} /> },
+const ITEMS = [
+  { href: "/", label: "Today", Icon: CalendarCheck },
+  { href: "/vocab", label: "Words", Icon: WholeWord },
+  { href: "/vocab/review", label: "Review", Icon: RotateCcw },
+  { href: "/lesen", label: "Lesen", Icon: BookOpenText },
+  { href: "/class", label: "Class", Icon: GraduationCap },
 ];
-const SOON = ["Hören", "Schreiben", "Sprechen"];
 
-function useActive() {
+function useNav() {
   const path = usePathname();
-  return (href: string) => {
-    if (href === "/") return path === "/";
-    if (href === "/vocab") return path.startsWith("/vocab") && !path.startsWith("/vocab/review");
-    return path.startsWith(href);
-  };
+  const progress = useProgress();
+  const due = ALL_WORDS.filter((w) => isDue(progress, w.id)).length;
+  return ITEMS.map((it) => ({
+    ...it,
+    due: it.href === "/vocab/review" ? due : 0,
+    on:
+      it.href === "/"
+        ? path === "/"
+        : it.href === "/vocab"
+          ? path.startsWith("/vocab") && !path.startsWith("/vocab/review")
+          : path.startsWith(it.href),
+  }));
 }
 
-export function TopNav() {
-  const active = useActive();
+export function Logo() {
   return (
-    <nav className="hidden md:flex items-center gap-1 text-sm" aria-label="Main">
-      {MAIN.slice(1).map((it) => (
-        <Link
-          key={it.href}
-          href={it.href}
-          aria-current={active(it.href) ? "page" : undefined}
-          className={`rounded-lg px-3 py-1.5 transition-colors ${active(it.href) ? "bg-tint font-semibold text-ink" : "text-muted hover:text-ink"}`}
-        >
-          {it.label}
-        </Link>
-      ))}
-      <span className="mx-2 h-4 w-px bg-line" aria-hidden />
-      {SOON.map((s) => (
-        <span key={s} className="px-2 py-1.5 text-muted/50" title="Coming soon">
-          {s}
-        </span>
-      ))}
-    </nav>
+    <Link href="/" className="inline-flex items-center gap-2 text-[17px] font-medium">
+      <span className="rounded-t-[5px] rounded-b-[2px] bg-mark px-1.5 py-0.5 font-serif text-[15px] font-semibold text-[#1b1b1a]">A2</span>
+      Prep Nepal
+    </Link>
+  );
+}
+
+export function Sidebar() {
+  const items = useNav();
+  const days = useDaysLeft();
+  return (
+    <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line px-4 py-5 md:flex">
+      <div className="px-2"><Logo /></div>
+      <nav aria-label="Main" className="mt-7">
+        <ul className="space-y-0.5">
+          {items.map(({ href, label, Icon, on, due }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                aria-current={on ? "page" : undefined}
+                className={`flex h-9 items-center gap-2.5 rounded-lg px-2 text-[15px] transition-colors ${on ? "bg-tint font-medium text-ink" : "text-muted hover:bg-tint hover:text-ink"}`}
+              >
+                <Icon size={18} strokeWidth={1.5} aria-hidden />
+                <span className="flex-1">{label}</span>
+                {due > 0 && <span className="text-sm tabular-nums text-muted" aria-label={`${due} due`}>{due}</span>}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <p className="mt-auto px-2 text-sm text-muted">{days === null ? " " : `${days} days to the exam`}</p>
+    </aside>
+  );
+}
+
+export function MobileTop() {
+  const days = useDaysLeft();
+  return (
+    <header className="flex h-13 items-center justify-between border-b border-line px-4 md:hidden">
+      <Logo />
+      <span className="text-sm tabular-nums text-muted">{days === null ? "" : `${days} days to go`}</span>
+    </header>
   );
 }
 
 export function BottomNav() {
-  const active = useActive();
+  const items = useNav();
   return (
-    <nav
-      aria-label="Main"
-      className="md:hidden fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 backdrop-blur pb-[env(safe-area-inset-bottom)]"
-    >
+    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden">
       <ul className="grid grid-cols-5">
-        {MAIN.map((it) => {
-          const on = active(it.href);
-          return (
-            <li key={it.href}>
-              <Link
-                href={it.href}
-                aria-current={on ? "page" : undefined}
-                className={`flex flex-col items-center gap-0.5 py-2 text-[11px] ${on ? "text-accent font-semibold" : "text-muted"}`}
-              >
-                {it.icon}
-                {it.label}
-              </Link>
-            </li>
-          );
-        })}
+        {items.map(({ href, label, Icon, on, due }) => (
+          <li key={href}>
+            <Link href={href} aria-current={on ? "page" : undefined} className={`flex h-15 flex-col items-center justify-center gap-0.5 text-xs ${on ? "font-medium text-ink" : "text-muted"}`}>
+              <span className={`relative rounded-full px-3.5 py-0.5 transition-colors ${on ? "bg-mark text-[#1b1b1a]" : ""}`}>
+                <Icon size={20} strokeWidth={1.5} aria-hidden />
+                {due > 0 && !on && <span className="absolute right-2 top-0 h-2 w-2 rounded-full bg-ink" aria-hidden />}
+              </span>
+              {label}
+            </Link>
+          </li>
+        ))}
       </ul>
     </nav>
   );

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TEILE, getSet } from "@/data/lesen";
 import Practice from "@/components/Practice";
-import { Container, PageHeader } from "@/components/ui";
+import { Page, PageHead } from "@/components/ui";
 
 // All params are prerendered; skip instant-navigation validation for this dynamic segment.
 export const instant = false;
@@ -23,19 +23,13 @@ export default async function SetPage({ params }: PageProps<"/lesen/[teil]/[set]
   if (!found) notFound();
   const { teil: t, set: s } = found;
 
+  const all = TEILE.flatMap((x) => x.sets.map((y) => ({ href: `/lesen/${x.slug}/${y.slug}`, label: `Next: Teil ${x.number}` })));
+  const next = all[all.findIndex((x) => x.href === `/lesen/${t.slug}/${s.slug}`) + 1] ?? null;
+
   return (
-    <Container size="lg">
-      <PageHeader
-        crumbs={[
-          { label: "Home", href: "/" },
-          { label: "Lesen", href: "/lesen" },
-          { label: `Teil ${t.number}`, href: `/lesen/${t.slug}` },
-          { label: s.title },
-        ]}
-        eyebrow={`Lesen · Teil ${t.number} · ${s.topic}`}
-        title={s.title}
-      />
-      <Practice id={`${t.slug}/${s.slug}`} set={s} teilNumber={t.number} />
-    </Container>
+    <Page wide>
+      <PageHead back={{ href: `/lesen/${t.slug}`, label: `Lesen Teil ${t.number}` }} title={s.title} />
+      <Practice id={`${t.slug}/${s.slug}`} set={s} teilNumber={t.number} minutes={t.minutes} next={next} />
+    </Page>
   );
 }

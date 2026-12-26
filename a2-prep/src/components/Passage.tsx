@@ -1,67 +1,101 @@
-import type { Passage as PassageT } from "@/data/lesen";
+import type { Gloss, Passage as PassageT } from "@/data/lesen";
 
-export default function Passage({ passage }: { passage: PassageT }) {
+type Props = {
+  passage: PassageT;
+  marks: string[]; // text to highlight as evidence
+  markAd?: string; // ad to highlight as evidence
+  glossary: Gloss[]; // tappable words ([] = help is off)
+  onWord: (g: Gloss) => void;
+};
+
+// All plain text of a passage, used to find the quoted evidence.
+export function passageText(p: PassageT): string {
+  switch (p.kind) {
+    case "article": return [p.headline, ...p.paragraphs].join("\n");
+    case "email": return p.paragraphs.join("\n");
+    case "directory": return p.floors.flatMap((f) => [f.floor, ...f.items]).join("\n");
+    case "ads": return p.ads.flatMap((a) => [a.title, a.body]).join("\n");
+  }
+}
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const stem = (g: Gloss) => g.de.replace(/\(.*?\)/g, "").replace(/^(der|die|das|sich) /, "").trim();
+
+function Text({ children, marks, glossary, onWord }: { children: string } & Pick<Props, "marks" | "glossary" | "onWord">) {
+  const gloss = (text: string, key: string) => {
+    if (!glossary.length) return text;
+    // allow endings: Mitarbeiter → Mitarbeitern
+    const re = new RegExp(`(?<!\\p{L})((?:${glossary.map((g) => escape(stem(g))).join("|")})\\p{L}{0,2})(?!\\p{L})`, "giu");
+    return text.split(re).map((part, i) => {
+      if (i % 2 === 0) return part;
+      const g = glossary.find((x) => part.toLowerCase().startsWith(stem(x).toLowerCase()));
+      return g ? (
+        <button key={key + i} type="button" onClick={() => onWord(g)} className="cursor-help underline decoration-muted decoration-dotted decoration-2 underline-offset-4 hover:bg-tint">{part}</button>
+      ) : part;
+    });
+  };
+  if (!marks.length) return <>{gloss(children, "g")}</>;
+  const re = new RegExp(`(${marks.map(escape).join("|")})`, "g");
+  return (
+    <>
+      {children.split(re).map((part, i) =>
+        i % 2 ? <mark key={i} className="rounded-sm bg-mark box-decoration-clone px-0.5 text-[#1b1b1a]">{part}</mark> : <span key={i}>{gloss(part, String(i))}</span>,
+      )}
+    </>
+  );
+}
+
+export default function Passage({ passage, markAd, ...t }: Props) {
+  const prose = "max-w-[62ch] font-serif text-[18px] leading-[1.7]";
   switch (passage.kind) {
     case "article":
       return (
-        <article className="font-serif text-[1.075rem] leading-[1.8]">
-          <h2 className="font-sans text-2xl font-semibold tracking-tight leading-snug mb-4">
-            {passage.headline}
-          </h2>
-          {passage.paragraphs.map((p, i) => (
-            <p key={i} className="mb-4">{p}</p>
-          ))}
+        <article lang="de" className={prose}>
+          <h2 className="mb-4 text-2xl font-semibold leading-snug"><Text {...t}>{passage.headline}</Text></h2>
+          {passage.paragraphs.map((p, i) => <p key={i} className="mb-4 last:mb-0"><Text {...t}>{p}</Text></p>)}
         </article>
       );
-
     case "email":
       return (
-        <article>
-          <div className="mb-5 border-b border-line pb-4 text-sm">
-            <p><span className="text-muted">From:</span> {passage.from}</p>
-            <p><span className="text-muted">Subject:</span> {passage.subject}</p>
-          </div>
-          <div className="font-serif text-[1.075rem] leading-[1.8]">
-            {passage.paragraphs.map((p, i) => (
-              <p key={i} className="mb-4 whitespace-pre-line">{p}</p>
-            ))}
+        <article lang="de">
+          <dl className="mb-5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 border-b border-line pb-4 text-[15px]">
+            <dt className="text-muted">Von</dt><dd>{passage.from}</dd>
+            <dt className="text-muted">Betreff</dt><dd className="font-medium">{passage.subject}</dd>
+          </dl>
+          <div className={prose}>
+            {passage.paragraphs.map((p, i) => <p key={i} className="mb-4 whitespace-pre-line last:mb-0"><Text {...t}>{p}</Text></p>)}
           </div>
         </article>
       );
-
     case "directory":
       return (
-        <div>
-          <h2 className="text-xl font-semibold tracking-tight mb-4">{passage.title}</h2>
-          <div className="divide-y divide-line rounded-lg border border-line">
+        <div lang="de">
+          <h2 className="mb-3 font-serif text-2xl font-semibold">{passage.title}</h2>
+          <dl className="divide-y divide-line border-y border-line">
             {passage.floors.map((f) => (
-              <div key={f.floor} className="grid grid-cols-[7.5rem_1fr] gap-4 p-3.5">
-                <p className="font-semibold text-sm pt-0.5">{f.floor}</p>
-                <ul className="text-[0.95rem] leading-relaxed">
-                  {f.items.map((it) => (
-                    <li key={it}>{it}</li>
-                  ))}
-                </ul>
+              <div key={f.floor} className="grid grid-cols-[6.5rem_1fr] gap-3 py-3 sm:grid-cols-[8rem_1fr]">
+                <dt className="font-medium">{f.floor}</dt>
+                <dd className="font-serif text-[17px] leading-relaxed">{f.items.map((it) => <p key={it}><Text {...t}>{it}</Text></p>)}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       );
-
     case "ads":
       return (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {passage.ads.map((ad) => (
-            <div key={ad.key} className="rounded-lg border border-line p-4">
-              <div className="flex items-center gap-2">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ink text-paper text-xs font-semibold">
-                  {ad.key}
-                </span>
-                <h3 className="font-semibold">{ad.title}</h3>
+        <div lang="de" className="grid gap-3 xl:grid-cols-2">
+          {passage.ads.map((ad) => {
+            const on = ad.key === markAd;
+            return (
+              <div key={ad.key} data-evidence={on || undefined} className={`rounded-xl border p-4 ${on ? "border-ink bg-mark-soft" : "border-line"}`}>
+                <h3 className="flex items-center gap-2.5 font-medium">
+                  <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md ${on ? "bg-mark text-[#1b1b1a]" : "bg-tint"}`}>{ad.key}</span>
+                  {ad.title}
+                </h3>
+                <p className="mt-2 font-serif text-[17px] leading-relaxed"><Text {...t}>{ad.body}</Text></p>
               </div>
-              <p className="mt-2 font-serif leading-relaxed">{ad.body}</p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       );
   }

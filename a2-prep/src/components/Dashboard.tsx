@@ -1,118 +1,139 @@
 "use client";
 
 import Link from "next/link";
-import { TOPICS, lessons } from "@/data/vocab";
+import { ChevronRight } from "lucide-react";
+import { TOPICS, lessons, short, type Word } from "@/data/vocab";
+import { CLASS_TOPICS } from "@/data/classWords";
+import { ALL_WORDS, TOPIC_WORDS } from "@/data/allWords";
 import { TEILE } from "@/data/lesen";
-import { isDue, isKnown, useProgress } from "@/lib/vocabProgress";
+import { DAILY_GOAL, isDue, isKnown, isStarted, pickWeakest, todayNumber, useActivity, useProgress } from "@/lib/vocabProgress";
 import { useAllBest } from "@/lib/scores";
 import { setExamDate, useDaysLeft, useExamDate } from "@/lib/examDate";
+import { useSession } from "./session/Session";
+import { type Mode } from "./session/build";
+import { ArticleTab } from "./IndexCard";
+import Karteikasten from "./Karteikasten";
+import { Bar, btn, panel } from "./ui";
 
 export default function Dashboard() {
-  const progress = useProgress();
+  const p = useProgress();
   const best = useAllBest();
-  const exam = useExamDate();
-
-  const allWords = TOPICS.flatMap((t) => t.words);
-  const known = allWords.filter((w) => isKnown(progress, w.id)).length;
-  const due = allWords.filter((w) => isDue(progress, w.id)).length;
-
-  // next vocab lesson = first lesson with an unknown word
-  let nextLesson: { topic: (typeof TOPICS)[number]; n: number } | null = null;
-  for (const t of TOPICS) {
-    const i = lessons(t.words).findIndex((c) => c.some((w) => !isKnown(progress, w.id)));
-    if (i >= 0) { nextLesson = { topic: t, n: i + 1 }; break; }
-  }
-
-  const sets = TEILE.flatMap((t) => t.sets.map((s) => ({ t, s, id: `${t.slug}/${s.slug}` })));
-  const perfect = sets.filter((x) => best[x.id] === x.s.questions.length).length;
-  const nextSet = sets.find((x) => best[x.id] === undefined) ?? sets.find((x) => best[x.id] !== x.s.questions.length);
-
+  const activity = useActivity();
   const days = useDaysLeft();
+  const { open, node } = useSession();
 
-  const tasks = [
-    due > 0 && {
-      href: "/vocab/review",
-      kicker: "1 · Review",
-      title: `${due} word${due > 1 ? "s" : ""} due`,
-      text: "Do this first. It takes 5–10 minutes.",
-      cta: "Start review",
-      strong: true,
-    },
-    nextLesson && {
-      href: `/vocab/${nextLesson.topic.id}`,
-      kicker: `${due > 0 ? "2" : "1"} · New words`,
-      title: `${nextLesson.topic.title}`,
-      text: `Lesson ${nextLesson.n}: read, flashcards, quiz.`,
-      cta: "Learn",
-    },
-    nextSet && {
-      href: `/lesen/${nextSet.t.slug}/${nextSet.s.slug}`,
-      kicker: "Reading",
-      title: `Teil ${nextSet.t.number}: ${nextSet.s.title}`,
-      text: best[nextSet.id] === undefined ? "5 questions with explanations." : `Your best: ${best[nextSet.id]}/5. Try for 5/5.`,
-      cta: "Practise",
-    },
-  ].filter(Boolean) as { href: string; kicker: string; title: string; text: string; cta: string; strong?: boolean }[];
+  const met = ALL_WORDS.filter((w) => isStarted(p, w.id));
+  const due = met.filter((w) => isDue(p, w.id));
+  const unseen = TOPIC_WORDS.filter((w) => !isStarted(p, w.id)).length;
+
+  let next: { topic: (typeof TOPICS)[number]; n: number; words: Word[] } | null = null;
+  for (const topic of TOPICS) {
+    const chunks = lessons(topic.words);
+    const i = chunks.findIndex((c) => c.some((w) => !isStarted(p, w.id)));
+    if (i >= 0) { next = { topic, n: i + 1, words: chunks[i] }; break; }
+  }
+  const sets = TEILE.flatMap((t) => t.sets.map((s) => ({ t, s, id: `${t.slug}/${s.slug}` })));
+  const set = sets.find((x) => best[x.id] === undefined) ?? sets.find((x) => best[x.id] < x.s.questions.length);
+  const kapitel = CLASS_TOPICS.find((t) => t.words.some((w) => !isKnown(p, w.id)));
+
+  // One next step: review first, then new words.
+  const review = due.length > 0;
+  const batch = review ? pickWeakest(due, p, 20) : next?.words ?? [];
+  const nouns = batch.filter((w) => ["der", "die", "das"].includes(w.art) && w.word.length < 13);
+  // one card per article when the lesson has them
+  const firsts = ["der", "die", "das"].flatMap((a) => nouns.find((w) => w.art === a) ?? []);
+  const sample = [...firsts, ...nouns.filter((w) => !firsts.includes(w))].slice(0, 3);
+  const title = review ? `Review ${batch.length} ${batch.length === 1 ? "word" : "words"}` : next ? `${next.topic.title}, lesson ${next.n}` : "Every word met";
+  const start = () =>
+    review
+      ? open({ title: "Review", mode: "review", words: batch, pool: ALL_WORDS })
+      : next && open({ title: `${next.topic.title}, lesson ${next.n}`, mode: "learn" as Mode, words: next.words, pool: next.topic.words });
+
+  const answered = days === null ? 0 : (activity[String(todayNumber())] ?? 0);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
-      {/* Today */}
-      <section aria-labelledby="today">
-        <h2 id="today" className="text-sm font-semibold text-muted">Today</h2>
-        <ol className="mt-3 space-y-3">
-          {tasks.map((t) => (
-            <li key={t.href}>
-              <Link
-                href={t.href}
-                className={`group flex items-center gap-4 rounded-2xl border p-5 transition-colors ${t.strong ? "border-accent bg-accent-soft" : "border-line bg-surface hover:border-ink/30"}`}
-              >
-                <div className="flex-1 min-w-0">
-                  <p className={`text-xs font-semibold ${t.strong ? "text-accent" : "text-muted"}`}>{t.kicker}</p>
-                  <p className="mt-0.5 text-lg font-semibold truncate">{t.title}</p>
-                  <p className="text-sm text-muted">{t.text}</p>
+    <div className="space-y-4">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_19rem]">
+        {/* Next step */}
+        <section className={`${panel} flex flex-col overflow-hidden sm:flex-row`}>
+          <div className="flex flex-1 flex-col justify-center p-5 sm:p-7">
+            <p className="text-sm text-muted">{review ? "First, before they fade" : "Next lesson"}</p>
+            <h2 className="mt-1 text-2xl font-medium leading-tight">{title}</h2>
+            <p className="mt-1.5 text-muted">{review ? `${due.length} due today, the weakest first` : next ? `${next.words.length} new words, about 5 minutes` : "Keep your cards moving with Review"}</p>
+            {batch.length > 0 && <button onClick={start} className={`${btn.primary} mt-5 w-full sm:w-fit sm:px-8`}>{review ? "Start review" : "Start lesson"}</button>}
+          </div>
+          {sample.length === 3 && (
+            <div aria-hidden className="relative order-first h-40 shrink-0 overflow-hidden bg-mark sm:order-none sm:h-auto sm:min-h-64 sm:w-72">
+              {sample.map((w, i) => (
+                <div key={w.id} className="absolute left-1/2 w-52" style={{ top: 14 + i * 46, transform: `translateX(-50%) rotate(${[-3, 2, -1][i]}deg)` }}>
+                  <div className="flex justify-end pr-3"><ArticleTab word={w} small /></div>
+                  <div className="h-36 rounded-xl border border-line bg-surface px-4 py-2 shadow-[0_2px_8px_rgba(0,0,0,0.10)]">
+                    <p className="font-serif text-xl font-medium leading-tight">{w.word}</p>
+                    {i === 2 && <p className="mt-1.5 border-t border-line pt-1.5 text-sm text-muted">{short(w.en)}</p>}
+                  </div>
                 </div>
-                <span className={`shrink-0 rounded-xl px-4 py-2 text-sm font-medium ${t.strong ? "bg-accent text-paper" : "bg-tint group-hover:bg-line"}`}>
-                  {t.cta} →
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </section>
+              ))}
+            </div>
+          )}
+        </section>
 
-      {/* Progress */}
-      <aside aria-label="Your progress" className="space-y-3">
-        <h2 className="text-sm font-semibold text-muted">Your progress</h2>
-        <div className="rounded-2xl border border-line bg-surface p-5">
-          <p className="text-xs text-muted">Exam in</p>
-          <p className="mt-1 text-3xl font-semibold tracking-tight">{days ?? "–"} <span className="text-base font-normal text-muted">days</span></p>
-          <label className="mt-2 flex items-center justify-between gap-2 text-xs text-muted">
-            Exam date
-            <input
-              type="date"
-              value={exam}
-              onChange={(e) => e.target.value && setExamDate(e.target.value)}
-              className="rounded-md border border-line bg-paper px-2 py-1 text-ink"
-            />
-          </label>
+        {/* Exam */}
+        <ExamPanel days={days} unseen={unseen} answered={answered} />
+      </div>
+
+      <ul className={`${panel} divide-y divide-line overflow-hidden`}>
+        {review && next && <Row href={`/vocab/${next.topic.id}`} kind="New" title={`${next.topic.title}, lesson ${next.n}`} meta={`${next.words.length} words`} />}
+        {set && <Row href={`/lesen/${set.t.slug}/${set.s.slug}`} kind="Lesen" title={set.s.title} meta={best[set.id] === undefined ? `Teil ${set.t.number}` : `Best ${best[set.id]} / ${set.s.questions.length}`} />}
+        {kapitel && <Row href={`/class/${kapitel.id}`} kind="Class" title={kapitel.title} meta={`${kapitel.words.filter((w) => isKnown(p, w.id)).length} / ${kapitel.words.length} known`} />}
+      </ul>
+
+      <section className={`${panel} p-5 sm:p-6`}>
+        <div className="mb-5 flex items-baseline justify-between gap-4">
+          <h2 className="text-lg font-medium">Your card box</h2>
+          <p className="text-sm tabular-nums text-muted">{met.length === 0 ? "Fills up as you learn" : `${met.length} ${met.length === 1 ? "card" : "cards"}`}</p>
         </div>
-        <Meter label="Words known" value={known} total={allWords.length} href="/vocab" />
-        <Meter label="Reading sets perfect" value={perfect} total={sets.length} href="/lesen" />
-      </aside>
+        <Karteikasten words={met} />
+      </section>
+      <p className="text-sm text-muted">Progress is saved in this browser only. Listening, writing and speaking practice are not ready yet.</p>
+      {node}
     </div>
   );
 }
 
-function Meter({ label, value, total, href }: { label: string; value: number; total: number; href: string }) {
+function ExamPanel({ days, unseen, answered }: { days: number | null; unseen: number; answered: number }) {
+  const exam = useExamDate();
   return (
-    <Link href={href} className="block rounded-2xl border border-line bg-surface p-5 hover:border-ink/30 transition-colors">
-      <div className="flex items-baseline justify-between">
-        <p className="text-xs text-muted">{label}</p>
-        <p className="text-sm font-semibold">{value}<span className="font-normal text-muted"> / {total}</span></p>
+    <section className={`${panel} flex flex-col p-5`}>
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="text-5xl font-medium leading-none tabular-nums tracking-tight">{days ?? "–"}</p>
+          <p className="mt-1.5 text-muted">{days === 1 ? "day" : "days"} left</p>
+        </div>
+        <label className="text-right text-sm text-muted">
+          <span className="sr-only">Exam date</span>
+          <input type="date" value={exam} onChange={(e) => e.target.value && setExamDate(e.target.value)} className="h-9 rounded-lg border border-line bg-paper px-2 text-ink" />
+        </label>
       </div>
-      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-tint">
-        <div className="h-full bg-good transition-all" style={{ width: `${(value / total) * 100}%` }} />
+      {days !== null && days > 0 && unseen > 0 && (
+        <p className="mt-4 text-[15px] leading-relaxed">To meet every word in time, learn about <span className="font-medium tabular-nums">{Math.ceil(unseen / days)}</span> new ones a day</p>
+      )}
+      <div className="mt-auto pt-4">
+        <p className="flex justify-between text-sm"><span className="text-muted">Answers today</span><span className="tabular-nums">{answered} / {DAILY_GOAL}</span></p>
+        <Bar value={Math.min(answered, DAILY_GOAL)} total={DAILY_GOAL} className="mt-2" />
       </div>
-    </Link>
+    </section>
+  );
+}
+
+function Row({ href, kind, title, meta }: { href: string; kind: string; title: string; meta: string }) {
+  return (
+    <li>
+      <Link href={href} className="flex min-h-14 items-center gap-3 px-5 py-2.5 transition-colors hover:bg-tint">
+        <span className="w-12 shrink-0 text-sm sm:w-20 text-muted">{kind}</span>
+        <span className="min-w-0 flex-1 font-medium leading-snug">{title}</span>
+        <span className="shrink-0 text-sm tabular-nums text-muted">{meta}</span>
+        <ChevronRight size={16} strokeWidth={1.5} className="shrink-0 text-muted" aria-hidden />
+      </Link>
+    </li>
   );
 }

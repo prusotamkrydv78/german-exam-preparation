@@ -1,65 +1,40 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LESEN_OVERVIEW, TEILE } from "@/data/lesen";
-import { Container, PageHeader } from "@/components/ui";
+import SetLink from "@/components/SetLink";
+import { Page, PageHead, SectionTitle, btn, panel } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Lesen (Reading)" };
+export const metadata: Metadata = { title: "Lesen (reading)" };
 
 export default function LesenPage() {
   return (
-    <Container size="sm">
-      <PageHeader
-        crumbs={[{ label: "Home", href: "/" }, { label: "Lesen" }]}
-        eyebrow="Module 1 · Reading"
-        title="Lesen"
-        description="The first part of the written exam. Learn how each part works, then practise with explained answers."
-      />
+    <Page>
+      <PageHead title="Lesen" meta="Reading, the first part of the written exam: 30 minutes, 4 Teile, 5 questions each" />
+      <p className="mb-6 max-w-[65ch] border-l-4 border-mark pl-4 leading-relaxed">{LESEN_OVERVIEW.bigIdea}</p>
 
-      <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        {LESEN_OVERVIEW.facts.map((f) => (
-          <div key={f.label} className="rounded-xl border border-line bg-surface p-4">
-            <dt className="text-xs text-muted">{f.label}</dt>
-            <dd className="mt-1 font-semibold">{f.value}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <div className="mt-8 rounded-xl bg-accent-soft p-5">
-        <p className="text-sm font-semibold text-accent">The one idea to remember</p>
-        <p className="mt-1 leading-relaxed">{LESEN_OVERVIEW.bigIdea}</p>
-      </div>
-
-      <h2 className="mt-12 text-xl font-semibold">The four parts</h2>
-      <ol className="mt-4 space-y-3">
+      <ol className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {TEILE.map((t) => (
-          <li key={t.slug}>
-            <Link
-              href={`/lesen/${t.slug}`}
-              className="group flex gap-5 rounded-xl border border-line bg-surface p-5 hover:border-accent transition-colors"
-            >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-tint font-semibold">
-                {t.number}
-              </span>
-              <div className="flex-1">
-                <div className="flex flex-wrap items-baseline gap-x-3">
-                  <h3 className="font-semibold">{t.name}</h3>
-                  <span className="text-sm text-muted italic">{t.german}</span>
-                </div>
-                <p className="mt-1 text-sm text-muted">{t.textType}</p>
-                <p className="mt-1 text-sm text-muted">{t.task} · about {t.minutes} min</p>
+          <li key={t.slug} className={`${panel} flex flex-col overflow-hidden`}>
+            <div className="flex flex-1 items-start justify-between gap-4 p-5">
+              <div>
+                <h2 className="text-lg font-medium"><span className="text-muted">Teil {t.number}</span> {t.name}</h2>
+                <p className="mt-1 text-[15px] leading-relaxed text-muted">{t.task.replace(/\.$/, "")}. About {t.minutes} minutes.</p>
               </div>
-              <span className="self-center text-muted group-hover:text-accent" aria-hidden>→</span>
-            </Link>
+              <Link href={`/lesen/${t.slug}`} className={`${btn.small} shrink-0`}>Tips</Link>
+            </div>
+            <div className="divide-y divide-line border-t border-line">
+              {t.sets.map((s) => <SetLink key={s.slug} id={`${t.slug}/${s.slug}`} title={s.title} topic={s.topic} total={s.questions.length} />)}
+            </div>
           </li>
         ))}
       </ol>
 
-      <h2 className="mt-12 text-xl font-semibold">Rules</h2>
-      <ul className="mt-4 space-y-2 text-muted leading-relaxed list-disc pl-5">
-        {LESEN_OVERVIEW.rules.map((r) => (
-          <li key={r}>{r}</li>
-        ))}
-      </ul>
-    </Container>
+      <section className="mt-10">
+        <SectionTitle title="Exam rules" />
+        <ul className="grid gap-x-8 gap-y-3 leading-relaxed sm:grid-cols-2">
+          {LESEN_OVERVIEW.rules.map((r) => <li key={r} className="border-t border-line pt-3 text-[15px]">{r}</li>)}
+        </ul>
+      </section>
+    </Page>
   );
 }
