@@ -11,6 +11,7 @@ const I = {
   read: <><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z" /><path d="M8 7h6M8 11h6" /></>,
   words: <><path d="M4 7V5h16v2" /><path d="M12 5v14" /><path d="M9 19h6" /></>,
   review: <><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></>,
+  test: <><path d="M9 11l3 3 8-8" /><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9" /></>,
 };
 const Icon = ({ d }: { d: ReactNode }) => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -23,6 +24,7 @@ const MAIN: Item[] = [
   { href: "/lesen", label: "Lesen", icon: <Icon d={I.read} /> },
   { href: "/vocab", label: "Wörter", icon: <Icon d={I.words} /> },
   { href: "/vocab/review", label: "Review", icon: <Icon d={I.review} /> },
+  { href: "/class", label: "Class", icon: <Icon d={I.test} /> },
 ];
 const SOON = ["Hören", "Schreiben", "Sprechen"];
 
@@ -66,7 +68,7 @@ export function BottomNav() {
       aria-label="Main"
       className="md:hidden fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 backdrop-blur pb-[env(safe-area-inset-bottom)]"
     >
-      <ul className="grid grid-cols-4">
+      <ul className="grid grid-cols-5">
         {MAIN.map((it) => {
           const on = active(it.href);
           return (
