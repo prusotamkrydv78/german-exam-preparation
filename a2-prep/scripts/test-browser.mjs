@@ -110,6 +110,40 @@ await Promise.all([
     await p.getByText("did not play").waitFor();
     assert.ok(await p.getByRole("button", { name: "Play" }).isEnabled());
   }),
+  test("the practice exam runs from Lesen to the result, and a reload loses nothing", async (p) => {
+    await p.addInitScript(() => { const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.muted = true; this.playbackRate = 16; return play.call(this); }; });
+    await p.clock.install();
+    p.on("dialog", (d) => void d.accept());
+    await p.goto(site + "/exam/1");
+    await button(p, "Start with Lesen").click();
+    await p.getByRole("group", { name: "Question 1", exact: true }).getByRole("button").first().click();
+    await p.reload();
+    assert.equal(await p.getByRole("group", { name: "Question 1", exact: true }).getByRole("button").first().getAttribute("aria-pressed"), "true");
+    await p.clock.fastForward("31:00"); // the time is over: it goes on by itself
+    await button(p, "Start listening").click();
+    await p.getByText("Teil 1: Read the question").waitFor();
+    await p.getByRole("group", { name: "Question 1", exact: true }).getByRole("button").nth(1).click(); // right
+    const writing = button(p, "Start writing");
+    for (let i = 0; i < 400 && !(await writing.isVisible()); i++) { await p.clock.fastForward(1000 * 61); await p.waitForTimeout(150); }
+    await writing.click();
+    await p.getByLabel(/20 to 30 words/).fill("Hallo Nina, " + "wort ".repeat(20) + "Viele Grüße, Maya");
+    await button(p, "Finish the exam").click();
+    await p.getByText("0 points, because the text is too short").waitFor(); // the e-mail is empty
+    await p.getByLabel("The task").selectOption("5");
+    await p.getByLabel("The language").selectOption("3.5");
+    await p.getByText(/\/ 75/).waitFor();
+    assert.match(await p.getByRole("status").innerText(), /10\.63 \/ 25/);
+    assert.ok((await saved(p, "lesen-best"))["exam/1"] >= 1);
+  }),
+  test("the writing checklist sees what is missing", async (p) => {
+    await p.goto(site + "/learn/4/write");
+    await p.getByLabel("Your text").fill("Hallo, hast du die Wohnung noch?");
+    const list = p.getByRole("group", { name: "Checklist" });
+    await list.getByText("Only 6 words").waitFor();
+    await list.getByText("Use Sie for this person").waitFor();
+    await p.getByLabel("Say why you are writing").check();
+    await list.getByText("2 of 3 points not ticked yet").waitFor();
+  }),
 ]);
 await chrome.close();
 if (failed) process.exit(1);

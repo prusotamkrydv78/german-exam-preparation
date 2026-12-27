@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpenText, CalendarCheck, CircleUserRound, GraduationCap, Headphones, MessagesSquare, Milestone, RotateCcw, Settings, Users, WholeWord } from "lucide-react";
+import { BookOpenText, CalendarCheck, CircleUserRound, ClipboardCheck, GraduationCap, Headphones, MessageCircle, MessagesSquare, Milestone, PenLine, RotateCcw, Settings, Users, WholeWord } from "lucide-react";
 import { ALL_WORDS } from "@/data/allWords";
 import { isDue, useProgress } from "@/lib/vocabProgress";
 import { useDaysLeft, useExamOver } from "@/lib/examDate";
@@ -18,8 +18,11 @@ const ITEMS = [
   { href: "/groups", label: "Groups", Icon: Users, main: true },
   { href: "/community", label: "Community", Icon: MessagesSquare, main: true },
   { href: "/vocab", label: "All words", Icon: WholeWord, main: false },
+  { href: "/exam", label: "Exam", Icon: ClipboardCheck, main: false },
   { href: "/lesen", label: "Lesen", Icon: BookOpenText, main: false },
   { href: "/hoeren", label: "Hören", Icon: Headphones, main: false },
+  { href: "/schreiben", label: "Schreiben", Icon: PenLine, main: false },
+  { href: "/sprechen", label: "Sprechen", Icon: MessageCircle, main: false },
   ...(PUBLIC ? [] : [{ href: "/class", label: "Class", Icon: GraduationCap, main: false }]),
 ];
 

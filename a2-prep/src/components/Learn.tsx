@@ -11,10 +11,12 @@ import { countActivity } from "@/lib/activity";
 import { DRAFT_MAX, setDraft, useDrafts } from "@/lib/drafts";
 import { useMe } from "@/lib/me";
 import { finish, usePath } from "@/lib/path";
+import { LENGTH, countWords } from "@/lib/writing";
 import { isStarted, useProgress } from "@/lib/vocabProgress";
 import { useRouter } from "next/navigation";
 import { useSession } from "./session/Session";
 import { Area, Form } from "./social";
+import WritingCheck from "./WritingCheck";
 import { Bar, btn, panel } from "./ui";
 
 const Dot = ({ done, n }: { done: boolean; n?: ReactNode }) => (
@@ -123,16 +125,15 @@ export function Grammar({ n }: { n: number }) {
   );
 }
 const NotChecked = () => <p className="text-sm text-muted lg:col-span-2">Not checked by a teacher yet</p>;
-
-const count = (t: string) => t.trim().split(/\s+/).filter(Boolean).length;
 export function Write({ n }: { n: number }) {
   const w: Stage["write"] = STAGES[n - 1].write;
   const text = useDrafts()[n]?.x ?? "";
   const me = useMe();
   const router = useRouter();
   const [sample, setSample] = useState(false);
-  const words = count(text);
-  const [from, to] = w.kind === "SMS" ? [20, 30] : [30, 40];
+  const words = countWords(text);
+  const [from, to] = LENGTH[w.kind];
+  const [ticked, setTicked] = useState<string[]>([]);
   const set = (t: string) => setDraft(n, t);
   const done = () => { finish(n, "write"); countActivity(5); };
   const post = async () => {
@@ -145,7 +146,9 @@ export function Write({ n }: { n: number }) {
       <section className={`${panel} p-5`}>
         <p className="text-sm text-muted">Write an {w.kind} to {w.to}</p>
         <p className="mt-2 text-[17px] leading-relaxed">{w.task}</p>
-        <ul className="mt-4 space-y-2">{w.points.map((x) => <li key={x} className="flex gap-2.5"><span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />{x}</li>)}</ul>
+        <fieldset className="mt-4"><legend className="text-sm text-muted">Tick each point when it is in your text</legend>
+          {w.points.map((x) => <label key={x} className="flex min-h-11 items-center gap-3"><input type="checkbox" checked={ticked.includes(x)} onChange={() => setTicked((t) => (t.includes(x) ? t.filter((y) => y !== x) : [...t, x]))} className="h-5 w-5 shrink-0 accent-[var(--color-good)]" />{x}</label>)}
+        </fieldset>
         <p className="mt-4 text-sm text-muted">{from} to {to} words, all three points. {w.kind === "SMS" ? "Friends say du." : "Start with a greeting and end with a goodbye."}</p>
       </section>
       <section className={`${panel} p-5`}>
@@ -154,6 +157,14 @@ export function Write({ n }: { n: number }) {
           {["ä", "ö", "ü", "ß"].map((c) => <button key={c} type="button" onClick={() => set(text + c)} aria-label={`Add ${c}`} className="h-10 w-10 rounded-lg border border-line font-serif text-lg transition-colors hover:bg-tint">{c}</button>)}
           <span className={`ml-auto text-sm tabular-nums ${words >= from ? "text-good" : "text-muted"}`}>{words} words</span>
         </div>
+        {words > 0 && (
+          <div className="mt-5 border-t border-line pt-5" role="group" aria-label="Checklist">
+            <h2 className="mb-2 font-medium">Before you send it</h2>
+            <WritingCheck text={text} task={w} />
+            {ticked.length < 3 && <p className="mt-1.5 text-[15px] text-muted">{3 - ticked.length} of 3 points not ticked yet</p>}
+            <p className="mt-2 text-sm text-muted">This list can&apos;t see grammar mistakes or missing points. A person has to read the text for that.</p>
+          </div>
+        )}
         <div className="mt-5 border-t border-line pt-5">
           {words < 15 ? <p className="text-muted">Write at least 15 words. Then you can compare it with a sample and ask others to correct it.</p> : (
             <Form onSend={me ? post : async () => router.push(`/join?next=/learn/${n}/write`)} button={me ? "Ask others to correct it" : "Create an account to get it corrected"}>

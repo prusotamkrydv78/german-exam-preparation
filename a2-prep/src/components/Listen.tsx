@@ -47,7 +47,7 @@ function useRecordings() {
   return { now, heard, failed, play, stop, reset: () => { stop(); setHeard({}); setFailed(null); } };
 }
 
-function Picture({ pic, named }: { pic: Pic; named: boolean }) {
+export function Picture({ pic, named }: { pic: Pic; named: boolean }) {
   const Icon = PICTURES[pic.icon];
   return (
     <span className="flex flex-col items-center gap-1.5">

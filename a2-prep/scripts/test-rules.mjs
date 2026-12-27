@@ -148,3 +148,49 @@ console.log(`${n} tests passed`);
   });
   console.log(`${n} tests with listening`);
 }
+{
+  const { STAGES } = await import(src + "data/course.ts");
+  const { checkWriting, isFormal } = await import(src + "lib/writing.ts");
+  const bad = (text, task) => checkWriting(text, task).filter((h) => !h.ok).map((h) => h.id);
+  test("writing: the checklist accepts every sample and finds what is missing", () => {
+    for (const s of STAGES) assert.deepEqual(bad(s.write.sample, s.write), [], `${s.title}: ${JSON.stringify(checkWriting(s.write.sample, s.write))}`);
+    const sms = STAGES[0].write, mail = STAGES[3].write;
+    assert.deepEqual([isFormal(sms.sample), isFormal(mail.sample)], [false, true]);
+    assert.deepEqual(bad("Ich komme heute später.", sms), ["length", "greeting", "closing"]);
+    assert.deepEqual(bad(sms.sample.replace("Wollen wir", "Können Sie bitte und wollen Sie"), sms), ["register"]);
+    assert.deepEqual(bad(mail.sample.replace("Ich habe am", "Hast du am"), mail), ["register"]);
+    assert.deepEqual(bad(sms.sample + ". Sie kommt auch. Bis bald, Anil", sms), []); // Sie = she
+  });
+  console.log(`${n} tests with writing`);
+}
+{
+  const X = await import(src + "lib/exam.ts");
+  test("practice exam: 40 different questions, every recording as often as in the exam, points as in the exam", () => {
+    const keys = [...X.LESEN_PART.flatMap((p) => p.set.questions.map((q) => [X.lKey(p.number, q), q.answer])), ...X.HOEREN_PART.flatMap((p) => p.set.questions.map((q) => [X.hKey(q), q.answer]))];
+    assert.equal(new Set(keys.map((k) => k[0])).size, 40);
+    const all = Object.fromEntries(keys);
+    assert.deepEqual([X.lesenRight(all), X.hoerenRight(all), X.lesenRight({})], [20, 20, 0]);
+    const plays = X.CUES.filter((c) => c.play);
+    assert.deepEqual([1, 2, 3, 4].map((t) => plays.filter((c) => c.teil === t).length), [10, 1, 5, 2]);
+    assert.ok(X.CUES.every((c) => !!c.wait !== !!c.play));
+    assert.deepEqual(X.WRITE_PART.map((w) => w.kind), ["SMS", "E-Mail"]);
+    const long = "wort ".repeat(40), full = { "0-task": 5, "0-language": 5, "1-task": 5, "1-language": 5 };
+    assert.equal(X.writingPoints([long, long], full), 25);
+    assert.equal(X.writingPoints(["kurz", long], full), 12.5); // under half the words: nothing
+    assert.equal(X.writingPoints([long, long], { ...full, "0-task": 0 }), 12.5); // E in the task: nothing for the text
+    assert.equal(X.writingPoints([long, long], { "0-task": 5 }), null);
+  });
+  console.log(`${n} tests with the practice exam`);
+}
+{
+  const { readiness } = await import(src + "lib/ready.ts");
+  test("ready for the exam: results are measured, tasks are only counted", () => {
+    const level = (best, done) => readiness(best, done).map((m) => m.level).join();
+    assert.equal(level({}, {}), "new,new,new,new");
+    const all = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [[`${i + 1}-write`, 1], [`${i + 1}-speak`, 1]]).flat());
+    const best = { "hoeren/teil-1/unterwegs": 5, "hoeren/teil-2/urlaub-zu-hause": 4, "teil-1/momos-in-berlin": 5 };
+    assert.equal(level(best, all), "practise,good,practise,practise"); // one of eight reading sets is not enough
+    assert.equal(readiness(best, {})[1].next, "/hoeren/teil-3/kurze-gespraeche");
+    assert.equal(readiness({}, { "1-write": 1 })[2].next, "/learn/2/write");
+  });
+}
