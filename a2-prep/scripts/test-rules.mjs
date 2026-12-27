@@ -117,3 +117,34 @@ console.log(`${n} tests passed`);
   });
   console.log(`${n} tests with the course`);
 }
+{
+  const { HOEREN, HOEREN_AUDIO, trackKey } = await import(src + "data/hoeren.ts");
+  const { evidence } = await import(src + "lib/evidence.ts");
+  const { existsSync, readFileSync } = await import("node:fs");
+  const recorded = JSON.parse(readFileSync(join(import.meta.dirname, "dialogue-index.json"), "utf8"));
+  const icons = readFileSync(join(import.meta.dirname, "../src/components/Listen.tsx"), "utf8").match(/PICTURES[^{]*\{([^}]*)\}/)[1].split(/[\s,]+/);
+  test("listening: four parts of five questions, every answer is possible and quoted from the recording", () => {
+    assert.deepEqual(HOEREN.map((t) => t.plays), [2, 1, 1, 2]);
+    for (const t of HOEREN) for (const s of t.sets) {
+      assert.equal(s.questions.length, 5);
+      for (const q of s.questions) {
+        const keys = (s.pics ?? q.pics ?? q.options).map((o) => o.key), where = `${s.slug} ${q.id}`;
+        assert.ok(keys.includes(q.answer), where);
+        assert.equal(keys.length, t.number === 2 ? 9 : t.number === 4 ? 2 : 3, where);
+        const track = s.tracks.find((x) => x.id === q.track);
+        assert.ok(evidence(q.explain, track.lines.map((l) => l[1]).join("\n")).length, where);
+      }
+      if (s.pics) assert.equal(new Set([s.example.answer, ...s.questions.map((q) => q.answer)]).size, 6);
+      for (const p of [...(s.pics ?? []), ...s.questions.flatMap((q) => q.pics ?? [])]) assert.ok(icons.includes(p.icon), p.icon);
+    }
+  });
+  test("listening: every recording exists and says today's text", () => {
+    assert.deepEqual(Object.keys(recorded).sort(), [...HOEREN_AUDIO].sort());
+    for (const t of HOEREN) for (const s of t.sets) for (const x of s.tracks) {
+      const key = trackKey(t.slug, s.slug, x.id);
+      assert.deepEqual(recorded[key], x.lines, `${key}: record it again with make-dialogues.py`);
+      assert.ok(existsSync(join(import.meta.dirname, `../public/audio/${key}.mp3`)), key);
+    }
+  });
+  console.log(`${n} tests with listening`);
+}

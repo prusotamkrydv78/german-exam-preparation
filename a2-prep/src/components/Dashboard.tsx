@@ -6,6 +6,7 @@ import { GROUPS, TOPICS } from "@/data/vocab";
 import { CLASS_TOPICS } from "@/data/classWords";
 import { ALL_WORDS, TOPIC_WORDS } from "@/data/allWords";
 import { TEILE } from "@/data/lesen";
+import { HOEREN, hoerenId } from "@/data/hoeren";
 import { countNewToday, countReviewedToday, isDue, isKnown, isStarted, pickWeakest, useProgress } from "@/lib/vocabProgress";
 import { STAGES } from "@/data/course";
 import { PATH_WORDS, topicOf } from "@/data/path";
@@ -57,6 +58,8 @@ export default function Dashboard() {
 
   const sets = TEILE.flatMap((t) => t.sets.map((s) => ({ t, s, id: `${t.slug}/${s.slug}` })));
   const set = sets.find((x) => best[x.id] === undefined) ?? sets.find((x) => best[x.id] < x.s.questions.length);
+  const audios = HOEREN.flatMap((t) => t.sets.map((s) => ({ t, s, id: hoerenId(t.slug, s.slug) })));
+  const audio = audios.find((x) => best[x.id] === undefined) ?? audios.find((x) => best[x.id] < x.s.questions.length);
   const kapitel = CLASS_TOPICS.find((t) => t.words.some((w) => !isKnown(p, w.id)));
 
   // One next step: review first, then today's new words, then you are done.
@@ -120,6 +123,7 @@ export default function Dashboard() {
         {unsure.length > 0 && !finalWeek && <Row onClick={() => open({ title: "Quick check", mode: "check", words: unsure, pool: TOPIC_WORDS })} kind="Check" title="Skip words you already know" meta={`${unsure.length} cards`} />}
         {topics.length > 0 && <Row href={`/vocab/${topics[0].id}`} kind="Topic" title={topics[0].title} meta={`${topics[0].words.filter((w) => isKnown(p, w.id)).length} / ${topics[0].words.length} known`} />}
         {set && <Row href={`/lesen/${set.t.slug}/${set.s.slug}`} kind="Lesen" title={set.s.title} meta={best[set.id] === undefined ? `Teil ${set.t.number}` : `Best ${best[set.id]} / ${set.s.questions.length}`} />}
+        {audio && <Row href={`/${audio.id}`} kind="Hören" title={audio.s.title} meta={best[audio.id] === undefined ? `Teil ${audio.t.number}` : `Best ${best[audio.id]} / ${audio.s.questions.length}`} />}
         {kapitel && <Row href={`/class/${kapitel.id}`} kind="Class" title={kapitel.title} meta={`${kapitel.words.filter((w) => isKnown(p, w.id)).length} / ${kapitel.words.length} known`} />}
       </ul>
 

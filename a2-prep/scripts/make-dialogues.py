@@ -1,0 +1,120 @@
+"""Makes one MP3 per dialogue, with a man's and a woman's voice that run on this computer.
+
+Voices: Piper "de_DE-thorsten-medium" and "de_DE-kerstin-low", both CC0 (public domain).
+Only new or changed dialogues are recorded; scripts/dialogue-index.json remembers what was said.
+
+  pip install piper-tts faster-whisper      (and ffmpeg, or set FFMPEG to its path)
+  node --experimental-strip-types scripts/dialogue-texts.mjs > dialogues.json
+  python scripts/make-dialogues.py dialogues.json path/to/voices
+"""
+import io, json, os, re, subprocess, sys, wave
+from concurrent.futures import ThreadPoolExecutor
+from difflib import SequenceMatcher
+from pathlib import Path
+import numpy as np
+from piper_tts import PiperVoice, SynthesisConfig
+try:
+    from faster_whisper import WhisperModel  # optional: picks the clearest of several takes
+except ImportError:
+    WhisperModel = None
+
+texts = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+root = Path(__file__).parent
+out = root.parent / "public" / "audio"
+index = root / "dialogue-index.json"
+ffmpeg = os.environ.get("FFMPEG", "ffmpeg")
+RATE = 22050
+VOICES = {"m": ("de_DE-thorsten-medium", 1.12), "w": ("de_DE-kerstin-low", 1.12)}
+loaded = {who: PiperVoice.load(str(Path(sys.argv[2]) / f"{name}.onnx")) for who, (name, _) in VOICES.items()}
+
+
+def whole_ch(voice):
+    """The program splits ç (the sound in "ich") into c and a cedilla. Kerstin's voice only knows the whole sign."""
+    split = voice.phonemize
+    def phonemize(text):
+        return [list("".join(s).replace("c\u0327", "\u00e7")) for s in split(text)]
+    if "\u0327" not in voice.config.phoneme_id_map:
+        voice.phonemize = phonemize
+
+
+for v in loaded.values():
+    whole_ch(v)
+done = json.loads(index.read_text(encoding="utf-8")) if index.exists() else {}
+
+
+NUM = dict(zip("null ein zwei drei vier fünf sechs sieben acht neun zehn elf zwölf".split(), range(13))) | {
+    "fünfzehn": 15, "achtzehn": 18, "zwanzig": 20, "fünfundzwanzig": 25, "neunzig": 90}
+ears = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=3, num_workers=8) if WhisperModel else None
+unclear = []
+sentences = ThreadPoolExecutor(8)
+
+
+def plain(text):
+    text = text.lower().replace("€", " euro").replace("ß", "ss")
+    return " ".join(str(NUM.get(w, w)) for w in re.sub(r"[^\w ]", " ", text).split())
+
+
+def take(who, text, slow):
+    """One sentence as raw sound, without the silence around it."""
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as f:
+        loaded[who].synthesize_wav(text, f, syn_config=SynthesisConfig(length_scale=VOICES[who][1] + slow, noise_scale=0.55, noise_w_scale=0.6))
+    cut = "silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.06"
+    return subprocess.run([ffmpeg, "-v", "error", "-i", "-", "-af", f"{cut},areverse,{cut},areverse", "-ar", str(RATE), "-ac", "1", "-f", "s16le", "-"],
+                          input=buf.getvalue(), capture_output=True, check=True).stdout
+
+
+def heard(sound):
+    x = np.frombuffer(sound, np.int16).astype(np.float32) / 32768
+    x = np.interp(np.arange(0, len(x), RATE / 16000), np.arange(len(x)), x).astype(np.float32)
+    return " ".join(s.text for s in ears.transcribe(x, language="de", beam_size=2, temperature=0, condition_on_previous_text=False, max_new_tokens=60)[0])
+
+
+def sentence(who, text):
+    """Records a sentence up to five times and keeps the take the speech recogniser understands best."""
+    best = (-1, b"", "")
+    for n in range(5 if ears else 1):
+        sound = take(who, text, 0.05 * (n % 3))
+        if not ears:
+            return sound
+        words = heard(sound)
+        score = SequenceMatcher(None, plain(text), plain(words)).ratio()
+        best = max(best, (score, sound, words), key=lambda b: b[0])
+        if score == 1:
+            break
+    if best[0] < 1:
+        unclear.append(f"{best[0]:.2f} {who} {text} -> {best[2].strip()}")
+    return best[1]
+
+
+def line(who, text):
+    """One line: its sentences with short pauses, equally loud for both voices."""
+    gap = bytes(2 * int(RATE * 0.25))
+    sound = gap.join(sentences.map(lambda s: sentence(who, s), re.split(r"(?<=[.!?]) +", text)))
+    return subprocess.run([ffmpeg, "-v", "error", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "-", "-af", "loudnorm=I=-18:TP=-2", "-ar", str(RATE), "-ac", "1", "-f", "s16le", "-"],
+                          input=sound, capture_output=True, check=True).stdout
+
+
+def record(key, lines):
+    parts = ThreadPoolExecutor(8)
+    pause = bytes(2 * int(RATE * 0.55))
+    sound = bytes(2 * int(RATE * 0.2)) + pause.join(parts.map(lambda x: line(*x), lines)) + bytes(2 * int(RATE * 0.3))
+    target = out / f"{key}.mp3"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run([ffmpeg, "-v", "error", "-y", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "-", "-b:a", "48k", str(target)], input=sound, check=True)
+    done[key] = lines
+    print(f"{key}: {len(sound) / 2 / RATE:.0f} s", flush=True)
+
+
+for key in [k for k in done if k not in texts]:
+    (out / f"{key}.mp3").unlink(missing_ok=True)
+    del done[key]
+todo = [k for k, v in texts.items() if done.get(k) != v or not (out / f"{k}.mp3").exists()]
+print(len(todo), "to record", flush=True)
+with ThreadPoolExecutor(6) as pool:
+    for _ in pool.map(lambda k: record(k, texts[k]), todo):
+        index.write_text(json.dumps(dict(done), ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+index.write_text(json.dumps(done, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+print("done", len(done), "files")
+for u in sorted(unclear):
+    print("check by ear:", u)

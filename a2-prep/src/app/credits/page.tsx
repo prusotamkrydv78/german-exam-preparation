@@ -25,7 +25,7 @@ export default function CreditsPage() {
           <p>Found a mistake? Tap the flag on the word.</p>
         </Part>
         <Part title="Sound">
-          <p>The voice is made by a computer. It uses the Piper speech program and the Thorsten voice, which its speaker, Thorsten Müller, gave to the public (CC0). It can say a word wrongly, so listen to a real speaker when you are unsure.</p>
+          <p>The voices are made by a computer. They use the Piper speech program with the Thorsten voice, which its speaker, Thorsten Müller, gave to the public (CC0), and for the woman in the listening practice the Kerstin voice (CC0). They can say a word wrongly, so listen to a real speaker when you are unsure.</p>
         </Part>
         <Part title="Not an official product">
           <p>This is independent practice for learners preparing for the Goethe-Zertifikat A2. It is not affiliated with or endorsed by the Goethe-Institut.</p>

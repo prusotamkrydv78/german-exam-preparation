@@ -23,6 +23,7 @@ Start both with `../start.cmd`. How to put it online: `../md/launch/Hosting the 
 - `content-src/*.txt`: core words with Nepali meaning and sentence.
 - `content-src/checks.csv`: what people have checked. If a text changes, its check no longer counts.
 - `src/data/course.ts`: the 20 stages with grammar, writing and speaking.
+- `src/data/hoeren.ts`: the listening practice. After a change in a dialogue, record it again: see the top of `scripts/make-dialogues.py`. It lists sentences to check by ear.
 - `class-audio/`: recordings of class words, never public.
 - `public/audio/`: recordings. New ones: see the top of `scripts/make-audio.py`.
 

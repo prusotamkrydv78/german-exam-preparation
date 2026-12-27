@@ -21,7 +21,7 @@ export function passageText(p: PassageT): string {
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const stem = (g: Gloss) => g.de.replace(/\(.*?\)/g, "").replace(/^(der|die|das|sich) /, "").trim();
 
-function Text({ children, marks, glossary, onWord }: { children: string } & Pick<Props, "marks" | "glossary" | "onWord">) {
+export function Text({ children, marks, glossary, onWord }: { children: string } & Pick<Props, "marks" | "glossary" | "onWord">) {
   const gloss = (text: string, key: string) => {
     if (!glossary.length) return text;
     // allow endings: Mitarbeiter → Mitarbeitern

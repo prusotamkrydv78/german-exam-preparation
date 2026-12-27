@@ -88,6 +88,28 @@ await Promise.all([
     await p.getByText("No exam date").waitFor();
     assert.equal(await p.getByText(/\d+ days? to (go|the exam)/).count(), 0);
   }),
+  test("listening: the recording plays only as often as in the exam, then the text appears", async (p) => {
+    await p.addInitScript(() => { const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.muted = true; this.playbackRate = 16; return play.call(this); }; });
+    await p.goto(site + "/hoeren/teil-3/kurze-gespraeche");
+    const first = p.locator("#q-11");
+    await first.getByRole("button", { name: "Play" }).click();
+    await first.getByText("No plays left").waitFor();
+    assert.ok(await first.getByRole("button", { name: "Play" }).isDisabled());
+    for (const [q, name] of [[11, "Kopfhörer"], [12, "zu Fuß"], [13, "Tür"], [14, "Bahnhof"], [15, "Arbeit"]]) await p.locator(`#q-${q}`).getByRole("button", { name }).click();
+    assert.equal(await p.getByText("Dann nehme ich").count(), 0);
+    await button(p, "Check").click();
+    assert.match(await p.getByRole("status").innerText(), /4\s*\/ 5/);
+    assert.equal(await first.locator("mark").innerText(), "Dann nehme ich die Kopfhörer hier");
+    assert.equal((await saved(p, "lesen-best"))["hoeren/teil-3/kurze-gespraeche"], 4);
+    assert.ok(await first.getByRole("button", { name: "Play" }).isEnabled());
+  }),
+  test("listening: a recording that fails is not counted", async (p) => {
+    await p.route("**/audio/h/**", (r) => r.abort());
+    await p.goto(site + "/hoeren/teil-2/urlaub-zu-hause");
+    await p.getByRole("button", { name: "Play" }).click();
+    await p.getByText("did not play").waitFor();
+    assert.ok(await p.getByRole("button", { name: "Play" }).isEnabled());
+  }),
 ]);
 await chrome.close();
 if (failed) process.exit(1);
