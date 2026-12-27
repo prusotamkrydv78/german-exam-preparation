@@ -9,7 +9,7 @@ export default function VocabPage() {
   const total = TOPICS.reduce((n, t) => n + t.words.length, 0);
   return (
     <Page>
-      <PageHead title="Words" meta={`${total.toLocaleString("en")} A2 words in ${TOPICS.length} topics, taught 12 at a time`} />
+      <PageHead title="Words" meta={`${total.toLocaleString("en")} words in ${TOPICS.length} topics, taught 12 at a time`} />
       <TopicList />
       <p className="mt-10 text-sm text-muted">
         Compare with the{" "}

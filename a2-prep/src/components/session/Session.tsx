@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useImperativeHandle, useRef, useState, type RefObject } from "react";
 import { X } from "lucide-react";
 import { label, type Word } from "@/data/vocab";
 import { grade, isKnown, logAnswer, readProgress, useProgress } from "@/lib/vocabProgress";
 import { countMiss, isStubborn, readMarks, setMark } from "@/lib/marks";
 import { saveBest } from "@/lib/scores";
 import type { Verdict } from "@/lib/answer";
+import { onBack } from "@/lib/back";
 import { saySentence, sayWord, stopAudio } from "@/lib/audio";
 import { genderText } from "../IndexCard";
 import { useMeaning } from "../Meaning";
@@ -29,10 +30,11 @@ export function useSession() {
   const [cfg, setCfg] = useState<SessionConfig | null>(null);
   const [run, setRun] = useState(0);
   const isOpen = cfg !== null;
+  const guardRef = useRef<(() => boolean) | null>(null);
 
   useEffect(() => {
     if (!isOpen) return;
-    const onPop = () => setCfg(null);
+    const onPop = onBack(guardRef, () => setCfg(null));
     window.addEventListener("popstate", onPop);
     document.documentElement.style.overflow = "hidden";
     return () => {
@@ -49,13 +51,13 @@ export function useSession() {
     },
     [isOpen],
   );
-  const node = cfg ? <Session key={run} cfg={cfg} onClose={() => window.history.back()} onOpen={open} /> : null;
+  const node = cfg ? <Session key={run} cfg={cfg} guardRef={guardRef} onClose={() => window.history.back()} onOpen={open} /> : null;
   return { open, node };
 }
 
 type Miss = { w: Word; given?: string };
 
-function Session({ cfg, onClose, onOpen }: { cfg: SessionConfig; onClose: () => void; onOpen: (c: SessionConfig) => void }) {
+function Session({ cfg, guardRef, onClose, onOpen }: { cfg: SessionConfig; guardRef: RefObject<(() => boolean) | null>; onClose: () => void; onOpen: (c: SessionConfig) => void }) {
   const progress = useProgress();
   const [queue, setQueue] = useState<Step[]>(() => build(cfg.mode, cfg.words, cfg.pool, progress));
   const [i, setI] = useState(0);
@@ -142,25 +144,27 @@ function Session({ cfg, onClose, onOpen }: { cfg: SessionConfig; onClose: () => 
     next();
   };
 
-  const leave = () => {
-    if (test && i > 0 && !finished && !window.confirm("Stop the test? Your score won't be saved.")) return;
+  // Every way out (the X, Escape, the phone's back button) goes back in the history and ends up here.
+  const mayClose = () => {
+    if (test && i > 0 && !finished && !window.confirm("Stop the test? Your score won't be saved.")) return false;
     if (fb) settle(fb);
     stopAudio();
-    onClose();
+    return true;
   };
+  useImperativeHandle(guardRef, () => mayClose);
 
   // Enter continues after an answer
   const nextRef = useRef(next);
-  const leaveRef = useRef(leave);
+  const closeRef = useRef(onClose);
   useEffect(() => {
     nextRef.current = next;
-    leaveRef.current = leave;
+    closeRef.current = onClose;
   });
   const hasFb = fb !== null;
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (document.querySelector("dialog[open]")) return; // the report window has the keyboard
-      if (e.key === "Escape") leaveRef.current();
+      if (e.key === "Escape") closeRef.current();
       if (e.key === "Enter" && hasFb && !e.repeat) {
         e.preventDefault();
         nextRef.current();
@@ -173,7 +177,7 @@ function Session({ cfg, onClose, onOpen }: { cfg: SessionConfig; onClose: () => 
   return (
     <div role="dialog" aria-modal="true" aria-label={cfg.title} className="fixed inset-0 z-50 flex h-dvh flex-col bg-paper">
       <header className="mx-auto flex h-14 w-full max-w-3xl shrink-0 items-center gap-3 px-4">
-        <button onClick={leave} aria-label="Close" className="-ml-2 flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-tint hover:text-ink">
+        <button onClick={onClose} aria-label="Close" className="-ml-2 flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-tint hover:text-ink">
           <X size={20} strokeWidth={1.5} aria-hidden />
         </button>
         <div className="h-2 flex-1 overflow-hidden rounded-full bg-tint" role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={i}>

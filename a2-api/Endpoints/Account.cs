@@ -49,9 +49,14 @@ public static partial class Account
         api.MapPost("auth/login", async (Login d, Db db, Me me) =>
         {
             var username = Norm(d.Username);
-            me.LimitKey($"login:{username}:{me.Ip}", 10, 900);
-            me.LimitKey($"login:{username}", 60, 3600);
             var u = await db.Users.AsNoTracking().FirstOrDefaultAsync(x => x.Username == username);
+            // Strangers can use up the limits of a username, but not the one of the student's own devices.
+            if (u != null && me.KnownDevice(u)) me.LimitKey($"login:known:{u.Id}", 10, 900);
+            else
+            {
+                me.LimitKey($"login:{username}:{me.Ip}", 10, 900);
+                me.LimitKey($"login:{username}", 60, 3600);
+            }
             if (!Secret.Check(u?.Password, d.Password ?? "")) throw new Fail(401, "Wrong username or password");
             if (u!.Banned) throw new Fail(403, "This account was closed by a moderator");
             await me.Start(u);
@@ -60,10 +65,14 @@ public static partial class Account
         api.MapPost("auth/recover", async (Recover d, Db db, Me me) =>
         {
             var username = Norm(d.Username);
-            me.LimitKey($"recover:{username}", 10, 3600);
             var u = await db.Users.FirstOrDefaultAsync(x => x.Username == username);
             var given = new string((d.Code ?? "").ToUpperInvariant().Where(char.IsLetterOrDigit).ToArray());
-            if (!Secret.Check(u?.Recovery, given)) throw new Fail(401, "Wrong username or recovery code");
+            // Only wrong codes count. The right one always works, so nobody can shut a student out; 16 random letters can't be guessed.
+            if (given.Length != 16 || !Secret.Check(u?.Recovery, given))
+            {
+                me.LimitKey($"recover:{username}", 10, 3600);
+                throw new Fail(401, "Wrong username or recovery code");
+            }
             if (u!.Banned) throw new Fail(403, "This account was closed by a moderator");
             u.Password = Secret.Hash(CheckPassword(d.Password, username));
             var code = Secret.Code(16);

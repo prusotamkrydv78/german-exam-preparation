@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { TEILE, getSet } from "@/data/lesen";
+import { getSet } from "@/data/lesen";
+import { LEVELS } from "@/data/levels";
 import Practice from "@/components/Practice";
 import { Page, PageHead } from "@/components/ui";
 
@@ -8,7 +9,7 @@ import { Page, PageHead } from "@/components/ui";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return TEILE.flatMap((t) => t.sets.map((s) => ({ teil: t.slug, set: s.slug })));
+  return LEVELS.flatMap((l) => l.lesen).flatMap((t) => t.sets.map((s) => ({ teil: t.slug, set: s.slug })));
 }
 
 export async function generateMetadata({ params }: PageProps<"/lesen/[teil]/[set]">): Promise<Metadata> {
@@ -23,7 +24,7 @@ export default async function SetPage({ params }: PageProps<"/lesen/[teil]/[set]
   if (!found) notFound();
   const { teil: t, set: s } = found;
 
-  const all = TEILE.flatMap((x) => x.sets.map((y) => ({ href: `/lesen/${x.slug}/${y.slug}`, label: `Next: Teil ${x.number}` })));
+  const all = LEVELS.find((l) => l.lesen.includes(t))!.lesen.flatMap((x) => x.sets.map((y) => ({ href: `/lesen/${x.slug}/${y.slug}`, label: `Next: Teil ${x.number}` })));
   const next = all[all.findIndex((x) => x.href === `/lesen/${t.slug}/${s.slug}`) + 1] ?? null;
 
   return (

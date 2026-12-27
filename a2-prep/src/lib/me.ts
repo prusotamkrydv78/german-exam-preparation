@@ -1,7 +1,7 @@
 "use client";
 
-import { api } from "./api";
-import { clearLearning } from "./backup";
+import { ApiError, api } from "./api";
+import { clearLearning, deleteEverything } from "./backup";
 import { createStore } from "./store";
 import { syncNow } from "./sync";
 
@@ -15,10 +15,11 @@ export const setMe = store.set;
 const OWNER = "a2prep:owner"; // whose progress is on this device
 export const owner = () => localStorage.getItem(OWNER);
 
-/** After login: join this device's progress with the account, or start from the account alone. */
+/** After login: join this device's progress with the account, or start from the account alone.
+    A student who comes back to their own device always keeps what is on it. */
 export async function enter(me: Me, keepLocal: boolean) {
   const before = owner();
-  if (before ? before !== me.id : !keepLocal) clearLearning();
+  if (before !== me.id && !keepLocal) clearLearning();
   if (before !== me.id) localStorage.removeItem("a2prep:sync");
   localStorage.setItem(OWNER, me.id);
   setMe(me);
@@ -31,4 +32,13 @@ export async function leave() {
   clearLearning();
   // eslint-disable-next-line @next/next/no-location-assign-relative-destination
   location.assign("/"); // a full load, so nothing of this student stays in memory
+}
+/** Empties this device and logs out. Without a connection the login would stay, so then nothing is removed. */
+export async function clearDevice() {
+  if (readMe()) {
+    try { await syncNow(); await api("auth/logout", {}); } catch (e) {
+      if (!(e instanceof ApiError && e.status === 401)) throw e; // 401: already logged out
+    }
+  } else await api("auth/logout", {}).catch(() => {});
+  await deleteEverything();
 }

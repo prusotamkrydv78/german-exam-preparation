@@ -3,21 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, Languages, X } from "lucide-react";
-import { AD_OPTIONS, type Gloss, type PracticeSet, type Question } from "@/data/lesen";
+import { AD_OPTIONS, type Gloss, type PracticeSet } from "@/data/lesen";
+import { evidence } from "@/lib/evidence";
 import { saveBest } from "@/lib/scores";
 import { countActivity } from "@/lib/activity";
-import Passage, { passageText } from "./Passage";
+import { passageText } from "@/lib/passage";
+import Passage from "./Passage";
 import { btn, panel } from "./ui";
 
 type Props = { id: string; set: PracticeSet; teilNumber: number; minutes: number; next: { href: string; label: string } | null };
-
-// The explanations quote the text. Find those quotes so we can highlight them.
-function evidence(q: Question, text: string): string[] {
-  return [...q.explain.matchAll(/"([^"]+)"/g)]
-    .flatMap((m) => m[1].split("…"))
-    .map((s) => s.trim().replace(/[.,:;]$/, ""))
-    .filter((s) => s.length > 5 && text.includes(s));
-}
 
 export default function Practice({ id, set, teilNumber, minutes, next }: Props) {
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -65,7 +59,8 @@ export default function Practice({ id, set, teilNumber, minutes, next }: Props) 
     window.scrollTo({ top: 0 });
   };
 
-  const task = isAds
+  const two = set.questions[0].options.length === 2;
+  const task = set.questions[0].answer.length > 1 ? "Is the sentence right (richtig) or wrong (falsch)?" : two ? "Which one fits: a or b?" : isAds
     ? "Which ad fits each person? Choose x if none fits."
     : teilNumber === 2 ? "Where do you go? Choose a, b or c." : "Choose the right answer: a, b or c.";
 
@@ -93,7 +88,7 @@ export default function Practice({ id, set, teilNumber, minutes, next }: Props) 
             </button>
           </div>
           <div ref={textRef} className="overflow-y-auto p-5 sm:p-7">
-            <Passage passage={set.passage} marks={proofQ ? evidence(proofQ, text) : []} markAd={proofQ?.answer} glossary={help ? set.glossary : []} onWord={setWord} />
+            <Passage passage={set.passage} marks={proofQ ? evidence(proofQ.explain, text) : []} markAd={proofQ?.answer} glossary={help ? set.glossary : []} onWord={setWord} />
             {help && (
               <dl className="mt-6 grid gap-x-6 border-t border-line pt-3 text-[15px] sm:grid-cols-2">
                 {set.glossary.map((g) => (
@@ -126,7 +121,7 @@ export default function Practice({ id, set, teilNumber, minutes, next }: Props) 
               const chosen = answers[q.id];
               const ok = chosen === q.answer;
               const missing = warned && !checked && !chosen;
-              const hasProof = checked && (evidence(q, text).length > 0 || (isAds && q.answer !== "x"));
+              const hasProof = checked && (evidence(q.explain, text).length > 0 || (isAds && q.answer !== "x"));
               const options = isAds ? AD_OPTIONS.map((k) => ({ key: k, text: "" })) : q.options;
               return (
                 <li key={q.id} id={`q-${q.id}`} className={`scroll-mt-24 rounded-2xl border bg-surface p-4 sm:p-5 ${missing ? "border-warn" : "border-line"}`}>
@@ -141,7 +136,7 @@ export default function Practice({ id, set, teilNumber, minutes, next }: Props) 
                           : on ? "border-ink bg-mark-soft" : "border-line hover:bg-tint";
                         return (
                           <button key={o.key} type="button" lang="de" onClick={() => choose(q.id, o.key)} aria-pressed={on} aria-disabled={checked} className={`flex min-h-12 w-full items-center gap-3 rounded-[10px] border transition-colors ${isAds ? "justify-center font-medium" : "px-3.5 py-2 text-left"} ${style}`}>
-                            <span className={isAds ? "" : "w-4 shrink-0 text-muted"}>{o.key}</span>
+                            {o.key.length === 1 && <span className={isAds ? "" : "w-4 shrink-0 text-muted"}>{o.key}</span>}
                             {!isAds && <span className="flex-1 leading-snug">{o.text}</span>}
                             {!isAds && checked && right && <Check size={18} className="shrink-0 text-good" aria-label="Correct answer" />}
                             {!isAds && checked && on && !right && <X size={18} className="shrink-0 text-bad" aria-label="Your answer" />}

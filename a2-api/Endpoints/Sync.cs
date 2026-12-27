@@ -42,8 +42,12 @@ public static partial class Sync
                 return "1";
             case "s":
                 var s = d.ValueKind == JsonValueKind.String ? d.GetString()! : "";
-                var ok = item switch { "exam-date" => GoodDate().IsMatch(s), "pace" => s is "10" or "15" or "20" or "25" or "30", "lang" => s is "both" or "ne" or "en", _ => false };
+                var ok = item switch { "exam-date" => GoodDate().IsMatch(s), "pace" => s is "10" or "15" or "20" or "25" or "30", "lang" => s is "both" or "ne" or "en", "level" => Levels.IsLevel(s), _ => false };
                 return ok ? JsonSerializer.Serialize(s) : null;
+            case "d":
+                if (!int.TryParse(item, out var stage) || !Levels.IsStage(stage) || d.ValueKind != JsonValueKind.String) return null;
+                try { return d.GetString() is { Length: <= 3000 } text ? JsonSerializer.Serialize(text) : null; }
+                catch (InvalidOperationException) { return null; } // half an emoji is not valid text
             default: return null;
         }
         var json = JsonSerializer.Serialize(o);
@@ -104,7 +108,7 @@ public static partial class Sync
                 else db.Activity.Add(new Activity { UserId = u.Id, Day = day, Device = b.Device, Answers = n });
         }
         await db.SaveChangesAsync();
-        var (met, known, stage) = (Math.Clamp(b.Met, 0, 9999), Math.Clamp(b.Known, 0, 9999), Math.Clamp(b.Stage, 0, 20));
+        var (met, known, stage) = (Math.Clamp(b.Met, 0, 9999), Math.Clamp(b.Known, 0, 9999), Levels.IsStage(b.Stage) ? b.Stage : 0);
         if ((u.Met, u.Known, u.Stage) != (met, known, stage))
             await db.Users.Where(x => x.Id == u.Id).ExecuteUpdateAsync(x => x.SetProperty(y => y.Met, met).SetProperty(y => y.Known, known).SetProperty(y => y.Stage, stage));
     }

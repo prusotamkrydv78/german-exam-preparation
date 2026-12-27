@@ -42,6 +42,8 @@ public static class Secret
     public static string Sha(string s) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(s)));
     // no 0/O, 1/I/L: people copy these by hand
     public static string Code(int n) => RandomNumberGenerator.GetString("ABCDEFGHJKMNPQRSTUVWXYZ23456789", n);
+    /// <summary>Proves that a device has logged in to this account before. A new password makes it worthless.</summary>
+    public static string DeviceMark(User u) => Convert.ToHexString(HMACSHA256.HashData(Encoding.UTF8.GetBytes(u.Password), Encoding.UTF8.GetBytes($"device:{u.Id}")));
     public static bool Same(string a, string b) => CryptographicOperations.FixedTimeEquals(Encoding.UTF8.GetBytes(Sha(a)), Encoding.UTF8.GetBytes(Sha(b)));
 }
 
@@ -59,8 +61,8 @@ public static class Text
 /// <summary>Who is asking. One per request.</summary>
 public class Me(Db db, IHttpContextAccessor http, Limits limits)
 {
-    public const string Cookie = "a2s";
-    const long Life = 60L * 86_400_000;
+    public const string Cookie = "a2s", Device = "a2d";
+    const long Life = 60L * 86_400_000, DeviceLife = 400L * 86_400_000;
     HttpContext Http => http.HttpContext!;
     public string Ip => Http.Connection.RemoteIpAddress?.ToString() ?? "?";
     User? user;
@@ -80,7 +82,8 @@ public class Me(Db db, IHttpContextAccessor http, Limits limits)
         if (now - found.Used > 86_400_000)
         {
             await db.Sessions.Where(s => s.Hash == hash).ExecuteUpdateAsync(x => x.SetProperty(s => s.Used, now));
-            Set(token);
+            Set(Cookie, token, Life);
+            Set(Device, Secret.DeviceMark(user), DeviceLife);
         }
         return user;
     }
@@ -89,13 +92,17 @@ public class Me(Db db, IHttpContextAccessor http, Limits limits)
     public void Limit(string what, int max, int seconds, bool byIp = false) => limits.Hit($"{what}:{(byIp ? Ip : user?.Id.ToString() ?? Ip)}", max, seconds);
     public void LimitKey(string key, int max, int seconds) => limits.Hit(key, max, seconds);
 
+    /// <summary>Has this student logged in on this device before? The mark stays after logging out.</summary>
+    public bool KnownDevice(User u) => Http.Request.Cookies[Device] is { Length: 64 } mark && Secret.Same(mark, Secret.DeviceMark(u));
+
     public async Task Start(User u)
     {
         var token = Secret.Token();
         db.Sessions.Add(new Session { Hash = Secret.Sha(token), UserId = u.Id, Used = Clock.Now });
         await db.SaveChangesAsync();
         await db.Sessions.Where(s => s.Used < Clock.Now - Life).ExecuteDeleteAsync();
-        Set(token);
+        Set(Cookie, token, Life);
+        Set(Device, Secret.DeviceMark(u), DeviceLife);
         (user, asked) = (u, true);
     }
     public async Task End()
@@ -103,5 +110,7 @@ public class Me(Db db, IHttpContextAccessor http, Limits limits)
         if (Http.Request.Cookies[Cookie] is { } token) { var h = Secret.Sha(token); await db.Sessions.Where(s => s.Hash == h).ExecuteDeleteAsync(); }
         Http.Response.Cookies.Delete(Cookie);
     }
-    void Set(string token) => Http.Response.Cookies.Append(Cookie, token, new CookieOptions { HttpOnly = true, SameSite = SameSiteMode.Lax, Secure = Http.Request.IsHttps, MaxAge = TimeSpan.FromMilliseconds(Life), Path = "/" });
+    // A proxy that is not trusted can still say that the student uses https. If that is untrue, only this one visitor's cookie is stricter.
+    bool Https => Http.Request.IsHttps || Http.Request.Headers["X-Forwarded-Proto"].ToString().Contains("https", StringComparison.OrdinalIgnoreCase);
+    void Set(string name, string value, long life) => Http.Response.Cookies.Append(name, value, new CookieOptions { HttpOnly = true, SameSite = SameSiteMode.Lax, Secure = Https, MaxAge = TimeSpan.FromMilliseconds(life), Path = "/" });
 }

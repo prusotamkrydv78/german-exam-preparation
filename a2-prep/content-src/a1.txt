@@ -1,0 +1,84 @@
+# The words that only the A1 course teaches. A2 takes them for granted, so they are not in its 20 stages.
+# id | Nepali meaning | German sentence, the word marked with *stars*
+## greetings
+hallo|नमस्ते, हेलो (साथीलाई)|*Hallo*, ich bin Maya!
+guten-morgen|शुभ प्रभात|*Guten Morgen*, Frau Weber!
+guten-tag|नमस्कार (दिउँसो)|*Guten Tag*, mein Name ist Rai.
+guten-abend|शुभ सन्ध्या|*Guten Abend*, Herr Schmidt!
+gute-nacht|शुभ रात्री|*Gute Nacht*, schlaf gut!
+tschuess|बाई, फेरि भेटौँला (साथीलाई)|*Tschüss*, bis morgen!
+auf-wiedersehen|फेरि भेटौँला (औपचारिक)|*Auf Wiedersehen*, Frau Koch!
+entschuldigung|माफ गर्नुहोस्|*Entschuldigung*, wo ist der Bahnhof?
+willkommen|स्वागत छ|Herzlich *willkommen* in Berlin!
+## little
+ja|हो, हजुर|*Ja*, das stimmt.
+nein|होइन, अहँ|*Nein*, ich komme nicht aus Indien.
+ich|म|*Ich* bin Studentin.
+du|तिमी, तँ|Kommst *du* aus Nepal?
+er|ऊ, उनी (पुरुष)|Das ist Anil. *Er* ist Koch.
+sie|ऊ, उनी (महिला); उनीहरू|Das ist Rita. *Sie* ist Lehrerin.
+es|यो, त्यो (das भएको शब्दका लागि)|Das ist mein Zimmer. *Es* ist klein.
+wir|हामी|*Wir* lernen zusammen Deutsch.
+mein|मेरो|Das ist *mein* Bruder.
+dein|तिम्रो|Wie ist *dein* Name?
+## person
+kommen-aus|(कुनै ठाउँ) बाट आउनु, को हुनु|Ich *komme aus* Nepal.
+opa-der|हजुरबुबा (बोलीचालीमा)|Mein *Opa* ist achtzig Jahre alt.
+oma-die|हजुरआमा (बोलीचालीमा)|Meine *Oma* wohnt im Dorf.
+## countries
+nepal|नेपाल|Kathmandu liegt in *Nepal*.
+deutschland|जर्मनी|Berlin liegt in *Deutschland*.
+deutsch|जर्मन|Das ist ein *deutsches* Auto.
+englisch|अङ्ग्रेजी|Sprechen Sie *Englisch*?
+nepali|नेपाली भाषा|Zu Hause sprechen wir *Nepali*.
+## numbers
+null|शून्य|Meine Nummer beginnt mit *null*.
+eins|एक|Der Bus kommt um *eins*.
+zwei|दुई|Ich habe *zwei* Brüder.
+drei|तीन|Wir haben *drei* Zimmer.
+vier|चार|Meine Familie hat *vier* Personen.
+fuenf|पाँच|Der Kaffee kostet *fünf* Euro.
+sechs|छ|Ich stehe um *sechs* auf.
+sieben|सात|Eine Woche hat *sieben* Tage.
+acht|आठ|Der Kurs beginnt um *acht*.
+neun|नौ|Das Geschäft öffnet um *neun*.
+zehn|दस|Ich brauche *zehn* Minuten.
+elf|एघार|Um *elf* gehe ich schlafen.
+zwoelf|बाह्र|Ein Jahr hat *zwölf* Monate.
+dreizehn|तेह्र|Mein Sohn ist *dreizehn* Jahre alt.
+sechzehn|सोह्र|Heute sind es *sechzehn* Grad.
+siebzehn|सत्र|Der Zug fährt um *siebzehn* Uhr.
+zwanzig|बीस|In der Klasse sind *zwanzig* Schüler.
+einundzwanzig|एक्काइस|Meine Schwester ist *einundzwanzig*.
+dreissig|तीस|Der Film beginnt in *dreißig* Minuten.
+fuenfzig|पचास|Die Jacke kostet *fünfzig* Euro.
+hundert|एक सय|Das Haus ist *hundert* Jahre alt.
+tausend|एक हजार|Im Dorf wohnen *tausend* Menschen.
+viertel-das|एक चौथाइ; पन्ध्र मिनेट (समयमा)|Es ist *Viertel* nach drei.
+## shopping
+euro-der|युरो|Das Brot kostet drei *Euro*.
+kilo-das|किलो|Ein *Kilo* Tomaten, bitte.
+## time
+montag-der|सोमबार|Am *Montag* habe ich Deutschkurs.
+dienstag-der|मङ्गलबार|Am *Dienstag* arbeite ich bis fünf.
+mittwoch-der|बुधबार|Am *Mittwoch* gehe ich zum Arzt.
+donnerstag-der|बिहीबार|Am *Donnerstag* kommt mein Bruder.
+freitag-der|शुक्रबार|Am *Freitag* gehen wir ins Kino.
+samstag-der|शनिबार|Am *Samstag* spiele ich Fußball.
+sonntag-der|आइतबार|Am *Sonntag* sind die Geschäfte zu.
+januar-der|जनवरी|Im *Januar* ist es sehr kalt.
+februar-der|फेब्रुअरी|Der *Februar* hat achtundzwanzig Tage.
+maerz-der|मार्च|Im *März* beginnt der Frühling.
+april-der|अप्रिल|Im *April* regnet es oft.
+mai-der|मे|Am ersten *Mai* ist frei.
+juni-der|जुन|Im *Juni* sind die Tage lang.
+juli-der|जुलाई|Im *Juli* machen wir Urlaub.
+august-der|अगस्ट|Im *August* ist es heiß.
+september-der|सेप्टेम्बर|Der Kurs beginnt im *September*.
+oktober-der|अक्टोबर|Mein Geburtstag ist im *Oktober*.
+november-der|नोभेम्बर|Im *November* wird es früh dunkel.
+dezember-der|डिसेम्बर|Weihnachten ist im *Dezember*.
+## home
+sofa-das|सोफा|Die Katze schläft auf dem *Sofa*.
+## city
+hotel-das|होटल|Das *Hotel* liegt am See.

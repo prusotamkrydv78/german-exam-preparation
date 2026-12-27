@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronRight, Send, X } from "lucide-react";
-import { STAGES } from "@/data/course";
-import { STAGE_WORDS } from "@/data/path";
-import { ALL_WORDS, TOPIC_WORDS } from "@/data/allWords";
+import { LEVELS, getStage, levelOf, stageName } from "@/data/levels";
+import { levelWords, stageWords } from "@/data/path";
+import { ALL_WORDS } from "@/data/allWords";
+import { readLevel, useLevel } from "@/lib/level";
 import { label } from "@/data/vocab";
 import { api, errorText } from "@/lib/api";
 import { countActivity } from "@/lib/activity";
@@ -17,6 +18,7 @@ import { sendText } from "@/lib/reports";
 import { shuffle } from "@/lib/speak";
 import { syncNow, unread } from "@/lib/sync";
 import { choice } from "./session/build";
+import Homework, { type Given } from "./Homework";
 import { useMeaning } from "./Meaning";
 import { Area, Field, Form, Loading, Members, More, Problem } from "./social";
 import { Bar, SectionTitle, btn, panel } from "./ui";
@@ -25,7 +27,8 @@ const GOALS = [200, 500, 1000, 2000, 5000];
 const people = (n: number) => `${n} ${n === 1 ? "student" : "students"}`;
 
 /* ---------- All groups ---------- */
-type Card = { id: string; name: string; about: string; members: number; goal: number; week: number; unread: boolean };
+type Card = { id: string; name: string; about: string; members: number; goal: number; week: number; unread: boolean; level: string };
+const levelText = (l: string) => (l ? l.toUpperCase() : "All levels");
 export function GroupsPage() {
   const code = useQuery("code");
   const invite = useApi<{ name: string; about: string; members: number }>(code ? `invite/${encodeURIComponent(code)}` : null);
@@ -36,7 +39,7 @@ export function GroupsPage() {
   );
 }
 function List({ code: first }: { code: string }) {
-  const { data, error, reload } = useApi<{ mine: Card[]; open: Card[] }>("groups");
+  const { data, error, reload } = useApi<{ mine: Card[]; open: Card[] }>(`groups?level=${useLevel()}`);
   const [code, setCode] = useState(first);
   const [making, setMaking] = useState(false);
   const [fail, setFail] = useState("");
@@ -55,7 +58,7 @@ function List({ code: first }: { code: string }) {
                 <li key={g.id}><Link href={`/groups/view?id=${g.id}`} className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-tint">
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-2 font-medium">{g.name}{g.unread && <span className="rounded bg-mark px-1.5 text-xs text-[#1b1b1a]">New messages</span>}</span>
-                    <span className="mb-2 block text-sm tabular-nums text-muted">{people(g.members)}, {g.week} of {g.goal} answers this week</span>
+                    <span className="mb-2 block text-sm tabular-nums text-muted">{levelText(g.level)}, {people(g.members)}, {g.week} of {g.goal} answers this week</span>
                     <Bar value={Math.min(g.week, g.goal)} total={g.goal} />
                   </span><ChevronRight size={16} strokeWidth={1.5} className="shrink-0 text-muted" aria-hidden /></Link></li>
               ))}
@@ -67,7 +70,7 @@ function List({ code: first }: { code: string }) {
             <SectionTitle title="Open groups" />
             {fail && <p role="alert" className="mb-2 text-bad">{fail}</p>}
             <ul className={`${panel} divide-y divide-line`}>
-              {data.open.map((g) => <li key={g.id} className="flex items-center gap-4 px-5 py-3"><span className="min-w-0 flex-1"><span className="block font-medium">{g.name}</span><span className="block text-sm text-muted">{g.about ? `${g.about}, ` : ""}{people(g.members)}</span></span><button onClick={() => join({ id: g.id }).catch((e) => setFail(errorText(e)))} className={btn.small}>Join</button></li>)}
+              {data.open.map((g) => <li key={g.id} className="flex items-center gap-4 px-5 py-3"><span className="min-w-0 flex-1"><span className="block font-medium">{g.name}</span><span className="block text-sm text-muted">{g.about ? `${g.about}, ` : ""}{levelText(g.level)}, {people(g.members)}</span></span><button onClick={() => join({ id: g.id }).catch((e) => setFail(errorText(e)))} className={btn.small}>Join</button></li>)}
             </ul>
           </section>
         )}
@@ -83,13 +86,14 @@ function List({ code: first }: { code: string }) {
     </div>
   );
 }
-type GroupData = { name: string; about: string; open: boolean; goal: number };
+type GroupData = { name: string; about: string; open: boolean; goal: number; level: string };
 function GroupForm({ start, button, onSend }: { start?: GroupData; button: string; onSend: (d: GroupData) => Promise<unknown> }) {
-  const [d, setD] = useState<GroupData>(start ?? { name: "", about: "", open: false, goal: 500 });
+  const [d, setD] = useState<GroupData>(() => start ?? { name: "", about: "", open: false, goal: 500, level: readLevel() });
   return (
     <Form onSend={() => onSend(d)} button={button}>
       <Field label="Name" value={d.name} onChange={(e) => setD({ ...d, name: e.target.value })} required minLength={3} maxLength={50} />
       <Area label="What is it for? (optional)" rows={2} maxLength={200} value={d.about} onChange={(e) => setD({ ...d, about: e.target.value })} />
+      <label className="block text-[15px]">Level<select value={d.level} onChange={(e) => setD({ ...d, level: e.target.value })} className="mt-1.5 h-11 w-full rounded-lg border border-line bg-paper px-3">{LEVELS.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}<option value="">All levels</option></select></label>
       <label className="block text-[15px]">Answers per week, all together<select value={d.goal} onChange={(e) => setD({ ...d, goal: Number(e.target.value) })} className="mt-1.5 h-11 w-full rounded-lg border border-line bg-paper px-3 tabular-nums">{GOALS.map((g) => <option key={g}>{g}</option>)}</select></label>
       <label className="flex items-start gap-2.5 text-[15px]"><input type="checkbox" checked={d.open} onChange={(e) => setD({ ...d, open: e.target.checked })} className="mt-1 h-4 w-4 accent-[var(--ink)]" />Show it in the list, so anyone can join</label>
     </Form>
@@ -98,7 +102,7 @@ function GroupForm({ start, button, onSend }: { start?: GroupData; button: strin
 
 /* ---------- One group ---------- */
 type Member = { id: string; username: string; name: string; known: number; stage: number; online: boolean; days: number; answers: number };
-type Group = GroupData & { id: string; code: string; owner: boolean; ownerId: string; week: number; members: Member[]; challenges: { id: number; title: string; by: string; created: number; done: number; mine: number | null }[] };
+type Group = GroupData & { id: string; code: string; owner: boolean; ownerId: string; week: number; members: Member[]; homework: Given[]; challenges: { id: number; title: string; by: string; created: number; done: number; mine: number | null }[] };
 export function GroupPage() {
   return <Members title="This is a study group" text="Log in to see it."><One /></Members>;
 }
@@ -128,6 +132,7 @@ function One() {
             <Bar value={Math.min(g.week, g.goal)} total={g.goal} className="mt-3" />
             {g.week >= g.goal && <p className="mt-2 text-good">Goal reached</p>}
           </section>
+          <Homework groupId={g.id} owner={g.owner} ownerId={g.ownerId} list={g.homework} members={g.members} reload={reload} />
           <Challenges g={g} onPlay={setPlay} reload={reload} />
           <People g={g} reload={reload} />
         </div>
@@ -248,8 +253,8 @@ function Challenges({ g, onPlay, reload }: { g: Group; onPlay: (id: number) => v
   const [making, setMaking] = useState(false);
   const n = stage ?? current;
   const make = async () => {
-    const words = shuffle(STAGE_WORDS[n - 1].flat()).slice(0, 10).map((w) => { const c = choice(w, TOPIC_WORDS, true); return { w: w.id, o: c.k === "choice" ? c.options.map((o) => o.id) : [] }; });
-    await api(`groups/${g.id}/challenges`, { title: `10 words from stage ${n}: ${STAGES[n - 1].title}`, words });
+    const words = shuffle(stageWords(n).flat()).slice(0, 10).map((w) => { const c = choice(w, levelWords(levelOf(n).id), true); return { w: w.id, o: c.k === "choice" ? c.options.map((o) => o.id) : [] }; });
+    await api(`groups/${g.id}/challenges`, { title: `10 words from ${stageName(n)}: ${getStage(n)!.title}`, words });
     setMaking(false);
     reload();
   };
@@ -260,7 +265,7 @@ function Challenges({ g, onPlay, reload }: { g: Group; onPlay: (id: number) => v
       <ul className="divide-y divide-line">
         {g.challenges.slice(0, 5).map((c) => <li key={c.id}><button onClick={() => onPlay(c.id)} className="flex w-full items-center gap-3 rounded-lg py-3 text-left hover:bg-tint"><span className="min-w-0 flex-1"><span className="block font-medium leading-snug">{c.title}</span><span className="block text-sm text-muted">By {c.by}, {c.done} done</span></span><span className="shrink-0 text-sm font-medium tabular-nums">{c.mine === null ? "Play" : `${c.mine} / 10`}</span></button></li>)}
       </ul>
-      {making ? <div className="mt-3 border-t border-line pt-4"><Form onSend={make} button="Send to the group"><label className="block text-[15px]">Words from<select value={n} onChange={(e) => setStage(Number(e.target.value))} className="mt-1.5 h-11 w-full rounded-lg border border-line bg-paper px-3">{STAGES.map((s, i) => <option key={s.title} value={i + 1}>Stage {i + 1}: {s.title}</option>)}</select></label></Form></div>
+      {making ? <div className="mt-3 border-t border-line pt-4"><Form onSend={make} button="Send to the group"><label className="block text-[15px]">Words from<select value={n} onChange={(e) => setStage(Number(e.target.value))} className="mt-1.5 h-11 w-full rounded-lg border border-line bg-paper px-3">{LEVELS.map((l) => <optgroup key={l.id} label={l.name}>{l.stages.map((s, i) => <option key={s.title} value={l.base + i + 1}>Stage {i + 1}: {s.title}</option>)}</optgroup>)}</select></label></Form></div>
         : <button onClick={() => setMaking(true)} className={`${btn.secondary} mt-3 w-full`}>New challenge</button>}
     </section>
   );

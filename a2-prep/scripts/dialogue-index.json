@@ -1,0 +1,1474 @@
+{
+"h/a1-anrufe-3-11": [
+[
+"m",
+"Hallo Lena, hier ist Tom. Ich kann heute leider nicht kommen. Mein Sohn ist krank. Hast du am Freitag Zeit? Tschüss!"
+]
+],
+"h/a1-anrufe-3-12": [
+[
+"m",
+"Guten Tag, Herr Rai. Hier ist die Werkstatt Klein. Ihr Fahrrad ist fertig. Es kostet vierzig Euro. Wir haben bis achtzehn Uhr geöffnet."
+]
+],
+"h/a1-anrufe-3-13": [
+[
+"m",
+"Hallo Maya, hier ist Anil. Ich sitze schon im Zug und komme um drei Uhr an. Bitte hol mich am Bahnhof ab. Bis gleich!"
+]
+],
+"h/a1-anrufe-3-14": [
+[
+"w",
+"Guten Tag, hier ist die Sprachschule. Ihr Deutschkurs beginnt nicht am Montag, sondern am Mittwoch. Der Kurs ist in Raum sieben. Auf Wiederhören."
+]
+],
+"h/a1-anrufe-3-15": [
+[
+"m",
+"Hallo Nina, hier ist Paul. Heute Abend essen wir bei mir. Ich koche Reis mit Gemüse. Wasser habe ich auch. Bring bitte Saft mit!"
+]
+],
+"h/a1-ansagen-2-10": [
+[
+"m",
+"Meine Damen und Herren, auf dem Parkplatz steht ein rotes Auto. Ein Fenster ist offen, und es regnet. Ist das Ihr Auto? Dann kommen Sie bitte zur Information."
+]
+],
+"h/a1-ansagen-2-7": [
+[
+"m",
+"Liebe Kunden, es ist gleich zwanzig Uhr. Unser Supermarkt schließt in fünf Minuten. Bitte gehen Sie jetzt zur Kasse."
+]
+],
+"h/a1-ansagen-2-8": [
+[
+"w",
+"Eine Information für alle Gäste nach Köln. Der Bus nach Köln fährt heute nicht. Bitte nehmen Sie den Zug."
+]
+],
+"h/a1-ansagen-2-9": [
+[
+"m",
+"Achtung bitte! Das Flugzeug nach Wien startet heute von Ausgang zwölf. Bitte gehen Sie nicht zu Ausgang zehn, sondern zu Ausgang zwölf."
+]
+],
+"h/a1-durchsagen-2-10": [
+[
+"m",
+"Frau Kaya aus Berlin, bitte kommen Sie zur Information. Ihre Tochter wartet hier auf Sie."
+]
+],
+"h/a1-durchsagen-2-7": [
+[
+"w",
+"Liebe Kundinnen und Kunden! Heute sind unsere Bananen sehr billig. Ein Kilo kostet nur einen Euro. Sie finden das Obst neben der Kasse."
+]
+],
+"h/a1-durchsagen-2-8": [
+[
+"m",
+"Achtung an Gleis zwei. Der Zug nach München hat zwanzig Minuten Verspätung. Er kommt um elf Uhr zehn."
+]
+],
+"h/a1-durchsagen-2-9": [
+[
+"m",
+"Meine Damen und Herren, unser Museum schließt in zehn Minuten. Bitte gehen Sie jetzt zum Ausgang. Morgen öffnen wir wieder um neun Uhr."
+]
+],
+"h/a1-im-alltag-1-1": [
+[
+"m",
+"Entschuldigung, was kostet dieser Pullover?"
+],
+[
+"w",
+"Der blaue Pullover kostet dreißig Euro. Der rote kostet heute nur zwanzig Euro."
+],
+[
+"m",
+"Gut, dann nehme ich den roten."
+]
+],
+"h/a1-im-alltag-1-2": [
+[
+"m",
+"Praxis Doktor Weiß, guten Tag."
+],
+[
+"w",
+"Guten Tag, hier ist Berger. Ich brauche einen Termin."
+],
+[
+"m",
+"Können Sie am Dienstag um zehn Uhr kommen?"
+],
+[
+"w",
+"Nein, am Dienstag arbeite ich. Geht es am Mittwoch?"
+],
+[
+"m",
+"Ja, am Mittwoch um elf Uhr."
+]
+],
+"h/a1-im-alltag-1-3": [
+[
+"w",
+"Fahren Sie mit dem Auto zur Arbeit?"
+],
+[
+"m",
+"Nein, mein Auto ist kaputt."
+],
+[
+"w",
+"Dann fahren Sie mit dem Bus?"
+],
+[
+"m",
+"Nein, der Bus ist immer so voll. Ich fahre mit dem Fahrrad."
+]
+],
+"h/a1-im-alltag-1-4": [
+[
+"m",
+"Möchten Sie einen Kaffee?"
+],
+[
+"w",
+"Nein, danke. Kaffee trinke ich nur am Morgen."
+],
+[
+"m",
+"Ich habe auch Milch und Wasser."
+],
+[
+"w",
+"Dann nehme ich ein Wasser, bitte."
+]
+],
+"h/a1-im-alltag-1-5": [
+[
+"w",
+"Entschuldigung, wo ist hier die Apotheke? Neben der Bank?"
+],
+[
+"m",
+"Nein. Gehen Sie bis zur Ampel, dann links. Die Apotheke ist neben der Post."
+],
+[
+"w",
+"Vielen Dank!"
+]
+],
+"h/a1-im-alltag-1-6": [
+[
+"w",
+"Tom, spielst du am Samstag Fußball?"
+],
+[
+"m",
+"Nein, am Samstag hat mein Bruder Geburtstag. Wir machen eine Party."
+],
+[
+"w",
+"Schön! Und am Sonntag? Ich gehe schwimmen."
+],
+[
+"m",
+"Am Sonntag schlafe ich lange."
+]
+],
+"h/a1-nachrichten-3-11": [
+[
+"m",
+"Hallo Nina, hier ist Paul. Der Film beginnt um acht Uhr. Wir treffen uns um halb acht vor dem Kino. Bis später!"
+]
+],
+"h/a1-nachrichten-3-12": [
+[
+"m",
+"Guten Tag, Frau Rai. Hier ist die Praxis Doktor Weber. Ihr Termin ist nicht am Montag, sondern am Donnerstag um neun Uhr. Auf Wiederhören."
+]
+],
+"h/a1-nachrichten-3-13": [
+[
+"m",
+"Hallo Maya, ich bin im Supermarkt. Brot und Milch habe ich schon. Haben wir noch Eier? Bitte ruf mich an!"
+]
+],
+"h/a1-nachrichten-3-14": [
+[
+"m",
+"Guten Morgen, Frau Berger. Hier ist Suman. Ich komme heute später zum Kurs. Ich bin nicht krank, aber mein Bus kommt nicht."
+]
+],
+"h/a1-nachrichten-3-15": [
+[
+"m",
+"Guten Tag, hier ist das Möbelhaus Lang. Ihr neuer Tisch ist da. Bitte rufen Sie uns an. Unsere Nummer ist vier, sieben, zwei, eins, acht."
+]
+],
+"h/a1-unterwegs-1-1": [
+[
+"m",
+"Entschuldigung, wie spät ist es?"
+],
+[
+"w",
+"Es ist Viertel nach neun."
+],
+[
+"m",
+"Oh, schon? Mein Zug fährt um halb zehn!"
+]
+],
+"h/a1-unterwegs-1-2": [
+[
+"w",
+"Guten Tag, was möchten Sie essen?"
+],
+[
+"m",
+"Haben Sie Fisch?"
+],
+[
+"w",
+"Nein, heute nicht. Wir haben Suppe und Pizza."
+],
+[
+"m",
+"Dann nehme ich die Suppe."
+]
+],
+"h/a1-unterwegs-1-3": [
+[
+"m",
+"Anna, wo ist denn dein Handy? In der Tasche?"
+],
+[
+"w",
+"Nein, in der Tasche ist es nicht."
+],
+[
+"m",
+"Auf dem Tisch ist es auch nicht. Ah, da ist es ja! Es ist unter dem Stuhl."
+]
+],
+"h/a1-unterwegs-1-4": [
+[
+"m",
+"Frau Kaya, sind Sie Ärztin?"
+],
+[
+"w",
+"Nein, aber meine Schwester ist Ärztin."
+],
+[
+"m",
+"Und was machen Sie? Arbeiten Sie noch als Köchin?"
+],
+[
+"w",
+"Ja, ich arbeite in einem Hotel."
+]
+],
+"h/a1-unterwegs-1-5": [
+[
+"w",
+"Paul, warst du am Sonntag im Park?"
+],
+[
+"m",
+"Nein, am Samstag war ich im Park. Am Sonntag war ich mit den Kindern im Zoo."
+],
+[
+"w",
+"Das ist aber schön!"
+]
+],
+"h/a1-unterwegs-1-6": [
+[
+"w",
+"Oma hat morgen Geburtstag. Kaufen wir Blumen?"
+],
+[
+"m",
+"Blumen hat sie schon. Und Bücher hat sie auch."
+],
+[
+"w",
+"Dann backen wir einen Kuchen!"
+],
+[
+"m",
+"Gute Idee, wir backen einen Kuchen."
+]
+],
+"h/kochschule-4-1": [
+[
+"m",
+"Guten Morgen, liebe Hörerinnen und Hörer. Heute ist Sunita Gurung bei uns. Frau Gurung, Sie kommen aus Nepal und haben in Bremen eine Kochschule. Wie lange leben Sie schon hier?"
+],
+[
+"w",
+"Seit zwölf Jahren. Am Anfang war es nicht leicht. Ich kannte hier niemanden, und das Wetter war immer grau."
+],
+[
+"m",
+"Haben Sie in Nepal schon als Köchin gearbeitet?"
+],
+[
+"w",
+"Nein, nie. Ich habe in Kathmandu in einem Büro gearbeitet. Bei uns zu Hause hat immer mein Vater gekocht. Er hat mir alles gezeigt."
+],
+[
+"m",
+"Und wie hat das dann mit der Kochschule angefangen?"
+],
+[
+"w",
+"Meine Nachbarin wollte nepalesisch kochen lernen. Also haben wir zusammen gekocht. Dann sind ihre Freundinnen gekommen, und nach einem Jahr war meine Küche zu klein."
+],
+[
+"m",
+"Wie viele Kurse geben Sie heute?"
+],
+[
+"w",
+"Drei pro Woche, von Montag bis Freitag, immer am Abend. Samstag und Sonntag sind nur für meine Familie. Das ist mir wichtig, denn ich habe zwei kleine Kinder."
+],
+[
+"m",
+"Haben Sie noch einen großen Wunsch?"
+],
+[
+"w",
+"Ja! Ich möchte gern ein Kochbuch schreiben. Angefangen habe ich noch nicht, aber ich habe schon viele Ideen."
+],
+[
+"m",
+"Dann viel Erfolg, und vielen Dank für das Gespräch."
+]
+],
+"h/kurze-gespraeche-3-1": [
+[
+"m",
+"Guten Tag, ich suche ein Geschenk für meine Tochter. Was kostet diese Uhr?"
+],
+[
+"w",
+"Neunzig Euro."
+],
+[
+"m",
+"Oh, das ist mir zu teuer. Und dieses Buch?"
+],
+[
+"w",
+"Fünfzehn Euro. Das lesen im Moment alle."
+],
+[
+"m",
+"Ach so, das hat sie schon. Aber sie hört so gern Musik. Dann nehme ich die Kopfhörer hier."
+],
+[
+"w",
+"Sehr gern."
+]
+],
+"h/kurze-gespraeche-3-2": [
+[
+"m",
+"Guten Morgen, Nadine! Bist du heute wieder mit dem Fahrrad gekommen?"
+],
+[
+"w",
+"Nein, das steht zu Hause. Ich wollte den Bus nehmen, aber der war schon weg."
+],
+[
+"m",
+"Und dann?"
+],
+[
+"w",
+"Dann bin ich zu Fuß gegangen. Das waren nur zwanzig Minuten."
+]
+],
+"h/kurze-gespraeche-3-3": [
+[
+"w",
+"Hausverwaltung Schulz, guten Tag."
+],
+[
+"m",
+"Guten Tag, hier ist Weber aus dem dritten Stock. In meiner Wohnung ist es so kalt."
+],
+[
+"w",
+"Ist die Heizung kaputt?"
+],
+[
+"m",
+"Nein, die Heizung ist an. Aber die Balkontür geht nicht mehr zu."
+],
+[
+"w",
+"Gut, ich schicke Ihnen jemanden. Und die Lampe im Flur?"
+],
+[
+"m",
+"Die ist schon repariert, danke."
+]
+],
+"h/kurze-gespraeche-3-4": [
+[
+"m",
+"Der Film fängt um acht an. Treffen wir uns direkt vor dem Kino?"
+],
+[
+"w",
+"Da sind immer so viele Leute. Wollen wir vorher noch ins Café gehen?"
+],
+[
+"m",
+"Dafür habe ich leider keine Zeit, ich arbeite bis sieben. Aber du kommst doch mit dem Zug. Ich hole dich am Bahnhof ab."
+],
+[
+"w",
+"Gute Idee. Dann bis Viertel vor acht!"
+]
+],
+"h/kurze-gespraeche-3-5": [
+[
+"w",
+"Hallo Herr Keller, kommen Sie heute Abend nicht zum Kurs?"
+],
+[
+"m",
+"Nein, leider nicht."
+],
+[
+"w",
+"Müssen Sie wieder so lange arbeiten?"
+],
+[
+"m",
+"Nein, heute habe ich frei."
+],
+[
+"w",
+"Sind Sie krank?"
+],
+[
+"m",
+"Nein, mir geht es gut. Aber mein Auto ist in der Werkstatt, und am Abend fährt hier kein Bus."
+]
+],
+"h/unterwegs-1-1": [
+[
+"w",
+"Achtung an Gleis vier. Der Regionalzug nach Leipzig fährt heute nicht von Gleis vier ab. Bitte gehen Sie zu Gleis sieben. Der Zug hat außerdem zehn Minuten Verspätung. An Gleis vier hält jetzt der Zug nach Dresden."
+]
+],
+"h/unterwegs-1-2": [
+[
+"m",
+"Hallo Tobias, hier ist Jonas. Wir wollen heute Abend ja zusammen kochen. Das Gemüse habe ich gestern schon gekauft, und Getränke habe ich auch zu Hause. Aber ich habe kein Brot mehr. Kannst du bitte noch zum Bäcker gehen? Er hat bis achtzehn Uhr offen. Bis später!"
+]
+],
+"h/unterwegs-1-3": [
+[
+"m",
+"Guten Tag, Frau Lorenz, hier spricht Becker von der Firma Haustechnik. Ich wollte heute Nachmittag Ihre Waschmaschine reparieren. Leider ist unser Auto kaputt, und ich kann heute nicht kommen. Am Donnerstag um neun Uhr habe ich Zeit. Passt Ihnen das? Am Freitag bin ich leider nicht da. Rufen Sie mich bitte zurück. Auf Wiederhören."
+]
+],
+"h/unterwegs-1-4": [
+[
+"m",
+"Und nun das Wetter für morgen. Im Norden ist es den ganzen Tag windig, und es regnet immer wieder. Im Osten bleibt es trocken, aber es ist bewölkt. Richtig schön wird es nur im Süden. Dort scheint die Sonne, und es wird bis zu fünfundzwanzig Grad warm."
+]
+],
+"h/unterwegs-1-5": [
+[
+"m",
+"Hier ist Radio Stadtwelle. Am Samstag gibt es im Stadtpark ein großes Konzert. Karten kann man nicht mehr kaufen, sie sind alle weg. Aber wir haben noch zwei Karten für Sie! Schreiben Sie uns bis Freitag eine E-Mail mit Ihrem Lieblingslied. Bitte rufen Sie uns nicht an."
+]
+],
+"h/urlaub-zu-hause-2-1": [
+[
+"w",
+"Hallo Lukas! Du hast nächste Woche Urlaub, oder? Fährst du weg?"
+],
+[
+"m",
+"Nein, ich bleibe zu Hause. Aber ich habe für jeden Tag einen Plan. Am Montag räume ich zuerst meine Wohnung auf."
+],
+[
+"w",
+"Und am Dienstag? Gehst du ins Schwimmbad?"
+],
+[
+"m",
+"Das wollte ich eigentlich, aber das Schwimmbad ist im Moment geschlossen. Also gehe ich am Dienstag ins Museum. Da gibt es eine neue Ausstellung."
+],
+[
+"w",
+"Schön! Am Mittwoch können wir doch zusammen ins Kino gehen."
+],
+[
+"m",
+"Am Mittwoch kann ich leider nicht. Meine Oma wird achtzig, und wir feiern alle zusammen ihren Geburtstag."
+],
+[
+"w",
+"Ach, wie nett. Und was machst du am Donnerstag?"
+],
+[
+"m",
+"Am Donnerstag soll die Sonne scheinen. Da fahre ich mit dem Fahrrad am Fluss entlang, den ganzen Tag."
+],
+[
+"w",
+"Super. Und am Freitag spielst du Fußball, wie immer?"
+],
+[
+"m",
+"Nein, diese Woche nicht. Unser Trainer ist krank. Am Freitag koche ich für meine Freunde. Willst du auch kommen?"
+],
+[
+"w",
+"Ja, gern! Und am Samstag schläfst du dann lange?"
+],
+[
+"m",
+"Leider nein. Am Samstag muss ich früh aufstehen. Meine Schwester zieht um, und ich helfe ihr mit den Möbeln."
+],
+[
+"w",
+"Na, dann viel Spaß im Urlaub!"
+]
+],
+"sp/1": [
+[
+"w",
+"Wie heißt du?"
+],
+[
+"m",
+"Ich heiße Anil, und das ist mein Vorname."
+],
+[
+"w",
+"Wo wohnst du?"
+],
+[
+"m",
+"Ich wohne in Kathmandu, aber ich komme aus Pokhara."
+],
+[
+"w",
+"Was machst du beruflich?"
+],
+[
+"m",
+"Ich arbeite in einem Hotel."
+],
+[
+"w",
+"Welche Sprachen sprichst du?"
+],
+[
+"m",
+"Ich spreche Nepali und Englisch, und jetzt lerne ich Deutsch."
+]
+],
+"sp/10": [
+[
+"w",
+"Wie oft machst du Sport?"
+],
+[
+"m",
+"Dreimal pro Woche. Ich gehe morgens laufen."
+],
+[
+"w",
+"Wann warst du das letzte Mal beim Arzt?"
+],
+[
+"m",
+"Im Oktober. Ich hatte Fieber und Husten."
+],
+[
+"w",
+"Wie lange schläfst du?"
+],
+[
+"m",
+"Ungefähr sieben Stunden, am Sonntag länger."
+],
+[
+"w",
+"Isst du gesund?"
+],
+[
+"m",
+"Meistens ja. Ich esse viel Gemüse, aber auch gern Schokolade."
+]
+],
+"sp/101": [
+[
+"m",
+"Hallo! Ich heiße Anil Rai."
+],
+[
+"m",
+"Ich komme aus Nepal."
+],
+[
+"m",
+"Ich wohne in Kathmandu."
+],
+[
+"m",
+"Ich spreche Nepali und Englisch."
+]
+],
+"sp/102": [
+[
+"m",
+"Ich bin zwanzig Jahre alt."
+],
+[
+"m",
+"Mein Name ist Rai. Ich buchstabiere: R, A, I."
+],
+[
+"m",
+"Meine Telefonnummer ist null, eins, sieben, zwei, vier, drei, fünf."
+],
+[
+"m",
+"Meine Adresse ist Seestraße zwölf in Pokhara."
+]
+],
+"sp/103": [
+[
+"w",
+"Hast du Geschwister?"
+],
+[
+"m",
+"Ja, ich habe einen Bruder und eine Schwester."
+],
+[
+"w",
+"Wo wohnen deine Eltern?"
+],
+[
+"m",
+"Meine Eltern wohnen in Pokhara."
+],
+[
+"w",
+"Hast du Kinder?"
+],
+[
+"m",
+"Nein, ich habe keine Kinder."
+],
+[
+"w",
+"Bist du verheiratet?"
+],
+[
+"m",
+"Nein, ich bin ledig."
+]
+],
+"sp/104": [
+[
+"w",
+"Was isst du zum Frühstück?"
+],
+[
+"m",
+"Ich esse Brot mit Käse."
+],
+[
+"w",
+"Isst du gern Fleisch?"
+],
+[
+"m",
+"Nein, ich esse kein Fleisch."
+],
+[
+"w",
+"Trinkst du Kaffee?"
+],
+[
+"m",
+"Ja, jeden Morgen."
+],
+[
+"w",
+"Kochst du heute?"
+],
+[
+"m",
+"Ja, ich koche eine Suppe."
+]
+],
+"sp/105": [
+[
+"w",
+"Haben Sie Wasser?"
+],
+[
+"m",
+"Ja, hier bitte."
+],
+[
+"w",
+"Was kostet die Flasche?"
+],
+[
+"m",
+"Einen Euro."
+],
+[
+"w",
+"Ich möchte auch eine Tasche, bitte."
+],
+[
+"m",
+"Gern. Hier ist eine Tasche."
+],
+[
+"w",
+"Wo kann ich bezahlen?"
+],
+[
+"m",
+"Dort an der Kasse."
+]
+],
+"sp/106": [
+[
+"w",
+"Wann stehst du auf?"
+],
+[
+"m",
+"Ich stehe um sechs Uhr auf."
+],
+[
+"w",
+"Wann beginnt deine Arbeit?"
+],
+[
+"m",
+"Meine Arbeit beginnt um neun Uhr."
+],
+[
+"w",
+"Was machst du am Abend?"
+],
+[
+"m",
+"Am Abend koche ich und lerne Deutsch."
+],
+[
+"w",
+"Arbeitest du am Wochenende?"
+],
+[
+"m",
+"Nein, am Wochenende schlafe ich lange."
+]
+],
+"sp/107": [
+[
+"w",
+"Wie viele Zimmer hat deine Wohnung?"
+],
+[
+"m",
+"Sie hat zwei Zimmer und ein Bad."
+],
+[
+"w",
+"Ist die Küche groß?"
+],
+[
+"m",
+"Nein, sie ist klein, aber schön hell."
+],
+[
+"w",
+"Ist die Miete teuer?"
+],
+[
+"m",
+"Nein, sie ist nicht teuer."
+],
+[
+"w",
+"Sind deine Nachbarn nett?"
+],
+[
+"m",
+"Ja, sie sind sehr nett, aber laut."
+]
+],
+"sp/108": [
+[
+"w",
+"Entschuldigung, wo ist der Bahnhof?"
+],
+[
+"m",
+"Gehen Sie geradeaus und dann links."
+],
+[
+"w",
+"Wo kann ich eine Fahrkarte kaufen?"
+],
+[
+"m",
+"Dort am Automaten."
+],
+[
+"w",
+"Fährt der Bus zum Museum?"
+],
+[
+"m",
+"Ja, der Bus Nummer fünf."
+],
+[
+"w",
+"Gibt es hier eine Apotheke?"
+],
+[
+"m",
+"Ja, neben der Post."
+]
+],
+"sp/109": [
+[
+"w",
+"Machst du gern Sport?"
+],
+[
+"m",
+"Ja, ich spiele gern Fußball."
+],
+[
+"w",
+"Welche Musik hörst du gern?"
+],
+[
+"m",
+"Ich höre gern Musik aus Nepal."
+],
+[
+"w",
+"Wollen wir heute ins Kino gehen?"
+],
+[
+"m",
+"Heute kann ich leider nicht."
+],
+[
+"w",
+"Wann triffst du deine Freunde?"
+],
+[
+"m",
+"Am Samstag. Wir kochen zusammen."
+]
+],
+"sp/11": [
+[
+"m",
+"Ich arbeite als Koch in einem Restaurant in Kathmandu."
+],
+[
+"m",
+"Ich beginne um zehn Uhr und arbeite bis zum Abend."
+],
+[
+"m",
+"Mir gefällt die Arbeit, weil die Kollegen nett sind."
+],
+[
+"m",
+"Später möchte ich in Deutschland eine Ausbildung machen. Deshalb lerne ich Deutsch."
+]
+],
+"sp/110": [
+[
+"w",
+"Kannst du mir bitte ein Glas Wasser geben?"
+],
+[
+"m",
+"Ja, natürlich. Was hast du?"
+],
+[
+"w",
+"Mein Kopf tut weh. Hast du eine Tablette?"
+],
+[
+"m",
+"Ja, hier bitte."
+],
+[
+"w",
+"Kannst du bitte den Arzt anrufen?"
+],
+[
+"m",
+"Ja, ich rufe sofort an."
+],
+[
+"w",
+"Mach bitte das Fenster zu."
+],
+[
+"m",
+"Gern. Gute Besserung!"
+]
+],
+"sp/111": [
+[
+"w",
+"Was sind Sie von Beruf?"
+],
+[
+"m",
+"Ich bin Koch. Ich arbeite in einem Hotel."
+],
+[
+"w",
+"Wann haben Sie Pause?"
+],
+[
+"m",
+"Um drei Uhr. Die Pause dauert eine Stunde."
+],
+[
+"w",
+"Wann ist Ihr Deutschkurs?"
+],
+[
+"m",
+"Am Montag und am Mittwoch um sieben Uhr."
+],
+[
+"w",
+"Wann haben Sie Urlaub?"
+],
+[
+"m",
+"Im Oktober. Dann fahre ich nach Hause."
+]
+],
+"sp/112": [
+[
+"w",
+"Wo warst du im Urlaub?"
+],
+[
+"m",
+"Ich war in Pokhara."
+],
+[
+"w",
+"Wie war das Wetter?"
+],
+[
+"m",
+"Das Wetter war gut. Es war warm."
+],
+[
+"w",
+"Wie war das Hotel?"
+],
+[
+"m",
+"Es war klein, aber sehr schön."
+],
+[
+"w",
+"Bist du mit dem Zug gefahren?"
+],
+[
+"m",
+"Nein, wir sind mit dem Bus gefahren."
+]
+],
+"sp/12": [
+[
+"w",
+"Wie lange bist du zur Schule gegangen?"
+],
+[
+"m",
+"Zwölf Jahre. Die Schule war in meinem Dorf."
+],
+[
+"w",
+"Was war dein Lieblingsfach?"
+],
+[
+"m",
+"Mathematik, denn der Lehrer war sehr gut."
+],
+[
+"w",
+"Machst du gern Hausaufgaben?"
+],
+[
+"m",
+"Nicht immer, aber sie helfen mir."
+],
+[
+"w",
+"Wann hast du deine Prüfung?"
+],
+[
+"m",
+"Ende Januar. Ich hoffe, dass ich sie bestehe."
+]
+],
+"sp/13": [
+[
+"w",
+"Wollen wir zusammen schwimmen gehen?"
+],
+[
+"m",
+"Schwimmen kann ich nicht so gut. Ich spiele lieber Badminton."
+],
+[
+"w",
+"Gern. Hast du am Montag Zeit?"
+],
+[
+"m",
+"Am Montag kann ich leider nicht, da arbeite ich. Und am Mittwoch um sechs?"
+],
+[
+"w",
+"Mittwoch passt gut. Wo spielen wir?"
+],
+[
+"m",
+"In der Sporthalle neben der Schule. Ich frage auch meinen Bruder."
+]
+],
+"sp/14": [
+[
+"m",
+"Ich möchte über meine beste Freundin sprechen. Sie heißt Gita."
+],
+[
+"m",
+"Sie ist groß und hat lange schwarze Haare. Oft trägt sie eine rote Jacke."
+],
+[
+"m",
+"Gita ist immer freundlich und sehr lustig."
+],
+[
+"m",
+"Wir gehen zusammen spazieren und lernen für die Prüfung."
+]
+],
+"sp/15": [
+[
+"w",
+"Was macht dich glücklich?"
+],
+[
+"m",
+"Ich bin glücklich, wenn ich meine Familie sehe."
+],
+[
+"w",
+"Wovor hast du Angst?"
+],
+[
+"m",
+"Ich habe ein bisschen Angst vor Prüfungen."
+],
+[
+"w",
+"Wofür interessierst du dich?"
+],
+[
+"m",
+"Ich interessiere mich für Musik und für Fotos."
+],
+[
+"w",
+"Wie oft triffst du deine Freunde?"
+],
+[
+"m",
+"Fast jeden Samstag. Wir trinken zusammen Tee."
+]
+],
+"sp/16": [
+[
+"m",
+"Letztes Jahr bin ich nach Chitwan gefahren."
+],
+[
+"m",
+"Ich war dort mit drei Freunden aus dem Deutschkurs."
+],
+[
+"m",
+"Wir haben Elefanten und viele Vögel gesehen."
+],
+[
+"m",
+"Am schönsten war der Abend am Fluss. Ich möchte gern noch einmal dorthin fahren."
+]
+],
+"sp/17": [
+[
+"w",
+"Wohin gehen wir am Sonntag?"
+],
+[
+"m",
+"Wenn die Sonne scheint, können wir im Park grillen."
+],
+[
+"w",
+"Schön! Und wenn es regnet?"
+],
+[
+"m",
+"Dann gehen wir ins Museum oder ins Kino."
+],
+[
+"w",
+"Einverstanden. Wann treffen wir uns?"
+],
+[
+"m",
+"Um elf Uhr. Ich kaufe Getränke, und du bringst etwas zu essen mit, ja?"
+]
+],
+"sp/18": [
+[
+"m",
+"Ich benutze mein Handy jeden Tag, ungefähr drei Stunden."
+],
+[
+"m",
+"Meistens schreibe ich Nachrichten oder höre Musik."
+],
+[
+"m",
+"Ich habe auch eine App zum Deutschlernen."
+],
+[
+"m",
+"Ein Tag ohne Handy ist schwierig für mich, aber manchmal ist das gut."
+]
+],
+"sp/19": [
+[
+"w",
+"Was schenken wir Maya zum Geburtstag?"
+],
+[
+"m",
+"Vielleicht ein Buch. Sie liest gern."
+],
+[
+"w",
+"Ein Buch hat sie letztes Jahr bekommen. Wie wäre es mit einem Rucksack?"
+],
+[
+"m",
+"Gute Idee! Wie viel Geld wollen wir ausgeben?"
+],
+[
+"w",
+"Vielleicht zwanzig Euro. Wer kauft ihn?"
+],
+[
+"m",
+"Ich kann am Mittwoch einkaufen. Schreibst du die Karte?"
+]
+],
+"sp/2": [
+[
+"m",
+"Meine Familie ist groß. Wir sind sechs Personen."
+],
+[
+"m",
+"Meine Eltern wohnen in Pokhara, und meine Schwester wohnt bei mir in Kathmandu."
+],
+[
+"m",
+"Am Wochenende kochen wir oft zusammen."
+],
+[
+"m",
+"Meine Großeltern sehe ich leider nur im Herbst, weil sie weit weg wohnen."
+]
+],
+"sp/20": [
+[
+"w",
+"Hast du am Mittwoch Zeit? Wir können zusammen lernen."
+],
+[
+"m",
+"Am Mittwoch habe ich leider einen Termin. Geht es am Donnerstag?"
+],
+[
+"w",
+"Ja, ab vier Uhr. Kommst du zu mir?"
+],
+[
+"m",
+"Lieber in die Bibliothek, da ist es ruhig."
+],
+[
+"w",
+"Gut. Wollen wir zuerst das Sprechen üben?"
+],
+[
+"m",
+"In der Bibliothek dürfen wir nicht laut sprechen. Üben wir dort das Schreiben, und danach sprechen wir im Park."
+]
+],
+"sp/3": [
+[
+"m",
+"Ich stehe um sechs Uhr auf und trinke zuerst einen Tee."
+],
+[
+"m",
+"Am Vormittag arbeite ich im Büro."
+],
+[
+"m",
+"Mittags esse ich mit meinen Kollegen in der Kantine."
+],
+[
+"m",
+"Am Abend lerne ich Deutsch, und danach sehe ich manchmal fern."
+]
+],
+"sp/4": [
+[
+"m",
+"Ich wohne in einer kleinen Wohnung im zweiten Stock."
+],
+[
+"m",
+"Sie hat zwei Zimmer, eine Küche und ein Bad."
+],
+[
+"m",
+"Am liebsten bin ich auf dem Balkon, denn dort ist es am Abend schön warm."
+],
+[
+"m",
+"Leider ist die Straße sehr laut. Das gefällt mir nicht."
+]
+],
+"sp/5": [
+[
+"w",
+"Wo kaufst du Kleidung?"
+],
+[
+"m",
+"Meistens auf dem Markt, weil es dort billig ist."
+],
+[
+"w",
+"Wie oft gehst du in den Supermarkt?"
+],
+[
+"m",
+"Zweimal pro Woche, am Mittwoch und am Samstag."
+],
+[
+"w",
+"Wofür gibst du viel Geld aus?"
+],
+[
+"m",
+"Für Bücher und für mein Handy."
+],
+[
+"w",
+"Welches Geschenk hast du zuletzt gekauft?"
+],
+[
+"m",
+"Ich habe meiner Mutter eine Tasche gekauft."
+]
+],
+"sp/6": [
+[
+"w",
+"Was isst du zum Frühstück?"
+],
+[
+"m",
+"Ich esse Brot mit Ei und trinke Tee."
+],
+[
+"w",
+"Was ist dein Lieblingsessen?"
+],
+[
+"m",
+"Ich esse am liebsten Reis mit Linsen und Gemüse."
+],
+[
+"w",
+"Wie oft gehst du ins Restaurant?"
+],
+[
+"m",
+"Nicht oft, vielleicht einmal im Monat."
+],
+[
+"w",
+"Kochst du gern?"
+],
+[
+"m",
+"Ja, sehr gern, aber ich habe wenig Zeit."
+]
+],
+"sp/7": [
+[
+"m",
+"Am Samstag habe ich lange geschlafen."
+],
+[
+"m",
+"Am Nachmittag habe ich mit meinem Bruder Fußball gespielt."
+],
+[
+"m",
+"Danach sind wir zu meinen Eltern gegangen und haben zusammen gegessen. Es gab Reis und Gemüse."
+],
+[
+"m",
+"Das Wochenende war sehr schön, aber leider zu kurz."
+]
+],
+"sp/8": [
+[
+"w",
+"Wollen wir am Samstag mit dem Zug zum See fahren?"
+],
+[
+"m",
+"Der Zug ist teuer. Fahren wir lieber mit dem Bus?"
+],
+[
+"w",
+"Gut, einverstanden. Der Bus fährt um acht Uhr."
+],
+[
+"m",
+"Das ist mir zu früh. Geht es auch um zehn?"
+],
+[
+"w",
+"Ja, das passt. Treffen wir uns am Bahnhof?"
+],
+[
+"m",
+"Gute Idee. Ich bringe Obst und Wasser mit. Bringst du Brot mit?"
+]
+],
+"sp/9": [
+[
+"m",
+"Meine Stadt heißt Pokhara. Sie liegt in Nepal, zwischen einem See und hohen Bergen."
+],
+[
+"m",
+"Man kann dort viele Tempel besuchen und mit dem Boot fahren."
+],
+[
+"m",
+"Die Leute fahren meistens mit dem Bus oder mit dem Motorrad."
+],
+[
+"m",
+"Am besten gefällt mir der See am Morgen, weil es dann sehr ruhig ist."
+]
+],
+"sp/k-11": [
+[
+"m",
+"Um elf Uhr kann ich leider nicht, da arbeite ich noch. Hast du um zwölf Uhr Zeit?"
+]
+],
+"sp/k-13": [
+[
+"m",
+"Um dreizehn Uhr esse ich mit meiner Schwester. Wie ist es um vierzehn Uhr?"
+]
+],
+"sp/k-15": [
+[
+"m",
+"Das geht leider nicht, um fünfzehn Uhr spiele ich Fußball. Kannst du um sechzehn Uhr?"
+]
+],
+"sp/k-18": [
+[
+"m",
+"Um achtzehn Uhr gehe ich ins Kino. Passt es dir um neunzehn Uhr?"
+]
+],
+"sp/k-ask": [
+[
+"m",
+"Schade. Wann kannst du denn?"
+]
+],
+"sp/k-end": [
+[
+"m",
+"Einverstanden! Dann bis Samstag."
+]
+],
+"sp/k-start": [
+[
+"m",
+"Hallo! Wir wollen ja am Samstag zusammen das Geschenk kaufen. Wann hast du Zeit?"
+]
+],
+"sp/k-yes": [
+[
+"m",
+"Ja, um siebzehn Uhr passt es mir gut. Wo treffen wir uns?"
+]
+]
+}

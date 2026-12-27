@@ -1,0 +1,300 @@
+// Tests the built site in Chrome with a running test backend. Run: npm run test:browser -- http://localhost:3100
+// It makes accounts and deletes them again.
+import assert from "node:assert/strict";
+import { chromium } from "playwright-core";
+
+const site = process.argv[2] ?? "http://localhost:3000";
+const run = Math.random().toString(36).slice(2, 7), PASSWORD = "Momo-Laden 77";
+const chrome = await chromium.launch({ channel: "chrome", args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"] });
+let failed = 0;
+const test = async (name, f) => {
+  const context = await chrome.newContext({ serviceWorkers: "block" });
+  const p = await context.newPage();
+  p.setDefaultTimeout(15_000);
+  const broken = [];
+  p.on("pageerror", (e) => broken.push(e.message));
+  try { await f(p, context); assert.deepEqual(broken, []); console.log("ok ", name); } catch (e) { failed++; console.error("FAILED", name, "\n", e); }
+  await context.close();
+};
+const saved = (p, k) => p.evaluate((k) => JSON.parse(localStorage.getItem("a2prep:" + k) ?? "null"), k);
+const session = (p) => p.locator('div[role="dialog"][aria-modal="true"]');
+const button = (p, name) => p.getByRole("button", { name, exact: true });
+const signUp = async (p, user) => {
+  await p.getByLabel("Username").fill(user + run);
+  await p.getByLabel("Name for other students").fill("Test " + user);
+  await p.getByLabel("Password").fill(PASSWORD);
+  await p.getByRole("checkbox", { name: /I accept/ }).check();
+  await button(p, "Create account").click();
+  await button(p, "I saved it").click();
+  await p.waitForURL(site + "/");
+};
+const logIn = async (p, user) => {
+  await p.goto(site + "/login");
+  await p.getByLabel("Username").fill(user + run);
+  await p.getByLabel("Password").fill(PASSWORD);
+  await button(p, "Log in").click();
+  await p.waitForURL(site + "/");
+};
+const deleteAccount = (p) => p.evaluate(async (password) => (await fetch("/api/me/delete", { method: "POST", headers: { "content-type": "application/json", "x-a2": "1" }, body: JSON.stringify({ password }) })).status, PASSWORD);
+
+await Promise.all([
+  test("the back button saves the answer on the screen", async (p) => {
+    await p.goto(site + "/vocab/person");
+    await p.getByRole("button", { name: /Write it/ }).click();
+    await p.getByLabel("Your answer in German").fill("xxxx");
+    await button(p, "Check").click();
+    await p.locator("text=/Next|Continue/").first().waitFor();
+    assert.equal(await saved(p, "vocab"), null);
+    await p.goBack();
+    await session(p).waitFor({ state: "detached" });
+    assert.equal(Object.keys(await saved(p, "vocab")).length, 1);
+    assert.equal(new URL(p.url()).pathname, "/vocab/person");
+  }),
+  test("a new account keeps the words of an expired login", async (p) => {
+    await p.goto(site + "/join");
+    await signUp(p, "pia");
+    assert.equal(await deleteAccount(p), 200); // the account is gone, its words are still here
+    await p.evaluate(() => { localStorage.setItem("a2prep:vocab", JSON.stringify({ "person-name": { box: 2, due: 30000, days: 1, t: Date.now() } })); localStorage.removeItem("a2prep:me"); });
+    await p.goto(site + "/join");
+    assert.ok(await p.getByRole("checkbox", { name: /Add the 1 words? learned/ }).isChecked());
+    await signUp(p, "pib");
+    assert.ok((await saved(p, "vocab"))["person-name"]);
+    assert.equal(await deleteAccount(p), 200);
+  }),
+  test("a draft survives logging out; offline, clearing the device removes nothing", async (p, context) => {
+    await p.goto(site + "/join");
+    await signUp(p, "pic");
+    await p.goto(site + "/learn/1/write");
+    await p.getByLabel("Your text").fill("Hallo Lena, viele Grüße!");
+    await p.goto(site + "/account");
+    await button(p, "Log out").click();
+    await p.waitForURL(site + "/");
+    assert.equal(await saved(p, "drafts"), null);
+    await logIn(p, "pic");
+    await p.goto(site + "/learn/1/write");
+    assert.equal(await p.getByLabel("Your text").inputValue(), "Hallo Lena, viele Grüße!");
+    p.on("dialog", (d) => void d.accept());
+    await p.goto(site + "/settings");
+    await context.setOffline(true);
+    await button(p, "Clear this device").click();
+    await p.getByText("Nothing was removed").waitFor();
+    assert.ok(await saved(p, "me"));
+    await context.setOffline(false);
+    assert.equal(await deleteAccount(p), 200);
+  }),
+  test("after the exam no days are counted", async (p) => {
+    await p.addInitScript(() => localStorage.setItem("a2prep:exam-date", "2020-01-01"));
+    await p.goto(site + "/");
+    await p.getByText("No exam date").waitFor();
+    assert.equal(await p.getByText(/\d+ days? to (go|the exam)/).count(), 0);
+  }),
+  test("listening: the recording plays only as often as in the exam, then the text appears", async (p) => {
+    await p.addInitScript(() => { const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.muted = true; this.playbackRate = 16; return play.call(this); }; });
+    await p.goto(site + "/hoeren/teil-3/kurze-gespraeche");
+    const first = p.locator("#q-11");
+    await first.getByRole("button", { name: "Play" }).click();
+    await first.getByText("No plays left").waitFor();
+    assert.ok(await first.getByRole("button", { name: "Play" }).isDisabled());
+    for (const [q, name] of [[11, "Kopfhörer"], [12, "zu Fuß"], [13, "Tür"], [14, "Bahnhof"], [15, "Arbeit"]]) await p.locator(`#q-${q}`).getByRole("button", { name }).click();
+    assert.equal(await p.getByText("Dann nehme ich").count(), 0);
+    await button(p, "Check").click();
+    assert.match(await p.getByRole("status").innerText(), /4\s*\/ 5/);
+    assert.equal(await first.locator("mark").innerText(), "Dann nehme ich die Kopfhörer hier");
+    assert.equal((await saved(p, "lesen-best"))["hoeren/teil-3/kurze-gespraeche"], 4);
+    assert.ok(await first.getByRole("button", { name: "Play" }).isEnabled());
+  }),
+  test("listening: a recording that fails is not counted", async (p) => {
+    await p.route("**/audio/h/**", (r) => r.abort());
+    await p.goto(site + "/hoeren/teil-2/urlaub-zu-hause");
+    await p.getByRole("button", { name: "Play" }).click();
+    await p.getByText("did not play").waitFor();
+    assert.ok(await p.getByRole("button", { name: "Play" }).isEnabled());
+  }),
+  test("the practice exam runs from Lesen to the result, and a reload loses nothing", async (p) => {
+    await p.addInitScript(() => { const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.muted = true; this.playbackRate = 16; return play.call(this); }; });
+    await p.clock.install();
+    p.on("dialog", (d) => void d.accept());
+    await p.goto(site + "/exam/1");
+    await button(p, "Start with Lesen").click();
+    await p.getByRole("group", { name: "Question 1", exact: true }).getByRole("button").first().click();
+    await p.reload();
+    assert.equal(await p.getByRole("group", { name: "Question 1", exact: true }).getByRole("button").first().getAttribute("aria-pressed"), "true");
+    await p.clock.fastForward("31:00"); // the time is over: it goes on by itself
+    await button(p, "Start listening").click();
+    await p.getByText("Teil 1: Read the question").waitFor();
+    await p.getByRole("group", { name: "Question 1", exact: true }).getByRole("button").nth(1).click(); // right
+    const writing = button(p, "Start writing");
+    for (let i = 0; i < 400 && !(await writing.isVisible()); i++) { await p.clock.fastForward(1000 * 61); await p.waitForTimeout(150); }
+    await writing.click();
+    await p.getByLabel(/20 to 30 words/).fill("Hallo Nina, " + "wort ".repeat(20) + "Viele Grüße, Maya");
+    await button(p, "Finish the exam").click();
+    await p.getByText("0 points, because the text is too short").waitFor(); // the e-mail is empty
+    await p.getByLabel("The task").selectOption("5");
+    await p.getByLabel("The language").selectOption("3.5");
+    await p.getByText(/\/ 75/).waitFor();
+    assert.match(await p.getByRole("status").innerText(), /10\.63 \/ 25/);
+    assert.ok((await saved(p, "lesen-best"))["exam/1"] >= 1);
+  }),
+  test("the A1 practice exam: listening first, then a form and a letter, own points", async (p) => {
+    await p.addInitScript(() => { localStorage.setItem("a2prep:level", "a1"); const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.muted = true; this.playbackRate = 16; return play.call(this); }; });
+    await p.clock.install();
+    p.on("dialog", (d) => void d.accept());
+    await p.goto(site + "/exam");
+    await p.getByRole("link", { name: "Open the practice exam" }).click();
+    await button(p, "Start listening").click();
+    await p.getByText("Teil 1: Read the question").waitFor();
+    await p.getByRole("group", { name: "Question 1", exact: true }).getByRole("button").nth(2).click(); // right
+    const reading = button(p, "Start with Lesen");
+    for (let i = 0; i < 400 && !(await reading.isVisible()); i++) { await p.clock.fastForward(1000 * 61); await p.waitForTimeout(100); }
+    await reading.click();
+    await p.getByRole("group", { name: "Question 1", exact: true }).getByRole("button", { name: "Richtig" }).click(); // right
+    await p.reload();
+    assert.equal(await p.getByRole("group", { name: "Question 1", exact: true }).getByRole("button", { name: "Richtig" }).getAttribute("aria-pressed"), "true");
+    await button(p, "Teil 3").first().click();
+    await p.getByRole("group", { name: "Question 15", exact: true }).waitFor();
+    await button(p, "Finish Lesen").click();
+    await button(p, "Start writing").click();
+    await p.getByLabel("Familienname").fill("Gurung");
+    await p.getByLabel("Beruf").fill("Lehrer");
+    await p.getByLabel(/25 to 35 words/).fill("Sehr geehrte Damen und Herren, ich komme im August.");
+    await button(p, "Finish the exam").click();
+    await p.getByText("Your form: 1 of 5 right").waitFor();
+    for (const [label, v] of [["Say why you are writing", "3"], ["Ask for addresses", "0"], ["Ask what you can see", "0"], ["Greeting, goodbye", "0.5"]]) await p.getByLabel(label).selectOption(v);
+    assert.match(await p.getByRole("status").innerText(), /10\.83\s*\/ 75[\s\S]*Not enough yet[\s\S]*7\.5 \/ 25/); // 2 answers, 1 field, 3.5 for the letter
+    assert.equal((await saved(p, "lesen-best"))["exam/a1"], 3);
+    assert.equal((await saved(p, "lesen-best"))["exam/1"], undefined);
+  }),
+  test("the writing checklist sees what is missing", async (p) => {
+    await p.goto(site + "/learn/4/write");
+    await p.getByLabel("Your text").fill("Hallo, hast du die Wohnung noch?");
+    const list = p.getByRole("group", { name: "Checklist" });
+    await list.getByText("Only 6 words").waitFor();
+    await list.getByText("Use Sie for this person").waitFor();
+    await p.getByLabel("Say why you are writing").check();
+    await list.getByText("2 of 3 points not ticked yet").waitFor();
+  }),
+  test("speaking: record, listen back, compare; nothing is sent", async (p, context) => {
+    await context.grantPermissions(["microphone"]);
+    const sent = [];
+    p.on("request", (r) => { if (r.method() === "POST") sent.push(r.url()); });
+    await p.goto(site + "/learn/1/speak");
+    await button(p, "Record yourself").click();
+    await p.waitForTimeout(1200);
+    await button(p, "Stop recording").click();
+    assert.match(await p.getByLabel("Your recording").getAttribute("src"), /^blob:/);
+    await button(p, "Compare with a sample").click();
+    await p.getByText("Ich arbeite in einem Hotel.").waitFor();
+    assert.deepEqual(sent, []);
+  }),
+  test("speaking Teil 3: refuse, propose and agree with Jonas", async (p) => {
+    await p.goto(site + "/sprechen/teil-3");
+    const hour = (h) => p.getByRole("button", { name: new RegExp("^" + h + ":00") });
+    await hour(9).click();
+    await p.getByText("At 9:00 you have a plan").waitFor();
+    await hour(11).click();
+    await button(p, "I said it").click();
+    await p.getByText("da arbeite ich noch").waitFor();
+    await button(p, "Yes").click();
+    await p.getByText("Look again").waitFor();
+    await button(p, "No").click();
+    await button(p, "I said it").click();
+    await hour(17).click();
+    await button(p, "I said it").click();
+    await button(p, "I said it").click();
+    await p.getByText("You found a time together").waitFor();
+  }),
+  test("homework: the owner sets it, a student does it, the owner sees it", async (p, context) => {
+    await p.goto(site + "/join");
+    await signUp(p, "pit");
+    const id = await p.evaluate(async () => (await (await fetch("/api/groups", { method: "POST", headers: { "content-type": "application/json", "x-a2": "1" }, body: JSON.stringify({ name: "Class test", about: "", open: false, goal: 500 }) })).json()).id);
+    await p.goto(site + "/groups/view?id=" + id);
+    await button(p, "Set homework").click();
+    await p.locator("form select").selectOption("p|1-speak");
+    await p.locator("form").getByRole("button", { name: "Set homework" }).click();
+    await p.getByRole("link", { name: "A2 Speaking 1: Getting to know people" }).waitFor();
+    const code = await p.locator(".font-mono").innerText();
+    const other = await context.browser().newContext({ serviceWorkers: "block" }), q = await other.newPage();
+    await q.goto(site + "/join");
+    await signUp(q, "pim");
+    await q.evaluate((code) => fetch("/api/groups/join", { method: "POST", headers: { "content-type": "application/json", "x-a2": "1" }, body: JSON.stringify({ code }) }), code);
+    await q.goto(site + "/groups/view?id=" + id);
+    await q.getByRole("link", { name: "A2 Speaking 1: Getting to know people" }).click();
+    for (let i = 0; i < 4; i++) await button(q, "I said it").click();
+    await q.goto(site + "/groups/view?id=" + id);
+    await q.getByText("1 of 1 done").waitFor();
+    await p.reload();
+    await p.getByText("Who?").click();
+    await p.getByText("Done: Test pim").waitFor();
+    assert.equal(await deleteAccount(q), 200);
+    await other.close();
+    assert.equal(await deleteAccount(p), 200);
+  }),
+  test("a new student chooses A1, learns, switches, and gets A1 back on another device", async (p) => {
+    await p.goto(site + "/");
+    await p.getByRole("button", { name: /I am new to German/ }).waitFor();
+    assert.equal(await p.locator('[aria-label="Level"] [aria-pressed="true"]').count(), 0);
+    await p.getByRole("button", { name: /I am new to German/ }).click();
+    await p.getByText("Stage 1: Hello!").waitFor();
+    await p.getByText("No exam date").waitFor();
+    await button(p, "Start lesson").click();
+    await session(p).waitFor();
+    await p.goto(site + "/learn");
+    assert.equal(await p.locator("main ol > li").count(), 12);
+    await p.goto(site + "/learn/101/speak");
+    for (let i = 0; i < 4; i++) await button(p, "I said it").click();
+    assert.ok((await saved(p, "path"))["101-speak"]);
+    await p.getByRole("group", { name: "Level" }).getByRole("button", { name: "A2" }).first().click();
+    await p.goto(site + "/learn");
+    assert.equal(await p.locator("main ol > li").count(), 20);
+    await p.getByRole("group", { name: "Level" }).getByRole("button", { name: "A1" }).first().click();
+    await p.goto(site + "/join");
+    await signUp(p, "lea");
+    await p.goto(site + "/account");
+    await button(p, "Log out").click();
+    await p.getByText("Where do you start?").waitFor();
+    await logIn(p, "lea");
+    await p.getByText("Stage 1: Hello!").waitFor();
+    assert.equal(await p.evaluate(() => localStorage.getItem("a2prep:level")), "a1");
+    assert.equal(await deleteAccount(p), 200);
+  }),
+  test("a student from before the levels stays in A2 and keeps the exam date", async (p) => {
+    await p.addInitScript(() => { if (!localStorage.getItem("a2prep:path")) localStorage.setItem("a2prep:path", JSON.stringify({ "1-write": 1 })); });
+    await p.goto(site + "/");
+    await p.getByText("Stage 1: Getting to know people").waitFor();
+    assert.equal(await p.getByLabel("Exam date").inputValue(), "2027-01-31");
+    await p.getByRole("group", { name: "Level" }).getByRole("button", { name: "A1" }).first().click();
+    await p.getByText("Stage 1: Hello!").waitFor();
+    assert.equal(await p.getByLabel("Exam date").inputValue(), "2027-01-31");
+  }),
+  test("A1 exam practice: signs, a form and announcements", async (p) => {
+    await p.addInitScript(() => localStorage.setItem("a2prep:level", "a1"));
+    await p.goto(site + "/lesen/a1-teil-3/schilder");
+    for (const [q, a] of [[1, "Falsch"], [2, "Falsch"], [3, "Richtig"], [4, "Richtig"], [5, "Falsch"]]) await p.locator(`#q-${q}`).getByRole("button", { name: a }).click();
+    await button(p, "Check").click();
+    assert.match(await p.getByRole("status").innerText(), /4\s*\/ 5/);
+    await p.goto(site + "/schreiben");
+    await p.getByRole("link", { name: /A German course for Rita/ }).click();
+    for (const [f, v] of [["Vorname", "rita"], ["Geburtsort", "Pokhara"], ["Postleitzahl", "20095"], ["Beruf", "Köchin"], ["Kurs (Vormittag oder Abend)", "Vormittag"]]) await p.getByLabel(f, { exact: true }).fill(v);
+    await button(p, "Check").click();
+    await p.getByText("4 of 5 right").waitFor();
+    assert.equal((await saved(p, "lesen-best"))["a1-formular/deutschkurs"], 4);
+    await p.goto(site + "/hoeren");
+    await p.getByRole("link", { name: /Five messages/ }).waitFor();
+    assert.equal(await p.getByRole("link", { name: /Shop, doctor and street|Supermarket, station|Five messages/ }).count(), 3);
+    await p.goto(site + "/exam");
+    await p.getByText("The exam Start Deutsch 1").waitFor();
+  }),
+  test("settings: a reminder file; Nepali menu and grammar", async (p) => {
+    await p.goto(site + "/settings");
+    const [file] = await Promise.all([p.waitForEvent("download"), button(p, "Add to my calendar").click()]);
+    assert.equal(file.suggestedFilename(), "deutsch-lernen.ics");
+    await button(p, "नेपाली").click();
+    await p.getByRole("link", { name: "परीक्षा" }).waitFor();
+    await p.goto(site + "/learn/1/grammar");
+    await p.getByText("क्रिया सधैँ दोस्रो स्थानमा").waitFor();
+    assert.equal(await p.getByText("In a normal sentence the verb").count(), 0);
+  }),
+]);
+await chrome.close();
+if (failed) process.exit(1);
+console.log("all good");

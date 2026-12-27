@@ -13,6 +13,7 @@ const words = new Map(TOPICS.flatMap((t) => t.words.map((w) => [w.id, w])));
 const errors = [];
 const flags = []; // not broken, but a person should look
 const out = {};
+const a1 = []; // words only the A1 course teaches (a1.txt)
 const usedSentences = new Map();
 const fold = (s) => s.toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss").replace(/^sich /, "");
 
@@ -43,6 +44,7 @@ for (const f of readdirSync(join(root, "content-src")).filter((f) => f.endsWith(
     const a = fold(marks.join(" ")), b = fold(w.word);
     if (!a.includes(b) && !b.includes(a)) flags.push(`${id}: card says "${w.word}", sentence has "${marks.join(" … ")}"`);
     out[id] = { ne, de };
+    if (f === "a1.txt") a1.push(id);
   });
 }
 
@@ -73,6 +75,8 @@ writeFileSync(
 export const CORE: Record<string, [string, string, number?]> = {
 ${lines.join("\n")}
 };
+/** Words of the A1 course that A2 takes for granted. */
+export const A1_ONLY = new Set<string>(${JSON.stringify(a1)});
 `,
 );
 console.log(`${lines.length} core words, ${Object.values(checks).filter((c) => c === 3).length} fully checked by people${stale ? `, ${stale} changed after the check` : ""}`);

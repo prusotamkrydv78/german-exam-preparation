@@ -13394,5 +13394,76 @@ export const TOPICS: Topic[] = [
     "en": "for each"
    }
   ]
+ },
+ {
+  "id": "greetings",
+  "title": "Greetings",
+  "icon": "👋",
+  "group": "core",
+  "words": [
+   {
+    "id": "greetings-hallo",
+    "art": "",
+    "word": "hallo",
+    "extra": "",
+    "en": "hello"
+   },
+   {
+    "id": "greetings-guten-morgen",
+    "art": "",
+    "word": "guten Morgen",
+    "extra": "",
+    "en": "good morning"
+   },
+   {
+    "id": "greetings-guten-tag",
+    "art": "",
+    "word": "guten Tag",
+    "extra": "",
+    "en": "good day, hello"
+   },
+   {
+    "id": "greetings-guten-abend",
+    "art": "",
+    "word": "guten Abend",
+    "extra": "",
+    "en": "good evening"
+   },
+   {
+    "id": "greetings-gute-nacht",
+    "art": "",
+    "word": "gute Nacht",
+    "extra": "",
+    "en": "good night"
+   },
+   {
+    "id": "greetings-tschuess",
+    "art": "",
+    "word": "tschüss",
+    "extra": "",
+    "en": "bye"
+   },
+   {
+    "id": "greetings-auf-wiedersehen",
+    "art": "",
+    "word": "auf Wiedersehen",
+    "extra": "",
+    "en": "goodbye (formal)"
+   },
+   {
+    "id": "greetings-entschuldigung",
+    "art": "",
+    "word": "Entschuldigung",
+    "extra": "",
+    "en": "excuse me, sorry"
+   },
+   {
+    "id": "greetings-willkommen",
+    "art": "",
+    "word": "willkommen",
+    "extra": "",
+    "en": "welcome"
+   }
+  ]
  }
 ];

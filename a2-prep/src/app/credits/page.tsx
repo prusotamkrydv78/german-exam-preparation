@@ -20,15 +20,15 @@ export default function CreditsPage() {
           <p>Articles, plurals and Perfekt forms were compared by computer with Wikidata, an open database. Differences were looked at one by one.</p>
         </Part>
         <Part title="Meanings and sentences">
-          <p>The Nepali meanings and all example sentences are original. An AI model wrote them, and they can contain mistakes. A word says “Checked by a teacher” only after a person has checked both its German and its Nepali.</p>
+          <p>The Nepali meanings, the Nepali grammar texts and all example sentences are original. An AI model wrote them, and they can contain mistakes. A word says “Checked by a teacher” only after a person has checked both its German and its Nepali.</p>
           <p className="font-medium tabular-nums">Checked so far: {CHECKED_COUNT} of {CORE_COUNT}</p>
           <p>Found a mistake? Tap the flag on the word.</p>
         </Part>
         <Part title="Sound">
-          <p>The voice is made by a computer. It uses the Piper speech program and the Thorsten voice, which its speaker, Thorsten Müller, gave to the public (CC0). It can say a word wrongly, so listen to a real speaker when you are unsure.</p>
+          <p>The voices are made by a computer. They use the Piper speech program with the Thorsten voice, which its speaker, Thorsten Müller, gave to the public (CC0), and for the woman in the listening practice the Kerstin voice (CC0). They can say a word wrongly, so listen to a real speaker when you are unsure.</p>
         </Part>
         <Part title="Not an official product">
-          <p>This is independent practice for learners preparing for the Goethe-Zertifikat A2. It is not affiliated with or endorsed by the Goethe-Institut.</p>
+          <p>This is independent practice for learners preparing for the Goethe exams Start Deutsch 1 (A1) and Goethe-Zertifikat A2. It is not affiliated with or endorsed by the Goethe-Institut.</p>
         </Part>
         <Part title="Open tools"><p>Wikidata (CC0), Next.js and React (MIT), Lucide icons (ISC), and the fonts Geist and Source Serif 4 (SIL Open Font License).</p></Part>
       </div>
