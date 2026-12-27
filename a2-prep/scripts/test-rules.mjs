@@ -118,7 +118,8 @@ console.log(`${n} tests passed`);
   console.log(`${n} tests with the course`);
 }
 {
-  const { HOEREN, HOEREN_AUDIO, trackKey } = await import(src + "data/hoeren.ts");
+  const { HOEREN, HOEREN_DIALOGUES } = await import(src + "data/hoeren.ts");
+  const { SAMPLES, CALENDAR, SPRECHEN_DIALOGUES } = await import(src + "data/sprechen.ts");
   const { evidence } = await import(src + "lib/evidence.ts");
   const { existsSync, readFileSync } = await import("node:fs");
   const recorded = JSON.parse(readFileSync(join(import.meta.dirname, "dialogue-index.json"), "utf8"));
@@ -139,14 +140,21 @@ console.log(`${n} tests passed`);
     }
   });
   test("listening: every recording exists and says today's text", () => {
-    assert.deepEqual(Object.keys(recorded).sort(), [...HOEREN_AUDIO].sort());
-    for (const t of HOEREN) for (const s of t.sets) for (const x of s.tracks) {
-      const key = trackKey(t.slug, s.slug, x.id);
-      assert.deepEqual(recorded[key], x.lines, `${key}: record it again with make-dialogues.py`);
+    const all = { ...HOEREN_DIALOGUES, ...SPRECHEN_DIALOGUES };
+    assert.deepEqual(Object.keys(recorded).sort(), Object.keys(all).sort());
+    for (const key in all) {
+      assert.deepEqual(recorded[key], all[key], `${key}: record it again with make-dialogues.py`);
       assert.ok(existsSync(join(import.meta.dirname, `../public/audio/${key}.mp3`)), key);
     }
   });
-  console.log(`${n} tests with listening`);
+  test("speaking: a sample for every stage; in the calendar only one hour suits both", () => {
+    assert.equal(SAMPLES.length, 20);
+    const free = CALENDAR.slots.filter((s) => !s.mine);
+    assert.deepEqual(free.filter((s) => !s.no).map((s) => s.hour), [17]);
+    const hours = { zwölf: 12, vierzehn: 14, sechzehn: 16, neunzehn: 19 };
+    for (const s of free) if (s.no) { const idea = hours[/um (\S+) Uhr[^.]*\?$/.exec(s.no)[1]]; assert.ok(CALENDAR.slots.find((x) => x.hour === idea).mine, s.no); }
+  });
+  console.log(`${n} tests with listening and speaking`);
 }
 {
   const { STAGES } = await import(src + "data/course.ts");
@@ -193,4 +201,28 @@ console.log(`${n} tests passed`);
     assert.equal(readiness(best, {})[1].next, "/hoeren/teil-3/kurze-gespraeche");
     assert.equal(readiness({}, { "1-write": 1 })[2].next, "/learn/2/write");
   });
+}
+{
+  const { TASKS, taskOf } = await import(src + "lib/homework.ts");
+  const { reminderFile } = await import(src + "lib/reminder.ts");
+  test("homework: every task has its own key and the form the server accepts", () => {
+    const all = TASKS.flatMap((g) => g.tasks);
+    assert.equal(new Set(all.map((t) => t.k + t.i)).size, all.length);
+    for (const t of all) { assert.match(`${t.k}|${t.i}`, /^(p\|\d{1,2}-(grammar|write|speak)|l\|[a-z0-9-]+(\/[a-z0-9-]+){1,2})$/); assert.equal(taskOf(t.k, t.i), t); }
+  });
+  test("reminder: every day at the chosen time, until the day before the exam", () => {
+    const f = reminderFile("07:30", new Date(2026, 11, 27, 22), "2027-01-31", "https://example.com");
+    assert.match(f, /DTSTART:20261227T073000\r\n/);
+    assert.match(f, /RRULE:FREQ=DAILY;UNTIL=20270130T235959\r\n/);
+    assert.ok(f.split("\r\n").every((l) => l.length <= 75));
+    assert.ok(!reminderFile("07:30", new Date(2027, 5, 1), "2027-01-31", "x").includes("UNTIL")); // exam is over
+  });
+  const { STAGES } = await import(src + "data/course.ts");
+  const { GRAMMAR_NE } = await import(src + "data/grammar.ne.ts");
+  test("every grammar text has a Nepali one with the same German words", () => {
+    assert.equal(GRAMMAR_NE.length, STAGES.length);
+    const german = " ihr aufstehen wohin den möchte haben fahren mit sollen weil dass als einen mich nach wenn ob mir deshalb".split(" ");
+    STAGES.forEach((s, i) => { assert.ok(s.grammar.text.includes(german[i]) && GRAMMAR_NE[i].includes(german[i]), s.grammar.title); assert.match(GRAMMAR_NE[i], /[\u0900-\u097F]/); });
+  });
+  console.log(`${n} rule tests in all`);
 }

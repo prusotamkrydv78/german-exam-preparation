@@ -13,8 +13,10 @@ public static partial class Groups
     record Q(string W, string[] O);
     record NewChallenge(string? Title, Q[]? Words);
     record Answers(string[]? Picks);
+    record NewHomework(string? K, string? I, int? Due);
 
-    const int MaxMembers = 60;
+    const int MaxMembers = 60, MaxHomework = 30;
+    [GeneratedRegex(@"^(p\|\d{1,2}-(grammar|write|speak)|l\|[a-z0-9\-]+(/[a-z0-9\-]+){1,2})$")] private static partial Regex GoodTask();
     [GeneratedRegex(@"^[\p{L}\p{N}_\-]{1,80}$")] private static partial Regex GoodId();
     static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
@@ -32,6 +34,7 @@ public static partial class Groups
         await db.Results.Where(r => db.Challenges.Any(c => c.Id == r.ChallengeId && c.GroupId == gid)).ExecuteDeleteAsync();
         await db.Challenges.Where(c => c.GroupId == gid).ExecuteDeleteAsync();
         await db.Messages.Where(c => c.GroupId == gid).ExecuteDeleteAsync();
+        await db.Homework.Where(c => c.GroupId == gid).ExecuteDeleteAsync();
         await db.Members.Where(c => c.GroupId == gid).ExecuteDeleteAsync();
         await db.Groups.Where(c => c.Id == gid).ExecuteDeleteAsync();
     }
@@ -104,8 +107,13 @@ public static partial class Groups
             var acts = await db.Activity.Where(a => a.Day >= monday && a.Answers > 0 && db.Members.Any(m => m.GroupId == id && m.UserId == a.UserId && !m.Removed)).GroupBy(a => new { a.UserId, a.Day }).Select(x => new { x.Key.UserId, x.Key.Day, N = x.Sum(a => a.Answers) }).ToListAsync();
             var ch = await (from c in db.Challenges join x in db.Users on c.UserId equals x.Id where c.GroupId == id orderby c.Id descending
                 select new { c.Id, c.Title, By = x.Name, c.Created, Done = db.Results.Count(r => r.ChallengeId == c.Id), Mine = db.Results.Where(r => r.ChallengeId == c.Id && r.UserId == u.Id).Select(r => (int?)r.Score).FirstOrDefault() }).Take(10).ToListAsync();
+            var tasks = await db.Homework.AsNoTracking().Where(h => h.GroupId == id).OrderBy(h => h.Due ?? int.MaxValue).ThenBy(h => h.Id).ToListAsync();
+            // only the owner learns who has done a task; the others see how many
+            var done = await (from h in db.Homework join p in db.Progress on new { h.Kind, h.Item } equals new { p.Kind, p.Item } where h.GroupId == id && db.Members.Any(m => m.GroupId == id && m.UserId == p.UserId && !m.Removed) select new { h.Id, p.UserId }).ToListAsync();
+            var isOwner = g.OwnerId == u.Id;
             return new
             {
+                Homework = tasks.Select(h => new { h.Id, K = h.Kind, I = h.Item, h.Due, Mine = done.Any(x => x.Id == h.Id && x.UserId == u.Id), Done = done.Count(x => x.Id == h.Id && x.UserId != g.OwnerId), Who = isOwner ? done.Where(x => x.Id == h.Id && x.UserId != u.Id).Select(x => x.UserId).ToArray() : null }),
                 g.Id, g.Name, g.About, g.Code, g.Open, g.Goal, Owner = g.OwnerId == u.Id, g.OwnerId,
                 Week = acts.Sum(a => a.N),
                 Members = members.Select(m => new { m.Id, m.Username, m.Name, m.Known, m.Stage, Online = m.Seen > now - 300_000, Days = acts.Count(a => a.UserId == m.Id), Answers = acts.Where(a => a.UserId == m.Id).Sum(a => a.N) }),
@@ -134,6 +142,26 @@ public static partial class Groups
             if ((await In(db, id, u.Id)).OwnerId != u.Id || d.UserId == u.Id) throw new Fail(403, "Only the owner can do this");
             await db.Members.Where(m => m.GroupId == id && m.UserId == d.UserId).ExecuteUpdateAsync(x => x.SetProperty(m => m.Removed, true));
             return new { ok = true };
+        });
+
+        // ---- Homework ----
+        api.MapPost("groups/{id:guid}/homework", async (Guid id, NewHomework d, Db db, Me me) =>
+        {
+            var u = await me.Need();
+            if ((await In(db, id, u.Id)).OwnerId != u.Id) throw new Fail(403, "Only the owner can do this");
+            me.Limit("homework", 60, 86_400);
+            if (d.K == null || d.I is not { Length: <= 80 } || !GoodTask().IsMatch($"{d.K}|{d.I}")) throw new Fail(400, "Choose a task");
+            if (d.Due is { } due && (due < Clock.Today - 1 || due > Clock.Today + 400)) throw new Fail(400, "Choose a day from today on");
+            if (await db.Homework.CountAsync(h => h.GroupId == id) >= MaxHomework) throw new Fail(400, $"{MaxHomework} tasks at most. Remove an old one first");
+            db.Homework.Add(new Homework { GroupId = id, Kind = d.K, Item = d.I, Due = d.Due, Created = Clock.Now });
+            try { await db.SaveChangesAsync(); } catch (DbUpdateException) { throw new Fail(409, "The group has this task already"); }
+            return new { ok = true };
+        });
+        api.MapPost("homework/{id:long}/delete", async (long id, Db db, Me me) =>
+        {
+            var u = await me.Need();
+            var n = await db.Homework.Where(h => h.Id == id && db.Groups.Any(g => g.Id == h.GroupId && g.OwnerId == u.Id)).ExecuteDeleteAsync();
+            return n > 0 ? new { ok = true } : throw new Fail(403, "Only the owner can do this");
         });
 
         // ---- Chat: the page asks for new messages every few seconds ----

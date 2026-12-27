@@ -155,6 +155,42 @@ namespace A2Api.Migrations
                     b.ToTable("Groups");
                 });
 
+            modelBuilder.Entity("A2Api.Homework", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("Created")
+                        .HasColumnType("bigint");
+
+                    b.Property<int?>("Due")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("GroupId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Item")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)")
+                        .UseCollation("Latin1_General_100_BIN2");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(1)
+                        .HasColumnType("nvarchar(1)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GroupId", "Kind", "Item")
+                        .IsUnique();
+
+                    b.ToTable("Homework");
+                });
+
             modelBuilder.Entity("A2Api.Like", b =>
                 {
                     b.Property<long>("ReplyId")
@@ -522,6 +558,15 @@ namespace A2Api.Migrations
                     b.HasOne("A2Api.User", null)
                         .WithMany()
                         .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("A2Api.Homework", b =>
+                {
+                    b.HasOne("A2Api.Group", null)
+                        .WithMany()
+                        .HasForeignKey("GroupId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
                 });

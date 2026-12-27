@@ -96,6 +96,24 @@ await test("challenge is scored on the server, once", async () => {
   assert.equal((await b("challenges/" + id)).results[0].score, 3);
   assert.equal((await a("groups/" + gid)).challenges[0].mine, 3);
 });
+await test("homework: only the owner sets it and sees who has done it", async () => {
+  const tomorrow = Math.floor((Date.now() + 20_700_000) / 86_400_000) + 1, url = `groups/${gid}/homework`;
+  const task = { k: "p", i: "3-write", due: tomorrow }, read = (s) => s("groups/" + gid).then((g) => g.homework);
+  assert.equal((await b(url, task)).s, 403);
+  assert.equal((await student()(url, task)).s, 401);
+  for (const bad of [{ k: "v", i: "3-write" }, { k: "p", i: "3-<b>" }, { k: "p", i: "3-write|x" }, {}, { ...task, due: tomorrow - 50 }]) assert.equal((await a(url, bad)).s, 400, JSON.stringify(bad));
+  assert.equal((await a(url, task)).s, 200);
+  assert.equal((await a(url, task)).s, 409);
+  assert.equal((await a(url, { k: "l", i: "hoeren/teil-1/unterwegs" })).s, 200);
+  assert.deepEqual((await read(b)).map((h) => [h.i, h.mine, h.done, h.who]), [["3-write", false, 0, null], ["hoeren/teil-1/unterwegs", false, 0, null]]);
+  await b("sync", { since: 0, items: [{ k: "p", i: "3-write", d: 1, t: Date.now() }] });
+  assert.deepEqual((await read(a))[0].who, [B.me.id]);
+  const [mine] = await read(b);
+  assert.deepEqual([mine.mine, mine.done, mine.who], [true, 1, null]);
+  assert.equal((await b(`homework/${mine.id}/delete`, {})).s, 403);
+  assert.equal((await a(`homework/${mine.id}/delete`, {})).s, 200);
+  assert.equal((await read(a)).length, 1); // the other one goes with the group
+});
 await test("community: writing, correction, helpful, block", async () => {
   pid = (await a("posts", { kind: "writing", title: "SMS", body: "Ich habe nach Pokhara gefahren.", stage: 3 })).id;
   assert.equal((await b(`posts/${pid}/replies`, { body: "", correction: "Ich habe nach Pokhara gefahren." })).s, 400);

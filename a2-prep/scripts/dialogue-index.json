@@ -242,5 +242,549 @@
 "w",
 "Na, dann viel Spaß im Urlaub!"
 ]
+],
+"sp/1": [
+[
+"w",
+"Wie heißt du?"
+],
+[
+"m",
+"Ich heiße Anil, und das ist mein Vorname."
+],
+[
+"w",
+"Wo wohnst du?"
+],
+[
+"m",
+"Ich wohne in Kathmandu, aber ich komme aus Pokhara."
+],
+[
+"w",
+"Was machst du beruflich?"
+],
+[
+"m",
+"Ich arbeite in einem Hotel."
+],
+[
+"w",
+"Welche Sprachen sprichst du?"
+],
+[
+"m",
+"Ich spreche Nepali und Englisch, und jetzt lerne ich Deutsch."
+]
+],
+"sp/10": [
+[
+"w",
+"Wie oft machst du Sport?"
+],
+[
+"m",
+"Dreimal pro Woche. Ich gehe morgens laufen."
+],
+[
+"w",
+"Wann warst du das letzte Mal beim Arzt?"
+],
+[
+"m",
+"Im Oktober. Ich hatte Fieber und Husten."
+],
+[
+"w",
+"Wie lange schläfst du?"
+],
+[
+"m",
+"Ungefähr sieben Stunden, am Sonntag länger."
+],
+[
+"w",
+"Isst du gesund?"
+],
+[
+"m",
+"Meistens ja. Ich esse viel Gemüse, aber auch gern Schokolade."
+]
+],
+"sp/11": [
+[
+"m",
+"Ich arbeite als Koch in einem Restaurant in Kathmandu."
+],
+[
+"m",
+"Ich beginne um zehn Uhr und arbeite bis zum Abend."
+],
+[
+"m",
+"Mir gefällt die Arbeit, weil die Kollegen nett sind."
+],
+[
+"m",
+"Später möchte ich in Deutschland eine Ausbildung machen. Deshalb lerne ich Deutsch."
+]
+],
+"sp/12": [
+[
+"w",
+"Wie lange bist du zur Schule gegangen?"
+],
+[
+"m",
+"Zwölf Jahre. Die Schule war in meinem Dorf."
+],
+[
+"w",
+"Was war dein Lieblingsfach?"
+],
+[
+"m",
+"Mathematik, denn der Lehrer war sehr gut."
+],
+[
+"w",
+"Machst du gern Hausaufgaben?"
+],
+[
+"m",
+"Nicht immer, aber sie helfen mir."
+],
+[
+"w",
+"Wann hast du deine Prüfung?"
+],
+[
+"m",
+"Ende Januar. Ich hoffe, dass ich sie bestehe."
+]
+],
+"sp/13": [
+[
+"w",
+"Wollen wir zusammen schwimmen gehen?"
+],
+[
+"m",
+"Schwimmen kann ich nicht so gut. Ich spiele lieber Badminton."
+],
+[
+"w",
+"Gern. Hast du am Montag Zeit?"
+],
+[
+"m",
+"Am Montag kann ich leider nicht, da arbeite ich. Und am Mittwoch um sechs?"
+],
+[
+"w",
+"Mittwoch passt gut. Wo spielen wir?"
+],
+[
+"m",
+"In der Sporthalle neben der Schule. Ich frage auch meinen Bruder."
+]
+],
+"sp/14": [
+[
+"m",
+"Ich möchte über meine beste Freundin sprechen. Sie heißt Gita."
+],
+[
+"m",
+"Sie ist groß und hat lange schwarze Haare. Oft trägt sie eine rote Jacke."
+],
+[
+"m",
+"Gita ist immer freundlich und sehr lustig."
+],
+[
+"m",
+"Wir gehen zusammen spazieren und lernen für die Prüfung."
+]
+],
+"sp/15": [
+[
+"w",
+"Was macht dich glücklich?"
+],
+[
+"m",
+"Ich bin glücklich, wenn ich meine Familie sehe."
+],
+[
+"w",
+"Wovor hast du Angst?"
+],
+[
+"m",
+"Ich habe ein bisschen Angst vor Prüfungen."
+],
+[
+"w",
+"Wofür interessierst du dich?"
+],
+[
+"m",
+"Ich interessiere mich für Musik und für Fotos."
+],
+[
+"w",
+"Wie oft triffst du deine Freunde?"
+],
+[
+"m",
+"Fast jeden Samstag. Wir trinken zusammen Tee."
+]
+],
+"sp/16": [
+[
+"m",
+"Letztes Jahr bin ich nach Chitwan gefahren."
+],
+[
+"m",
+"Ich war dort mit drei Freunden aus dem Deutschkurs."
+],
+[
+"m",
+"Wir haben Elefanten und viele Vögel gesehen."
+],
+[
+"m",
+"Am schönsten war der Abend am Fluss. Ich möchte gern noch einmal dorthin fahren."
+]
+],
+"sp/17": [
+[
+"w",
+"Wohin gehen wir am Sonntag?"
+],
+[
+"m",
+"Wenn die Sonne scheint, können wir im Park grillen."
+],
+[
+"w",
+"Schön! Und wenn es regnet?"
+],
+[
+"m",
+"Dann gehen wir ins Museum oder ins Kino."
+],
+[
+"w",
+"Einverstanden. Wann treffen wir uns?"
+],
+[
+"m",
+"Um elf Uhr. Ich kaufe Getränke, und du bringst etwas zu essen mit, ja?"
+]
+],
+"sp/18": [
+[
+"m",
+"Ich benutze mein Handy jeden Tag, ungefähr drei Stunden."
+],
+[
+"m",
+"Meistens schreibe ich Nachrichten oder höre Musik."
+],
+[
+"m",
+"Ich habe auch eine App zum Deutschlernen."
+],
+[
+"m",
+"Ein Tag ohne Handy ist schwierig für mich, aber manchmal ist das gut."
+]
+],
+"sp/19": [
+[
+"w",
+"Was schenken wir Maya zum Geburtstag?"
+],
+[
+"m",
+"Vielleicht ein Buch. Sie liest gern."
+],
+[
+"w",
+"Ein Buch hat sie letztes Jahr bekommen. Wie wäre es mit einem Rucksack?"
+],
+[
+"m",
+"Gute Idee! Wie viel Geld wollen wir ausgeben?"
+],
+[
+"w",
+"Vielleicht zwanzig Euro. Wer kauft ihn?"
+],
+[
+"m",
+"Ich kann am Mittwoch einkaufen. Schreibst du die Karte?"
+]
+],
+"sp/2": [
+[
+"m",
+"Meine Familie ist groß. Wir sind sechs Personen."
+],
+[
+"m",
+"Meine Eltern wohnen in Pokhara, und meine Schwester wohnt bei mir in Kathmandu."
+],
+[
+"m",
+"Am Wochenende kochen wir oft zusammen."
+],
+[
+"m",
+"Meine Großeltern sehe ich leider nur im Herbst, weil sie weit weg wohnen."
+]
+],
+"sp/20": [
+[
+"w",
+"Hast du am Mittwoch Zeit? Wir können zusammen lernen."
+],
+[
+"m",
+"Am Mittwoch habe ich leider einen Termin. Geht es am Donnerstag?"
+],
+[
+"w",
+"Ja, ab vier Uhr. Kommst du zu mir?"
+],
+[
+"m",
+"Lieber in die Bibliothek, da ist es ruhig."
+],
+[
+"w",
+"Gut. Wollen wir zuerst das Sprechen üben?"
+],
+[
+"m",
+"In der Bibliothek dürfen wir nicht laut sprechen. Üben wir dort das Schreiben, und danach sprechen wir im Park."
+]
+],
+"sp/3": [
+[
+"m",
+"Ich stehe um sechs Uhr auf und trinke zuerst einen Tee."
+],
+[
+"m",
+"Am Vormittag arbeite ich im Büro."
+],
+[
+"m",
+"Mittags esse ich mit meinen Kollegen in der Kantine."
+],
+[
+"m",
+"Am Abend lerne ich Deutsch, und danach sehe ich manchmal fern."
+]
+],
+"sp/4": [
+[
+"m",
+"Ich wohne in einer kleinen Wohnung im zweiten Stock."
+],
+[
+"m",
+"Sie hat zwei Zimmer, eine Küche und ein Bad."
+],
+[
+"m",
+"Am liebsten bin ich auf dem Balkon, denn dort ist es am Abend schön warm."
+],
+[
+"m",
+"Leider ist die Straße sehr laut. Das gefällt mir nicht."
+]
+],
+"sp/5": [
+[
+"w",
+"Wo kaufst du Kleidung?"
+],
+[
+"m",
+"Meistens auf dem Markt, weil es dort billig ist."
+],
+[
+"w",
+"Wie oft gehst du in den Supermarkt?"
+],
+[
+"m",
+"Zweimal pro Woche, am Mittwoch und am Samstag."
+],
+[
+"w",
+"Wofür gibst du viel Geld aus?"
+],
+[
+"m",
+"Für Bücher und für mein Handy."
+],
+[
+"w",
+"Welches Geschenk hast du zuletzt gekauft?"
+],
+[
+"m",
+"Ich habe meiner Mutter eine Tasche gekauft."
+]
+],
+"sp/6": [
+[
+"w",
+"Was isst du zum Frühstück?"
+],
+[
+"m",
+"Ich esse Brot mit Ei und trinke Tee."
+],
+[
+"w",
+"Was ist dein Lieblingsessen?"
+],
+[
+"m",
+"Ich esse am liebsten Reis mit Linsen und Gemüse."
+],
+[
+"w",
+"Wie oft gehst du ins Restaurant?"
+],
+[
+"m",
+"Nicht oft, vielleicht einmal im Monat."
+],
+[
+"w",
+"Kochst du gern?"
+],
+[
+"m",
+"Ja, sehr gern, aber ich habe wenig Zeit."
+]
+],
+"sp/7": [
+[
+"m",
+"Am Samstag habe ich lange geschlafen."
+],
+[
+"m",
+"Am Nachmittag habe ich mit meinem Bruder Fußball gespielt."
+],
+[
+"m",
+"Danach sind wir zu meinen Eltern gegangen und haben zusammen gegessen. Es gab Reis und Gemüse."
+],
+[
+"m",
+"Das Wochenende war sehr schön, aber leider zu kurz."
+]
+],
+"sp/8": [
+[
+"w",
+"Wollen wir am Samstag mit dem Zug zum See fahren?"
+],
+[
+"m",
+"Der Zug ist teuer. Fahren wir lieber mit dem Bus?"
+],
+[
+"w",
+"Gut, einverstanden. Der Bus fährt um acht Uhr."
+],
+[
+"m",
+"Das ist mir zu früh. Geht es auch um zehn?"
+],
+[
+"w",
+"Ja, das passt. Treffen wir uns am Bahnhof?"
+],
+[
+"m",
+"Gute Idee. Ich bringe Obst und Wasser mit. Bringst du Brot mit?"
+]
+],
+"sp/9": [
+[
+"m",
+"Meine Stadt heißt Pokhara. Sie liegt in Nepal, zwischen einem See und hohen Bergen."
+],
+[
+"m",
+"Man kann dort viele Tempel besuchen und mit dem Boot fahren."
+],
+[
+"m",
+"Die Leute fahren meistens mit dem Bus oder mit dem Motorrad."
+],
+[
+"m",
+"Am besten gefällt mir der See am Morgen, weil es dann sehr ruhig ist."
+]
+],
+"sp/k-11": [
+[
+"m",
+"Um elf Uhr kann ich leider nicht, da arbeite ich noch. Hast du um zwölf Uhr Zeit?"
+]
+],
+"sp/k-13": [
+[
+"m",
+"Um dreizehn Uhr esse ich mit meiner Schwester. Wie ist es um vierzehn Uhr?"
+]
+],
+"sp/k-15": [
+[
+"m",
+"Das geht leider nicht, um fünfzehn Uhr spiele ich Fußball. Kannst du um sechzehn Uhr?"
+]
+],
+"sp/k-18": [
+[
+"m",
+"Um achtzehn Uhr gehe ich ins Kino. Passt es dir um neunzehn Uhr?"
+]
+],
+"sp/k-ask": [
+[
+"m",
+"Schade. Wann kannst du denn?"
+]
+],
+"sp/k-end": [
+[
+"m",
+"Einverstanden! Dann bis Samstag."
+]
+],
+"sp/k-start": [
+[
+"m",
+"Hallo! Wir wollen ja am Samstag zusammen das Geschenk kaufen. Wann hast du Zeit?"
+]
+],
+"sp/k-yes": [
+[
+"m",
+"Ja, um siebzehn Uhr passt es mir gut. Wo treffen wir uns?"
+]
 ]
 }

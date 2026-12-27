@@ -20,7 +20,7 @@ export default function CreditsPage() {
           <p>Articles, plurals and Perfekt forms were compared by computer with Wikidata, an open database. Differences were looked at one by one.</p>
         </Part>
         <Part title="Meanings and sentences">
-          <p>The Nepali meanings and all example sentences are original. An AI model wrote them, and they can contain mistakes. A word says “Checked by a teacher” only after a person has checked both its German and its Nepali.</p>
+          <p>The Nepali meanings, the Nepali grammar texts and all example sentences are original. An AI model wrote them, and they can contain mistakes. A word says “Checked by a teacher” only after a person has checked both its German and its Nepali.</p>
           <p className="font-medium tabular-nums">Checked so far: {CHECKED_COUNT} of {CORE_COUNT}</p>
           <p>Found a mistake? Tap the flag on the word.</p>
         </Part>

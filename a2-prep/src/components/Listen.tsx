@@ -20,7 +20,7 @@ export const PICTURES: Record<string, LucideIcon> = {
 const none = () => {};
 
 // One recording at a time. A playing counts only when sound really starts, and not if it breaks off.
-function useRecordings() {
+export function useRecordings() {
   const audio = useRef<HTMLAudioElement | null>(null);
   const [now, setNow] = useState<string | null>(null);
   const [heard, setHeard] = useState<Record<string, number>>({});

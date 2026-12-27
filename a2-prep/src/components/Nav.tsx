@@ -1,24 +1,26 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpenText, CalendarCheck, CircleUserRound, ClipboardCheck, GraduationCap, Headphones, MessageCircle, MessagesSquare, Milestone, PenLine, RotateCcw, Settings, Users, WholeWord } from "lucide-react";
 import { ALL_WORDS } from "@/data/allWords";
 import { isDue, useProgress } from "@/lib/vocabProgress";
 import { useDaysLeft, useExamOver } from "@/lib/examDate";
+import { lang } from "@/lib/settings";
 import { useMe } from "@/lib/me";
 import { unread } from "@/lib/sync";
 import { PUBLIC } from "@/lib/edition";
 
 // main: also in the bar at the bottom of a phone
 const ITEMS = [
-  { href: "/", label: "Today", Icon: CalendarCheck, main: true },
-  { href: "/learn", label: "Learn", Icon: Milestone, main: true },
-  { href: "/vocab/review", label: "Review", Icon: RotateCcw, main: true },
-  { href: "/groups", label: "Groups", Icon: Users, main: true },
-  { href: "/community", label: "Community", Icon: MessagesSquare, main: true },
-  { href: "/vocab", label: "All words", Icon: WholeWord, main: false },
-  { href: "/exam", label: "Exam", Icon: ClipboardCheck, main: false },
+  { href: "/", label: "Today", ne: "आज", Icon: CalendarCheck, main: true },
+  { href: "/learn", label: "Learn", ne: "सिक्ने", Icon: Milestone, main: true },
+  { href: "/vocab/review", label: "Review", ne: "दोहोर्‍याउने", Icon: RotateCcw, main: true },
+  { href: "/groups", label: "Groups", ne: "समूह", Icon: Users, main: true },
+  { href: "/community", label: "Community", ne: "समुदाय", Icon: MessagesSquare, main: true },
+  { href: "/vocab", label: "All words", ne: "सबै शब्द", Icon: WholeWord, main: false },
+  { href: "/exam", label: "Exam", ne: "परीक्षा", Icon: ClipboardCheck, main: false },
   { href: "/lesen", label: "Lesen", Icon: BookOpenText, main: false },
   { href: "/hoeren", label: "Hören", Icon: Headphones, main: false },
   { href: "/schreiben", label: "Schreiben", Icon: PenLine, main: false },
@@ -31,8 +33,12 @@ function useNav() {
   const progress = useProgress();
   const news = unread.use(), me = useMe();
   const due = ALL_WORDS.filter((w) => isDue(progress, w.id)).length;
+  const nepali = lang.use() === "ne";
   return ITEMS.map((it) => ({
     ...it,
+    // Lesen, Hören and so on keep their German name: that is what the exam calls them
+    label: nepali && "ne" in it ? it.ne : it.label,
+    l: nepali && "ne" in it ? "ne" : undefined,
     due: it.href === "/vocab/review" ? due : 0,
     news: it.href === "/groups" && news && !!me,
     on:
@@ -55,6 +61,9 @@ export function Logo() {
 
 export function Sidebar() {
   const items = useNav();
+  const due = items.find((x) => x.due)?.due ?? 0;
+  // the number on the icon of the installed app; other browsers don't have it
+  useEffect(() => { if ("setAppBadge" in navigator) (due ? navigator.setAppBadge(due) : navigator.clearAppBadge()).catch(() => {}); }, [due]);
   const days = useDaysLeft(), over = useExamOver();
   const me = useMe();
   return (
@@ -62,7 +71,7 @@ export function Sidebar() {
       <div className="px-2"><Logo /></div>
       <nav aria-label="Main" className="mt-7">
         <ul className="space-y-0.5">
-          {items.map(({ href, label, Icon, on, due, news }) => (
+          {items.map(({ href, label, l, Icon, on, due, news }) => (
             <li key={href}>
               <Link
                 href={href}
@@ -70,7 +79,7 @@ export function Sidebar() {
                 className={`flex h-9 items-center gap-2.5 rounded-lg px-2 text-[15px] transition-colors ${on ? "bg-tint font-medium text-ink" : "text-muted hover:bg-tint hover:text-ink"}`}
               >
                 <Icon size={18} strokeWidth={1.5} aria-hidden />
-                <span className="flex-1">{label}</span>
+                <span lang={l} className="flex-1">{label}</span>
                 {due > 0 && <span className="text-sm tabular-nums text-muted" aria-label={`${due} due`}>{due > 60 ? "60+" : due}</span>}
                 {news && <span className="h-2 w-2 rounded-full bg-ink" role="img" aria-label="New messages" />}
               </Link>
@@ -109,14 +118,14 @@ export function BottomNav() {
   return (
     <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden">
       <ul className={"grid grid-cols-5"}>
-        {items.map(({ href, label, Icon, on, due, news }) => (
+        {items.map(({ href, label, l, Icon, on, due, news }) => (
           <li key={href}>
             <Link href={href} aria-current={on ? "page" : undefined} className={`flex h-15 flex-col items-center justify-center gap-0.5 text-xs ${on ? "font-medium text-ink" : "text-muted"}`}>
               <span className={`relative rounded-full px-3.5 py-0.5 transition-colors ${on ? "bg-mark text-[#1b1b1a]" : ""}`}>
                 <Icon size={20} strokeWidth={1.5} aria-hidden />
                 {(due > 0 || news) && !on && <span className="absolute right-2 top-0 h-2 w-2 rounded-full bg-ink" aria-hidden />}
               </span>
-              {label}
+              <span lang={l}>{label}</span>
             </Link>
           </li>
         ))}

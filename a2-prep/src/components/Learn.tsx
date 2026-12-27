@@ -4,18 +4,22 @@ import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { BookOpenText, Check, ChevronRight, Languages, MessageCircle, PenLine, Shapes } from "lucide-react";
 import { STAGES, type Stage } from "@/data/course";
+import { GRAMMAR_NE } from "@/data/grammar.ne";
 import { STAGE_WORDS, topicOf } from "@/data/path";
 import { TOPIC_WORDS } from "@/data/allWords";
 import { api } from "@/lib/api";
 import { countActivity } from "@/lib/activity";
 import { DRAFT_MAX, setDraft, useDrafts } from "@/lib/drafts";
 import { useMe } from "@/lib/me";
+import { lang } from "@/lib/settings";
 import { finish, usePath } from "@/lib/path";
 import { LENGTH, countWords } from "@/lib/writing";
 import { isStarted, useProgress } from "@/lib/vocabProgress";
 import { useRouter } from "next/navigation";
 import { useSession } from "./session/Session";
 import { Area, Form } from "./social";
+import Recorder from "./Recorder";
+import Sample from "./Sample";
 import WritingCheck from "./WritingCheck";
 import { Bar, btn, panel } from "./ui";
 
@@ -85,6 +89,7 @@ const Back = ({ n }: { n: number }) => <Link href={`/learn/${n}`} className={`${
 
 export function Grammar({ n }: { n: number }) {
   const g = STAGES[n - 1].grammar;
+  const l = lang.use();
   const [picks, setPicks] = useState<Record<number, string>>({});
   const all = g.q.every((_, i) => picks[i]);
   const right = g.q.filter((q, i) => picks[i] === q.o[0]).length;
@@ -98,7 +103,8 @@ export function Grammar({ n }: { n: number }) {
   return (
     <div className="grid items-start gap-4 lg:grid-cols-2">
       <section className={`${panel} p-5 sm:p-6`}>
-        <p className="text-[17px] leading-relaxed">{g.text}</p>
+        {l !== "ne" && <p className="text-[17px] leading-relaxed">{g.text}</p>}
+        {l !== "en" && <p lang="ne" className={`text-[17px] leading-relaxed ${l === "both" ? "mt-4 border-t border-line pt-4" : ""}`}>{GRAMMAR_NE[n - 1]}</p>}
         <ul className="mt-5 divide-y divide-line border-t border-line">
           {g.ex.map(([de, en]) => <li key={de} className="py-3"><p lang="de" className="font-serif text-xl font-medium leading-snug">{de}</p><p className="mt-0.5 text-[15px] text-muted">{en}</p></li>)}
         </ul>
@@ -191,6 +197,9 @@ export function Speak({ n }: { n: number }) {
         </div>
         <div className="flex items-center gap-3">
           {end ? <><Back n={n} /><button onClick={() => setI(0)} className={btn.secondary}>Again</button></> : <><button onClick={() => { if (i === s.cards.length - 1) { finish(n, "speak"); countActivity(5); } setI(i + 1); }} className={`${btn.primary} flex-1 sm:flex-none sm:px-8`}>I said it</button><span className="text-sm tabular-nums text-muted">Card {i + 1} of {s.cards.length}</span></>}
+        </div>
+        <div className="mt-6 space-y-5 border-t border-line pt-5"><Recorder /><Sample n={n} />
+          {s.teil === 3 && <p className="text-[15px]">Practise with a partner who answers: <Link href="/sprechen/teil-3" className="underline underline-offset-4">Find a time together</Link></p>}
         </div>
       </section>
       <aside className={`${panel} p-5`}>

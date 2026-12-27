@@ -17,6 +17,7 @@ import { sendText } from "@/lib/reports";
 import { shuffle } from "@/lib/speak";
 import { syncNow, unread } from "@/lib/sync";
 import { choice } from "./session/build";
+import Homework, { type Given } from "./Homework";
 import { useMeaning } from "./Meaning";
 import { Area, Field, Form, Loading, Members, More, Problem } from "./social";
 import { Bar, SectionTitle, btn, panel } from "./ui";
@@ -98,7 +99,7 @@ function GroupForm({ start, button, onSend }: { start?: GroupData; button: strin
 
 /* ---------- One group ---------- */
 type Member = { id: string; username: string; name: string; known: number; stage: number; online: boolean; days: number; answers: number };
-type Group = GroupData & { id: string; code: string; owner: boolean; ownerId: string; week: number; members: Member[]; challenges: { id: number; title: string; by: string; created: number; done: number; mine: number | null }[] };
+type Group = GroupData & { id: string; code: string; owner: boolean; ownerId: string; week: number; members: Member[]; homework: Given[]; challenges: { id: number; title: string; by: string; created: number; done: number; mine: number | null }[] };
 export function GroupPage() {
   return <Members title="This is a study group" text="Log in to see it."><One /></Members>;
 }
@@ -128,6 +129,7 @@ function One() {
             <Bar value={Math.min(g.week, g.goal)} total={g.goal} className="mt-3" />
             {g.week >= g.goal && <p className="mt-2 text-good">Goal reached</p>}
           </section>
+          <Homework groupId={g.id} owner={g.owner} ownerId={g.ownerId} list={g.homework} members={g.members} reload={reload} />
           <Challenges g={g} onPlay={setPlay} reload={reload} />
           <People g={g} reload={reload} />
         </div>

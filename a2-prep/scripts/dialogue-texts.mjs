@@ -9,7 +9,6 @@ registerHooks({ resolve(s, c, n) {
   if (/^(\.|file:)/.test(s) && !/\.(m?ts|m?js|json)$/.test(s)) s += ".ts";
   return n(s, c);
 } });
-const { HOEREN, trackKey } = await import(src + "data/hoeren.ts");
-const out = {};
-for (const t of HOEREN) for (const s of t.sets) for (const x of s.tracks) out[trackKey(t.slug, s.slug, x.id)] = x.lines;
-process.stdout.write(JSON.stringify(out));
+const { HOEREN_DIALOGUES } = await import(src + "data/hoeren.ts");
+const { SPRECHEN_DIALOGUES } = await import(src + "data/sprechen.ts");
+process.stdout.write(JSON.stringify({ ...HOEREN_DIALOGUES, ...SPRECHEN_DIALOGUES }));

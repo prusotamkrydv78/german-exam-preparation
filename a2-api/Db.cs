@@ -62,6 +62,8 @@ public class Challenge
     public string Words { get; set; } = ""; // [{w, o:[…]}]
     public long Created { get; set; }
 }
+/// <summary>A task the group's owner sets: a finished step (p) or a reading or listening set (l). Done is read from Progress.</summary>
+public class Homework { public long Id { get; set; } public Guid GroupId { get; set; } public string Kind { get; set; } = ""; public string Item { get; set; } = ""; public int? Due { get; set; } public long Created { get; set; } }
 public class ChallengeResult { public long ChallengeId { get; set; } public Guid UserId { get; set; } public int Score { get; set; } public long Created { get; set; } }
 public class Post
 {
@@ -110,6 +112,7 @@ public class Db(DbContextOptions<Db> o) : DbContext(o)
     public DbSet<Member> Members => Set<Member>();
     public DbSet<Message> Messages => Set<Message>();
     public DbSet<Challenge> Challenges => Set<Challenge>();
+    public DbSet<Homework> Homework => Set<Homework>();
     public DbSet<ChallengeResult> Results => Set<ChallengeResult>();
     public DbSet<Post> Posts => Set<Post>();
     public DbSet<Reply> Replies => Set<Reply>();
@@ -139,6 +142,13 @@ public class Db(DbContextOptions<Db> o) : DbContext(o)
         b.Entity<Post>(e => { e.HasIndex(x => new { x.Kind, x.Created }); e.Property(x => x.Kind).HasMaxLength(10); e.Property(x => x.Title).HasMaxLength(120); e.Property(x => x.Body).HasMaxLength(3000); Owned<Post>(e, x => x.UserId); });
         b.Entity<Reply>(e => { e.HasIndex(x => x.PostId); e.Property(x => x.Body).HasMaxLength(2000); e.Property(x => x.Correction).HasMaxLength(3000); Owned<Reply>(e, x => x.UserId); e.HasOne<Post>().WithMany().HasForeignKey(x => x.PostId).OnDelete(DeleteBehavior.NoAction); });
         b.Entity<Like>(e => { e.HasKey(x => new { x.ReplyId, x.UserId }); Owned<Like>(e, x => x.UserId); e.HasOne<Reply>().WithMany().HasForeignKey(x => x.ReplyId).OnDelete(DeleteBehavior.NoAction); });
+        b.Entity<Homework>(e =>
+        {
+            e.HasIndex(x => new { x.GroupId, x.Kind, x.Item }).IsUnique();
+            e.Property(x => x.Kind).HasMaxLength(1);
+            e.Property(x => x.Item).HasMaxLength(80).UseCollation("Latin1_General_100_BIN2"); // as in Progress
+            InGroup<Homework>(e, x => x.GroupId);
+        });
         b.Entity<Block>(e => { e.HasKey(x => new { x.UserId, x.OtherId }); Owned<Block>(e, x => x.UserId); });
         b.Entity<Report>(e => { e.HasIndex(x => new { x.Done, x.Created }); e.Property(x => x.Kind).HasMaxLength(10); e.Property(x => x.Target).HasMaxLength(80); e.Property(x => x.Reason).HasMaxLength(60); e.Property(x => x.Note).HasMaxLength(500); });
     }

@@ -5,7 +5,7 @@ import { chromium } from "playwright-core";
 
 const site = process.argv[2] ?? "http://localhost:3000";
 const run = Math.random().toString(36).slice(2, 7), PASSWORD = "Momo-Laden 77";
-const chrome = await chromium.launch({ channel: "chrome" });
+const chrome = await chromium.launch({ channel: "chrome", args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"] });
 let failed = 0;
 const test = async (name, f) => {
   const context = await chrome.newContext({ serviceWorkers: "block" });
@@ -143,6 +143,72 @@ await Promise.all([
     await list.getByText("Use Sie for this person").waitFor();
     await p.getByLabel("Say why you are writing").check();
     await list.getByText("2 of 3 points not ticked yet").waitFor();
+  }),
+  test("speaking: record, listen back, compare; nothing is sent", async (p, context) => {
+    await context.grantPermissions(["microphone"]);
+    const sent = [];
+    p.on("request", (r) => { if (r.method() === "POST") sent.push(r.url()); });
+    await p.goto(site + "/learn/1/speak");
+    await button(p, "Record yourself").click();
+    await p.waitForTimeout(1200);
+    await button(p, "Stop recording").click();
+    assert.match(await p.getByLabel("Your recording").getAttribute("src"), /^blob:/);
+    await button(p, "Compare with a sample").click();
+    await p.getByText("Ich arbeite in einem Hotel.").waitFor();
+    assert.deepEqual(sent, []);
+  }),
+  test("speaking Teil 3: refuse, propose and agree with Jonas", async (p) => {
+    await p.goto(site + "/sprechen/teil-3");
+    const hour = (h) => p.getByRole("button", { name: new RegExp("^" + h + ":00") });
+    await hour(9).click();
+    await p.getByText("At 9:00 you have a plan").waitFor();
+    await hour(11).click();
+    await button(p, "I said it").click();
+    await p.getByText("da arbeite ich noch").waitFor();
+    await button(p, "Yes").click();
+    await p.getByText("Look again").waitFor();
+    await button(p, "No").click();
+    await button(p, "I said it").click();
+    await hour(17).click();
+    await button(p, "I said it").click();
+    await button(p, "I said it").click();
+    await p.getByText("You found a time together").waitFor();
+  }),
+  test("homework: the owner sets it, a student does it, the owner sees it", async (p, context) => {
+    await p.goto(site + "/join");
+    await signUp(p, "pit");
+    const id = await p.evaluate(async () => (await (await fetch("/api/groups", { method: "POST", headers: { "content-type": "application/json", "x-a2": "1" }, body: JSON.stringify({ name: "Class test", about: "", open: false, goal: 500 }) })).json()).id);
+    await p.goto(site + "/groups/view?id=" + id);
+    await button(p, "Set homework").click();
+    await p.locator("form select").selectOption("p|1-speak");
+    await p.locator("form").getByRole("button", { name: "Set homework" }).click();
+    await p.getByRole("link", { name: "Speaking 1: Getting to know people" }).waitFor();
+    const code = await p.locator(".font-mono").innerText();
+    const other = await context.browser().newContext({ serviceWorkers: "block" }), q = await other.newPage();
+    await q.goto(site + "/join");
+    await signUp(q, "pim");
+    await q.evaluate((code) => fetch("/api/groups/join", { method: "POST", headers: { "content-type": "application/json", "x-a2": "1" }, body: JSON.stringify({ code }) }), code);
+    await q.goto(site + "/groups/view?id=" + id);
+    await q.getByRole("link", { name: "Speaking 1: Getting to know people" }).click();
+    for (let i = 0; i < 4; i++) await button(q, "I said it").click();
+    await q.goto(site + "/groups/view?id=" + id);
+    await q.getByText("1 of 1 done").waitFor();
+    await p.reload();
+    await p.getByText("Who?").click();
+    await p.getByText("Done: Test pim").waitFor();
+    assert.equal(await deleteAccount(q), 200);
+    await other.close();
+    assert.equal(await deleteAccount(p), 200);
+  }),
+  test("settings: a reminder file; Nepali menu and grammar", async (p) => {
+    await p.goto(site + "/settings");
+    const [file] = await Promise.all([p.waitForEvent("download"), button(p, "Add to my calendar").click()]);
+    assert.equal(file.suggestedFilename(), "deutsch-lernen.ics");
+    await button(p, "नेपाली").click();
+    await p.getByRole("link", { name: "परीक्षा" }).waitFor();
+    await p.goto(site + "/learn/1/grammar");
+    await p.getByText("क्रिया सधैँ दोस्रो स्थानमा").waitFor();
+    assert.equal(await p.getByText("In a normal sentence the verb").count(), 0);
   }),
 ]);
 await chrome.close();

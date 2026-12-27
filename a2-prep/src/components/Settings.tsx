@@ -4,13 +4,16 @@ import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ChevronRight, Download } from "lucide-react";
 import { ALL_WORDS } from "@/data/allWords";
-import { HOEREN_AUDIO } from "@/data/hoeren";
+import { HOEREN_DIALOGUES } from "@/data/hoeren";
+import { SPRECHEN_DIALOGUES } from "@/data/sprechen";
 import { isCore } from "@/data/core";
 import { TOPICS } from "@/data/vocab";
 import { errorText } from "@/lib/api";
 import { lastBackup, makeBackup, markBackup, readBackup } from "@/lib/backup";
 import { canSave, saveAudio, savedState, savePages } from "@/lib/offline";
 import { clearDevice, useMe } from "@/lib/me";
+import { useExamDate } from "@/lib/examDate";
+import { reminderFile } from "@/lib/reminder";
 import { sendText } from "@/lib/reports";
 import { lang, type Lang } from "@/lib/settings";
 import { weekSummary } from "@/lib/study";
@@ -23,8 +26,8 @@ const LANGS: { id: Lang; label: string }[] = [
   { id: "ne", label: "नेपाली" },
   { id: "en", label: "English" },
 ];
-const AUDIO = [...ALL_WORDS.flatMap((w) => [`w/${w.id}`, ...(isCore(w.id) ? [`s/${w.id}`] : [])]), ...HOEREN_AUDIO];
-const MB = Math.round(AUDIO.reduce((n, id) => n + (id[0] === "h" ? 165 : id[0] === "s" ? 9.5 : 4.3), 0) / 1024);
+const AUDIO = [...ALL_WORDS.flatMap((w) => [`w/${w.id}`, ...(isCore(w.id) ? [`s/${w.id}`] : [])]), ...Object.keys(HOEREN_DIALOGUES), ...Object.keys(SPRECHEN_DIALOGUES)];
+const MB = Math.round(AUDIO.reduce((n, id) => n + (id[0] === "h" ? 165 : id.startsWith("sp/") ? 95 : id[0] === "s" ? 9.5 : 4.3), 0) / 1024);
 
 function Block({ title, text, children }: { title: string; text?: ReactNode; children: ReactNode }) {
   return (
@@ -40,7 +43,7 @@ export default function Settings({ urls }: { urls: string[] }) {
   const l = lang.use();
   return (
     <div className="grid items-start gap-4 lg:grid-cols-2">
-      <Block title="Meanings" text="Core words have a Nepali meaning. All other words show English.">
+      <Block title="Meanings" text="Core words and grammar are also in Nepali. All other words show English.">
         <div className="flex rounded-[10px] bg-tint p-1" role="group" aria-label="Meaning language">
           {LANGS.map((x) => (
             <button key={x.id} onClick={() => lang.set(x.id)} aria-pressed={l === x.id} className={`h-10 flex-1 whitespace-nowrap rounded-md px-2 text-[15px] transition-colors ${l === x.id ? "bg-surface font-medium" : "text-muted hover:text-ink"}`}>{x.label}</button>
@@ -52,6 +55,7 @@ export default function Settings({ urls }: { urls: string[] }) {
         </div>
       </Block>
       <Offline urls={urls} />
+      <Reminder />
       <Install />
       <Backup />
       <Group />
@@ -62,6 +66,28 @@ export default function Settings({ urls }: { urls: string[] }) {
         ))}
       </ul>
     </div>
+  );
+}
+
+function Reminder() {
+  const [time, setTime] = useState("19:00");
+  const [done, setDone] = useState(false);
+  const exam = useExamDate();
+  const save = () => {
+    const url = URL.createObjectURL(new Blob([reminderFile(time, new Date(), exam, location.origin)], { type: "text/calendar" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: "deutsch-lernen.ics" });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    setDone(true);
+  };
+  return (
+    <Block title="Daily reminder" text="Puts “Deutsch lernen” into the calendar of your phone, every day until your exam. The calendar reminds you, so it also works without internet.">
+      <div className="flex flex-wrap items-end gap-3">
+        <label className="text-[15px]">Time<input type="time" required value={time} onChange={(e) => { if (e.target.value) setTime(e.target.value); setDone(false); }} className="mt-1.5 block h-12 rounded-lg border border-line bg-paper px-3 text-base tabular-nums" /></label>
+        <button onClick={save} className={btn.secondary}>Add to my calendar</button>
+      </div>
+      {done && <p role="status" className="mt-3 text-[15px] text-muted">Open the file “deutsch-lernen.ics” and tap Add or Save. To stop the reminder, delete the entry in your calendar.</p>}
+    </Block>
   );
 }
 

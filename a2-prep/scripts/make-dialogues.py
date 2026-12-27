@@ -43,7 +43,7 @@ done = json.loads(index.read_text(encoding="utf-8")) if index.exists() else {}
 
 
 NUM = dict(zip("null ein zwei drei vier fünf sechs sieben acht neun zehn elf zwölf".split(), range(13))) | {
-    "fünfzehn": 15, "achtzehn": 18, "zwanzig": 20, "fünfundzwanzig": 25, "neunzig": 90}
+    "fünfzehn": 15, "dreizehn": 13, "vierzehn": 14, "sechzehn": 16, "siebzehn": 17, "achtzehn": 18, "neunzehn": 19, "zwanzig": 20, "fünfundzwanzig": 25, "neunzig": 90}
 ears = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=3, num_workers=8) if WhisperModel else None
 unclear = []
 sentences = ThreadPoolExecutor(8)
