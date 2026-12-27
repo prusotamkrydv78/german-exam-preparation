@@ -5,7 +5,7 @@ export type Stage = {
   title: string;
   can: string;
   grammar: { title: string; text: string; ex: [string, string][]; q: Quiz[] };
-  write: { kind: "SMS" | "E-Mail"; to: string; task: string; points: string[]; sample: string };
+  write: { kind: "SMS" | "E-Mail"; to: string; task: string; points: string[]; sample: string; len?: [number, number] }; // len: words, when it is not the usual length
   speak: { teil: 1 | 2 | 3; task: string; cards: string[]; say: string[] };
   read?: string;
 };

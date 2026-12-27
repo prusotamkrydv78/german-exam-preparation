@@ -5,11 +5,12 @@ import { ChevronRight } from "lucide-react";
 import { GROUPS, TOPICS } from "@/data/vocab";
 import { CLASS_TOPICS } from "@/data/classWords";
 import { ALL_WORDS, TOPIC_WORDS } from "@/data/allWords";
-import { TEILE } from "@/data/lesen";
-import { HOEREN, hoerenId } from "@/data/hoeren";
+import { hoerenId } from "@/data/hoeren";
+import { getLevel, getStage, inLevel } from "@/data/levels";
+import { A1_ONLY } from "@/data/core.generated";
 import { countNewToday, countReviewedToday, isDue, isKnown, isStarted, pickWeakest, useProgress } from "@/lib/vocabProgress";
-import { STAGES } from "@/data/course";
-import { PATH_WORDS, topicOf } from "@/data/path";
+import { levelWords, topicOf } from "@/data/path";
+import { useLevel } from "@/lib/level";
 import { useMe } from "@/lib/me";
 import { usePath } from "@/lib/path";
 import { isCore } from "@/data/core";
@@ -24,7 +25,11 @@ import Karteikasten from "./Karteikasten";
 import { Meaning } from "./Meaning";
 import { Bar, btn, panel } from "./ui";
 
+// In A2 the other words of the list follow after the course. The words of A1 count as known there.
+const A2_WORDS = TOPIC_WORDS.filter((w) => !A1_ONLY.has(w.id));
+
 export default function Dashboard() {
+  const level = getLevel(useLevel()), a1 = level.id === "a1", course = levelWords(level.id);
   const p = useProgress();
   const best = useAllBest();
   const pace = usePace();
@@ -35,7 +40,7 @@ export default function Dashboard() {
 
   const met = ALL_WORDS.filter((w) => isStarted(p, w.id));
   const due = met.filter((w) => isDue(p, w.id));
-  const unseen = TOPIC_WORDS.filter((w) => !isStarted(p, w.id)).length;
+  const unseen = (a1 ? course : A2_WORDS).filter((w) => !isStarted(p, w.id)).length;
 
   // Today's new words: the next ones from one topic in each part of the word list.
   const newToday = countNewToday(p);
@@ -44,21 +49,21 @@ export default function Dashboard() {
   const left = plan.behind ? 0 : newLeftToday(pace, days ?? 0, newToday);
   const finalWeek = days !== null && days > 0 && days <= FINAL_WEEK;
   // Core words of all topics first, then the rest.
-  const nextTopic = (g: string, useful: boolean) => TOPICS.find((t) => t.group === g && t.words.some((w) => !isStarted(p, w.id) && (!useful || isCore(w.id))));
-  const useful = TOPIC_WORDS.some((w) => isCore(w.id) && !isStarted(p, w.id));
-  const topics = GROUPS.flatMap((g) => nextTopic(g.id, useful) ?? []);
-  const unsure = mixedBatch(TOPICS.map((t) => t.words.filter((w) => isCore(w.id))), p, 20);
+  const nextTopic = (g: string, useful: boolean) => TOPICS.find((t) => t.group === g && t.words.some((w) => !isStarted(p, w.id) && !A1_ONLY.has(w.id) && (!useful || isCore(w.id))));
+  const useful = course.some((w) => !isStarted(p, w.id));
+  const topics = a1 ? [] : GROUPS.flatMap((g) => nextTopic(g.id, useful) ?? []);
+  const unsure = mixedBatch(a1 ? [course] : TOPICS.map((t) => t.words.filter((w) => isCore(w.id) && !A1_ONLY.has(w.id))), p, 20);
   const stubborn = met.filter((w) => isStubborn(marks, w.id));
   // The course decides the order of the core words. Without any left, a mix of the other words follows.
-  const lessonOf = (n: number) => (useful ? PATH_WORDS.filter((w) => !isStarted(p, w.id)).slice(0, n) : mixedBatch(topics.map((t) => t.words), p, n));
+  const lessonOf = (n: number) => (useful ? course.filter((w) => !isStarted(p, w.id)).slice(0, n) : mixedBatch(topics.map((t) => t.words.filter((w) => !A1_ONLY.has(w.id))), p, n));
   const fresh = lessonOf(lessonSize(left));
   const from = [...new Set(fresh.map(topicOf))].slice(0, 3);
   const path = usePath();
   const here = path.state(path.current);
 
-  const sets = TEILE.flatMap((t) => t.sets.map((s) => ({ t, s, id: `${t.slug}/${s.slug}` })));
+  const sets = level.lesen.flatMap((t) => t.sets.map((s) => ({ t, s, id: `${t.slug}/${s.slug}` })));
   const set = sets.find((x) => best[x.id] === undefined) ?? sets.find((x) => best[x.id] < x.s.questions.length);
-  const audios = HOEREN.flatMap((t) => t.sets.map((s) => ({ t, s, id: hoerenId(t.slug, s.slug) })));
+  const audios = level.hoeren.flatMap((t) => t.sets.map((s) => ({ t, s, id: hoerenId(t.slug, s.slug) })));
   const audio = audios.find((x) => best[x.id] === undefined) ?? audios.find((x) => best[x.id] < x.s.questions.length);
   const kapitel = CLASS_TOPICS.find((t) => t.words.some((w) => !isKnown(p, w.id)));
 
@@ -66,14 +71,14 @@ export default function Dashboard() {
   const step = plan.left > 0 ? "review" : fresh.length > 0 ? "learn" : "done";
   const batch = step === "review" ? pickWeakest(due, p, Math.min(20, plan.left)) : step === "learn" ? fresh : pickWeakest(met, p, 20);
   const n = `${batch.length} ${batch.length === 1 ? "word" : "words"}`;
-  const learn = (words: typeof fresh) => open({ title: "New words", mode: "learn", words, pool: TOPIC_WORDS });
+  const learn = (words: typeof fresh) => open({ title: "New words", mode: "learn", words, pool: a1 ? course : TOPIC_WORDS });
   const view = {
     review: { kicker: plan.behind ? "Welcome back" : "First, before they fade", title: `Review ${n}`, note: plan.behind ? `Only ${plan.left} today, the weakest first. The rest is spread over the next days, and new words wait` : `${due.length} due today, the weakest first`, button: "Start review", run: () => open({ title: "Review", mode: "review", words: batch, pool: ALL_WORDS }) },
     learn: { kicker: "New words", title: `Learn ${n}`, note: useful ? `The next words of your course: ${from.join(", ")}` : `A mix from ${from.join(", ")}`, button: "Start lesson", run: () => learn(fresh) },
     done: {
       kicker: finalWeek ? "Last week before the exam" : "Today",
       title: finalWeek ? "No new words now" : "Done for today",
-      note: plan.behind ? "Enough reviews for one day. The next portion comes tomorrow" : finalWeek ? "Every word you learned comes back once more this week" : unseen === 0 ? "You have met every word. Reviews keep them fresh" : `${newToday} new words learned. They come back tomorrow`,
+      note: plan.behind ? "Enough reviews for one day. The next portion comes tomorrow" : finalWeek ? "Every word you learned comes back once more this week" : unseen === 0 ? (a1 ? "You have met every A1 word. Finish your stages, then go on with A2" : "You have met every word. Reviews keep them fresh") : `${newToday} new words learned. They come back tomorrow`,
       button: "Practise weakest words",
       run: () => open({ title: "Weakest words", mode: "cards", words: met, pool: ALL_WORDS }),
     },
@@ -118,12 +123,12 @@ export default function Dashboard() {
       </div>
 
       <ul className={`${panel} divide-y divide-line overflow-hidden`}>
-        <Row href={`/learn/${path.current}`} kind="Course" title={`Stage ${path.current}: ${STAGES[path.current - 1].title}`} meta={`${here.count} / ${here.total}`} />
+        <Row href={`/learn/${path.current}`} kind="Course" title={`Stage ${inLevel(path.current)}: ${getStage(path.current)!.title}`} meta={`${here.count} / ${here.total}`} />
         {stubborn.length > 0 && <Row onClick={() => open({ title: "Stubborn words", mode: "stubborn", words: stubborn.slice(0, 6), pool: ALL_WORDS })} kind="Help" title="Words you keep forgetting" meta={String(stubborn.length)} />}
-        {unsure.length > 0 && !finalWeek && <Row onClick={() => open({ title: "Quick check", mode: "check", words: unsure, pool: TOPIC_WORDS })} kind="Check" title="Skip words you already know" meta={`${unsure.length} cards`} />}
+        {unsure.length > 0 && !finalWeek && <Row onClick={() => open({ title: "Quick check", mode: "check", words: unsure, pool: a1 ? course : TOPIC_WORDS })} kind="Check" title="Skip words you already know" meta={`${unsure.length} cards`} />}
         {topics.length > 0 && <Row href={`/vocab/${topics[0].id}`} kind="Topic" title={topics[0].title} meta={`${topics[0].words.filter((w) => isKnown(p, w.id)).length} / ${topics[0].words.length} known`} />}
         {set && <Row href={`/lesen/${set.t.slug}/${set.s.slug}`} kind="Lesen" title={set.s.title} meta={best[set.id] === undefined ? `Teil ${set.t.number}` : `Best ${best[set.id]} / ${set.s.questions.length}`} />}
-        <Row href="/exam" kind="Exam" title="Practice exam and the four parts" meta="" />
+        <Row href="/exam" kind="Exam" title={a1 ? "The four parts of the exam" : "Practice exam and the four parts"} meta="" />
         {audio && <Row href={`/${audio.id}`} kind="Hören" title={audio.s.title} meta={best[audio.id] === undefined ? `Teil ${audio.t.number}` : `Best ${best[audio.id]} / ${audio.s.questions.length}`} />}
         {kapitel && <Row href={`/class/${kapitel.id}`} kind="Class" title={kapitel.title} meta={`${kapitel.words.filter((w) => isKnown(p, w.id)).length} / ${kapitel.words.length} known`} />}
       </ul>
@@ -158,8 +163,9 @@ function ExamPanel({ days, unseen, newToday, pace }: { days: number | null; unse
           <input type="date" value={over ? "" : exam} onChange={(e) => e.target.value && setExamDate(e.target.value)} className="h-9 rounded-lg border border-line bg-paper px-2 text-ink" />
         </label>
       </div>
-      {days === 0 ? (
-        <p className="mt-4 text-[15px] leading-relaxed">{over ? "Set the date of your next exam to get a plan" : "Your exam is today. Good luck!"}</p>
+      {over && <p className="mt-4 text-[15px] leading-relaxed">Do you have an exam? Set its date to get a plan</p>}
+      {days === 0 && !over ? (
+        <p className="mt-4 text-[15px] leading-relaxed">Your exam is today. Good luck!</p>
       ) : finalWeek ? (
         <p className="mt-4 text-[15px] leading-relaxed">The last {FINAL_WEEK} days are only for reviews, so nothing new pushes out what you know</p>
       ) : days !== null && unseen > 0 ? (
@@ -170,9 +176,9 @@ function ExamPanel({ days, unseen, newToday, pace }: { days: number | null; unse
               {PACES.map((n) => <option key={n}>{n}</option>)}
             </select>
           </label>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
+          {over ? pace >= 25 && <p className="mt-2 text-sm leading-relaxed text-muted">Reviews add up, so choose less if you fall behind</p> : <p className="mt-2 text-sm leading-relaxed text-muted">
             At this pace you meet about <span className="font-medium tabular-nums text-ink">{about}</span> more words before the exam, the most useful first{pace >= 25 ? ". Reviews add up, so choose less if you fall behind" : ""}
-          </p>
+          </p>}
         </>
       ) : null}
       {!finalWeek && (

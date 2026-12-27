@@ -68,6 +68,30 @@ await test("writing drafts are kept, the newer one wins", async () => {
   await a2("sync", { since: 0, items: [draft("3", "", t + 5)] });
   assert.equal((await read())[0].d, "");
 });
+await test("levels: setting, stage numbers, groups and posts of one level", async () => {
+  const t = Date.now() - 50_000, put = (k, i, d) => ({ k, i, d, t });
+  const r = await b("sync", { since: 0, stage: 103, items: [put("s", "level", "a1"), put("d", "101", "Hallo Paul"), put("d", "113", "x"), put("d", "21", "x"), put("p", "101-write", 1)] });
+  assert.deepEqual(["level", "101", "101-write"].map((i) => r.items.find((x) => x.i === i)?.d), ["a1", "Hallo Paul", 1]);
+  assert.ok(!r.items.some((x) => x.i === "113" || x.i === "21"));
+  await b("sync", { since: 0, items: [{ k: "s", i: "level", d: "c9", t: Date.now() }] });
+  assert.equal((await b("sync", { since: 0 })).items.find((x) => x.i === "level").d, "a1");
+  const make = async (level) => (await b("groups", { name: "Level " + (level ?? "none"), open: true, goal: 500, level })).id;
+  const one = await make("a1"), two = await make("a2"), any = await make("zz");
+  const open = (await c("groups?level=a1")).open.filter((g) => [one, two, any].includes(g.id));
+  assert.deepEqual(open.map((g) => g.level), ["a1", "", "a2"]);
+  assert.equal((await b("groups/" + two, { name: "Level two", open: false, goal: 500, level: "a1" })).s, 200);
+  assert.equal((await b("groups/" + two)).level, "a1");
+  assert.equal((await b(`groups/${one}/homework`, { k: "p", i: "101-write" })).s, 200);
+  assert.equal((await b("groups/" + one)).homework[0].mine, true);
+  for (const g of [one, two, any]) await b(`groups/${g}/leave`, {});
+  const ask = async (title, level, stage) => (await b("posts", { kind: "question", title, body: "", level, stage })).id;
+  const ids = [await ask("Level one?", "a1", 101), await ask("Level two?", "a2", 55), await ask("Any level?")];
+  const seen = async (q) => (await c("posts?kind=question" + q)).posts.filter((p) => ids.includes(p.id));
+  assert.deepEqual((await seen("&level=a1")).map((p) => p.title).sort(), ["Any level?", "Level one?"]);
+  assert.equal((await seen("")).length, 3);
+  assert.deepEqual((await seen("")).map((p) => p.stage).sort(), [101, null, null]);
+  for (const p of ids) await b(`posts/${p}/delete`, {});
+});
 await test("group: join by code, chat, unread, week total, outsiders stay out", async () => {
   gid = (await a("groups", { name: "Kathmandu A2", about: "Evenings", open: false, goal: 500 })).id;
   code = (await a("groups/" + gid)).code;

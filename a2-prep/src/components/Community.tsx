@@ -4,7 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Check, ThumbsUp } from "lucide-react";
-import { STAGES } from "@/data/course";
+import { getStage, stageName } from "@/data/levels";
+import { readLevel, useLevel } from "@/lib/level";
 import { api, errorText } from "@/lib/api";
 import { ago, useApi, useQuery } from "@/lib/client";
 import { diffWords } from "@/lib/diff";
@@ -20,16 +21,19 @@ export function CommunityPage() {
 }
 function Feed() {
   const [tab, setTab] = useState<(typeof TABS)[number][0]>("writing");
+  const level = useLevel();
+  const [all, setAll] = useState(false);
   const [more, setMore] = useState<{ tab: string; posts: Item[]; end: boolean }>({ tab: "", posts: [], end: false });
-  const path = tab === "mine" ? "posts?mine=true" : `posts?kind=${tab}`;
+  const path = tab === "mine" ? "posts?mine=true" : `posts?kind=${tab}${all ? "" : `&level=${level}`}`;
   const { data, error, reload } = useApi<{ posts: Item[] }>(path);
-  const extra = more.tab === tab ? more : { posts: [], end: false };
+  const extra = more.tab === path ? more : { posts: [], end: false };
   const posts = [...(data?.posts ?? []), ...extra.posts];
-  const load = async () => { const r = await api<{ posts: Item[] }>(`${path}&before=${posts[posts.length - 1].created}`).catch(() => null); if (r) setMore({ tab, posts: [...extra.posts, ...r.posts], end: r.posts.length < 20 }); };
+  const load = async () => { const r = await api<{ posts: Item[] }>(`${path}&before=${posts[posts.length - 1].created}`).catch(() => null); if (r) setMore({ tab: path, posts: [...extra.posts, ...r.posts], end: r.posts.length < 20 }); };
   return (
     <>
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <div className="flex flex-1 rounded-[10px] bg-tint p-1 sm:flex-none" role="group" aria-label="Show">{TABS.map(([k, t]) => <button key={k} aria-pressed={tab === k} onClick={() => setTab(k)} className={`h-10 flex-1 whitespace-nowrap rounded-md px-3 text-[15px] sm:px-4 ${tab === k ? "bg-surface font-medium" : "text-muted"}`}>{t}</button>)}</div>
+        {tab !== "mine" && <button onClick={() => setAll(!all)} aria-pressed={all} className={btn.small}>{all ? "Showing all levels" : `Only ${level.toUpperCase()}`}</button>}
         <Link href="/community/new" className={`${btn.primary} w-full sm:ml-auto sm:w-auto`}>Ask a question</Link>
       </div>
       {!data ? (error ? <Problem text={error} retry={reload} /> : <Loading />) : posts.length === 0 ? (
@@ -38,7 +42,7 @@ function Feed() {
         <ul className={`${panel} divide-y divide-line overflow-hidden`}>
           {posts.map((p) => (
             <li key={p.id}><Link href={`/community/post?id=${p.id}`} className="flex gap-4 px-5 py-4 transition-colors hover:bg-tint">
-              <span className="min-w-0 flex-1"><span className="block font-medium leading-snug [overflow-wrap:anywhere]">{p.title}</span>{p.body && <span lang={p.kind === "writing" ? "de" : undefined} className={`mt-0.5 line-clamp-2 [overflow-wrap:anywhere] ${p.kind === "writing" ? "font-serif" : "text-muted"}`}>{p.body}</span>}<span className="mt-1 block text-sm text-muted">{p.mine ? "You" : p.by}, {ago(p.created)}{p.stage ? `, stage ${p.stage}` : ""}</span></span>
+              <span className="min-w-0 flex-1"><span className="block font-medium leading-snug [overflow-wrap:anywhere]">{p.title}</span>{p.body && <span lang={p.kind === "writing" ? "de" : undefined} className={`mt-0.5 line-clamp-2 [overflow-wrap:anywhere] ${p.kind === "writing" ? "font-serif" : "text-muted"}`}>{p.body}</span>}<span className="mt-1 block text-sm text-muted">{p.mine ? "You" : p.by}, {ago(p.created)}{p.stage ? `, ${stageName(p.stage)}` : ""}</span></span>
               <span className={`shrink-0 self-center text-sm tabular-nums ${p.replies ? "text-muted" : "font-medium"}`}>{p.replies ? `${p.replies} ${p.replies === 1 ? "answer" : "answers"}` : p.mine ? "No answer yet" : "Help"}</span>
             </Link></li>
           ))}
@@ -56,7 +60,7 @@ export function NewPost() {
   return (
     <Members title="Ask a question" text={intro}>
       <div className={`${panel} max-w-2xl p-6`}>
-        <Form button="Ask" onSend={async () => router.replace(`/community/post?id=${(await api<{ id: string }>("posts", { kind: "question", title, body })).id}`)}>
+        <Form button="Ask" onSend={async () => router.replace(`/community/post?id=${(await api<{ id: string }>("posts", { kind: "question", title, body, level: readLevel() })).id}`)}>
           <Field label="Your question" hint="For example: When do I use seit and when vor?" value={title} onChange={(e) => setTitle(e.target.value)} required minLength={3} maxLength={120} />
           <Area label="More details (optional)" rows={5} maxLength={3000} value={body} onChange={(e) => setBody(e.target.value)} />
           <p className="text-sm text-muted">Every student can read this. Don&apos;t write phone numbers or addresses. See the <RulesLink />.</p>
@@ -77,7 +81,7 @@ function One() {
   const { data, error, reload } = useApi<Full>(id ? `posts/${id}` : null);
   if (!data) return error || id === null ? <Problem text={error ?? "This post is gone"} retry={error ? reload : undefined} /> : <Loading />;
   const { post: p, replies } = data;
-  const task = p.stage ? STAGES[p.stage - 1].write : null;
+  const task = p.stage ? getStage(p.stage)?.write : null;
   return (
     <div className="max-w-3xl">
       <article className={`${panel} p-5 sm:p-6`}>

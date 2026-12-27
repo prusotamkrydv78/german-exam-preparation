@@ -6,6 +6,10 @@ import { DEFAULT_PACE, PACES } from "./schedule";
 const KEY = "a2prep:exam-date";
 const EVENT = "a2prep:exam-date";
 export const DEFAULT_EXAM = "2027-01-31";
+/** Learning from the time before students chose a level. The app assumed one exam date for them. */
+export const hasOldProgress = () => ["vocab", "path", "lesen-best", "drafts"].some((k) => (localStorage.getItem("a2prep:" + k) ?? "{}") !== "{}");
+/** The date of the exam, or "" for a student who has none. */
+const readExam = () => localStorage.getItem(KEY) || (!localStorage.getItem("a2prep:level") && hasOldProgress() ? DEFAULT_EXAM : "");
 
 export function setExamDate(v: string) {
   localStorage.setItem(KEY, v);
@@ -20,10 +24,10 @@ function subscribe(cb: () => void) {
   };
 }
 export function useExamDate() {
-  return useSyncExternalStore(subscribe, () => localStorage.getItem(KEY) || DEFAULT_EXAM, () => DEFAULT_EXAM);
+  return useSyncExternalStore(subscribe, readExam, () => "");
 }
 
-const dayOf = (date: string) => Math.floor(new Date(date).getTime() / 86_400_000);
+const dayOf = (date: string) => !date ? 0 : Math.floor(new Date(date).getTime() / 86_400_000);
 // The calendar day where the learner is, so the number changes at midnight there.
 const localDay = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60_000) / 86_400_000);
 export const daysUntil = (exam: string, day: number) => Math.max(0, dayOf(exam) - day);
@@ -35,7 +39,7 @@ export function useDaysLeft(): number | null {
   const now = useSyncExternalStore(noop, localDay, () => null);
   return now === null ? null : daysUntil(exam, now);
 }
-/** True after the exam, also when the date was never chosen and the default one is over. */
+/** True after the exam, and when there is no date. */
 export function useExamOver(): boolean {
   const exam = useExamDate();
   const now = useSyncExternalStore(noop, localDay, () => null);
@@ -43,7 +47,7 @@ export function useExamOver(): boolean {
 }
 
 // The exam as a day number, comparable with the day numbers in schedule.ts.
-export const examDay = () => dayOf(localStorage.getItem(KEY) || DEFAULT_EXAM);
+export const examDay = () => dayOf(readExam());
 
 // ---- New words per day, chosen by the learner ----
 const PACE_KEY = "a2prep:pace";

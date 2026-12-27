@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { TEILE, getTeil } from "@/data/lesen";
+import { getTeil } from "@/data/lesen";
+import { LEVELS } from "@/data/levels";
 import SetLink from "@/components/SetLink";
 import { Page, PageHead, panel } from "@/components/ui";
+
+const TEILE = LEVELS.flatMap((l) => l.lesen);
 
 // Every page is made at build time; any other address is a 404.
 export const dynamicParams = false;
@@ -33,13 +36,13 @@ export default async function TeilPage({ params }: PageProps<"/lesen/[teil]">) {
   const { teil } = await params;
   const t = getTeil(teil);
   if (!t) notFound();
-  const next = TEILE[TEILE.indexOf(t) + 1];
+  const own = LEVELS.find((l) => l.lesen.includes(t))!, next = own.lesen[own.lesen.indexOf(t) + 1];
 
   return (
     <Page>
       <PageHead
         back={{ href: "/lesen", label: "Lesen" }}
-        title={`Teil ${t.number}: ${t.name}`}
+        title={`${own.name}, Teil ${t.number}: ${t.name}`}
         meta={`${t.textType}. ${t.task.replace(/\.$/, "")}. About ${t.minutes} minutes.`}
         aside={next && <Link href={`/lesen/${next.slug}`} className="hidden text-sm text-muted transition-colors hover:text-ink sm:block">Next: Teil {next.number}</Link>}
       />

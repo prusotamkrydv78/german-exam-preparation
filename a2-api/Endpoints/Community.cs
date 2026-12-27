@@ -4,18 +4,18 @@ namespace A2Api.Endpoints;
 
 public static class Community
 {
-    record NewPost(string? Kind, string? Title, string? Body, int? Stage);
+    record NewPost(string? Kind, string? Title, string? Body, int? Stage, string? Level);
     record NewReply(string? Body, string? Correction);
     record On(bool Yes);
 
     public static void Map(RouteGroupBuilder api)
     {
-        api.MapGet("posts", async (string? kind, long? before, bool? mine, Db db, Me me) =>
+        api.MapGet("posts", async (string? kind, string? level, long? before, bool? mine, Db db, Me me) =>
         {
             var u = await me.Need();
             var blocked = db.Blocks.Where(b => b.UserId == u.Id).Select(b => b.OtherId);
             var q = from p in db.Posts join x in db.Users on p.UserId equals x.Id
-                    where !p.Hidden && !blocked.Contains(p.UserId) && (kind == null || p.Kind == kind) && (before == null || p.Created < before) && (mine != true || p.UserId == u.Id)
+                    where !p.Hidden && !blocked.Contains(p.UserId) && (kind == null || p.Kind == kind) && (level == null || p.Level == level || p.Level == "") && (before == null || p.Created < before) && (mine != true || p.UserId == u.Id)
                     orderby p.Created descending
                     select new { p.Id, p.Kind, p.Stage, p.Title, Body = p.Body.Substring(0, 160), p.Created, By = x.Name, Mine = p.UserId == u.Id, Replies = db.Replies.Count(r => r.PostId == p.Id && !r.Hidden) };
             return new { posts = await q.Take(20).ToListAsync() };
@@ -33,7 +33,7 @@ public static class Community
         {
             var u = await me.Need();
             if (d.Kind is not ("question" or "writing")) throw new Fail(400, "Bad request");
-            var p = new Post { Id = Guid.CreateVersion7(), UserId = u.Id, Kind = d.Kind, Stage = d.Stage is >= 1 and <= 20 ? d.Stage : null, Title = Text.Clean(d.Title, 120, "Title", 3).Replace("\n", " "), Body = Text.Clean(d.Body, 3000, "Text", d.Kind == "writing" ? 10 : 0), Created = Clock.Now };
+            var p = new Post { Id = Guid.CreateVersion7(), UserId = u.Id, Kind = d.Kind, Stage = d.Stage is { } n && Levels.IsStage(n) ? d.Stage : null, Level = Levels.Clean(d.Level), Title = Text.Clean(d.Title, 120, "Title", 3).Replace("\n", " "), Body = Text.Clean(d.Body, 3000, "Text", d.Kind == "writing" ? 10 : 0), Created = Clock.Now };
             me.Limit("post", 15, 86_400);
             db.Posts.Add(p);
             await db.SaveChangesAsync();

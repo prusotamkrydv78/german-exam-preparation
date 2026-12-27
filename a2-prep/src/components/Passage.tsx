@@ -8,16 +8,6 @@ type Props = {
   onWord: (g: Gloss) => void;
 };
 
-// All plain text of a passage, used to find the quoted evidence.
-export function passageText(p: PassageT): string {
-  switch (p.kind) {
-    case "article": return [p.headline, ...p.paragraphs].join("\n");
-    case "email": return p.paragraphs.join("\n");
-    case "directory": return p.floors.flatMap((f) => [f.floor, ...f.items]).join("\n");
-    case "ads": return p.ads.flatMap((a) => [a.title, a.body]).join("\n");
-  }
-}
-
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const stem = (g: Gloss) => g.de.replace(/\(.*?\)/g, "").replace(/^(der|die|das|sich) /, "").trim();
 
@@ -79,6 +69,24 @@ export default function Passage({ passage, markAd, ...t }: Props) {
               </div>
             ))}
           </dl>
+        </div>
+      );
+    case "notices":
+      return (
+        <div lang="de" className="space-y-6">
+          {passage.groups.map((g) => (
+            <section key={g.label}>
+              <h2 className="mb-2 text-sm font-medium text-muted">{g.label}</h2>
+              <div className={`grid gap-3 ${g.items.length > 1 ? "sm:grid-cols-2" : ""}`}>
+                {g.items.map((x) => (
+                  <div key={x.title} className="rounded-xl border border-line p-4">
+                    <h3 className="flex items-center gap-2.5 font-medium">{x.key && <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-tint">{x.key}</span>}{x.title}</h3>
+                    <p className="mt-2 whitespace-pre-line font-serif text-[17px] leading-relaxed"><Text {...t}>{x.body}</Text></p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))}
         </div>
       );
     case "ads":

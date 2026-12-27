@@ -14,7 +14,7 @@ registerHooks({ resolve(s, c, n) {
 const S = await import(src + "lib/schedule.ts");
 const V = await import(src + "data/vocab.ts");
 const { ALL_WORDS, TOPIC_WORDS } = await import(src + "data/allWords.ts");
-const { CORE } = await import(src + "data/core.generated.ts");
+const { CORE, A1_ONLY } = await import(src + "data/core.generated.ts");
 const A = await import(src + "lib/answer.ts");
 const H = await import(src + "lib/hints.ts");
 const { spreadGroups } = await import(src + "lib/mix.ts");
@@ -102,7 +102,8 @@ console.log(`${n} tests passed`);
   const { STAGE_WORDS, PATH_WORDS } = await import(src + "data/path.ts");
   const { TEILE } = await import(src + "data/lesen.ts");
   test("course: every core word is in exactly one stage, tasks are complete", () => {
-    assert.equal(PATH_WORDS.length, Object.keys(CORE).length);
+    assert.equal(PATH_WORDS.length, Object.keys(CORE).length - A1_ONLY.size);
+    assert.equal(PATH_WORDS.length, 838); // another number would move the lessons of students who are in the middle
     assert.equal(new Set(PATH_WORDS.map((x) => x.id)).size, PATH_WORDS.length);
     assert.equal(STAGES.length, 20);
     for (const l of STAGE_WORDS.flat()) assert.ok(l.length >= 9 && l.length <= 12, String(l.length));
@@ -119,6 +120,7 @@ console.log(`${n} tests passed`);
 }
 {
   const { HOEREN, HOEREN_DIALOGUES } = await import(src + "data/hoeren.ts");
+  const { HOEREN_A1 } = await import(src + "data/hoeren.a1.ts");
   const { SAMPLES, CALENDAR, SPRECHEN_DIALOGUES } = await import(src + "data/sprechen.ts");
   const { evidence } = await import(src + "lib/evidence.ts");
   const { existsSync, readFileSync } = await import("node:fs");
@@ -137,6 +139,14 @@ console.log(`${n} tests passed`);
       }
       if (s.pics) assert.equal(new Set([s.example.answer, ...s.questions.map((q) => q.answer)]).size, 6);
       for (const p of [...(s.pics ?? []), ...s.questions.flatMap((q) => q.pics ?? [])]) assert.ok(icons.includes(p.icon), p.icon);
+    }
+  });
+  test("listening A1: 6, 4 and 5 questions, every answer is possible and quoted from the recording", () => {
+    assert.deepEqual(HOEREN_A1.map((t) => `${t.plays}x${t.sets[0].questions.length}`), ["2x6", "1x4", "2x5"]);
+    for (const t of HOEREN_A1) for (const s of t.sets) for (const q of s.questions) {
+      assert.ok((q.pics ?? q.options).some((o) => o.key === q.answer), q.id);
+      assert.ok(evidence(q.explain, s.tracks.find((x) => x.id === q.track).lines.map((l) => l[1]).join("\n")).length, `${s.slug} ${q.id}`);
+      for (const p of q.pics ?? []) assert.ok(icons.includes(p.icon), p.icon);
     }
   });
   test("listening: every recording exists and says today's text", () => {
@@ -193,13 +203,13 @@ console.log(`${n} tests passed`);
 {
   const { readiness } = await import(src + "lib/ready.ts");
   test("ready for the exam: results are measured, tasks are only counted", () => {
-    const level = (best, done) => readiness(best, done).map((m) => m.level).join();
+    const level = (best, done) => readiness(best, done, "a2").map((m) => m.level).join();
     assert.equal(level({}, {}), "new,new,new,new");
     const all = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [[`${i + 1}-write`, 1], [`${i + 1}-speak`, 1]]).flat());
     const best = { "hoeren/teil-1/unterwegs": 5, "hoeren/teil-2/urlaub-zu-hause": 4, "teil-1/momos-in-berlin": 5 };
     assert.equal(level(best, all), "practise,good,practise,practise"); // one of eight reading sets is not enough
-    assert.equal(readiness(best, {})[1].next, "/hoeren/teil-3/kurze-gespraeche");
-    assert.equal(readiness({}, { "1-write": 1 })[2].next, "/learn/2/write");
+    assert.equal(readiness(best, {}, "a2")[1].next, "/hoeren/teil-3/kurze-gespraeche");
+    assert.equal(readiness({}, { "1-write": 1 }, "a2")[2].next, "/learn/2/write");
   });
 }
 {
@@ -208,7 +218,7 @@ console.log(`${n} tests passed`);
   test("homework: every task has its own key and the form the server accepts", () => {
     const all = TASKS.flatMap((g) => g.tasks);
     assert.equal(new Set(all.map((t) => t.k + t.i)).size, all.length);
-    for (const t of all) { assert.match(`${t.k}|${t.i}`, /^(p\|\d{1,2}-(grammar|write|speak)|l\|[a-z0-9-]+(\/[a-z0-9-]+){1,2})$/); assert.equal(taskOf(t.k, t.i), t); }
+    for (const t of all) { assert.match(`${t.k}|${t.i}`, /^(p\|\d{1,3}-(grammar|write|speak)|l\|[a-z0-9-]+(\/[a-z0-9-]+){1,2})$/); assert.equal(taskOf(t.k, t.i), t); }
   });
   test("reminder: every day at the chosen time, until the day before the exam", () => {
     const f = reminderFile("07:30", new Date(2026, 11, 27, 22), "2027-01-31", "https://example.com");
@@ -223,6 +233,54 @@ console.log(`${n} tests passed`);
     assert.equal(GRAMMAR_NE.length, STAGES.length);
     const german = " ihr aufstehen wohin den möchte haben fahren mit sollen weil dass als einen mich nach wenn ob mir deshalb".split(" ");
     STAGES.forEach((s, i) => { assert.ok(s.grammar.text.includes(german[i]) && GRAMMAR_NE[i].includes(german[i]), s.grammar.title); assert.match(GRAMMAR_NE[i], /[\u0900-\u097F]/); });
+  });
+}
+{
+  const L = await import(src + "data/levels.ts");
+  const { A1_STAGES } = await import(src + "data/a1.ts");
+  const { FORMS, TEILE_A1, formRight } = await import(src + "data/lesen.a1.ts");
+  const P = await import(src + "data/path.ts");
+  const { passageText } = await import(src + "lib/passage.ts");
+  const { evidence } = await import(src + "lib/evidence.ts");
+  const { checkWriting } = await import(src + "lib/writing.ts");
+  const { readiness } = await import(src + "lib/ready.ts");
+  test("levels: every stage has its own number, and the old A2 numbers stay", () => {
+    assert.equal(new Set(L.ALL_STAGES.map((s) => s.n)).size, 32);
+    assert.deepEqual([1, 20, 101, 112].map(L.stageName), ["A2, stage 1", "A2, stage 20", "A1, stage 1", "A1, stage 12"]);
+    assert.equal(L.getStage(1).title, "Getting to know people");
+    assert.equal(L.getStage(113), undefined);
+    for (const { n, stage } of L.ALL_STAGES) assert.equal(L.getStage(n), stage);
+  });
+  test("A1 course: known words, each taught once, every word that only A1 has is taught", () => {
+    const words = P.levelWords("a1");
+    assert.ok(words.every(Boolean));
+    assert.equal(new Set(words).size, words.length);
+    for (const l of P.A1_STAGE_WORDS.flat()) assert.ok(l.length >= 10 && l.length <= 12, String(l.length));
+    for (const id of A1_ONLY) assert.ok(words.some((x) => x.id === id), id);
+    for (const x of words) assert.ok(CORE[x.id], x.id);
+  });
+  test("A1 course: tasks are complete, and the checklist accepts every sample", () => {
+    for (const s of A1_STAGES) {
+      assert.equal(s.write.points.length, 3); assert.equal(s.speak.cards.length, 4); assert.match(s.ne, /[\u0900-\u097F]/);
+      for (const x of s.grammar.q) { assert.equal(x.s.split("___").length, 2); assert.equal(new Set(x.o).size, x.o.length); }
+      const bad = checkWriting(s.write.sample, s.write).filter((h) => !h.ok);
+      assert.deepEqual(bad, [], s.title);
+    }
+  });
+  test("A1 reading: three parts of five, every reason is quoted from the text", () => {
+    assert.deepEqual(TEILE_A1.map((t) => t.sets.map((s) => s.questions.length).join()), ["5", "5", "5"]);
+    for (const t of TEILE_A1) for (const s of t.sets) for (const x of s.questions) {
+      assert.ok(x.options.some((o) => o.key === x.answer), x.prompt);
+      assert.ok(evidence(x.explain, passageText(s.passage)).length, `${s.slug} ${x.id}`);
+    }
+    for (const f of FORMS) assert.equal(f.fields.filter((x) => x.ok).length, 5);
+    assert.ok(formRight(["am Abend"], " Am  abend. ") && !formRight(["Rita"], "Rito") && !formRight(["Rita"], ""));
+  });
+  test("A1 is measured on its own", () => {
+    const best = { "a1-teil-1/neu-in-hamburg": 5, "a1-teil-2/wo-finden-sie-das": 5, "teil-1/momos-in-berlin": 1 };
+    assert.equal(readiness(best, { "101-write": 1 }, "a1").map((m) => m.level).join(), "good,new,practise,new");
+    assert.equal(readiness(best, { "101-write": 1 }, "a1")[2].next, "/learn/102/write");
+    assert.equal(readiness(best, { "101-write": 1 }, "a2")[2].level, "new");
   });
   console.log(`${n} rule tests in all`);
 }

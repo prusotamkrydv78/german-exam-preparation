@@ -3,17 +3,18 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { BookOpenText, Check, ChevronRight, Languages, MessageCircle, PenLine, Shapes } from "lucide-react";
-import { STAGES, type Stage } from "@/data/course";
-import { GRAMMAR_NE } from "@/data/grammar.ne";
-import { STAGE_WORDS, topicOf } from "@/data/path";
-import { TOPIC_WORDS } from "@/data/allWords";
+import type { Stage } from "@/data/course";
+import { grammarNe } from "@/data/grammar.ne";
+import { getLevel, getStage, inLevel, levelOf } from "@/data/levels";
+import { levelWords, stageWords, topicOf } from "@/data/path";
+import { setLevel, useLevel } from "@/lib/level";
 import { api } from "@/lib/api";
 import { countActivity } from "@/lib/activity";
 import { DRAFT_MAX, setDraft, useDrafts } from "@/lib/drafts";
 import { useMe } from "@/lib/me";
 import { lang } from "@/lib/settings";
 import { finish, usePath } from "@/lib/path";
-import { LENGTH, countWords } from "@/lib/writing";
+import { countWords, lengthOf } from "@/lib/writing";
 import { isStarted, useProgress } from "@/lib/vocabProgress";
 import { useRouter } from "next/navigation";
 import { useSession } from "./session/Session";
@@ -29,13 +30,14 @@ const Dot = ({ done, n }: { done: boolean; n?: ReactNode }) => (
 
 export function StageList() {
   const { current, state } = usePath();
+  const { base, stages } = getLevel(useLevel());
   return (
     <ol className={`${panel} grid divide-y divide-line overflow-hidden`}>
-      {STAGES.map((s, i) => {
-        const st = state(i + 1), here = current === i + 1;
+      {stages.map((s, i) => {
+        const n = base + i + 1, st = state(n), here = current === n;
         return (
           <li key={s.title} className={here ? "bg-mark-soft" : ""}>
-            <Link href={`/learn/${i + 1}`} className={`flex min-h-16 items-center gap-4 px-4 py-2.5 transition-colors sm:px-5 ${here ? "" : "hover:bg-tint"}`}>
+            <Link href={`/learn/${n}`} className={`flex min-h-16 items-center gap-4 px-4 py-2.5 transition-colors sm:px-5 ${here ? "" : "hover:bg-tint"}`}>
               <Dot done={st.count === st.total} n={i + 1} />
               <span className="min-w-0 flex-1"><span className="block font-medium leading-snug">{s.title}</span><span className={`block text-sm ${here ? "" : "text-muted"}`}>{s.can}</span></span>
               <span className={`shrink-0 text-sm tabular-nums ${here ? "font-medium" : "text-muted"}`}>{here && st.count === 0 ? "Start here" : st.count ? `${st.count} / ${st.total}` : ""}</span>
@@ -49,14 +51,14 @@ export function StageList() {
 }
 
 export function StageSteps({ n }: { n: number }) {
-  const s = STAGES[n - 1], lessons = STAGE_WORDS[n - 1];
+  const s = getStage(n)!, lessons = stageWords(n), level = levelOf(n);
   const st = usePath().state(n);
   const p = useProgress();
   const { open, node } = useSession();
   const rows: { Icon: typeof Check; title: string; meta: string; done: boolean; href?: string; run?: () => void }[] = [
     ...lessons.map((words, i) => ({
       Icon: Languages, title: `Words ${i + 1}`, meta: [...new Set(words.map(topicOf))].slice(0, 2).join(", ") + (words.some((w) => isStarted(p, w.id)) && !st.words[i] ? `, ${words.filter((w) => isStarted(p, w.id)).length} of ${words.length} met` : ` and more, ${words.length} words`), done: st.words[i],
-      run: () => open({ title: `Stage ${n}, words ${i + 1}`, mode: st.words[i] ? "cards" : "learn", words, pool: TOPIC_WORDS }),
+      run: () => open({ title: `Stage ${inLevel(n)}, words ${i + 1}`, mode: st.words[i] ? "cards" : "learn", words, pool: levelWords(level.id) }),
     })),
     { Icon: Shapes, title: "Grammar", meta: s.grammar.title, done: st.steps.grammar, href: `/learn/${n}/grammar` },
     ...(s.read ? [{ Icon: BookOpenText, title: "Reading", meta: "Lesen, 5 questions", done: !!st.read, href: `/lesen/${s.read}` }] : []),
@@ -79,16 +81,17 @@ export function StageSteps({ n }: { n: number }) {
           return <li key={r.title}>{r.href ? <Link href={r.href} className={cls}>{inside}</Link> : <button onClick={r.run} className={cls}>{inside}</button>}</li>;
         })}
       </ol>
-      {next < 0 && n < STAGES.length && <Link href={`/learn/${n + 1}`} className={`${btn.primary} mt-5`}>Go to stage {n + 1}: {STAGES[n].title}</Link>}
+      {next < 0 && inLevel(n) < level.stages.length && <Link href={`/learn/${n + 1}`} className={`${btn.primary} mt-5`}>Go to stage {inLevel(n + 1)}: {getStage(n + 1)!.title}</Link>}
+      {next < 0 && level.id === "a1" && inLevel(n) === level.stages.length && <Link href="/learn" onClick={() => setLevel("a2")} className={`${btn.primary} mt-5`}>Go on with A2</Link>}
       {node}
     </>
   );
 }
 
-const Back = ({ n }: { n: number }) => <Link href={`/learn/${n}`} className={`${btn.primary} w-full sm:w-auto sm:px-8`}>Back to stage {n}</Link>;
+const Back = ({ n }: { n: number }) => <Link href={`/learn/${n}`} className={`${btn.primary} w-full sm:w-auto sm:px-8`}>Back to stage {inLevel(n)}</Link>;
 
 export function Grammar({ n }: { n: number }) {
-  const g = STAGES[n - 1].grammar;
+  const g = getStage(n)!.grammar;
   const l = lang.use();
   const [picks, setPicks] = useState<Record<number, string>>({});
   const all = g.q.every((_, i) => picks[i]);
@@ -104,7 +107,7 @@ export function Grammar({ n }: { n: number }) {
     <div className="grid items-start gap-4 lg:grid-cols-2">
       <section className={`${panel} p-5 sm:p-6`}>
         {l !== "ne" && <p className="text-[17px] leading-relaxed">{g.text}</p>}
-        {l !== "en" && <p lang="ne" className={`text-[17px] leading-relaxed ${l === "both" ? "mt-4 border-t border-line pt-4" : ""}`}>{GRAMMAR_NE[n - 1]}</p>}
+        {l !== "en" && <p lang="ne" className={`text-[17px] leading-relaxed ${l === "both" ? "mt-4 border-t border-line pt-4" : ""}`}>{grammarNe(n)}</p>}
         <ul className="mt-5 divide-y divide-line border-t border-line">
           {g.ex.map(([de, en]) => <li key={de} className="py-3"><p lang="de" className="font-serif text-xl font-medium leading-snug">{de}</p><p className="mt-0.5 text-[15px] text-muted">{en}</p></li>)}
         </ul>
@@ -132,18 +135,18 @@ export function Grammar({ n }: { n: number }) {
 }
 const NotChecked = () => <p className="text-sm text-muted lg:col-span-2">Not checked by a teacher yet</p>;
 export function Write({ n }: { n: number }) {
-  const w: Stage["write"] = STAGES[n - 1].write;
+  const w: Stage["write"] = getStage(n)!.write;
   const text = useDrafts()[n]?.x ?? "";
   const me = useMe();
   const router = useRouter();
   const [sample, setSample] = useState(false);
   const words = countWords(text);
-  const [from, to] = LENGTH[w.kind];
+  const [from, to] = lengthOf(w);
   const [ticked, setTicked] = useState<string[]>([]);
   const set = (t: string) => setDraft(n, t);
   const done = () => { finish(n, "write"); countActivity(5); };
   const post = async () => {
-    const r = await api<{ id: string }>("posts", { kind: "writing", stage: n, title: `${w.kind} to ${w.to}`, body: text });
+    const r = await api<{ id: string }>("posts", { kind: "writing", stage: n, level: levelOf(n).id, title: `${w.kind} to ${w.to}`, body: text });
     done();
     router.push(`/community/post?id=${r.id}`);
   };
@@ -172,7 +175,7 @@ export function Write({ n }: { n: number }) {
           </div>
         )}
         <div className="mt-5 border-t border-line pt-5">
-          {words < 15 ? <p className="text-muted">Write at least 15 words. Then you can compare it with a sample and ask others to correct it.</p> : (
+          {words < Math.min(15, from) ? <p className="text-muted">Write at least {Math.min(15, from)} words. Then you can compare it with a sample and ask others to correct it.</p> : (
             <Form onSend={me ? post : async () => router.push(`/join?next=/learn/${n}/write`)} button={me ? "Ask others to correct it" : "Create an account to get it corrected"}>
               <button type="button" onClick={() => { setSample(!sample); done(); }} className={btn.secondary}>{sample ? "Hide the sample" : "Compare with a sample"}</button>
             </Form>
@@ -185,7 +188,7 @@ export function Write({ n }: { n: number }) {
 }
 
 export function Speak({ n }: { n: number }) {
-  const s = STAGES[n - 1].speak;
+  const s = getStage(n)!.speak;
   const [i, setI] = useState(0);
   const end = i >= s.cards.length;
   return (
@@ -199,7 +202,7 @@ export function Speak({ n }: { n: number }) {
           {end ? <><Back n={n} /><button onClick={() => setI(0)} className={btn.secondary}>Again</button></> : <><button onClick={() => { if (i === s.cards.length - 1) { finish(n, "speak"); countActivity(5); } setI(i + 1); }} className={`${btn.primary} flex-1 sm:flex-none sm:px-8`}>I said it</button><span className="text-sm tabular-nums text-muted">Card {i + 1} of {s.cards.length}</span></>}
         </div>
         <div className="mt-6 space-y-5 border-t border-line pt-5"><Recorder /><Sample n={n} />
-          {s.teil === 3 && <p className="text-[15px]">Practise with a partner who answers: <Link href="/sprechen/teil-3" className="underline underline-offset-4">Find a time together</Link></p>}
+          {s.teil === 3 && levelOf(n).id === "a2" && <p className="text-[15px]">Practise with a partner who answers: <Link href="/sprechen/teil-3" className="underline underline-offset-4">Find a time together</Link></p>}
         </div>
       </section>
       <aside className={`${panel} p-5`}>

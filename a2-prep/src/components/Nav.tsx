@@ -10,7 +10,9 @@ import { useDaysLeft, useExamOver } from "@/lib/examDate";
 import { lang } from "@/lib/settings";
 import { useMe } from "@/lib/me";
 import { unread } from "@/lib/sync";
+import { SITE } from "@/lib/site";
 import { PUBLIC } from "@/lib/edition";
+import { LevelSwitch } from "./Level";
 
 // main: also in the bar at the bottom of a phone
 const ITEMS = [
@@ -52,10 +54,10 @@ function useNav() {
 
 export function Logo() {
   return (
-    <Link href="/" className="inline-flex items-center gap-2 text-[17px] font-medium">
-      <span className="rounded-t-[5px] rounded-b-[2px] bg-mark px-1.5 py-0.5 font-serif text-[15px] font-semibold text-[#1b1b1a]">A2</span>
-      Prep Nepal
-    </Link>
+    <span className="inline-flex items-center gap-2 whitespace-nowrap">
+      <LevelSwitch />
+      <Link href="/" aria-label={SITE} className="text-[17px] font-medium">Prep Nepal</Link>
+    </span>
   );
 }
 
@@ -105,7 +107,7 @@ export function MobileTop() {
     <header className="flex h-13 items-center justify-between border-b border-line px-4 md:hidden">
       <Logo />
       <span className="flex items-center gap-1">
-        <span className="text-sm tabular-nums text-muted">{days === null || over ? "" : days === 0 ? "Exam today" : `${days} ${days === 1 ? "day" : "days"} to go`}</span>
+        <span className="text-sm tabular-nums text-muted max-[359px]:hidden">{days === null || over ? "" : days === 0 ? "Exam today" : `${days} ${days === 1 ? "day" : "days"}`}</span>
         <Link href={me ? "/account" : "/login"} aria-label={me ? "Account" : "Log in"} className="flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-tint hover:text-ink"><CircleUserRound size={20} strokeWidth={1.5} aria-hidden /></Link>
         <Link href="/settings" aria-label="Settings" className="-mr-2.5 flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-tint hover:text-ink"><Settings size={20} strokeWidth={1.5} aria-hidden /></Link>
       </span>

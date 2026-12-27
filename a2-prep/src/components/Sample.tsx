@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Play, Square } from "lucide-react";
-import { SAMPLES, sampleKey } from "@/data/sprechen";
+import { sampleKey, sampleOf } from "@/data/sprechen";
 import { useRecordings } from "./Listen";
 import { btn } from "./ui";
 
@@ -10,7 +10,7 @@ import { btn } from "./ui";
 export default function Sample({ n }: { n: number }) {
   const rec = useRecordings();
   const [open, setOpen] = useState(false);
-  const key = sampleKey(n), on = rec.now === key, lines = SAMPLES[n - 1], two = lines.some((l) => l[0] === "w");
+  const key = sampleKey(n), on = rec.now === key, lines = sampleOf(n), two = lines.some((l) => l[0] === "w");
   if (!open) return <button onClick={() => setOpen(true)} className={btn.secondary}>Compare with a sample</button>;
   return (
     <div className="rise rounded-xl bg-tint p-4">

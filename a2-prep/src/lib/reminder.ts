@@ -8,7 +8,7 @@ export function reminderFile(time: string, today: Date, examDate: string, site: 
   const until = last >= new Date(today.getFullYear(), today.getMonth(), today.getDate()) ? `;UNTIL=${day(last)}T235959` : "";
   const start = `${day(today)}T${time.replace(":", "")}00`;
   return [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//A2 Prep Nepal//Reminder//EN", "BEGIN:VEVENT",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//German Prep Nepal//Reminder//EN", "BEGIN:VEVENT",
     "UID:daily-practice@a2-prep", `DTSTAMP:${today.toISOString().replace(/[-:]|\.\d+/g, "")}`, `DTSTART:${start}`, "DURATION:PT15M",
     `RRULE:FREQ=DAILY${until}`, "SUMMARY:Deutsch lernen", `URL:${site}`, "DESCRIPTION:Your German words are waiting", "TRANSP:TRANSPARENT",
     "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:PT0M", "DESCRIPTION:Deutsch lernen", "END:VALARM", "END:VEVENT", "END:VCALENDAR", "",

@@ -2,15 +2,16 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Source_Serif_4 } from "next/font/google";
 import { BottomNav, MobileTop, Sidebar } from "@/components/Nav";
 import Offline, { Sync } from "@/components/Offline";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const serif = Source_Serif_4({ variable: "--font-serif", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "A2 Prep Nepal", template: "%s · A2 Prep Nepal" },
-  description: "Learn German A2 step by step and together, with Nepali meanings.",
-  appleWebApp: { capable: true, title: "A2 Prep", statusBarStyle: "default" },
+  title: { default: `${SITE}: learn German A1 and A2`, template: `%s · ${SITE}` },
+  description: "Learn German step by step and together, from your first word (A1) to A2, with Nepali meanings.",
+  appleWebApp: { capable: true, title: "German Prep", statusBarStyle: "default" },
   icons: { icon: "/icon-192.png", apple: "/icon-192.png" },
 };
 
@@ -35,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <main id="main" className="flex-1 pb-12">{children}</main>
             <footer className="px-4 pb-24 text-xs leading-relaxed text-muted sm:px-8 md:pb-6">
               <p className="mx-auto max-w-5xl border-t border-line pt-4">
-                A2 Prep Nepal is a free, independent study site, not affiliated with or endorsed by the Goethe-Institut.
+                {SITE} is a free, independent study site, not affiliated with or endorsed by the Goethe-Institut.
                 All practice texts are original. Check official exam details with your exam centre.
               </p>
             </footer>

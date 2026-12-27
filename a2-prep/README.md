@@ -1,6 +1,6 @@
-# A2 Prep Nepal
+# German Prep Nepal
 
-The website: a German A2 course in 20 stages with Nepali meanings, study groups and a community. It needs the backend in `../a2-api` for accounts. Lessons also work without it and offline.
+The website: a German course for A1 (12 stages) and A2 (20 stages) with Nepali meanings, exam practice, study groups and a community. It needs the backend in `../a2-api` for accounts. Lessons also work without it and offline.
 
 Start both with `../start.cmd`. How to put it online: `../md/launch/Hosting the app.md`.
 
@@ -22,7 +22,9 @@ Start both with `../start.cmd`. How to put it online: `../md/launch/Hosting the 
 - `vocab-src/*.txt`: all words, article, plural or Perfekt, English. Rebuild with `node scripts/build-vocab.mjs`.
 - `content-src/*.txt`: core words with Nepali meaning and sentence.
 - `content-src/checks.csv`: what people have checked. If a text changes, its check no longer counts.
-- `src/data/course.ts`: the 20 stages with grammar, writing and speaking.
+- `src/data/levels.ts`: the levels. A new one (B1) is one more entry here, plus its id in `a2-api/Levels.cs`. Stage numbers are fixed: A2 is 1 to 20, A1 is 101 to 112.
+- `src/data/a1.ts`, `lesen.a1.ts`, `hoeren.a1.ts`: everything of A1. Words that only A1 teaches are in `content-src/a1.txt`.
+- `src/data/course.ts`: the 20 stages of A2 with grammar, writing and speaking.
 - `src/data/hoeren.ts`: the listening practice. After a change in a dialogue, record it again: see the top of `scripts/make-dialogues.py`. It lists sentences to check by ear.
 - `src/data/sprechen.ts`: the spoken sample answers and the calendar task, recorded in the same way.
 - `src/lib/exam.ts`: which texts the practice exam uses, its times and points.

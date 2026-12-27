@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
-  Bike, Book, Briefcase, BrushCleaning, Bus, Cake, Car, Check, Clapperboard, Coffee, CookingPot, DoorOpen, Footprints, Goal,
-  Headphones, Heater, Lamp, Palette, Play, Square, Thermometer, TrainFront, Truck, Volume2, Watch, Waves, X, type LucideIcon,
+  Bike, Book, Briefcase, BrushCleaning, Bus, Cake, Car, Check, Clapperboard, Coffee, CookingPot, DoorOpen, Footprints, GlassWater, Goal,
+  Headphones, Heater, Lamp, Milk, Palette, Play, Square, Thermometer, TrainFront, Truck, Volume2, Watch, Waves, X, type LucideIcon,
 } from "lucide-react";
 import { trackKey, type HoerenSet, type HoerenTeil, type Line, type Pic } from "@/data/hoeren";
 import { countActivity } from "@/lib/activity";
@@ -14,8 +14,8 @@ import { Text } from "./Passage";
 import { btn, panel } from "./ui";
 
 export const PICTURES: Record<string, LucideIcon> = {
-  Bike, Book, Briefcase, BrushCleaning, Bus, Cake, Car, Clapperboard, Coffee, CookingPot, DoorOpen, Footprints, Goal,
-  Headphones, Heater, Lamp, Palette, Thermometer, TrainFront, Truck, Watch, Waves,
+  Bike, Book, Briefcase, BrushCleaning, Bus, Cake, Car, Clapperboard, Coffee, CookingPot, DoorOpen, Footprints, GlassWater, Goal,
+  Headphones, Heater, Lamp, Milk, Palette, Thermometer, TrainFront, Truck, Watch, Waves,
 };
 const none = () => {};
 

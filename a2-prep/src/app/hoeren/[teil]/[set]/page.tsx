@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { HOEREN, getHoeren, hoerenId } from "@/data/hoeren";
+import { getHoeren, hoerenId } from "@/data/hoeren";
+import { LEVELS } from "@/data/levels";
 import Listen from "@/components/Listen";
 import { Page, PageHead } from "@/components/ui";
 
@@ -8,7 +9,7 @@ import { Page, PageHead } from "@/components/ui";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return HOEREN.flatMap((t) => t.sets.map((s) => ({ teil: t.slug, set: s.slug })));
+  return LEVELS.flatMap((l) => l.hoeren).flatMap((t) => t.sets.map((s) => ({ teil: t.slug, set: s.slug })));
 }
 
 export async function generateMetadata({ params }: PageProps<"/hoeren/[teil]/[set]">): Promise<Metadata> {
@@ -22,7 +23,7 @@ export default async function HoerenSetPage({ params }: PageProps<"/hoeren/[teil
   const found = getHoeren(teil, set);
   if (!found) notFound();
   const { teil: t, set: s } = found;
-  const all = HOEREN.flatMap((x) => x.sets.map((y) => ({ id: hoerenId(x.slug, y.slug), label: `Next: Teil ${x.number}` })));
+  const all = LEVELS.find((l) => l.hoeren.includes(t))!.hoeren.flatMap((x) => x.sets.map((y) => ({ id: hoerenId(x.slug, y.slug), label: `Next: Teil ${x.number}` })));
   const next = all[all.findIndex((x) => x.id === hoerenId(t.slug, s.slug)) + 1];
   return (
     <Page>

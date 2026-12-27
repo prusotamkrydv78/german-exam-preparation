@@ -7,7 +7,8 @@ import { AD_OPTIONS, type Gloss, type PracticeSet } from "@/data/lesen";
 import { evidence } from "@/lib/evidence";
 import { saveBest } from "@/lib/scores";
 import { countActivity } from "@/lib/activity";
-import Passage, { passageText } from "./Passage";
+import { passageText } from "@/lib/passage";
+import Passage from "./Passage";
 import { btn, panel } from "./ui";
 
 type Props = { id: string; set: PracticeSet; teilNumber: number; minutes: number; next: { href: string; label: string } | null };
@@ -58,7 +59,8 @@ export default function Practice({ id, set, teilNumber, minutes, next }: Props) 
     window.scrollTo({ top: 0 });
   };
 
-  const task = isAds
+  const two = set.questions[0].options.length === 2;
+  const task = set.questions[0].answer.length > 1 ? "Is the sentence right (richtig) or wrong (falsch)?" : two ? "Which one fits: a or b?" : isAds
     ? "Which ad fits each person? Choose x if none fits."
     : teilNumber === 2 ? "Where do you go? Choose a, b or c." : "Choose the right answer: a, b or c.";
 
@@ -134,7 +136,7 @@ export default function Practice({ id, set, teilNumber, minutes, next }: Props) 
                           : on ? "border-ink bg-mark-soft" : "border-line hover:bg-tint";
                         return (
                           <button key={o.key} type="button" lang="de" onClick={() => choose(q.id, o.key)} aria-pressed={on} aria-disabled={checked} className={`flex min-h-12 w-full items-center gap-3 rounded-[10px] border transition-colors ${isAds ? "justify-center font-medium" : "px-3.5 py-2 text-left"} ${style}`}>
-                            <span className={isAds ? "" : "w-4 shrink-0 text-muted"}>{o.key}</span>
+                            {o.key.length === 1 && <span className={isAds ? "" : "w-4 shrink-0 text-muted"}>{o.key}</span>}
                             {!isAds && <span className="flex-1 leading-snug">{o.text}</span>}
                             {!isAds && checked && right && <Check size={18} className="shrink-0 text-good" aria-label="Correct answer" />}
                             {!isAds && checked && on && !right && <X size={18} className="shrink-0 text-bad" aria-label="Your answer" />}

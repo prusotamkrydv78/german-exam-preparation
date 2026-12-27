@@ -6,7 +6,7 @@ namespace A2Api.Endpoints;
 
 public static partial class Groups
 {
-    record Edit(string? Name, string? About, bool Open, int Goal);
+    record Edit(string? Name, string? About, bool Open, int Goal, string? Level);
     record Join(string? Code, Guid? Id);
     record Who(Guid UserId);
     record Say(string? Body);
@@ -16,7 +16,7 @@ public static partial class Groups
     record NewHomework(string? K, string? I, int? Due);
 
     const int MaxMembers = 60, MaxHomework = 30;
-    [GeneratedRegex(@"^(p\|\d{1,2}-(grammar|write|speak)|l\|[a-z0-9\-]+(/[a-z0-9\-]+){1,2})$")] private static partial Regex GoodTask();
+    [GeneratedRegex(@"^(p\|\d{1,3}-(grammar|write|speak)|l\|[a-z0-9\-]+(/[a-z0-9\-]+){1,2})$")] private static partial Regex GoodTask();
     [GeneratedRegex(@"^[\p{L}\p{N}_\-]{1,80}$")] private static partial Regex GoodId();
     static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
@@ -55,7 +55,7 @@ public static partial class Groups
             var c = code.ToUpperInvariant();
             return await db.Groups.Where(g => g.Code == c).Select(g => new { g.Name, g.About, Members = db.Members.Count(m => m.GroupId == g.Id && !m.Removed) }).FirstOrDefaultAsync() ?? throw new Fail(404, "No group has this code");
         });
-        api.MapGet("groups", async (Db db, Me me) =>
+        api.MapGet("groups", async (string? level, Db db, Me me) =>
         {
             var u = await me.Need();
             var all = db.Groups.Select(g => new { g, n = db.Members.Count(m => m.GroupId == g.Id && !m.Removed) });
@@ -63,11 +63,11 @@ public static partial class Groups
             var blocked = db.Blocks.Where(b => b.UserId == u.Id).Select(b => b.OtherId);
             var mine = await all.Where(x => db.Members.Any(m => m.GroupId == x.g.Id && m.UserId == u.Id && !m.Removed)).OrderBy(x => x.g.Name).Select(x => new
             {
-                x.g.Id, x.g.Name, x.g.About, x.g.Goal, Members = x.n,
+                x.g.Id, x.g.Name, x.g.About, x.g.Goal, x.g.Level, Members = x.n,
                 Week = db.Activity.Where(a => a.Day >= monday && db.Members.Any(m => m.GroupId == x.g.Id && !m.Removed && m.UserId == a.UserId)).Sum(a => (int?)a.Answers) ?? 0,
                 Unread = db.Messages.Any(c => c.GroupId == x.g.Id && !c.Hidden && c.UserId != u.Id && !blocked.Contains(c.UserId) && c.Id > db.Members.Where(m => m.GroupId == x.g.Id && m.UserId == u.Id).Select(m => m.ReadId).First()),
             }).ToListAsync();
-            var open = await all.Where(x => x.g.Open && x.n < MaxMembers && !db.Members.Any(m => m.GroupId == x.g.Id && m.UserId == u.Id)).OrderByDescending(x => x.n).Take(20).Select(x => new { x.g.Id, x.g.Name, x.g.About, Members = x.n }).ToListAsync();
+            var open = await all.Where(x => x.g.Open && x.n < MaxMembers && !db.Members.Any(m => m.GroupId == x.g.Id && m.UserId == u.Id)).OrderByDescending(x => x.g.Level == level).ThenByDescending(x => x.g.Level == "").ThenByDescending(x => x.n).Take(20).Select(x => new { x.g.Id, x.g.Name, x.g.About, x.g.Level, Members = x.n }).ToListAsync();
             return new { mine, open };
         });
         api.MapPost("groups", async (Edit d, Db db, Me me) =>
@@ -75,7 +75,7 @@ public static partial class Groups
             var u = await me.Need();
             me.Limit("group", 5, 86_400);
             await Room(db, u.Id);
-            var g = new Group { Id = Guid.CreateVersion7(), Name = Text.Clean(d.Name, 50, "Name", 3), About = Text.Clean(d.About, 200, "Description", 0), Open = d.Open, Goal = CleanGoal(d.Goal), Code = Secret.Code(6), OwnerId = u.Id, Created = Clock.Now };
+            var g = new Group { Id = Guid.CreateVersion7(), Name = Text.Clean(d.Name, 50, "Name", 3), About = Text.Clean(d.About, 200, "Description", 0), Open = d.Open, Goal = CleanGoal(d.Goal), Level = Levels.Clean(d.Level), Code = Secret.Code(6), OwnerId = u.Id, Created = Clock.Now };
             db.Groups.Add(g);
             db.Members.Add(new Member { GroupId = g.Id, UserId = u.Id, Joined = Clock.Now });
             await db.SaveChangesAsync();
@@ -114,7 +114,7 @@ public static partial class Groups
             return new
             {
                 Homework = tasks.Select(h => new { h.Id, K = h.Kind, I = h.Item, h.Due, Mine = done.Any(x => x.Id == h.Id && x.UserId == u.Id), Done = done.Count(x => x.Id == h.Id && x.UserId != g.OwnerId), Who = isOwner ? done.Where(x => x.Id == h.Id && x.UserId != u.Id).Select(x => x.UserId).ToArray() : null }),
-                g.Id, g.Name, g.About, g.Code, g.Open, g.Goal, Owner = g.OwnerId == u.Id, g.OwnerId,
+                g.Id, g.Name, g.About, g.Code, g.Open, g.Goal, g.Level, Owner = g.OwnerId == u.Id, g.OwnerId,
                 Week = acts.Sum(a => a.N),
                 Members = members.Select(m => new { m.Id, m.Username, m.Name, m.Known, m.Stage, Online = m.Seen > now - 300_000, Days = acts.Count(a => a.UserId == m.Id), Answers = acts.Where(a => a.UserId == m.Id).Sum(a => a.N) }),
                 Challenges = ch,
@@ -124,8 +124,8 @@ public static partial class Groups
         {
             var u = await me.Need();
             if ((await In(db, id, u.Id)).OwnerId != u.Id) throw new Fail(403, "Only the owner can do this");
-            var (name, about, goal) = (Text.Clean(d.Name, 50, "Name", 3), Text.Clean(d.About, 200, "Description", 0), CleanGoal(d.Goal));
-            await db.Groups.Where(g => g.Id == id).ExecuteUpdateAsync(x => x.SetProperty(g => g.Name, name).SetProperty(g => g.About, about).SetProperty(g => g.Open, d.Open).SetProperty(g => g.Goal, goal));
+            var (name, about, goal, level) = (Text.Clean(d.Name, 50, "Name", 3), Text.Clean(d.About, 200, "Description", 0), CleanGoal(d.Goal), Levels.Clean(d.Level));
+            await db.Groups.Where(g => g.Id == id).ExecuteUpdateAsync(x => x.SetProperty(g => g.Name, name).SetProperty(g => g.About, about).SetProperty(g => g.Open, d.Open).SetProperty(g => g.Goal, goal).SetProperty(g => g.Level, level));
             return new { ok = true };
         });
         api.MapPost("groups/{id:guid}/leave", async (Guid id, Db db, Me me) =>

@@ -1,5 +1,9 @@
 // The grammar explanations of the 20 stages in Nepali, in the same order as in course.ts.
 // An AI model wrote them. No Nepali speaker has checked them yet.
+import { A1_STAGES } from "./a1";
+import { inLevel, levelOf } from "./levels";
+
+export const grammarNe = (n: number) => (levelOf(n).id === "a1" ? A1_STAGES[inLevel(n) - 1].ne : GRAMMAR_NE[n - 1]);
 export const GRAMMAR_NE = [
   "साधारण वाक्यमा क्रिया सधैँ दोस्रो स्थानमा आउँछ। वाक्य समय वा ठाउँबाट सुरु भयो भने कर्ता क्रियाको पछि सर्छ। हो/होइनमा उत्तर आउने प्रश्नमा क्रिया सबैभन्दा पहिले आउँछ।",
   "मालिक को हो भन्नेले शब्द तय गर्छ: पुरुषका लागि sein, महिलाका लागि ihr। कुन चीज हो भन्नेले अन्त्य तय गर्छ: die भएका शब्द र बहुवचनको अगाडि -e थपिन्छ।",

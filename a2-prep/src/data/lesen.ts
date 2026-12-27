@@ -1,6 +1,8 @@
 // Lesen (reading) content for Goethe-Zertifikat A2 practice.
 // All texts are original, written in the style of the exam. Not official Goethe material.
 
+import { TEILE_A1 } from "./lesen.a1";
+
 export type Option = { key: string; text: string };
 export type Question = {
   id: string;
@@ -15,7 +17,8 @@ export type Passage =
   | { kind: "article"; headline: string; paragraphs: string[] }
   | { kind: "directory"; title: string; floors: { floor: string; items: string[] }[] }
   | { kind: "email"; from: string; subject: string; paragraphs: string[] }
-  | { kind: "ads"; ads: { key: string; title: string; body: string }[] };
+  | { kind: "ads"; ads: { key: string; title: string; body: string }[] }
+  | { kind: "notices"; groups: { label: string; items: { key?: string; title: string; body: string }[] }[] }; // A1: letters, pairs of ads, signs
 
 export type PracticeSet = {
   slug: string;
@@ -637,8 +640,9 @@ export const TEILE: Teil[] = [
 
 export const AD_OPTIONS = ["a", "b", "c", "d", "e", "f", "x"];
 
+const ALL = [...TEILE, ...TEILE_A1];
 export function getTeil(slug: string) {
-  return TEILE.find((t) => t.slug === slug);
+  return ALL.find((t) => t.slug === slug);
 }
 export function getSet(teilSlug: string, setSlug: string) {
   const teil = getTeil(teilSlug);

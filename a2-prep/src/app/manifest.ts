@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
+import { SITE } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "A2 Prep Nepal",
-    short_name: "A2 Prep",
-    description: "German A2 words with Nepali meanings",
+    name: SITE,
+    short_name: "German Prep",
+    description: "Learn German A1 and A2 with Nepali meanings",
     start_url: "/",
     display: "standalone",
     background_color: "#f7f7f5",

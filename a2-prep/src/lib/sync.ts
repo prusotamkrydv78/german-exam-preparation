@@ -1,11 +1,11 @@
 "use client";
 
-import { STAGES } from "@/data/course";
 import { ApiError, api } from "./api";
 import { readActivity } from "./activity";
 import { OLD, readDrafts, type Drafts } from "./drafts";
 import { readDone, currentStage, type Done } from "./path";
 import { createStore } from "./store";
+import { readLevel } from "./level";
 import { isKnown, readProgress, type Progress } from "./vocabProgress";
 import { readMarks, type Marks } from "./marks";
 import { PACES } from "./schedule";
@@ -15,7 +15,7 @@ import { PACES } from "./schedule";
 type Row = { k: string; i: string; d: unknown; t: number };
 type State = { since: number; sent: number; set: Record<string, string>; device: string };
 const KEY = "a2prep:sync";
-const SETTINGS = ["exam-date", "pace", "lang"];
+const SETTINGS = ["exam-date", "pace", "lang", "level"];
 export const unread = createStore<boolean>("a2prep:unread", false, (raw) => raw === "true");
 
 const state = (): State => {
@@ -43,7 +43,7 @@ async function run() {
   const ids = Object.keys(words);
   const res = await api<{ now: number; items: Row[]; unread: boolean }>("sync", {
     since: s.since, device: s.device, days: readActivity(), items,
-    met: ids.length, known: ids.filter((i) => isKnown(words, i)).length, stage: Math.min(currentStage(words, best, done), STAGES.length),
+    met: ids.length, known: ids.filter((i) => isKnown(words, i)).length, stage: currentStage(words, best, done, readLevel()),
   });
   // someone logged out while this was on its way
   if (!localStorage.getItem("a2prep:me")) return;
@@ -66,7 +66,7 @@ function merge(rows: Row[]) {
     if (r.k === "p" && !done[r.i]) { done[r.i] = r.t; p = true; }
     if (r.k === "d" && typeof r.d === "string" && r.t > (drafts[r.i]?.t ?? 0)) { drafts[r.i] = { x: r.d, t: r.t }; d = true; }
     if (r.k === "s" && SETTINGS.includes(r.i) && typeof r.d === "string" && localStorage.getItem(`a2prep:${r.i}`) !== r.d && (r.i !== "pace" || PACES.includes(Number(r.d))))
-      put(`a2prep:${r.i}`, r.d, r.i === "lang" ? "a2prep:lang" : "a2prep:exam-date");
+      put(`a2prep:${r.i}`, r.d, r.i === "lang" || r.i === "level" ? `a2prep:${r.i}` : "a2prep:exam-date");
   }
   if (w) put("a2prep:vocab", JSON.stringify(words));
   if (m) put("a2prep:marks", JSON.stringify(marks));

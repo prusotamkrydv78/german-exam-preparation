@@ -1,11 +1,13 @@
 // Speaking: one spoken sample answer for each stage, and a calendar task like Sprechen Teil 3.
 // The recordings are made from these lines by scripts/make-dialogues.py: record again after a change.
 import type { Line } from "./hoeren";
+import { A1_STAGES } from "./a1";
+import { ALL_STAGES, inLevel, levelOf } from "./levels";
 
 const talk = (...x: string[]): Line[] => x.map((t) => ["m", t]);
 const both = (...x: string[]): Line[] => x.map((t, i) => [i % 2 ? "m" : "w", t]);
 
-/** One per stage, in the order of the stages. The man gives the sample answers. */
+/** One per A2 stage, in the order of the stages. The man gives the sample answers. The A1 ones are in a1.ts. */
 export const SAMPLES: Line[][] = [
   both("Wie heißt du?", "Ich heiße Anil, und das ist mein Vorname.", "Wo wohnst du?", "Ich wohne in Kathmandu, aber ich komme aus Pokhara.", "Was machst du beruflich?", "Ich arbeite in einem Hotel.", "Welche Sprachen sprichst du?", "Ich spreche Nepali und Englisch, und jetzt lerne ich Deutsch."),
   talk("Meine Familie ist groß. Wir sind sechs Personen.", "Meine Eltern wohnen in Pokhara, und meine Schwester wohnt bei mir in Kathmandu.", "Am Wochenende kochen wir oft zusammen.", "Meine Großeltern sehe ich leider nur im Herbst, weil sie weit weg wohnen."),
@@ -53,10 +55,11 @@ export const CALENDAR = {
   yes: "Ja, um siebzehn Uhr passt es mir gut. Wo treffen wir uns?",
   end: "Einverstanden! Dann bis Samstag.",
 };
+export const sampleOf = (n: number): Line[] => (levelOf(n).id === "a1" ? A1_STAGES[inLevel(n) - 1].sound : SAMPLES[n - 1]);
 export const sampleKey = (stage: number) => `sp/${stage}`;
 export const calKey = (part: string | number) => `sp/k-${part}`;
 export const SPRECHEN_DIALOGUES: Record<string, Line[]> = {
-  ...Object.fromEntries(SAMPLES.map((l, i) => [sampleKey(i + 1), l])),
+  ...Object.fromEntries(ALL_STAGES.map(({ n }) => [sampleKey(n), sampleOf(n)])),
   ...Object.fromEntries((["start", "ask", "yes", "end"] as const).map((k) => [calKey(k), talk(CALENDAR[k])])),
   ...Object.fromEntries(CALENDAR.slots.flatMap((s) => (s.no ? [[calKey(s.hour), talk(s.no)]] : []))),
 };

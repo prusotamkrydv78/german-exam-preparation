@@ -1,0 +1,193 @@
+// The A1 course: 12 stages, from the first hello to the exam "Start Deutsch 1".
+// All tasks and texts are our own. An AI model wrote them, the Nepali too. No teacher has checked them yet.
+import type { Line } from "./hoeren";
+import type { Quiz, Stage } from "./course";
+
+/** words: the ids of three lessons. ne: the grammar text in Nepali. sound: a spoken sample answer. */
+export type A1Stage = Stage & { words: string[]; ne: string; sound: Line[] };
+const q = (s: string, ...o: string[]): Quiz => ({ s, o });
+const talk = (...x: string[]): Line[] => x.map((t) => ["m", t]);
+const both = (...x: string[]): Line[] => x.map((t, i) => [i % 2 ? "m" : "w", t]);
+
+export const A1_STAGES: A1Stage[] = [
+  {
+    title: "Hello!", can: "Greet people and say who you are",
+    words: [
+      "greetings-hallo greetings-guten-morgen greetings-guten-tag greetings-guten-abend greetings-gute-nacht greetings-tschuess greetings-auf-wiedersehen little-ja little-nein little-bitte little-danke",
+      "little-ich little-du little-er little-sie little-wir verbs-sein person-heissen person-name-der person-vorname-der person-nachname-der greetings-entschuldigung",
+      "person-kommen-aus person-wohnen person-land-das countries-nepal countries-deutschland little-wer little-wie little-wo little-woher little-und greetings-willkommen",
+    ],
+    grammar: { title: "I am, you are: sein and other verbs", text: "The verb changes with the person. Most verbs: ich komme, du kommst, er/sie kommt, wir kommen, Sie kommen. The verb sein is special: ich bin, du bist, er/sie ist, wir sind, Sie sind. Say du to friends and Sie to adults you don't know.",
+      ex: [["Ich bin Maya.", "I am Maya."], ["Du kommst aus Nepal.", "You come from Nepal."], ["Er wohnt in Berlin.", "He lives in Berlin."], ["Wie heißen Sie?", "What is your name? (formal)"]],
+      q: [q("Ich ___ Anil.", "bin", "bist", "ist"), q("Du ___ aus Nepal.", "kommst", "komme", "kommt"), q("Sie ___ Rita. Sie ist Lehrerin.", "heißt", "heiße", "heißen"), q("Wir ___ Studenten.", "sind", "ist", "bin")] },
+    ne: "व्यक्तिअनुसार क्रिया बदलिन्छ। धेरैजसो क्रिया: ich komme, du kommst, er/sie kommt, wir kommen, Sie kommen। sein (हुनु) फरक छ: ich bin, du bist, er/sie ist, wir sind, Sie sind। साथीलाई du र नचिनेको वयस्कलाई Sie भन्नुहोस्।",
+    write: { kind: "SMS", len: [10, 20], to: "Paul, a new student in your course", task: "Paul has sent you his number. Introduce yourself.", points: ["Say hello and your name", "Say where you come from", "Say where you live"], sample: "Hallo Paul, ich bin Anil aus dem Deutschkurs. Ich komme aus Nepal und wohne in Kathmandu. Tschüss, Anil" },
+    speak: { teil: 1, task: "Introduce yourself with these words", cards: ["Name?", "Land?", "Wohnort?", "Sprachen?"], say: ["Ich heiße …", "Ich komme aus …", "Ich wohne in …", "Ich spreche …"] },
+    sound: talk("Hallo! Ich heiße Anil Rai.", "Ich komme aus Nepal.", "Ich wohne in Kathmandu.", "Ich spreche Nepali und Englisch."),
+  },
+  {
+    title: "Numbers, address, phone", can: "Give your age, address and phone number, and spell your name",
+    words: [
+      "numbers-null numbers-eins numbers-zwei numbers-drei numbers-vier numbers-fuenf numbers-sechs numbers-sieben numbers-acht numbers-neun numbers-zehn",
+      "numbers-elf numbers-zwoelf numbers-dreizehn numbers-sechzehn numbers-siebzehn numbers-zwanzig numbers-einundzwanzig numbers-dreissig numbers-fuenfzig numbers-hundert numbers-tausend numbers-zahl-die",
+      "person-adresse-die person-telefonnummer-die media-handy-das media-e-mail-die city-strasse-die city-stadt-die school-buchstabieren person-sprache-die countries-deutsch countries-englisch countries-nepali media-sprechen",
+    ],
+    grammar: { title: "Asking questions", text: "There are two kinds of questions. With a question word (wer, wie, wo, woher, was, wann) the verb is in second place: Wo wohnst du? Without a question word the verb comes first, and the answer is ja or nein: Wohnst du in Pokhara?",
+      ex: [["Wie ist Ihre Telefonnummer?", "What is your phone number?"], ["Woher kommst du?", "Where do you come from?"], ["Sprechen Sie Deutsch?", "Do you speak German?"]],
+      q: [q("___ wohnst du? – In Kathmandu.", "Wo", "Woher", "Wer"), q("___ kommen Sie? – Aus Nepal.", "Woher", "Wo", "Wie"), q("___ du Englisch?", "Sprichst", "Sprechen", "Was"), q("___ alt bist du? – Zwanzig.", "Wie", "Was", "Wer")] },
+    ne: "प्रश्न दुई किसिमका हुन्छन्। प्रश्न सोध्ने शब्द (wer, wie, wo, woher, was, wann) भएमा क्रिया दोस्रो स्थानमा आउँछ: Wo wohnst du? त्यस्तो शब्द नभएमा क्रिया सबैभन्दा पहिले आउँछ र उत्तर ja वा nein हुन्छ: Wohnst du in Pokhara?",
+    write: { kind: "SMS", len: [10, 20], to: "Lena, a friend", task: "Lena wants to send you a letter. Send her your details.", points: ["Write your address", "Write your phone number", "Ask for her address"], sample: "Hallo Lena, meine Adresse ist Seestraße 12 in Pokhara. Meine Telefonnummer ist 9800000000. Wie ist deine Adresse? Viele Grüße, Maya" },
+    speak: { teil: 1, task: "Say it, then spell your name and say your phone number slowly", cards: ["Alter?", "Name buchstabieren", "Telefonnummer?", "Adresse?"], say: ["Ich bin … Jahre alt.", "Ich buchstabiere: …", "Meine Telefonnummer ist …", "Meine Adresse ist …"] },
+    sound: talk("Ich bin zwanzig Jahre alt.", "Mein Name ist Rai. Ich buchstabiere: R, A, I.", "Meine Telefonnummer ist null, eins, sieben, zwei, vier, drei, fünf.", "Meine Adresse ist Seestraße zwölf in Pokhara."),
+  },
+  {
+    title: "My family", can: "Talk about your family",
+    words: [
+      "person-familie-die person-eltern-pl person-vater-der person-mutter-die person-sohn-der person-tochter-die person-bruder-der person-schwester-die person-geschwister-pl person-kind-das",
+      "person-oma-die person-opa-der person-mann-der person-frau-die person-junge-der person-maedchen-das person-freund-der person-freundin-die little-mein little-dein person-verheiratet person-ledig",
+      "verbs-haben person-alt person-jung person-zusammen person-allein person-geburtstag-der person-beruf-der routine-arbeiten nature-hund-der nature-katze-die feelings-nett",
+    ],
+    grammar: { title: "der, die, das and mein, meine", text: "Every German noun is der, die or das, so learn it together with the noun. A or an is ein for der and das words, and eine for die words. My and your work in the same way: mein Vater, mein Kind, but meine Mutter and meine Eltern (plural).",
+      ex: [["Das ist mein Bruder.", "This is my brother."], ["Meine Schwester ist verheiratet.", "My sister is married."], ["Ich habe eine Tochter.", "I have a daughter."], ["Wo wohnen deine Eltern?", "Where do your parents live?"]],
+      q: [q("Das ist ___ Mutter.", "meine", "mein"), q("Wie heißt ___ Vater?", "dein", "deine"), q("___ Kind ist drei Jahre alt.", "Das", "Der", "Die"), q("___ Eltern wohnen in Pokhara.", "Meine", "Mein")] },
+    ne: "जर्मनमा हरेक नाम der, die वा das हुन्छ, त्यसैले शब्दसँगै यो पनि सिक्नुहोस्। “एउटा” भन्न der र das शब्दमा ein, die शब्दमा eine लाग्छ। “मेरो” र “तिम्रो” पनि त्यस्तै: mein Vater, mein Kind, तर meine Mutter र meine Eltern (बहुवचन)।",
+    write: { kind: "SMS", len: [15, 25], to: "Paul, who asked about your family", task: "Tell Paul about your family.", points: ["Say who is in your family", "Say something about one person", "Ask about Paul's family"], sample: "Hallo Paul, meine Familie ist groß. Ich habe zwei Brüder und eine Schwester. Meine Schwester ist Lehrerin. Hast du auch Geschwister? Viele Grüße, Maya" },
+    speak: { teil: 2, task: "Topic: family. Make a question with each word, then answer it", cards: ["Geschwister", "Eltern", "Kinder", "verheiratet"], say: ["Hast du Geschwister?", "Wo wohnen deine Eltern?", "Ja, ich habe …", "Nein, ich habe keine …"] },
+    sound: both("Hast du Geschwister?", "Ja, ich habe einen Bruder und eine Schwester.", "Wo wohnen deine Eltern?", "Meine Eltern wohnen in Pokhara.", "Hast du Kinder?", "Nein, ich habe keine Kinder.", "Bist du verheiratet?", "Nein, ich bin ledig."),
+  },
+  {
+    title: "Food and drink", can: "Say what you like and order something",
+    words: [
+      "food-essen-das routine-essen routine-trinken food-brot-das food-butter-die food-kaese-der food-ei-das food-milch-die food-kaffee-der food-tee-der food-wasser-das",
+      "food-reis-der food-gemuese-das food-obst-das food-apfel-der food-banane-die food-kartoffel-die food-tomate-die food-fleisch-das food-fisch-der food-salat-der food-suppe-die",
+      "routine-fruehstueck-das routine-mittagessen-das routine-abendessen-das food-kuchen-der food-saft-der food-zucker-der food-salz-das food-hunger-der food-durst-der shopping-moechten feelings-moegen feelings-gern",
+    ],
+    grammar: { title: "I would like a coffee: einen, eine, ein", text: "After verbs like möchten, haben, kaufen, essen and trinken, the thing is in the Akkusativ. Only der words change: der becomes den, and ein becomes einen. Die and das words stay the same. To say that you like doing something, put gern after the verb.",
+      ex: [["Ich möchte einen Kaffee.", "I would like a coffee."], ["Ich möchte eine Suppe und ein Wasser.", "I would like a soup and a water."], ["Ich esse gern Reis.", "I like eating rice."]],
+      q: [q("Ich möchte ___ Apfel.", "einen", "ein", "eine"), q("Ich esse ___ Banane.", "eine", "einen", "ein"), q("Ich trinke ___ Tee.", "gern", "möchte", "mag"), q("Er kauft ___ Brot.", "ein", "einen", "eine")] },
+    ne: "möchten, haben, kaufen, essen, trinken जस्ता क्रियापछि आउने चीज Akkusativ मा हुन्छ। der भएका शब्द मात्र बदलिन्छन्: der बाट den, ein बाट einen। die र das शब्द उस्तै रहन्छन्। केही गर्न मन पर्छ भन्न क्रियापछि gern राख्नुहोस्।",
+    write: { kind: "SMS", len: [15, 25], to: "Lena, who is cooking for you tonight", task: "Lena asks what you like to eat.", points: ["Say what you like to eat", "Say what you don't eat", "Say what you will bring"], sample: "Hallo Lena, ich esse gern Reis und Gemüse. Fleisch esse ich nicht. Ich kaufe einen Kuchen und Saft. Bis heute Abend, Anil" },
+    speak: { teil: 2, task: "Topic: food and drink. Make a question with each word, then answer it", cards: ["Frühstück", "Fleisch", "Kaffee", "kochen"], say: ["Was isst du zum Frühstück?", "Isst du gern …?", "Ich trinke gern …", "Ich esse kein …"] },
+    sound: both("Was isst du zum Frühstück?", "Ich esse Brot mit Käse.", "Isst du gern Fleisch?", "Nein, ich esse kein Fleisch.", "Trinkst du Kaffee?", "Ja, jeden Morgen.", "Kochst du heute?", "Ja, ich koche eine Suppe."),
+  },
+  {
+    title: "Shopping", can: "Ask for things and prices in a shop",
+    words: [
+      "shopping-kaufen shopping-geschaeft-das shopping-supermarkt-der shopping-markt-der shopping-baeckerei-die shopping-kasse-die shopping-preis-der shopping-kosten shopping-bezahlen services-geld-das shopping-euro-der",
+      "home-billig home-teuer shopping-brauchen shopping-flasche-die shopping-stueck-das shopping-packung-die shopping-kilo-das numbers-wie-viel numbers-viel numbers-wenig little-nicht little-kein",
+      "looks-kleidung-die looks-hose-die looks-hemd-das looks-schuh-der looks-jacke-die looks-kleid-das looks-tasche-die looks-farbe-die looks-rot looks-blau looks-schwarz looks-weiss",
+    ],
+    grammar: { title: "nicht and kein", text: "Use kein where you would say ein, or where a noun has no article: Ich habe kein Geld. It takes the same endings as ein: kein, keine, keinen. Use nicht for everything else, for example with a verb or an adjective: Ich komme nicht. Das ist nicht teuer.",
+      ex: [["Ich brauche keine Tasche.", "I don't need a bag."], ["Ich habe keinen Hunger.", "I am not hungry."], ["Die Hose ist nicht teuer.", "The trousers are not expensive."]],
+      q: [q("Ich habe ___ Geld.", "kein", "nicht", "keine"), q("Das Hemd ist ___ teuer.", "nicht", "kein", "keine"), q("Wir brauchen ___ Milch.", "keine", "nicht", "keinen"), q("Er kauft ___ Apfel.", "keinen", "nicht", "keine")] },
+    ne: "ein आउने ठाउँमा वा article नभएको नामसँग “छैन/होइन” भन्न kein प्रयोग गर्नुहोस्: Ich habe kein Geld। यसको अन्त्य ein जस्तै हुन्छ: kein, keine, keinen। अरू सबैमा nicht: क्रिया वा विशेषणसँग, जस्तै Ich komme nicht. Das ist nicht teuer।",
+    write: { kind: "SMS", len: [15, 25], to: "Paul, who is at the supermarket", task: "Paul is shopping for both of you. Tell him what you need.", points: ["Say what you need", "Say how much", "Say what he should not buy"], sample: "Hallo Paul, wir brauchen ein Kilo Tomaten und zwei Flaschen Wasser. Wir brauchen kein Brot, ich habe noch Brot. Danke und bis später, Maya" },
+    speak: { teil: 3, task: "You are in a shop. Ask for each thing politely", cards: ["Wasser", "Preis", "Tasche", "bezahlen"], say: ["Ich möchte bitte …", "Haben Sie …?", "Was kostet …?", "Ja, gern. / Nein, leider nicht."] },
+    sound: both("Haben Sie Wasser?", "Ja, hier bitte.", "Was kostet die Flasche?", "Einen Euro.", "Ich möchte auch eine Tasche, bitte.", "Gern. Hier ist eine Tasche.", "Wo kann ich bezahlen?", "Dort an der Kasse."),
+  },
+  {
+    title: "Time and my day", can: "Tell the time and describe your day",
+    words: [
+      "time-montag-der time-dienstag-der time-mittwoch-der time-donnerstag-der time-freitag-der time-samstag-der time-sonntag-der freetime-wochenende-das time-woche-die time-tag-der",
+      "looks-uhr-die school-stunde-die time-minute-die time-halb numbers-viertel-das time-wann time-heute time-morgen time-gestern time-jetzt routine-frueh routine-spaet",
+      "routine-morgen-der routine-nachmittag-der routine-abend-der routine-nacht-die routine-aufstehen routine-schlafen routine-kochen routine-gehen routine-arbeit-die routine-immer routine-oft routine-nie",
+    ],
+    grammar: { title: "um, am, im and the second place", text: "Um is for clock times, am for days and parts of the day, im for months: um acht Uhr, am Montag, am Abend, im Mai. But: in der Nacht. When a sentence starts with the time, the verb still comes second and the person comes after it: Am Abend koche ich.",
+      ex: [["Der Kurs beginnt um neun Uhr.", "The course starts at nine."], ["Am Montag arbeite ich.", "On Monday I work."], ["Im Mai habe ich Geburtstag.", "My birthday is in May."]],
+      q: [q("Ich komme ___ acht Uhr.", "um", "am", "im"), q("___ Samstag spiele ich Fußball.", "Am", "Um", "Im"), q("Am Morgen ___ Tee.", "trinke ich", "ich trinke"), q("___ Juli machen wir Urlaub.", "Im", "Am", "Um")] },
+    ne: "घडीको समयमा um, दिन र दिनको भागमा am, महिनामा im लाग्छ: um acht Uhr, am Montag, am Abend, im Mai। तर: in der Nacht। वाक्य समयबाट सुरु भए पनि क्रिया दोस्रो स्थानमै रहन्छ र कर्ता त्यसपछि आउँछ: Am Abend koche ich।",
+    write: { kind: "SMS", len: [15, 25], to: "Lena, who wants to study with you", task: "Lena asks when you have time.", points: ["Say when you work or study", "Say when you have time", "Suggest a day and a time"], sample: "Hallo Lena, am Montag und Dienstag arbeite ich. Am Samstag habe ich Zeit. Kommst du um zehn Uhr zu mir? Bis bald, Anil" },
+    speak: { teil: 2, task: "Topic: my day. Make a question with each word, then answer it", cards: ["aufstehen", "Arbeit", "Abend", "Wochenende"], say: ["Wann stehst du auf?", "Ich arbeite von … bis …", "Am Abend …", "Was machst du am Wochenende?"] },
+    sound: both("Wann stehst du auf?", "Ich stehe um sechs Uhr auf.", "Wann beginnt deine Arbeit?", "Meine Arbeit beginnt um neun Uhr.", "Was machst du am Abend?", "Am Abend koche ich und lerne Deutsch.", "Arbeitest du am Wochenende?", "Nein, am Wochenende schlafe ich lange."),
+  },
+  {
+    title: "My home", can: "Describe your flat and your room",
+    words: [
+      "home-wohnung-die home-haus-das home-zimmer-das home-kueche-die home-bad-das home-wohnzimmer-das home-schlafzimmer-das home-toilette-die home-balkon-der home-garten-der",
+      "home-tisch-der home-stuhl-der home-bett-das home-schrank-der home-lampe-die home-sofa-das home-fenster-das home-tuer-die home-bild-das home-kuehlschrank-der home-schluessel-der",
+      "looks-gross looks-klein looks-neu feelings-schoen feelings-laut feelings-ruhig looks-hell looks-dunkel home-miete-die home-nachbar-der verbs-es-gibt little-es",
+    ],
+    grammar: { title: "er, sie, es for things, and plurals", text: "Things also have er, sie or es: der Tisch is er, die Lampe is sie, das Bett is es. For several things say sie. Nouns make their plural in different ways: der Stuhl, die Stühle; die Lampe, die Lampen; das Haus, die Häuser. The article in the plural is always die.",
+      ex: [["Der Tisch ist neu. Er ist groß.", "The table is new. It is big."], ["Die Küche ist klein, aber sie ist schön.", "The kitchen is small, but it is nice."], ["Es gibt zwei Fenster.", "There are two windows."]],
+      q: [q("Das Zimmer ist schön. ___ ist hell.", "Es", "Er", "Sie"), q("Die Lampe ist alt. ___ ist kaputt.", "Sie", "Es", "Er"), q("Ich brauche vier ___.", "Stühle", "Stuhl", "Stuhls"), q("___ Häuser sind alt.", "Die", "Das", "Der")] },
+    ne: "चीजलाई पनि er, sie वा es भनिन्छ: der Tisch → er, die Lampe → sie, das Bett → es। धेरै चीज भए sie। बहुवचन शब्दैपिच्छे फरक हुन्छ: der Stuhl, die Stühle; die Lampe, die Lampen; das Haus, die Häuser। बहुवचनमा article सधैँ die हुन्छ।",
+    write: { kind: "E-Mail", len: [20, 30], to: "Paul, who is looking for a room", task: "There is a free room in your flat. Tell Paul about it.", points: ["Describe the room", "Say what it costs", "Say when he can see it"], sample: "Hallo Paul,\nbei uns ist ein Zimmer frei. Es ist klein, aber hell. Es gibt ein Bett und einen Schrank. Die Miete ist 250 Euro. Hast du am Freitag um fünf Uhr Zeit?\nViele Grüße\nMaya" },
+    speak: { teil: 2, task: "Topic: home. Make a question with each word, then answer it", cards: ["Zimmer", "Küche", "Miete", "Nachbarn"], say: ["Wie viele Zimmer hat deine Wohnung?", "Ist die Küche groß?", "Es gibt …", "Meine Nachbarn sind …"] },
+    sound: both("Wie viele Zimmer hat deine Wohnung?", "Sie hat zwei Zimmer und ein Bad.", "Ist die Küche groß?", "Nein, sie ist klein, aber schön hell.", "Ist die Miete teuer?", "Nein, sie ist nicht teuer.", "Sind deine Nachbarn nett?", "Ja, sie sind sehr nett, aber laut."),
+  },
+  {
+    title: "In the city", can: "Ask the way and travel by bus and train",
+    words: [
+      "transport-zug-der transport-u-bahn-die transport-bus-der transport-auto-das transport-taxi-das transport-fahrrad-das transport-fahrkarte-die routine-fahren transport-zu-fuss transport-langsam transport-schnell",
+      "city-bahnhof-der city-haltestelle-die city-museum-das city-kino-das city-restaurant-das city-hotel-das city-park-der city-platz-der services-bank-die services-post-die body-apotheke-die",
+      "city-weg-der city-links city-rechts city-geradeaus city-hier city-dort city-neben city-zwischen city-suchen city-ampel-die little-wohin little-welcher",
+    ],
+    grammar: { title: "Go left, please: giving instructions", text: "With Sie, put the verb first and Sie after it: Gehen Sie links. With du, take the du form without du and without -st: Geh links. Komm hier! Bitte makes it friendly. By bus or train is mit dem Bus, mit dem Zug, but mit der U-Bahn. On foot is zu Fuß.",
+      ex: [["Gehen Sie geradeaus, dann links.", "Go straight on, then left."], ["Nehmen Sie den Bus.", "Take the bus."], ["Fahr bitte langsam!", "Please drive slowly!"], ["Ich fahre mit dem Zug.", "I go by train."]],
+      q: [q("___ Sie bitte geradeaus.", "Gehen", "Geht", "Geh"), q("Anil, ___ bitte!", "komm", "kommst", "kommen"), q("Ich fahre mit ___ Bus.", "dem", "der", "den"), q("Wir fahren mit ___ U-Bahn.", "der", "dem", "die")] },
+    ne: "Sie भन्दा क्रिया पहिले र त्यसपछि Sie राख्नुहोस्: Gehen Sie links। du भन्दा du र -st हटाउनुहोस्: Geh links. Komm! bitte ले नम्र बनाउँछ। बस वा रेलबाट: mit dem Bus, mit dem Zug, तर mit der U-Bahn। हिँडेर: zu Fuß।",
+    write: { kind: "SMS", len: [20, 30], to: "Lena, who is visiting you for the first time", task: "Lena is at the station. Tell her the way to your flat.", points: ["Say which bus or train she takes", "Describe the way from the stop", "Write your phone number"], sample: "Hallo Lena, nimm am Bahnhof den Bus Nummer 5. Die Haltestelle heißt Stadtpark. Geh dann geradeaus und an der Ampel rechts. Meine Nummer ist 0172 4356. Bis gleich! Dein Anil" },
+    speak: { teil: 3, task: "You are in a new city. Ask someone for help with each card", cards: ["Bahnhof", "Fahrkarte", "Bus", "Apotheke"], say: ["Entschuldigung, wo ist …?", "Gehen Sie …", "Wo kann ich … kaufen?", "Vielen Dank!"] },
+    sound: both("Entschuldigung, wo ist der Bahnhof?", "Gehen Sie geradeaus und dann links.", "Wo kann ich eine Fahrkarte kaufen?", "Dort am Automaten.", "Fährt der Bus zum Museum?", "Ja, der Bus Nummer fünf.", "Gibt es hier eine Apotheke?", "Ja, neben der Post."),
+  },
+  {
+    title: "Free time and invitations", can: "Invite friends, say yes or no and talk about hobbies",
+    words: [
+      "freetime-freizeit-die freetime-hobby-das freetime-sport-der freetime-fussball-der freetime-spielen freetime-schwimmen freetime-tanzen freetime-singen freetime-musik-die routine-lesen routine-fernsehen",
+      "verbs-koennen verbs-wollen verbs-machen events-kommen freetime-sich-treffen freetime-lust-haben time-zeit-die freetime-spazieren-gehen media-film-der freetime-konzert-das feelings-spass-der",
+      "events-party-die events-feiern events-geschenk-das media-einladung-die media-einladen events-mitbringen feelings-leider feelings-lustig feelings-toll feelings-langweilig little-mit little-aber",
+    ],
+    grammar: { title: "can and want: können and wollen", text: "Können means can, wollen means want to. They go in second place, and the other verb goes to the end in its basic form. Ich and er have no ending: ich kann, du kannst, er kann, wir können. Ich will, du willst, er will, wir wollen.",
+      ex: [["Ich kann gut schwimmen.", "I can swim well."], ["Willst du heute ins Kino gehen?", "Do you want to go to the cinema today?"], ["Am Sonntag kann er leider nicht kommen.", "Unfortunately he can't come on Sunday."]],
+      q: [q("Ich ___ nicht schwimmen.", "kann", "kannst", "können"), q("Willst du Fußball ___?", "spielen", "spielst", "spiele"), q("Wir ___ am Samstag feiern.", "wollen", "will", "willst"), q("Kannst du Salat ___?", "mitbringen", "bringst mit", "bringen mit")] },
+    ne: "können को अर्थ “सक्नु”, wollen को अर्थ “चाहनु” हो। यी दोस्रो स्थानमा आउँछन् र अर्को क्रिया मूल रूपमा वाक्यको अन्त्यमा जान्छ। ich र er मा अन्त्य थपिँदैन: ich kann, du kannst, er kann, wir können। ich will, du willst, er will, wir wollen।",
+    write: { kind: "E-Mail", len: [25, 35], to: "Lena, your friend", task: "It is your birthday on Saturday and you are having a party. Invite Lena.", points: ["Say why you are writing", "Say when and where the party is", "Ask her to bring something"], sample: "Liebe Lena,\nich habe am Samstag Geburtstag und mache eine Party. Ich möchte dich einladen. Die Party beginnt um sieben Uhr bei mir zu Hause. Kannst du bitte einen Salat mitbringen?\nViele Grüße\nMaya" },
+    speak: { teil: 2, task: "Topic: free time. Make a question with each word, then answer it", cards: ["Sport", "Musik", "Kino", "Freunde"], say: ["Machst du gern Sport?", "Kannst du …?", "Ich spiele gern …", "Wollen wir …?"] },
+    sound: both("Machst du gern Sport?", "Ja, ich spiele gern Fußball.", "Welche Musik hörst du gern?", "Ich höre gern Musik aus Nepal.", "Wollen wir heute ins Kino gehen?", "Heute kann ich leider nicht.", "Wann triffst du deine Freunde?", "Am Samstag. Wir kochen zusammen."),
+  },
+  {
+    title: "At the doctor", can: "Say what hurts and make an appointment",
+    words: [
+      "body-koerper-der body-kopf-der body-auge-das body-ohr-das body-mund-der body-zahn-der body-hals-der body-bauch-der body-ruecken-der body-hand-die body-bein-das body-fuss-der",
+      "body-krank body-gesund body-kopfschmerzen-pl body-fieber-das body-husten-der body-wehtun body-muede body-arzt-der body-aerztin-die body-krankenhaus-das body-medikament-das",
+      "verbs-muessen verbs-duerfen verbs-sollen body-termin-der body-tablette-die body-gute-besserung travel-bleiben verbs-helfen routine-zu-hause services-warten media-anrufen body-schlecht",
+    ],
+    grammar: { title: "must, may, should: müssen, dürfen, sollen", text: "Müssen means must or have to. Dürfen means to be allowed to, so nicht dürfen means must not. Sollen is for what another person, such as a doctor, tells you to do. As with können, the second verb goes to the end: Ich muss heute im Bett bleiben.",
+      ex: [["Ich muss zum Arzt gehen.", "I have to go to the doctor."], ["Hier dürfen Sie nicht rauchen.", "You must not smoke here."], ["Ich soll viel Tee trinken.", "I should drink a lot of tea (the doctor says)."]],
+      q: [q("Ich bin krank. Ich ___ im Bett bleiben.", "muss", "müssen", "musst"), q("Der Arzt sagt, ich ___ viel trinken.", "soll", "sollst", "darf"), q("Hier ist Parken verboten. Sie ___ hier nicht parken.", "dürfen", "müssen", "darf"), q("Du musst die Tablette ___.", "nehmen", "nimmst", "nimm")] },
+    ne: "müssen: गर्नैपर्ने। dürfen: गर्न पाइने, त्यसैले nicht dürfen: गर्न मनाही। sollen: डाक्टरजस्तो अरू कसैले गर्न भनेको कुरा। können मा जस्तै अर्को क्रिया वाक्यको अन्त्यमा जान्छ: Ich muss heute im Bett bleiben।",
+    write: { kind: "E-Mail", len: [25, 35], to: "Frau Berger, your German teacher", task: "You are ill and can't come to the course today.", points: ["Say why you can't come", "Say when you will come again", "Ask about the homework"], sample: "Liebe Frau Berger,\nich kann heute leider nicht zum Kurs kommen. Ich bin krank und habe Fieber. Am Montag komme ich wieder. Können Sie mir bitte die Hausaufgaben schicken?\nVielen Dank und viele Grüße\nAnil Rai" },
+    speak: { teil: 3, task: "You are not well. Ask someone for help with each card", cards: ["Wasser", "Tablette", "Arzt anrufen", "Fenster"], say: ["Kannst du mir bitte … geben?", "Können Sie bitte …?", "Mein Kopf tut weh.", "Ja, natürlich. / Gute Besserung!"] },
+    sound: both("Kannst du mir bitte ein Glas Wasser geben?", "Ja, natürlich. Was hast du?", "Mein Kopf tut weh. Hast du eine Tablette?", "Ja, hier bitte.", "Kannst du bitte den Arzt anrufen?", "Ja, ich rufe sofort an.", "Mach bitte das Fenster zu.", "Gern. Gute Besserung!"),
+  },
+  {
+    title: "Work and German course", can: "Talk about jobs and fill in a form",
+    words: [
+      "work-job-der work-firma-die work-buero-das work-chef-der work-kollege-der work-kollegin-die work-koch-der work-verkaeufer-der work-verkaeuferin-die work-kellner-der work-fahrer-der",
+      "school-schule-die school-kurs-der school-lernen work-lehrer-der work-lehrerin-die school-buch-das school-wort-das school-frage-die school-antwort-die school-schreiben school-verstehen school-pruefung-die",
+      "person-formular-das person-ausfuellen person-unterschreiben work-urlaub-der routine-pause-die routine-einkaufen verbs-anfangen verbs-aufhoeren verbs-mitkommen shopping-geoeffnet shopping-geschlossen",
+    ],
+    grammar: { title: "Verbs in two parts: anfangen, einkaufen", text: "Some verbs have a small part in front that goes to the end of the sentence: Der Kurs fängt um neun Uhr an. Ich kaufe heute ein. After können, müssen or wollen the verb stays in one piece: Ich muss heute einkaufen.",
+      ex: [["Wann fängt der Film an?", "When does the film start?"], ["Ich stehe um sechs Uhr auf.", "I get up at six."], ["Kommst du mit?", "Are you coming along?"], ["Bitte füllen Sie das Formular aus.", "Please fill in the form."]],
+      q: [q("Der Kurs fängt um acht Uhr ___.", "an", "auf", "ein"), q("Ich ___ am Samstag ein.", "kaufe", "einkaufe", "kaufen"), q("Ich muss heute ___.", "einkaufen", "kaufe ein", "kaufen ein"), q("Wann ___ du auf?", "stehst", "aufstehst", "steht")] },
+    ne: "केही क्रियाको अगाडि सानो भाग हुन्छ, जुन वाक्यको अन्त्यमा जान्छ: Der Kurs fängt um neun Uhr an. Ich kaufe heute ein। können, müssen, wollen पछि भने क्रिया जोडिएरै बस्छ: Ich muss heute einkaufen।",
+    write: { kind: "E-Mail", len: [25, 35], to: "a language school", task: "You want to do a German course.", points: ["Say why you are writing", "Ask when the course starts", "Ask what it costs"], sample: "Sehr geehrte Damen und Herren,\nich möchte Deutsch lernen und suche einen Kurs am Abend. Wann fängt der nächste Kurs an? Und wie viel kostet er? Bitte schreiben Sie mir.\nMit freundlichen Grüßen\nMaya Gurung" },
+    speak: { teil: 2, task: "Topic: work and learning. Make a question with each word, then answer it", cards: ["Beruf", "Pause", "Deutschkurs", "Urlaub"], say: ["Was sind Sie von Beruf?", "Wann haben Sie Pause?", "Ich lerne seit …", "Ich arbeite als …"] },
+    sound: both("Was sind Sie von Beruf?", "Ich bin Koch. Ich arbeite in einem Hotel.", "Wann haben Sie Pause?", "Um drei Uhr. Die Pause dauert eine Stunde.", "Wann ist Ihr Deutschkurs?", "Am Montag und am Mittwoch um sieben Uhr.", "Wann haben Sie Urlaub?", "Im Oktober. Dann fahre ich nach Hause."),
+  },
+  {
+    title: "Travel and weather", can: "Talk about the weather, a trip and what you did",
+    words: [
+      "time-januar-der time-februar-der time-maerz-der time-april-der time-mai-der time-juni-der time-juli-der time-august-der time-september-der time-oktober-der time-november-der time-dezember-der",
+      "nature-wetter-das nature-sonne-die nature-regen-der nature-regnen nature-schnee-der nature-heiss food-kalt food-warm nature-fruehling-der nature-sommer-der nature-herbst-der nature-winter-der",
+      "travel-reise-die travel-reisen travel-koffer-der travel-reisepass-der travel-meer-das city-berg-der transport-flugzeug-das transport-fliegen transport-abfahrt-die transport-ankunft-die routine-ankommen",
+    ],
+    grammar: { title: "Yesterday: war, hatte and ich habe gemacht", text: "For the past of sein say ich war, du warst, er war, wir waren. For haben say ich hatte, du hattest, er hatte, wir hatten. Other verbs use haben and a form at the end: Ich habe gelernt, ich habe gegessen. Verbs of going use sein: Ich bin nach Pokhara gefahren.",
+      ex: [["Gestern war ich zu Hause.", "Yesterday I was at home."], ["Wir hatten schönes Wetter.", "We had nice weather."], ["Ich habe viele Fotos gemacht.", "I took many photos."], ["Wir sind nach Berlin gefahren.", "We went to Berlin."]],
+      q: [q("Gestern ___ ich krank.", "war", "bin", "hatte"), q("Wir ___ keine Zeit.", "hatten", "waren", "hattest"), q("Ich habe Deutsch ___.", "gelernt", "lernen", "lerne"), q("Er ___ nach Pokhara gefahren.", "ist", "hat", "war")] },
+    ne: "sein को भूतकाल: ich war, du warst, er war, wir waren। haben को: ich hatte, du hattest, er hatte, wir hatten। अरू क्रियामा haben र अन्त्यमा विशेष रूप: Ich habe gelernt, ich habe gegessen। जाने-आउने क्रियामा sein: Ich bin nach Pokhara gefahren।",
+    write: { kind: "E-Mail", len: [25, 35], to: "Paul, your friend in Germany", task: "You are on holiday in Pokhara. Write to Paul.", points: ["Say where you are", "Write about the weather", "Say what you did yesterday"], sample: "Lieber Paul,\nich bin mit meiner Familie in Pokhara. Es ist sehr schön hier. Das Wetter ist gut, es ist warm und die Sonne scheint. Gestern sind wir mit dem Boot gefahren.\nViele Grüße\nAnil" },
+    speak: { teil: 2, task: "Topic: travel. Make a question with each word, then answer it", cards: ["Urlaub", "Wetter", "Hotel", "Zug"], say: ["Wo warst du im Urlaub?", "Wie war das Wetter?", "Ich war in …", "Wir sind mit … gefahren."] },
+    sound: both("Wo warst du im Urlaub?", "Ich war in Pokhara.", "Wie war das Wetter?", "Das Wetter war gut. Es war warm.", "Wie war das Hotel?", "Es war klein, aber sehr schön.", "Bist du mit dem Zug gefahren?", "Nein, wir sind mit dem Bus gefahren."),
+  },
+];

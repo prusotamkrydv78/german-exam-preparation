@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { BookOpenText, ChevronRight, Headphones, MessageCircle, PenLine } from "lucide-react";
-import { ALL_WORDS } from "@/data/allWords";
-import { CORE_COUNT, isCore } from "@/data/core";
+import { getLevel } from "@/data/levels";
+import { levelWords } from "@/data/path";
+import { useLevel } from "@/lib/level";
 import { EXAM_ID } from "@/lib/exam";
 import { useRun } from "@/lib/examRun";
 import { useDone } from "@/lib/path";
@@ -17,21 +18,22 @@ const LEVEL = { new: ["Not started", "text-muted"], practise: ["Keep practising"
 
 export default function ExamHub() {
   const best = useAllBest(), done = useDone(), p = useProgress(), run = useRun();
-  const words = ALL_WORDS.filter((w) => isCore(w.id) && isKnown(p, w.id)).length;
+  const level = getLevel(useLevel()), course = levelWords(level.id);
+  const words = course.filter((w) => isKnown(p, w.id)).length;
   const running = !!run && run.part !== "result";
   return (
     <div className="space-y-8">
-      <section className={`${panel} p-5 sm:p-6`}>
+      {level.id === "a1" ? <A1Exam /> : <section className={`${panel} p-5 sm:p-6`}>
         <h2 className="text-lg font-medium">Practice exam</h2>
         <p className="mt-1 max-w-[65ch] leading-relaxed text-muted">Lesen, Hören and Schreiben in one go, about 75 minutes, with points at the end. Do it when you have time and quiet.</p>
         {best[EXAM_ID] !== undefined && <p className="mt-3 tabular-nums">Best result in Lesen and Hören: {best[EXAM_ID]} of 50</p>}
         <Link href="/exam/1" className={`${btn.primary} mt-4`}>{running ? "Go on with your exam" : run ? "See your result" : "Open the practice exam"}</Link>
-      </section>
+      </section>}
 
       <section>
         <SectionTitle title="Ready for the exam?" />
         <ul className={`${panel} divide-y divide-line overflow-hidden`}>
-          {readiness(best, done).map((m, i) => {
+          {readiness(best, done, level.id).map((m, i) => {
             const Icon = ICONS[i], [label, color] = LEVEL[m.level];
             return (
               <li key={m.name} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3">
@@ -45,12 +47,31 @@ export default function ExamHub() {
             );
           })}
           <li className="px-5 py-4">
-            <p className="mb-2 flex justify-between gap-4"><span className="font-medium">Core words you know</span><span className="text-sm tabular-nums text-muted">{words} of {CORE_COUNT}</span></p>
-            <Bar value={words} total={CORE_COUNT} />
+            <p className="mb-2 flex justify-between gap-4"><span className="font-medium">{level.name} words you know</span><span className="text-sm tabular-nums text-muted">{words} of {course.length}</span></p>
+            <Bar value={words} total={course.length} />
           </li>
         </ul>
         <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-muted">Lesen and Hören show your best results here, not your future exam points. For Schreiben and Sprechen the app only counts what you did. Ask a teacher or your study group how good it is.</p>
       </section>
     </div>
+  );
+}
+
+const A1_PARTS = [
+  ["Hören", "about 20 minutes", "Short talks, announcements and phone messages"],
+  ["Lesen", "25 minutes", "Two letters, pairs of ads and signs"],
+  ["Schreiben", "20 minutes", "Complete a form and write a short message"],
+  ["Sprechen", "about 15 minutes, in a group", "Introduce yourself, ask and answer, ask for something"],
+];
+function A1Exam() {
+  return (
+    <section className={`${panel} p-5 sm:p-6`}>
+      <h2 className="text-lg font-medium">The exam Start Deutsch 1</h2>
+      <p className="mt-1 max-w-[65ch] leading-relaxed text-muted">Four parts with 25 points each. You pass with 60 of 100 points.</p>
+      <dl className="mt-4 divide-y divide-line border-t border-line">
+        {A1_PARTS.map(([name, time, what]) => <div key={name} className="grid gap-x-4 py-2.5 sm:grid-cols-[7rem_14rem_1fr]"><dt className="font-medium">{name}</dt><dd className="text-muted">{time}</dd><dd>{what}</dd></div>)}
+      </dl>
+      <p className="mt-4 text-sm text-muted">There is no complete practice exam for A1 here yet. Practise the four parts one by one below.</p>
+    </section>
   );
 }

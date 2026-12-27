@@ -2,6 +2,7 @@
 // All texts are original, written in the style of the exam. Not official Goethe material.
 // The recordings are made from these lines by scripts/make-dialogues.py: record again after a change.
 import type { Gloss, Question } from "./lesen";
+import { HOEREN_A1 } from "./hoeren.a1";
 
 export type Line = ["m" | "w", string]; // a man or a woman speaks
 export type Track = { id: string; lines: Line[] };
@@ -161,10 +162,11 @@ export const HOEREN: HoerenTeil[] = [
   },
 ];
 
+const ALL = [...HOEREN, ...HOEREN_A1];
 export const hoerenId = (teil: string, set: string) => `hoeren/${teil}/${set}`; // key of the best score
 export const trackKey = (teil: string, set: string, track: string) => `h/${set}-${teil.slice(-1)}-${track}`;
-export const HOEREN_DIALOGUES: Record<string, Line[]> = Object.fromEntries(HOEREN.flatMap((t) => t.sets.flatMap((s) => s.tracks.map((x) => [trackKey(t.slug, s.slug, x.id), x.lines]))));
+export const HOEREN_DIALOGUES: Record<string, Line[]> = Object.fromEntries(ALL.flatMap((t) => t.sets.flatMap((s) => s.tracks.map((x) => [trackKey(t.slug, s.slug, x.id), x.lines]))));
 export const getHoeren = (teil: string, set: string) => {
-  const t = HOEREN.find((x) => x.slug === teil), s = t?.sets.find((x) => x.slug === set);
+  const t = ALL.find((x) => x.slug === teil), s = t?.sets.find((x) => x.slug === set);
   return t && s ? { teil: t, set: s } : undefined;
 };
