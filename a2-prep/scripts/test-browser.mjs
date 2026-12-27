@@ -1,0 +1,94 @@
+// Tests the built site in Chrome with a running test backend. Run: npm run test:browser -- http://localhost:3100
+// It makes accounts and deletes them again.
+import assert from "node:assert/strict";
+import { chromium } from "playwright-core";
+
+const site = process.argv[2] ?? "http://localhost:3000";
+const run = Math.random().toString(36).slice(2, 7), PASSWORD = "Momo-Laden 77";
+const chrome = await chromium.launch({ channel: "chrome" });
+let failed = 0;
+const test = async (name, f) => {
+  const context = await chrome.newContext({ serviceWorkers: "block" });
+  const p = await context.newPage();
+  p.setDefaultTimeout(15_000);
+  const broken = [];
+  p.on("pageerror", (e) => broken.push(e.message));
+  try { await f(p, context); assert.deepEqual(broken, []); console.log("ok ", name); } catch (e) { failed++; console.error("FAILED", name, "\n", e); }
+  await context.close();
+};
+const saved = (p, k) => p.evaluate((k) => JSON.parse(localStorage.getItem("a2prep:" + k) ?? "null"), k);
+const session = (p) => p.locator('div[role="dialog"][aria-modal="true"]');
+const button = (p, name) => p.getByRole("button", { name, exact: true });
+const signUp = async (p, user) => {
+  await p.getByLabel("Username").fill(user + run);
+  await p.getByLabel("Name for other students").fill("Test " + user);
+  await p.getByLabel("Password").fill(PASSWORD);
+  await p.getByRole("checkbox", { name: /I accept/ }).check();
+  await button(p, "Create account").click();
+  await button(p, "I saved it").click();
+  await p.waitForURL(site + "/");
+};
+const logIn = async (p, user) => {
+  await p.goto(site + "/login");
+  await p.getByLabel("Username").fill(user + run);
+  await p.getByLabel("Password").fill(PASSWORD);
+  await button(p, "Log in").click();
+  await p.waitForURL(site + "/");
+};
+const deleteAccount = (p) => p.evaluate(async (password) => (await fetch("/api/me/delete", { method: "POST", headers: { "content-type": "application/json", "x-a2": "1" }, body: JSON.stringify({ password }) })).status, PASSWORD);
+
+await Promise.all([
+  test("the back button saves the answer on the screen", async (p) => {
+    await p.goto(site + "/vocab/person");
+    await p.getByRole("button", { name: /Write it/ }).click();
+    await p.getByLabel("Your answer in German").fill("xxxx");
+    await button(p, "Check").click();
+    await p.locator("text=/Next|Continue/").first().waitFor();
+    assert.equal(await saved(p, "vocab"), null);
+    await p.goBack();
+    await session(p).waitFor({ state: "detached" });
+    assert.equal(Object.keys(await saved(p, "vocab")).length, 1);
+    assert.equal(new URL(p.url()).pathname, "/vocab/person");
+  }),
+  test("a new account keeps the words of an expired login", async (p) => {
+    await p.goto(site + "/join");
+    await signUp(p, "pia");
+    assert.equal(await deleteAccount(p), 200); // the account is gone, its words are still here
+    await p.evaluate(() => { localStorage.setItem("a2prep:vocab", JSON.stringify({ "person-name": { box: 2, due: 30000, days: 1, t: Date.now() } })); localStorage.removeItem("a2prep:me"); });
+    await p.goto(site + "/join");
+    assert.ok(await p.getByRole("checkbox", { name: /Add the 1 words? learned/ }).isChecked());
+    await signUp(p, "pib");
+    assert.ok((await saved(p, "vocab"))["person-name"]);
+    assert.equal(await deleteAccount(p), 200);
+  }),
+  test("a draft survives logging out; offline, clearing the device removes nothing", async (p, context) => {
+    await p.goto(site + "/join");
+    await signUp(p, "pic");
+    await p.goto(site + "/learn/1/write");
+    await p.getByLabel("Your text").fill("Hallo Lena, viele Grüße!");
+    await p.goto(site + "/account");
+    await button(p, "Log out").click();
+    await p.waitForURL(site + "/");
+    assert.equal(await saved(p, "drafts"), null);
+    await logIn(p, "pic");
+    await p.goto(site + "/learn/1/write");
+    assert.equal(await p.getByLabel("Your text").inputValue(), "Hallo Lena, viele Grüße!");
+    p.on("dialog", (d) => void d.accept());
+    await p.goto(site + "/settings");
+    await context.setOffline(true);
+    await button(p, "Clear this device").click();
+    await p.getByText("Nothing was removed").waitFor();
+    assert.ok(await saved(p, "me"));
+    await context.setOffline(false);
+    assert.equal(await deleteAccount(p), 200);
+  }),
+  test("after the exam no days are counted", async (p) => {
+    await p.addInitScript(() => localStorage.setItem("a2prep:exam-date", "2020-01-01"));
+    await p.goto(site + "/");
+    await p.getByText("No exam date").waitFor();
+    assert.equal(await p.getByText(/\d+ days? to (go|the exam)/).count(), 0);
+  }),
+]);
+await chrome.close();
+if (failed) process.exit(1);
+console.log("all good");

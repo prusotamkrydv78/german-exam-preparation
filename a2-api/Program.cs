@@ -11,10 +11,11 @@ b.Services.AddHttpContextAccessor();
 b.Services.AddSingleton<Limits>();
 b.Services.AddScoped<Me>();
 // The website passes the student's address on. Only believe it when the host says a proxy is in front.
+// Each proxy adds one address at the end. Anything before those was sent by the visitor and may be invented.
 b.Services.Configure<ForwardedHeadersOptions>(o =>
 {
     o.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
-    if (b.Configuration.GetValue<bool>("TrustProxy")) { o.KnownIPNetworks.Clear(); o.KnownProxies.Clear(); o.ForwardLimit = null; }
+    if (b.Configuration.GetValue<bool>("TrustProxy")) { o.KnownIPNetworks.Clear(); o.KnownProxies.Clear(); o.ForwardLimit = Math.Max(1, b.Configuration.GetValue("ProxyCount", 1)); }
 });
 
 var app = b.Build();

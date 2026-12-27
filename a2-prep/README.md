@@ -8,6 +8,7 @@ Start both with `../start.cmd`. How to put it online: `../md/launch/Hosting the 
 |---|---|
 | `npm run dev` | Start the app at http://localhost:3000 |
 | `npm test` | Test the learning rules, the answers, the content, and what login, logout and sync do to the progress on a device |
+| `npm run test:browser -- http://localhost:3100` | Test login, logout, drafts and the back button in Chrome. Needs a built site (`npm start`) and a **test** backend |
 | `npm run content` | Rebuild the core words after a change in `content-src/` |
 | `npm run sheet` | Make the checking sheets for the German teacher and the Nepali reviewer |
 | `npm run import-checks -- file.csv "Name"` | Read a filled sheet back, then run `npm run content` |

@@ -87,7 +87,7 @@ Test on 5 to 10 common Android phones and one iPhone:
 
 ## Message for class groups
 
-> Hi! I made a free website to practise German A2 words, with Nepali meanings and example sentences. No account and no ads. Your data stays on your phone.
+> Hi! I made a free website to practise German A2 words, with Nepali meanings and example sentences. It is free, without ads, and you can start without an account. Then your data stays on your phone. With a free account your progress is saved and you can learn in groups.
 >
 > Link: [link]
 >

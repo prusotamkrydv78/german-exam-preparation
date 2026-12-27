@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { BookOpenText, CalendarCheck, CircleUserRound, GraduationCap, MessagesSquare, Milestone, RotateCcw, Settings, Users, WholeWord } from "lucide-react";
 import { ALL_WORDS } from "@/data/allWords";
 import { isDue, useProgress } from "@/lib/vocabProgress";
-import { useDaysLeft } from "@/lib/examDate";
+import { useDaysLeft, useExamOver } from "@/lib/examDate";
 import { useMe } from "@/lib/me";
 import { unread } from "@/lib/sync";
 import { PUBLIC } from "@/lib/edition";
@@ -51,7 +51,7 @@ export function Logo() {
 
 export function Sidebar() {
   const items = useNav();
-  const days = useDaysLeft();
+  const days = useDaysLeft(), over = useExamOver();
   const me = useMe();
   return (
     <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line px-4 py-5 md:flex">
@@ -80,19 +80,19 @@ export function Sidebar() {
       <Link href="/settings" className="flex h-9 items-center gap-2.5 rounded-lg px-2 text-[15px] text-muted transition-colors hover:bg-tint hover:text-ink">
         <Settings size={18} strokeWidth={1.5} aria-hidden />Settings
       </Link>
-      <p className="mt-3 px-2 text-sm text-muted">{days === null ? " " : `${days} days to the exam`}</p>
+      <p className="mt-3 px-2 text-sm text-muted">{days === null || over ? " " : days === 0 ? "Your exam is today" : `${days} ${days === 1 ? "day" : "days"} to the exam`}</p>
     </aside>
   );
 }
 
 export function MobileTop() {
   const me = useMe();
-  const days = useDaysLeft();
+  const days = useDaysLeft(), over = useExamOver();
   return (
     <header className="flex h-13 items-center justify-between border-b border-line px-4 md:hidden">
       <Logo />
       <span className="flex items-center gap-1">
-        <span className="text-sm tabular-nums text-muted">{days === null ? "" : `${days} days to go`}</span>
+        <span className="text-sm tabular-nums text-muted">{days === null || over ? "" : days === 0 ? "Exam today" : `${days} ${days === 1 ? "day" : "days"} to go`}</span>
         <Link href={me ? "/account" : "/login"} aria-label={me ? "Account" : "Log in"} className="flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-tint hover:text-ink"><CircleUserRound size={20} strokeWidth={1.5} aria-hidden /></Link>
         <Link href="/settings" aria-label="Settings" className="-mr-2.5 flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-tint hover:text-ink"><Settings size={20} strokeWidth={1.5} aria-hidden /></Link>
       </span>

@@ -1,7 +1,7 @@
 "use client";
 
-import { api } from "./api";
-import { clearLearning } from "./backup";
+import { ApiError, api } from "./api";
+import { clearLearning, deleteEverything } from "./backup";
 import { createStore } from "./store";
 import { syncNow } from "./sync";
 
@@ -32,4 +32,13 @@ export async function leave() {
   clearLearning();
   // eslint-disable-next-line @next/next/no-location-assign-relative-destination
   location.assign("/"); // a full load, so nothing of this student stays in memory
+}
+/** Empties this device and logs out. Without a connection the login would stay, so then nothing is removed. */
+export async function clearDevice() {
+  if (readMe()) {
+    try { await syncNow(); await api("auth/logout", {}); } catch (e) {
+      if (!(e instanceof ApiError && e.status === 401)) throw e; // 401: already logged out
+    }
+  } else await api("auth/logout", {}).catch(() => {});
+  await deleteEverything();
 }

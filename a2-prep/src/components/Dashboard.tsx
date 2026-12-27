@@ -15,7 +15,7 @@ import { isCore } from "@/data/core";
 import { isStubborn, useMarks } from "@/lib/marks";
 import { FINAL_WEEK, PACES, newLeftToday, reachable, reviewPlan } from "@/lib/schedule";
 import { useAllBest } from "@/lib/scores";
-import { setExamDate, setPace, useDaysLeft, useExamDate, usePace } from "@/lib/examDate";
+import { setExamDate, setPace, useDaysLeft, useExamDate, useExamOver, usePace } from "@/lib/examDate";
 import { useSession } from "./session/Session";
 import { LEARN_SIZE, lessonSize, mixedBatch } from "./session/build";
 import { ArticleTab } from "./IndexCard";
@@ -137,7 +137,7 @@ export default function Dashboard() {
 }
 
 function ExamPanel({ days, unseen, newToday, pace }: { days: number | null; unseen: number; newToday: number; pace: number }) {
-  const exam = useExamDate();
+  const exam = useExamDate(), over = useExamOver();
   const more = days === null ? 0 : reachable(pace, days, newToday, unseen);
   const about = more > 50 ? Math.round(more / 10) * 10 : more;
   const finalWeek = days !== null && days > 0 && days <= FINAL_WEEK;
@@ -145,16 +145,16 @@ function ExamPanel({ days, unseen, newToday, pace }: { days: number | null; unse
     <section className={`${panel} flex flex-col p-5`}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-5xl font-medium leading-none tabular-nums tracking-tight">{days ?? "–"}</p>
-          <p className="mt-1.5 text-muted">{days === 1 ? "day" : "days"} left</p>
+          <p className="text-5xl font-medium leading-none tabular-nums tracking-tight">{over ? "–" : days ?? "–"}</p>
+          <p className="mt-1.5 text-muted">{over ? "No exam date" : `${days === 1 ? "day" : "days"} left`}</p>
         </div>
         <label className="text-right text-sm text-muted">
           <span className="sr-only">Exam date</span>
-          <input type="date" value={exam} onChange={(e) => e.target.value && setExamDate(e.target.value)} className="h-9 rounded-lg border border-line bg-paper px-2 text-ink" />
+          <input type="date" value={over ? "" : exam} onChange={(e) => e.target.value && setExamDate(e.target.value)} className="h-9 rounded-lg border border-line bg-paper px-2 text-ink" />
         </label>
       </div>
       {days === 0 ? (
-        <p className="mt-4 text-[15px] leading-relaxed">Set the date of your next exam to get a plan</p>
+        <p className="mt-4 text-[15px] leading-relaxed">{over ? "Set the date of your next exam to get a plan" : "Your exam is today. Good luck!"}</p>
       ) : finalWeek ? (
         <p className="mt-4 text-[15px] leading-relaxed">The last {FINAL_WEEK} days are only for reviews, so nothing new pushes out what you know</p>
       ) : days !== null && unseen > 0 ? (

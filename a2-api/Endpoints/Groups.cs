@@ -57,11 +57,12 @@ public static partial class Groups
             var u = await me.Need();
             var all = db.Groups.Select(g => new { g, n = db.Members.Count(m => m.GroupId == g.Id && !m.Removed) });
             var monday = Clock.Monday;
+            var blocked = db.Blocks.Where(b => b.UserId == u.Id).Select(b => b.OtherId);
             var mine = await all.Where(x => db.Members.Any(m => m.GroupId == x.g.Id && m.UserId == u.Id && !m.Removed)).OrderBy(x => x.g.Name).Select(x => new
             {
                 x.g.Id, x.g.Name, x.g.About, x.g.Goal, Members = x.n,
                 Week = db.Activity.Where(a => a.Day >= monday && db.Members.Any(m => m.GroupId == x.g.Id && !m.Removed && m.UserId == a.UserId)).Sum(a => (int?)a.Answers) ?? 0,
-                Unread = db.Messages.Any(c => c.GroupId == x.g.Id && !c.Hidden && c.UserId != u.Id && c.Id > db.Members.Where(m => m.GroupId == x.g.Id && m.UserId == u.Id).Select(m => m.ReadId).First()),
+                Unread = db.Messages.Any(c => c.GroupId == x.g.Id && !c.Hidden && c.UserId != u.Id && !blocked.Contains(c.UserId) && c.Id > db.Members.Where(m => m.GroupId == x.g.Id && m.UserId == u.Id).Select(m => m.ReadId).First()),
             }).ToListAsync();
             var open = await all.Where(x => x.g.Open && x.n < MaxMembers && !db.Members.Any(m => m.GroupId == x.g.Id && m.UserId == u.Id)).OrderByDescending(x => x.n).Take(20).Select(x => new { x.g.Id, x.g.Name, x.g.About, Members = x.n }).ToListAsync();
             return new { mine, open };

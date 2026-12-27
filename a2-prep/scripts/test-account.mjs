@@ -29,11 +29,12 @@ globalThis.fetch = async (url, init) => {
   return Response.json({ now: Date.now(), items: [...account.values()], unread: false });
 };
 
-const { enter, leave } = await import(src + "lib/me.ts");
+const { clearDevice, enter, leave } = await import(src + "lib/me.ts");
 const { syncNow } = await import(src + "lib/sync.ts");
 const { readDrafts, setDraft } = await import(src + "lib/drafts.ts");
 const { grade, readProgress } = await import(src + "lib/vocabProgress.ts");
 const { makeBackup, readBackup } = await import(src + "lib/backup.ts");
+const { daysUntil } = await import(src + "lib/examDate.ts");
 const { onBack } = await import(src + "lib/back.ts");
 
 const me = (id) => ({ id, username: id, name: id, moderator: false });
@@ -107,6 +108,29 @@ await test("a backup brings drafts back", async () => {
   localStorage.removeItem("a2prep:drafts");
   (await readBackup(code)).restore();
   assert.equal(readDrafts()[4].x, "Grüße aus Pokhara");
+});
+await test("clearing the device: saved first, and offline nothing is removed", async () => {
+  await expired();
+  await enter(me("ana"), false);
+  grade("baum", true, "recall");
+  online = false;
+  await assert.rejects(clearDevice());
+  assert.ok(localStorage.getItem("a2prep:me"));
+  assert.equal(met().length, 2);
+  online = true;
+  await clearDevice();
+  assert.deepEqual(Object.keys(localStorage), []);
+  assert.ok(account.has("vbaum"));
+});
+await test("without an account the device can be cleared offline", async () => {
+  grade("haus", true, "recall");
+  online = false;
+  await clearDevice();
+  assert.deepEqual(met(), []);
+});
+await test("days to the exam are calendar days and never negative", () => {
+  const day = Date.UTC(2027, 0, 31) / 86_400_000;
+  assert.deepEqual([day - 2, day - 1, day, day + 9].map((d) => daysUntil("2027-01-31", d)), [2, 1, 0, 0]);
 });
 await test("the back button asks the session first, and stays when told to", () => {
   let closed = 0, asked = 0, stay = true;

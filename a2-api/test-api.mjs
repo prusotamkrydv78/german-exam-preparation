@@ -8,7 +8,7 @@ const student = () => {
   const jar = {}; // like a browser: one value per cookie name
   return async (path, body, headers = {}) => {
     const cookie = Object.entries(jar).map(([k, v]) => `${k}=${v}`).join("; ");
-    const r = await fetch(base + path, body === undefined ? { headers: { cookie } } : { method: "POST", headers: { "content-type": "application/json", "x-a2": "1", cookie, ...headers }, body: JSON.stringify(body) });
+    const r = await fetch(base + path, body === undefined ? { headers: { cookie, ...headers } } : { method: "POST", headers: { "content-type": "application/json", "x-a2": "1", cookie, ...headers }, body: JSON.stringify(body) });
     for (const set of r.headers.getSetCookie()) {
       assert.match(set, /expires=Thu, 01 Jan 1970|httponly/i);
       const [, k, v] = /^([^=]+)=([^;]*)/.exec(set);
@@ -109,6 +109,27 @@ await test("community: writing, correction, helpful, block", async () => {
   assert.equal((await a("posts/" + pid)).replies.length, 0);
   assert.equal((await b(`posts/${pid}/replies`, { body: "again" })).s, 403);
   await a("block", { userId: B.me.id, on: false });
+});
+await test("a blocked student's message is not shown as new", async () => {
+  await a("block", { userId: B.me.id, on: true });
+  await b(`groups/${gid}/messages`, { body: "Are you there?" });
+  assert.equal((await a("groups")).mine[0].unread, false);
+  assert.equal((await c("groups")).mine[0].unread, true);
+  await a("block", { userId: B.me.id, on: false });
+  assert.equal((await a("groups")).mine[0].unread, true);
+});
+await test("the login cookie is only for https when the student uses https", async () => {
+  const cookies = async (proto) => (await fetch(base + "auth/login", { method: "POST", headers: { "content-type": "application/json", "x-a2": "1", "x-forwarded-proto": proto }, body: JSON.stringify({ username: "ana" + run, password: P }) })).headers.getSetCookie();
+  for (const [proto, secure] of [["https", true], ["https, http", true], ["http", false]]) {
+    const set = await cookies(proto);
+    assert.equal(set.length, 2);
+    for (const x of set) assert.equal(/; secure/i.test(x), secure, `${proto}: ${x}`);
+  }
+});
+await test("an invented address does not get around a limit", async () => {
+  const s = student();
+  const all = await Promise.all(Array.from({ length: 61 }, (_, i) => s("invite/ZZZZZZ", undefined, { "x-forwarded-for": `10.9.8.${i}, 203.0.113.77` })));
+  assert.ok(all.some((x) => x.s === 429));
 });
 await test("three reports hide a post; a moderator decides", async () => {
   for (const s of [b, c, d]) assert.equal((await s("reports", { kind: "post", target: pid, reason: "Rude" })).s, 200);

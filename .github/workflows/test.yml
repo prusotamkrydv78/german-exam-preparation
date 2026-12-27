@@ -1,0 +1,64 @@
+name: Test
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults: { run: { working-directory: a2-prep } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm, cache-dependency-path: a2-prep/package-lock.json }
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+
+  # The backend with a real SQL Server, and the built site in Chrome
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      sql:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env: { ACCEPT_EULA: "Y", MSSQL_SA_PASSWORD: Only-for-tests-1 } # exists only while this test runs
+        ports: ["1433:1433"]
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P Only-for-tests-1 -Q 'SELECT 1'"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      ConnectionStrings__Db: Server=localhost;Database=A2Test;User Id=sa;Password=Only-for-tests-1;TrustServerCertificate=True
+      ModeratorCode: only-for-tests-code
+      MODERATOR_CODE: only-for-tests-code
+      TrustProxy: "true"
+      Urls: http://localhost:5081
+      API_URL: http://localhost:5081
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with: { dotnet-version: 10.0.x }
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm, cache-dependency-path: a2-prep/package-lock.json }
+      - run: dotnet build a2-api -c Release
+      - run: npm ci
+        working-directory: a2-prep
+      - run: npm run build
+        working-directory: a2-prep
+      - run: npx tsc --noEmit
+        working-directory: a2-prep
+      - name: Start both and test them
+        run: |
+          (cd a2-api && dotnet run -c Release --no-build --no-launch-profile) > api.log 2>&1 &
+          (cd a2-prep && npx next start -p 3100) > site.log 2>&1 &
+          curl -sf --retry 60 --retry-delay 1 --retry-all-errors http://localhost:3100/api/health
+          node a2-api/test-api.mjs http://localhost:5081
+          cd a2-prep && npm run test:browser -- http://localhost:3100
+      - if: failure()
+        run: tail -n 100 api.log site.log

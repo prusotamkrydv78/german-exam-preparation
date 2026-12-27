@@ -25,7 +25,7 @@ Sign up on both, make a group, join with the code, send a message, log out and i
 
 ## Good to know
 - Free plans often sleep: the first visit can take some seconds, and the open chat keeps the database awake, which may use up a free quota. Look at current prices and limits before you choose.
-- Set `TrustProxy=true` only if nobody but the website can reach the backend. Without it, all students can share one sign-up limit (60 per hour).
+- Set `TrustProxy=true` only if nobody but the website can reach the backend, and set `ProxyCount` to the number of proxies on the way (Vercel in front of Azure App Service: 2). Without it, all students can share one sign-up limit (60 per hour).
 - There is no password reset by email. Students need their recovery code.
 - Look at the reports page every day. Strangers write to each other here.
 - Checked by no teacher yet: words, sentences and the course texts. See `Public launch steps.md`.

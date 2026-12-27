@@ -110,5 +110,7 @@ public class Me(Db db, IHttpContextAccessor http, Limits limits)
         if (Http.Request.Cookies[Cookie] is { } token) { var h = Secret.Sha(token); await db.Sessions.Where(s => s.Hash == h).ExecuteDeleteAsync(); }
         Http.Response.Cookies.Delete(Cookie);
     }
-    void Set(string name, string value, long life) => Http.Response.Cookies.Append(name, value, new CookieOptions { HttpOnly = true, SameSite = SameSiteMode.Lax, Secure = Http.Request.IsHttps, MaxAge = TimeSpan.FromMilliseconds(life), Path = "/" });
+    // A proxy that is not trusted can still say that the student uses https. If that is untrue, only this one visitor's cookie is stricter.
+    bool Https => Http.Request.IsHttps || Http.Request.Headers["X-Forwarded-Proto"].ToString().Contains("https", StringComparison.OrdinalIgnoreCase);
+    void Set(string name, string value, long life) => Http.Response.Cookies.Append(name, value, new CookieOptions { HttpOnly = true, SameSite = SameSiteMode.Lax, Secure = Https, MaxAge = TimeSpan.FromMilliseconds(life), Path = "/" });
 }

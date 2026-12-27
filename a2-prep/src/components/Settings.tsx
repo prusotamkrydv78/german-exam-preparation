@@ -6,12 +6,14 @@ import { ChevronRight, Download } from "lucide-react";
 import { ALL_WORDS } from "@/data/allWords";
 import { isCore } from "@/data/core";
 import { TOPICS } from "@/data/vocab";
-import { api } from "@/lib/api";
-import { deleteEverything, lastBackup, makeBackup, markBackup, readBackup } from "@/lib/backup";
+import { errorText } from "@/lib/api";
+import { lastBackup, makeBackup, markBackup, readBackup } from "@/lib/backup";
 import { canSave, saveAudio, savedState, savePages } from "@/lib/offline";
+import { clearDevice, useMe } from "@/lib/me";
 import { sendText } from "@/lib/reports";
 import { lang, type Lang } from "@/lib/settings";
 import { weekSummary } from "@/lib/study";
+import { syncNow } from "@/lib/sync";
 import { Meaning } from "./Meaning";
 import { Bar, btn, panel } from "./ui";
 
@@ -52,15 +54,28 @@ export default function Settings({ urls }: { urls: string[] }) {
       <Install />
       <Backup />
       <Group />
-      <Block title="Clear this device" text="Removes every word, score, setting and saved file from this device and logs you out. To delete your account too, go to Account.">
-        <button onClick={() => { if (window.confirm("Clear everything on this device? Without an account this cannot be undone.")) void api("auth/logout", {}).catch(() => {}).then(deleteEverything); }} className={`${btn.secondary} text-bad`}>Clear this device</button>
-      </Block>
+      <Clear />
       <ul className={`${panel} divide-y divide-line overflow-hidden`}>
         {[["/account", "Account"], ["/rules", "Rules of the community"], ["/privacy", "Privacy · गोपनीयता"], ["/credits", "How the word list was made, and credits"]].map(([href, label]) => (
           <li key={href}><Link href={href} className="flex min-h-13 items-center justify-between px-5 transition-colors hover:bg-tint">{label}<ChevronRight size={16} strokeWidth={1.5} className="text-muted" aria-hidden /></Link></li>
         ))}
       </ul>
     </div>
+  );
+}
+
+function Clear() {
+  const [error, setError] = useState("");
+  const clear = async () => {
+    if (!window.confirm("Clear everything on this device? Without an account this cannot be undone.")) return;
+    setError("");
+    try { await clearDevice(); } catch (e) { setError(errorText(e)); }
+  };
+  return (
+    <Block title="Clear this device" text="Removes every word, score, setting and saved file from this device and logs you out. To delete your account too, go to Account.">
+      <button onClick={clear} className={`${btn.secondary} text-bad`}>Clear this device</button>
+      {error && <p role="alert" className="mt-3 text-[15px] text-bad">Nothing was removed, because you can&apos;t be logged out right now. {error}</p>}
+    </Block>
   );
 }
 
@@ -124,8 +139,14 @@ function Backup() {
   const [text, setText] = useState("");
   const [found, setFound] = useState<Awaited<ReturnType<typeof readBackup>> | null>(null);
   const [note, setNote] = useState("");
+  const me = useMe();
   // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage exists only after loading
   useEffect(() => setLast(lastBackup()), []);
+  const restore = async () => {
+    // the account must have the newest answers first, or they would be lost here
+    if (me) try { await syncNow(); } catch (e) { setNote(`Your latest answers could not be saved in your account, so nothing was changed. ${errorText(e)}`); return; }
+    found?.restore();
+  };
   const done = (n: string) => { markBackup(); setLast(lastBackup()); setNote(n); };
   const copy = async () => {
     try { await navigator.clipboard.writeText(await makeBackup()); done("Copied. Paste it in a message to yourself."); } catch { setNote("Copying did not work here. Save it as a file instead."); }
@@ -160,8 +181,8 @@ function Backup() {
       {note && <p role="status" className="mt-2 text-[15px]">{note}</p>}
       {found && (
         <div className="mt-3 rounded-xl bg-mark-soft p-4">
-          <p>This backup has {found.words} {found.words === 1 ? "word" : "words"}. It replaces the progress on this device.</p>
-          <button onClick={() => found.restore()} className={`${btn.primary} mt-3`}>Restore it</button>
+          <p>This backup has {found.words} {found.words === 1 ? "word" : "words"}. {me ? "It is joined with your account. If a word is in both, the newer answer stays." : "It replaces the progress on this device."}</p>
+          <button onClick={restore} className={`${btn.primary} mt-3`}>Restore it</button>
         </div>
       )}
     </Block>
