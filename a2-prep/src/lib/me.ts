@@ -15,10 +15,11 @@ export const setMe = store.set;
 const OWNER = "a2prep:owner"; // whose progress is on this device
 export const owner = () => localStorage.getItem(OWNER);
 
-/** After login: join this device's progress with the account, or start from the account alone. */
+/** After login: join this device's progress with the account, or start from the account alone.
+    A student who comes back to their own device always keeps what is on it. */
 export async function enter(me: Me, keepLocal: boolean) {
   const before = owner();
-  if (before ? before !== me.id : !keepLocal) clearLearning();
+  if (before !== me.id && !keepLocal) clearLearning();
   if (before !== me.id) localStorage.removeItem("a2prep:sync");
   localStorage.setItem(OWNER, me.id);
   setMe(me);

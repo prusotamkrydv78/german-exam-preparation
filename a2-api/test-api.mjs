@@ -5,11 +5,15 @@ const base = (process.argv[2] ?? "http://localhost:5080") + "/api/";
 const CODE = process.env.MODERATOR_CODE ?? "";
 const run = Math.random().toString(36).slice(2, 7);
 const student = () => {
-  let cookie = "";
+  const jar = {}; // like a browser: one value per cookie name
   return async (path, body, headers = {}) => {
+    const cookie = Object.entries(jar).map(([k, v]) => `${k}=${v}`).join("; ");
     const r = await fetch(base + path, body === undefined ? { headers: { cookie } } : { method: "POST", headers: { "content-type": "application/json", "x-a2": "1", cookie, ...headers }, body: JSON.stringify(body) });
-    const set = r.headers.get("set-cookie");
-    if (set) { cookie = set.split(";")[0]; assert.match(set, /expires=Thu, 01 Jan 1970|httponly/i); }
+    for (const set of r.headers.getSetCookie()) {
+      assert.match(set, /expires=Thu, 01 Jan 1970|httponly/i);
+      const [, k, v] = /^([^=]+)=([^;]*)/.exec(set);
+      if (v) jar[k] = v; else delete jar[k];
+    }
     return { s: r.status, ...(await r.json().catch(() => ({}))) };
   };
 };
@@ -53,6 +57,16 @@ await test("two devices: the newer answer wins, the better score wins, ä is not
   const at = Date.now(), [x, y] = await Promise.all([b("sync", { since: 0, items: many }), b("sync", { since: 0, items: many })]);
   assert.equal(x.s + y.s, 400, x.error ?? y.error); assert.equal(Math.max(x.items.length, y.items.length), 1700);
   console.log("     1,700 words twice at once:", Date.now() - at, "ms");
+});
+await test("writing drafts are kept, the newer one wins", async () => {
+  const long = "ü\n".repeat(1500), t = Date.now() - 1000, draft = (i, d, t) => ({ k: "d", i, d, t });
+  await a("sync", { since: 0, items: [draft("3", long, t), draft("21", "no such stage", t), draft("4", "x".repeat(3001), t), draft("5", 7, t), draft("6", "\ud83d", t)] });
+  const read = async () => (await a2("sync", { since: 0 })).items.filter((x) => x.k === "d");
+  assert.deepEqual((await read()).map((x) => [x.i, x.d]), [["3", long]]);
+  await a2("sync", { since: 0, items: [draft("3", "older", t - 5)] });
+  assert.equal((await read())[0].d, long);
+  await a2("sync", { since: 0, items: [draft("3", "", t + 5)] });
+  assert.equal((await read())[0].d, "");
 });
 await test("group: join by code, chat, unread, week total, outsiders stay out", async () => {
   gid = (await a("groups", { name: "Kathmandu A2", about: "Evenings", open: false, goal: 500 })).id;
@@ -114,6 +128,28 @@ await test("three reports hide a post; a moderator decides", async () => {
   assert.equal((await d("auth/login", { username: "dan" + run, password: P })).s, 403);
   for (const x of (await c("admin")).reports.filter((x) => x.kind === "word" && x.target === "x-y")) await c("admin/" + x.id, { action: "done" });
 });
+await test("what its author deleted stays deleted when a moderator finds nothing wrong", async () => {
+  if (!CODE) return console.log("     (skipped: set MODERATOR_CODE)");
+  const e = student(), f = student(), g = student();
+  for (const [s, u] of [[e, "eva"], [f, "fay"], [g, "gus"]]) { await join(s, u); await s("groups/join", { code }); }
+  const post = (await a("posts", { kind: "question", title: "My phone number", body: "" })).id;
+  await a(`posts/${pid}/replies`, { body: "My address" });
+  const reply = (await a("posts/" + pid)).replies.find((r) => r.body === "My address").id;
+  await a(`groups/${gid}/messages`, { body: "My secret" });
+  const messages = async () => (await e(`groups/${gid}/messages`)).messages;
+  const message = (await messages()).find((m) => m.body === "My secret").id;
+  const all = [["post", post, "posts"], ["reply", reply, "replies"], ["message", message, "messages"]];
+  for (const [kind, id, path] of all) {
+    for (const s of [e, f, g]) assert.equal((await s("reports", { kind, target: String(id), reason: "Rude" })).s, 200);
+    assert.equal((await a(`${path}/${id}/delete`, {})).s, 200);
+    const rep = (await c("admin")).reports.find((x) => x.kind === kind && x.target === String(id));
+    assert.equal((await c("admin/" + rep.id, { action: "keep" })).s, 200);
+  }
+  assert.equal((await e("posts/" + post)).s, 404);
+  assert.ok(!(await e("posts/" + pid)).replies.some((r) => r.id === reply));
+  assert.ok(!(await messages()).some((m) => m.id === message));
+  for (const s of [e, f, g]) assert.equal((await s("me/delete", { password: P })).s, 200);
+});
 await test("recovery code gives a new password and logs other devices out", async () => {
   const s = student();
   assert.equal((await s("auth/recover", { username: "ana" + run, code: "AAAA", password: P })).s, 401);
@@ -137,5 +173,29 @@ await test("password guessing is stopped", async () => {
   const s = student(); let last;
   for (let i = 0; i < 11; i++) last = await s("auth/login", { username: "nobody" + run, password: "x" });
   assert.equal(last.s, 429);
+});
+await test("strangers can't lock a student out", async () => {
+  const s = student(), name = "zoe" + run, from = (i) => ({ "x-forwarded-for": `198.51.100.${i}` });
+  const Z = await join(s, "zoe");
+  await s("auth/logout", {});
+  const stranger = student();
+  const tries = await Promise.all(Array.from({ length: 61 }, (_, i) => stranger("auth/login", { username: name, password: "x" }, from(i))));
+  assert.ok(tries.some((x) => x.s === 429));
+  assert.equal((await student()("auth/login", { username: name, password: P }, from(200))).s, 429);
+  assert.equal((await s("auth/login", { username: name, password: P })).s, 200); // her own phone
+  // someone else's phone gets no special treatment
+  assert.equal((await c("auth/signup", { username: "yan" + run, name: "Yan", password: P, accept: true })).s, 200);
+  assert.equal((await c("auth/login", { username: name, password: P }, from(201))).s, 429);
+  // on a new phone the recovery code still works, even after many wrong ones
+  let last; for (let i = 0; i < 11; i++) last = await stranger("auth/recover", { username: name, code: "A".repeat(16), password: P });
+  assert.equal(last.s, 429);
+  const fresh = student();
+  assert.equal((await fresh("auth/recover", { username: name, code: Z.recovery, password: "Neues Wort 9" })).s, 200);
+  // guessing on a known device is limited too
+  await fresh("auth/logout", {});
+  for (let i = 0; i < 11; i++) last = await fresh("auth/login", { username: name, password: "x" });
+  assert.equal(last.s, 429);
+  await student()("auth/recover", { username: name, code: "A".repeat(16), password: P });
+  assert.equal((await c("me/delete", { password: P })).s, 200);
 });
 console.log("all good");

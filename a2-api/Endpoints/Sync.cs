@@ -44,6 +44,10 @@ public static partial class Sync
                 var s = d.ValueKind == JsonValueKind.String ? d.GetString()! : "";
                 var ok = item switch { "exam-date" => GoodDate().IsMatch(s), "pace" => s is "10" or "15" or "20" or "25" or "30", "lang" => s is "both" or "ne" or "en", _ => false };
                 return ok ? JsonSerializer.Serialize(s) : null;
+            case "d":
+                if (!int.TryParse(item, out var stage) || stage is < 1 or > 20 || d.ValueKind != JsonValueKind.String) return null;
+                try { return d.GetString() is { Length: <= 3000 } text ? JsonSerializer.Serialize(text) : null; }
+                catch (InvalidOperationException) { return null; } // half an emoji is not valid text
             default: return null;
         }
         var json = JsonSerializer.Serialize(o);

@@ -2,7 +2,8 @@
 
 /** status 0: no internet, or the backend is not running. */
 export class ApiError extends Error {
-  constructor(public status: number, message: string) { super(message); }
+  status: number;
+  constructor(status: number, message: string) { super(message); this.status = status; }
 }
 export async function api<T>(path: string, body?: unknown): Promise<T> {
   let res: Response;

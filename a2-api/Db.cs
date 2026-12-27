@@ -19,7 +19,7 @@ public class User
     public long Seen { get; set; }
 }
 public class Session { public string Hash { get; set; } = ""; public Guid UserId { get; set; } public long Used { get; set; } }
-/// <summary>One learned thing. Kind: v word, m marks, l reading score, p finished step, s setting.</summary>
+/// <summary>One learned thing. Kind: v word, m marks, l reading score, p finished step, s setting, d writing draft.</summary>
 public class Progress
 {
     public Guid UserId { get; set; }
@@ -51,6 +51,7 @@ public class Message
     public long? ChallengeId { get; set; }
     public long Created { get; set; }
     public bool Hidden { get; set; }
+    public bool Deleted { get; set; } // by its author or the group owner: stays hidden for good
 }
 public class Challenge
 {
@@ -72,6 +73,7 @@ public class Post
     public string Body { get; set; } = "";
     public long Created { get; set; }
     public bool Hidden { get; set; }
+    public bool Deleted { get; set; }
 }
 public class Reply
 {
@@ -82,6 +84,7 @@ public class Reply
     public string? Correction { get; set; }
     public long Created { get; set; }
     public bool Hidden { get; set; }
+    public bool Deleted { get; set; }
 }
 public class Like { public long ReplyId { get; set; } public Guid UserId { get; set; } }
 public class Block { public Guid UserId { get; set; } public Guid OtherId { get; set; } }
@@ -124,7 +127,6 @@ public class Db(DbContextOptions<Db> o) : DbContext(o)
             e.Property(x => x.Kind).HasMaxLength(1);
             // ä and a must stay two different words
             e.Property(x => x.Item).HasMaxLength(80).UseCollation("Latin1_General_100_BIN2");
-            e.Property(x => x.Data).HasMaxLength(600);
             e.HasIndex(x => new { x.UserId, x.Saved });
             e.HasOne<User>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.NoAction);
         });

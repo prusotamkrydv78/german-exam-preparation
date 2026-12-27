@@ -213,6 +213,9 @@ namespace A2Api.Migrations
                     b.Property<long>("Created")
                         .HasColumnType("bigint");
 
+                    b.Property<bool>("Deleted")
+                        .HasColumnType("bit");
+
                     b.Property<Guid>("GroupId")
                         .HasColumnType("uniqueidentifier");
 
@@ -244,6 +247,9 @@ namespace A2Api.Migrations
 
                     b.Property<long>("Created")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("Deleted")
+                        .HasColumnType("bit");
 
                     b.Property<bool>("Hidden")
                         .HasColumnType("bit");
@@ -289,8 +295,7 @@ namespace A2Api.Migrations
 
                     b.Property<string>("Data")
                         .IsRequired()
-                        .HasMaxLength(600)
-                        .HasColumnType("nvarchar(600)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<long>("Saved")
                         .HasColumnType("bigint");
@@ -324,6 +329,9 @@ namespace A2Api.Migrations
 
                     b.Property<long>("Created")
                         .HasColumnType("bigint");
+
+                    b.Property<bool>("Deleted")
+                        .HasColumnType("bit");
 
                     b.Property<bool>("Hidden")
                         .HasColumnType("bit");

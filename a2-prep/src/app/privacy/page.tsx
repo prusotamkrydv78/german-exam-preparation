@@ -5,21 +5,21 @@ export const metadata: Metadata = { title: "Privacy" };
 
 const EN = [
   "You can learn without an account. Then your words, answers and scores stay only in your own browser.",
-  "With an account we store your username, the name you choose, your password in a scrambled form nobody can read, your learning progress, how many answers you give per day, and when you were last here. We don't ask for your email, phone number or real name.",
+  "With an account we store your username, the name you choose, your password in a scrambled form nobody can read, your learning progress, the texts you write in the writing tasks, how many answers you give per day, and when you were last here. We don't ask for your email, phone number or real name.",
   "What you write in the community can be read by every student with an account. Group messages can be read by the members of the group.",
   "Members of your groups see your name, the days you practised this week, how many words you know, and if you are here now.",
   "If someone reports a text, a moderator can read that text. The person who runs this site can technically see the data on the server.",
-  "There are no advertisements and no tracking. One cookie keeps you logged in.",
+  "There are no advertisements and no tracking. One cookie keeps you logged in. A second one remembers that you have logged in on this device before, so nobody can lock you out by guessing your password.",
   "The companies that host this site see technical data, such as your internet address. We use it for a short time to stop password guessing.",
   "In Account you can delete your account with everything you wrote. In Settings you can clear this device.",
 ];
 const NE = [
   "खाता नबनाई पनि सिक्न सकिन्छ। त्यसो गर्दा तपाईंका शब्द, उत्तर र अङ्क तपाईंकै ब्राउजरमा मात्र रहन्छन्।",
-  "खाता बनाएमा हामी तपाईंको युजरनेम, तपाईंले रोजेको नाम, कसैले पढ्न नसक्ने रूपमा बदलिएको पासवर्ड, सिकाइको प्रगति, दिनमा दिएका उत्तरको सङ्ख्या र तपाईं अन्तिम पटक कहिले आउनुभयो भन्ने राख्छौँ। इमेल, फोन नम्बर वा वास्तविक नाम माग्दैनौँ।",
+  "खाता बनाएमा हामी तपाईंको युजरनेम, तपाईंले रोजेको नाम, कसैले पढ्न नसक्ने रूपमा बदलिएको पासवर्ड, सिकाइको प्रगति, लेखन अभ्यासमा लेखेका पाठ, दिनमा दिएका उत्तरको सङ्ख्या र तपाईं अन्तिम पटक कहिले आउनुभयो भन्ने राख्छौँ। इमेल, फोन नम्बर वा वास्तविक नाम माग्दैनौँ।",
   "Community मा लेखेको कुरा खाता भएका सबै विद्यार्थीले पढ्न सक्छन्। समूहका सन्देश समूहका सदस्यले पढ्न सक्छन्।",
   "समूहका सदस्यले तपाईंको नाम, यो हप्ता अभ्यास गरेका दिन, जानेका शब्दको सङ्ख्या र तपाईं अहिले यहाँ हुनुहुन्छ कि हुनुहुन्न भन्ने देख्छन्।",
   "कसैले लेखाइ रिपोर्ट गरेमा मोडरेटरले त्यो पढ्न सक्छन्। यो साइट चलाउने व्यक्तिले प्राविधिक रूपमा सर्भरको डाटा हेर्न सक्छ।",
-  "यहाँ विज्ञापन छैन र तपाईंको गतिविधि पछ्याइँदैन। एउटा कुकीले तपाईंलाई लगइन राख्छ।",
+  "यहाँ विज्ञापन छैन र तपाईंको गतिविधि पछ्याइँदैन। एउटा कुकीले तपाईंलाई लगइन राख्छ। अर्को कुकीले तपाईंले यो उपकरणमा पहिले लगइन गर्नुभएको थियो भनेर सम्झन्छ, ताकि अरूले पासवर्ड अनुमान गरेर तपाईंलाई रोक्न नसकून्।",
   "साइट राख्ने होस्टिङ कम्पनीले तपाईंको इन्टरनेट ठेगाना (IP) जस्ता प्राविधिक जानकारी देख्छ। पासवर्ड अनुमान गर्नेलाई रोक्न हामी यसलाई छोटो समय प्रयोग गर्छौँ।",
   "Account मा गएर खाता र आफूले लेखेका सबै कुरा मेटाउन सकिन्छ। Settings मा गएर यो उपकरण खाली गर्न सकिन्छ।",
 ];

@@ -8,9 +8,9 @@ import { STAGE_WORDS, topicOf } from "@/data/path";
 import { TOPIC_WORDS } from "@/data/allWords";
 import { api } from "@/lib/api";
 import { countActivity } from "@/lib/activity";
+import { DRAFT_MAX, setDraft, useDrafts } from "@/lib/drafts";
 import { useMe } from "@/lib/me";
 import { finish, usePath } from "@/lib/path";
-import { createStore } from "@/lib/store";
 import { isStarted, useProgress } from "@/lib/vocabProgress";
 import { useRouter } from "next/navigation";
 import { useSession } from "./session/Session";
@@ -124,17 +124,16 @@ export function Grammar({ n }: { n: number }) {
 }
 const NotChecked = () => <p className="text-sm text-muted lg:col-span-2">Not checked by a teacher yet</p>;
 
-const drafts = createStore<Record<string, string>>("a2prep:drafts", {}, (raw) => JSON.parse(raw));
 const count = (t: string) => t.trim().split(/\s+/).filter(Boolean).length;
 export function Write({ n }: { n: number }) {
   const w: Stage["write"] = STAGES[n - 1].write;
-  const text = drafts.use()[n] ?? "";
+  const text = useDrafts()[n]?.x ?? "";
   const me = useMe();
   const router = useRouter();
   const [sample, setSample] = useState(false);
   const words = count(text);
   const [from, to] = w.kind === "SMS" ? [20, 30] : [30, 40];
-  const set = (t: string) => drafts.set({ ...drafts.get(), [n]: t });
+  const set = (t: string) => setDraft(n, t);
   const done = () => { finish(n, "write"); countActivity(5); };
   const post = async () => {
     const r = await api<{ id: string }>("posts", { kind: "writing", stage: n, title: `${w.kind} to ${w.to}`, body: text });
@@ -150,7 +149,7 @@ export function Write({ n }: { n: number }) {
         <p className="mt-4 text-sm text-muted">{from} to {to} words, all three points. {w.kind === "SMS" ? "Friends say du." : "Start with a greeting and end with a goodbye."}</p>
       </section>
       <section className={`${panel} p-5`}>
-        <Area label="Your text" lang="de" rows={7} maxLength={3000} value={text} spellCheck={false} onChange={(e) => set(e.target.value)} />
+        <Area label="Your text" lang="de" rows={7} maxLength={DRAFT_MAX} value={text} spellCheck={false} onChange={(e) => set(e.target.value)} />
         <div className="mt-2 flex items-center gap-1.5">
           {["ä", "ö", "ü", "ß"].map((c) => <button key={c} type="button" onClick={() => set(text + c)} aria-label={`Add ${c}`} className="h-10 w-10 rounded-lg border border-line font-serif text-lg transition-colors hover:bg-tint">{c}</button>)}
           <span className={`ml-auto text-sm tabular-nums ${words >= from ? "text-good" : "text-muted"}`}>{words} words</span>

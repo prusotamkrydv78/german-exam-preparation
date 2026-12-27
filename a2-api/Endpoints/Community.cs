@@ -55,12 +55,12 @@ public static class Community
         api.MapPost("posts/{id:guid}/delete", async (Guid id, Db db, Me me) =>
         {
             var u = await me.Need();
-            return await db.Posts.Where(p => p.Id == id && p.UserId == u.Id).ExecuteUpdateAsync(x => x.SetProperty(p => p.Hidden, true)) > 0 ? new { ok = true } : throw new Fail(403, "You can only delete your own posts");
+            return await db.Posts.Where(p => p.Id == id && p.UserId == u.Id).ExecuteUpdateAsync(x => x.SetProperty(p => p.Hidden, true).SetProperty(p => p.Deleted, true)) > 0 ? new { ok = true } : throw new Fail(403, "You can only delete your own posts");
         });
         api.MapPost("replies/{id:long}/delete", async (long id, Db db, Me me) =>
         {
             var u = await me.Need();
-            return await db.Replies.Where(p => p.Id == id && p.UserId == u.Id).ExecuteUpdateAsync(x => x.SetProperty(p => p.Hidden, true)) > 0 ? new { ok = true } : throw new Fail(403, "You can only delete your own answers");
+            return await db.Replies.Where(p => p.Id == id && p.UserId == u.Id).ExecuteUpdateAsync(x => x.SetProperty(p => p.Hidden, true).SetProperty(p => p.Deleted, true)) > 0 ? new { ok = true } : throw new Fail(403, "You can only delete your own answers");
         });
         api.MapPost("replies/{id:long}/like", async (long id, On d, Db db, Me me) =>
         {

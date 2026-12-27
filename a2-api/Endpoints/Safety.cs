@@ -77,13 +77,14 @@ public static class Safety
         });
     }
 
+    /// <summary>on = false shows it again, except when it was deleted.</summary>
     static async Task Hide(Db db, string kind, string target, bool on)
     {
-        if (kind == "post" && Guid.TryParse(target, out var p)) await db.Posts.Where(x => x.Id == p).ExecuteUpdateAsync(x => x.SetProperty(y => y.Hidden, on));
+        if (kind == "post" && Guid.TryParse(target, out var p)) await db.Posts.Where(x => x.Id == p && (on || !x.Deleted)).ExecuteUpdateAsync(x => x.SetProperty(y => y.Hidden, on));
         if (long.TryParse(target, out var n))
         {
-            if (kind == "reply") await db.Replies.Where(x => x.Id == n).ExecuteUpdateAsync(x => x.SetProperty(y => y.Hidden, on));
-            if (kind == "message") await db.Messages.Where(x => x.Id == n).ExecuteUpdateAsync(x => x.SetProperty(y => y.Hidden, on));
+            if (kind == "reply") await db.Replies.Where(x => x.Id == n && (on || !x.Deleted)).ExecuteUpdateAsync(x => x.SetProperty(y => y.Hidden, on));
+            if (kind == "message") await db.Messages.Where(x => x.Id == n && (on || !x.Deleted)).ExecuteUpdateAsync(x => x.SetProperty(y => y.Hidden, on));
         }
     }
     static async Task<Guid?> Author(Db db, string kind, string target)

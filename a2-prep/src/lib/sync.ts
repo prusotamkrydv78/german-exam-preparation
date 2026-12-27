@@ -3,6 +3,7 @@
 import { STAGES } from "@/data/course";
 import { ApiError, api } from "./api";
 import { readActivity } from "./activity";
+import { OLD, readDrafts, type Drafts } from "./drafts";
 import { readDone, currentStage, type Done } from "./path";
 import { createStore } from "./store";
 import { isKnown, readProgress, type Progress } from "./vocabProgress";
@@ -33,6 +34,7 @@ async function run() {
   for (const [i, e] of Object.entries(marks)) add("m", i, e, e.t);
   for (const [i, n] of Object.entries(best)) items.push({ k: "l", i, d: n, t: started });
   for (const [i, t] of Object.entries(done)) add("p", i, 1, t);
+  for (const [i, e] of Object.entries(readDrafts())) if (e.t === OLD) items.push({ k: "d", i, d: e.x, t: OLD }); else add("d", i, e.x, e.t);
   for (const i of SETTINGS) {
     const v = localStorage.getItem(`a2prep:${i}`);
     // on a new device the account's settings win over the ones already there
@@ -53,15 +55,16 @@ async function run() {
 
 function merge(rows: Row[]) {
   // read again: the student may have answered while the request was on its way
-  const words: Progress = { ...readProgress() }, marks: Record<string, Marks> = { ...readMarks() }, best = read<number>("a2prep:lesen-best"), done: Done = { ...readDone() };
+  const words: Progress = { ...readProgress() }, marks: Record<string, Marks> = { ...readMarks() }, best = read<number>("a2prep:lesen-best"), done: Done = { ...readDone() }, drafts: Drafts = { ...readDrafts() };
   const changed = new Set<string>();
   const put = (k: string, v: string, event = k) => { localStorage.setItem(k, v); changed.add(event); };
-  let w = false, m = false, l = false, p = false;
+  let w = false, m = false, l = false, p = false, d = false;
   for (const r of rows) {
     if (r.k === "v" && r.t > (words[r.i]?.t ?? 0)) { words[r.i] = { ...(r.d as Progress[string]), t: r.t }; w = true; }
     if (r.k === "m" && r.t > (marks[r.i]?.t ?? 0)) { marks[r.i] = { ...(r.d as Marks), t: r.t }; m = true; }
     if (r.k === "l" && Number(r.d) > (best[r.i] ?? -1)) { best[r.i] = Number(r.d); l = true; }
     if (r.k === "p" && !done[r.i]) { done[r.i] = r.t; p = true; }
+    if (r.k === "d" && typeof r.d === "string" && r.t > (drafts[r.i]?.t ?? 0)) { drafts[r.i] = { x: r.d, t: r.t }; d = true; }
     if (r.k === "s" && SETTINGS.includes(r.i) && typeof r.d === "string" && localStorage.getItem(`a2prep:${r.i}`) !== r.d && (r.i !== "pace" || PACES.includes(Number(r.d))))
       put(`a2prep:${r.i}`, r.d, r.i === "lang" ? "a2prep:lang" : "a2prep:exam-date");
   }
@@ -69,6 +72,7 @@ function merge(rows: Row[]) {
   if (m) put("a2prep:marks", JSON.stringify(marks));
   if (l) put("a2prep:lesen-best", JSON.stringify(best), "a2prep:scores");
   if (p) put("a2prep:path", JSON.stringify(done));
+  if (d) put("a2prep:drafts", JSON.stringify(drafts));
   for (const e of changed) window.dispatchEvent(new Event(e));
 }
 

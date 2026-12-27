@@ -159,7 +159,7 @@ public static partial class Groups
         api.MapPost("messages/{id:long}/delete", async (long id, Db db, Me me) =>
         {
             var u = await me.Need();
-            var n = await db.Messages.Where(m => m.Id == id && (m.UserId == u.Id || db.Groups.Any(g => g.Id == m.GroupId && g.OwnerId == u.Id))).ExecuteUpdateAsync(x => x.SetProperty(m => m.Hidden, true));
+            var n = await db.Messages.Where(m => m.Id == id && (m.UserId == u.Id || db.Groups.Any(g => g.Id == m.GroupId && g.OwnerId == u.Id))).ExecuteUpdateAsync(x => x.SetProperty(m => m.Hidden, true).SetProperty(m => m.Deleted, true));
             return n > 0 ? new { ok = true } : throw new Fail(403, "You can only delete your own messages");
         });
 

@@ -25,7 +25,8 @@ export function Auth({ mode }: { mode: "join" | "login" | "recover" }) {
   const send = async () => {
     const r = await api<In>(mode === "join" ? "auth/signup" : `auth/${mode}`, mode === "join" ? { ...v, accept } : v);
     if (r.recovery) setRecovery(r.recovery);
-    await enter(r.me, keep);
+    // logging in to another account never mixes two students; a new account asks first
+    await enter(r.me, keep && (mode === "join" || !owner()));
     if (!r.recovery) go();
   };
   if (recovery) return <Recovery code={recovery} onDone={go} />;
@@ -40,6 +41,7 @@ export function Auth({ mode }: { mode: "join" | "login" | "recover" }) {
         {mode !== "join" && words > 0 && (owner()
           ? <p className="text-sm leading-relaxed text-muted">This device still has the progress of the last student. If you log in with another account, it is removed here.</p>
           : <label className="flex items-start gap-2.5 text-[15px]"><input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} className="mt-1 h-4 w-4 accent-[var(--ink)]" />Add the {words} words learned on this device to my account</label>)}
+        {mode === "join" && words > 0 && owner() && <label className="flex items-start gap-2.5 text-[15px] leading-relaxed"><input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} className="mt-1.5 h-4 w-4 accent-[var(--ink)]" /><span>Add the {words} words learned on this device to my new account.<span className="block text-sm text-muted">{keep ? "Take the tick away if they belong to someone else." : "They will be removed from this device."}</span></span></label>}
         {mode === "join" && <label className="flex items-start gap-2.5 text-[15px] leading-relaxed"><input type="checkbox" required checked={accept} onChange={(e) => setAccept(e.target.checked)} className="mt-1.5 h-4 w-4 accent-[var(--ink)]" /><span>I accept the <RulesLink /> and the <Link href="/privacy" className={linkCls}>privacy page</Link>. I am 16 or older, or my parent or teacher agreed.</span></label>}
       </Form>
       <p className="mt-5 border-t border-line pt-4 text-[15px] text-muted">
