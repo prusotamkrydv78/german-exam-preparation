@@ -12,7 +12,7 @@ import { countNewToday, countReviewedToday, isDue, isKnown, isStarted, pickWeake
 import { levelWords, topicOf } from "@/data/path";
 import { useLevel } from "@/lib/level";
 import { useMe } from "@/lib/me";
-import { usePath } from "@/lib/path";
+import { usePath, useTrip } from "@/lib/path";
 import { isCore } from "@/data/core";
 import { isStubborn, useMarks } from "@/lib/marks";
 import { FINAL_WEEK, PACES, newLeftToday, reachable, reviewPlan } from "@/lib/schedule";
@@ -25,6 +25,7 @@ import { LEARN_SIZE, lessonSize, mixedBatch } from "./session/build";
 import { ArticleTab } from "./IndexCard";
 import Karteikasten from "./Karteikasten";
 import { Meaning } from "./Meaning";
+import Scene from "./Scene";
 import { Bar, btn, panel } from "./ui";
 
 // In A2 the other words of the list follow after the course. The words of A1 count as known there.
@@ -60,7 +61,7 @@ export default function Dashboard() {
   const lessonOf = (n: number) => (useful ? course.filter((w) => !isStarted(p, w.id)).slice(0, n) : mixedBatch(topics.map((t) => t.words.filter((w) => !A1_ONLY.has(w.id))), p, n));
   const fresh = lessonOf(lessonSize(left));
   const from = [...new Set(fresh.map(topicOf))].slice(0, 3);
-  const path = usePath();
+  const path = usePath(), trip = useTrip();
   const here = path.state(path.current);
   // Where the course has real lessons, the next one comes instead of a list of new words.
   const real = LESSONS[path.current], at = real ? here.words.indexOf(false) : -1, lesson = at < 0 ? null : real[at];
@@ -95,31 +96,34 @@ export default function Dashboard() {
 
   return (
     <div className="space-y-4">
+      <Scene at={trip} from="Hallo" to={level.name} label={`${Math.round(trip * 100)} percent of ${level.name} done`} className="h-36 rounded-xl sm:aspect-[16/4.7] sm:h-auto" />
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_19rem]">
         {/* Next step */}
-        <section className={`${panel} flex flex-col overflow-hidden sm:flex-row`}>
+        <section className={step === "done" ? `${panel} flex` : "rounded-xl bg-mark p-1.5 text-on-mark"}>
+          <div className={`flex h-full flex-1 flex-col overflow-hidden sm:flex-row ${step === "done" ? "" : "rounded-md border-[3px] border-on-mark"}`}>
           <div className="flex flex-1 flex-col justify-center p-5 sm:p-7">
-            <p className="text-sm text-muted">{view.kicker}</p>
-            <h2 className="mt-1 text-2xl font-medium leading-tight">{view.title}</h2>
-            <p className="mt-1.5 text-muted">{view.note}</p>
-            {(batch.length > 0 || (step === "learn" && lesson)) && <button onClick={view.run} className={`${step === "done" ? btn.secondary : btn.primary} mt-5 w-full sm:w-fit sm:px-8`}>{view.button}</button>}
+            <p className={step === "done" ? "text-muted" : "font-medium"}>{view.kicker}</p>
+            <h2 className="mt-1 text-4xl font-bold leading-[1.1] sm:text-5xl">{view.title}</h2>
+            <p className={`mt-2 max-w-[52ch] text-lg leading-snug ${step === "done" ? "text-muted" : ""}`}>{view.note}</p>
+            {(batch.length > 0 || (step === "learn" && lesson)) && <button onClick={view.run} className={`${step === "done" ? btn.secondary : btn.sign} mt-5 w-full sm:w-fit sm:px-8`}>{view.button}</button>}
             {step === "done" && !finalWeek && !plan.behind && unseen > 0 && (
               <button onClick={() => (lesson ? open(lessonConfig(path.current, at)) : learn(lessonOf(LEARN_SIZE)))} className="mt-3 h-9 text-left text-sm text-muted underline underline-offset-4 hover:text-ink sm:w-fit">{lesson ? "Do the next lesson anyway" : "Learn 12 more anyway"}</button>
             )}
           </div>
           {sample.length === 3 && (
-            <div aria-hidden className="relative order-first h-40 shrink-0 overflow-hidden bg-mark sm:order-none sm:h-auto sm:min-h-64 sm:w-72">
+            <div aria-hidden className="relative order-first h-40 shrink-0 overflow-hidden text-ink sm:order-none sm:h-auto sm:min-h-64 sm:w-72">
               {sample.map((w, i) => (
                 <div key={w.id} className="absolute left-1/2 w-52" style={{ top: 14 + i * 46, transform: `translateX(-50%) rotate(${[-3, 2, -1][i]}deg)` }}>
                   <div className="flex justify-end pr-3"><ArticleTab word={w} small /></div>
                   <div className="h-36 rounded-xl border border-line bg-surface px-4 py-2 shadow-[0_2px_8px_rgba(0,0,0,0.10)]">
                     <p className="font-serif text-xl font-medium leading-tight">{w.word}</p>
-                    {i === 2 && <div className="mt-1.5 border-t border-line pt-1.5"><Meaning w={w} className="text-[15px]" /></div>}
+                    {i === 2 && <div className="mt-1.5 border-t border-line pt-1.5"><Meaning w={w} className="text-ui" /></div>}
                   </div>
                 </div>
               ))}
             </div>
           )}
+          </div>
         </section>
 
         {/* Exam */}
@@ -139,7 +143,7 @@ export default function Dashboard() {
 
       <section className={`${panel} p-5 sm:p-6`}>
         <div className="mb-5 flex items-baseline justify-between gap-4">
-          <h2 className="text-lg font-medium">Your card box</h2>
+          <h2 className="text-xl font-bold">Your card box</h2>
           <p className="text-sm tabular-nums text-muted">{met.length === 0 ? "Fills up as you learn" : `${met.length} ${met.length === 1 ? "card" : "cards"}`}</p>
         </div>
         <Karteikasten words={met} />
@@ -159,22 +163,21 @@ function ExamPanel({ days, unseen, newToday, pace }: { days: number | null; unse
     <section className={`${panel} flex flex-col p-5`}>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-5xl font-medium leading-none tabular-nums tracking-tight">{over ? "–" : days ?? "–"}</p>
-          <p className="mt-1.5 text-muted">{over ? "No exam date" : `${days === 1 ? "day" : "days"} left`}</p>
+          {over ? <p className="font-sign text-xl font-bold">No exam date</p> : <><p className="font-sign text-5xl font-semibold leading-none tabular-nums">{days ?? " "}</p><p className="mt-1.5 text-muted">{days === 1 ? "day" : "days"} left</p></>}
         </div>
         <label className="text-right text-sm text-muted">
           <span className="sr-only">Exam date</span>
           <input type="date" value={over ? "" : exam} onChange={(e) => e.target.value && setExamDate(e.target.value)} className="h-9 rounded-lg border border-line bg-paper px-2 text-ink" />
         </label>
       </div>
-      {over && <p className="mt-4 text-[15px] leading-relaxed">Do you have an exam? Set its date to get a plan</p>}
+      {over && <p className="mt-4 text-ui leading-relaxed">Do you have an exam? Set its date to get a plan</p>}
       {days === 0 && !over ? (
-        <p className="mt-4 text-[15px] leading-relaxed">Your exam is today. Good luck!</p>
+        <p className="mt-4 text-ui leading-relaxed">Your exam is today. Good luck!</p>
       ) : finalWeek ? (
-        <p className="mt-4 text-[15px] leading-relaxed">The last {FINAL_WEEK} days are only for reviews, so nothing new pushes out what you know</p>
+        <p className="mt-4 text-ui leading-relaxed">The last {FINAL_WEEK} days are only for reviews, so nothing new pushes out what you know</p>
       ) : days !== null && unseen > 0 ? (
         <>
-          <label className="mt-4 flex items-center justify-between gap-3 text-[15px]">
+          <label className="mt-4 flex items-center justify-between gap-3 text-ui">
             New words a day
             <select value={pace} onChange={(e) => setPace(Number(e.target.value))} className="h-9 rounded-lg border border-line bg-paper px-2 tabular-nums">
               {PACES.map((n) => <option key={n}>{n}</option>)}

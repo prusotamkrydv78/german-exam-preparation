@@ -1,31 +1,39 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Source_Serif_4 } from "next/font/google";
+import { Figtree, Gabarito, Source_Serif_4 } from "next/font/google";
 import { BottomNav, MobileTop, Sidebar } from "@/components/Nav";
 import Offline, { Sync } from "@/components/Offline";
-import { SITE } from "@/lib/site";
+import { SITE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const sans = Figtree({ variable: "--font-text", subsets: ["latin"] });
+const sign = Gabarito({ variable: "--font-title", subsets: ["latin"] });
 const serif = Source_Serif_4({ variable: "--font-serif", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: `${SITE}: learn German A1 and A2`, template: `%s · ${SITE}` },
-  description: "Learn German step by step and together, from your first word (A1) to A2, with Nepali meanings.",
+  metadataBase: new URL(SITE_URL),
+  openGraph: { siteName: SITE, type: "website", locale: "en" },
+  twitter: { card: "summary_large_image" },
+  title: { default: `${SITE}: learn German, explained in Nepali`, template: `%s · ${SITE}` },
+  description: "Free German course for A1 and A2 with Nepali explanations, sound and practice for all four parts of the exam.",
   appleWebApp: { capable: true, title: "German Prep", statusBarStyle: "default" },
   icons: { icon: "/icon-192.png", apple: "/icon-192.png" },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f7f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#141415" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f7f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1a1c" },
   ],
 };
 
+// Runs before the page is painted: who has started learning must not see the product page flash by.
+const STUDENT = `try{["level","exam-date","vocab","path","lesen-best","drafts"].some(function(k){var v=localStorage.getItem("a2prep:"+k);return v&&v!=="{}"})&&(document.documentElement.dataset.student="1")}catch(e){}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${serif.variable} h-full antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${sign.variable} ${serif.variable} h-full antialiased`}>
       <body className="min-h-full font-sans">
+        <script dangerouslySetInnerHTML={{ __html: STUDENT }} />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-3 focus:py-2 focus:text-paper">
           Skip to content
         </a>

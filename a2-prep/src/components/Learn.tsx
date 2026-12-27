@@ -1,19 +1,19 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { BookOpenText, Check, ChevronRight, Languages, MessageCircle, PenLine, Shapes } from "lucide-react";
+import { BookOpenText, Check, Languages, MessageCircle, PenLine, Shapes } from "lucide-react";
 import type { Stage } from "@/data/course";
 import { grammarNe } from "@/data/grammar.ne";
 import { getLevel, getStage, inLevel, levelOf } from "@/data/levels";
 import { levelWords, stageWords, topicOf } from "@/data/path";
-import { setLevel, useLevel } from "@/lib/level";
+import { setLevel, useChosen, useLevel } from "@/lib/level";
 import { api } from "@/lib/api";
 import { countActivity } from "@/lib/activity";
 import { DRAFT_MAX, setDraft, useDrafts } from "@/lib/drafts";
 import { useMe } from "@/lib/me";
 import { lang } from "@/lib/settings";
-import { finish, usePath } from "@/lib/path";
+import { finish, usePath, useTrip } from "@/lib/path";
 import { countWords, lengthOf } from "@/lib/writing";
 import { isStarted, useProgress } from "@/lib/vocabProgress";
 import { useRouter } from "next/navigation";
@@ -24,31 +24,25 @@ import { Area, Form } from "./social";
 import Recorder from "./Recorder";
 import Sample from "./Sample";
 import WritingCheck from "./WritingCheck";
-import { Bar, btn, panel } from "./ui";
-
-const Dot = ({ done, n }: { done: boolean; n?: ReactNode }) => (
-  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-medium tabular-nums ${done ? "bg-good-soft text-good" : "bg-tint text-muted"}`}>{done ? <Check size={18} strokeWidth={2} aria-label="Done" /> : n}</span>
-);
+import Scene from "./Scene";
+import { Goal, Road, Stop } from "./Route";
+import { btn, panel } from "./ui";
 
 export function StageList() {
   const { current, state } = usePath();
-  const { base, stages } = getLevel(useLevel());
+  const trip = useTrip();
+  const { base, stages, exam, name } = getLevel(useLevel()), known = useChosen() !== null;
   return (
-    <ol className={`${panel} grid divide-y divide-line overflow-hidden`}>
-      {stages.map((s, i) => {
-        const n = base + i + 1, st = state(n), here = current === n;
-        return (
-          <li key={s.title} className={here ? "bg-mark-soft" : ""}>
-            <Link href={`/learn/${n}`} className={`flex min-h-16 items-center gap-4 px-4 py-2.5 transition-colors sm:px-5 ${here ? "" : "hover:bg-tint"}`}>
-              <Dot done={st.count === st.total} n={i + 1} />
-              <span className="min-w-0 flex-1"><span className="block font-medium leading-snug">{s.title}</span><span className={`block text-sm ${here ? "" : "text-muted"}`}>{s.can}</span></span>
-              <span className={`shrink-0 text-sm tabular-nums ${here ? "font-medium" : "text-muted"}`}>{here && st.count === 0 ? "Start here" : st.count ? `${st.count} / ${st.total}` : ""}</span>
-              <ChevronRight size={16} strokeWidth={1.5} className="shrink-0 text-muted" aria-hidden />
-            </Link>
-          </li>
-        );
-      })}
-    </ol>
+    <div className={`max-w-3xl ${known ? "" : "invisible"}`}>
+      <Scene at={trip} from="Hallo" to={name} label={`${Math.round(trip * 100)} percent of ${name} done`} className="mb-6 h-36 rounded-xl sm:aspect-[16/4.7] sm:h-auto" />
+      <Road>
+        {stages.map((s, i) => {
+          const n = base + i + 1, st = state(n), done = st.count === st.total;
+          return <Stop key={s.title} state={current === n && !done ? "here" : done ? "done" : "ahead"} mark={i + 1} title={s.title} meta={s.can} href={`/learn/${n}`} progress={{ value: st.count, total: st.total }} side={!done && st.count ? `${st.count} / ${st.total}` : undefined} action={st.count ? "Go on" : "Start here"} />;
+        })}
+      </Road>
+      <Goal title={exam} meta={`The ${name} exam, with a practice exam`} href="/exam" />
+    </div>
   );
 }
 
@@ -71,19 +65,9 @@ export function StageSteps({ n }: { n: number }) {
   const next = rows.findIndex((r) => !r.done);
   return (
     <>
-      <Bar value={st.count} total={st.total} className="mb-5" />
-      <ol className={`${panel} divide-y divide-line overflow-hidden`}>
-        {rows.map((r, i) => {
-          const cls = `flex min-h-16 w-full items-center gap-4 px-4 py-2.5 text-left transition-colors sm:px-5 ${i === next ? "bg-mark-soft" : "hover:bg-tint"}`;
-          const inside = <>
-            <Dot done={r.done} n={<r.Icon size={18} strokeWidth={1.5} aria-hidden />} />
-            <span className="min-w-0 flex-1"><span className="block font-medium leading-snug">{r.title}</span><span className={`block text-sm ${i === next ? "" : "text-muted"}`}>{r.meta}</span></span>
-            {i === next && <span className="text-sm font-medium">Next</span>}
-            <ChevronRight size={16} strokeWidth={1.5} className="shrink-0 text-muted" aria-hidden />
-          </>;
-          return <li key={r.title}>{r.href ? <Link href={r.href} className={cls}>{inside}</Link> : <button onClick={r.run} className={cls}>{inside}</button>}</li>;
-        })}
-      </ol>
+      <Road className="max-w-3xl">
+        {rows.map((r, i) => <Stop key={r.title} state={i === next ? "here" : r.done ? "done" : "ahead"} mark={<r.Icon size={16} strokeWidth={1.75} />} title={r.title} meta={r.meta} href={r.href} run={r.run} />)}
+      </Road>
       {next < 0 && inLevel(n) < level.stages.length && <Link href={`/learn/${n + 1}`} className={`${btn.primary} mt-5`}>Go to stage {inLevel(n + 1)}: {getStage(n + 1)!.title}</Link>}
       {next < 0 && level.id === "a1" && inLevel(n) === level.stages.length && <Link href="/learn" onClick={() => setLevel("a2")} className={`${btn.primary} mt-5`}>Go on with A2</Link>}
       {node}
@@ -109,14 +93,14 @@ export function Grammar({ n }: { n: number }) {
   return (
     <div className="grid items-start gap-4 lg:grid-cols-2">
       <section className={`${panel} p-5 sm:p-6`}>
-        {l !== "ne" && <p className="text-[17px] leading-relaxed">{g.text}</p>}
-        {l !== "en" && <p lang="ne" className={`text-[17px] leading-relaxed ${l === "both" ? "mt-4 border-t border-line pt-4" : ""}`}>{grammarNe(n)}</p>}
+        {l !== "ne" && <p className="text-lg leading-relaxed">{g.text}</p>}
+        {l !== "en" && <p lang="ne" className={`text-lg leading-relaxed ${l === "both" ? "mt-4 border-t border-line pt-4" : ""}`}>{grammarNe(n)}</p>}
         <ul className="mt-5 divide-y divide-line border-t border-line">
-          {g.ex.map(([de, en]) => <li key={de} className="py-3"><p lang="de" className="font-serif text-xl font-medium leading-snug">{de}</p><p className="mt-0.5 text-[15px] text-muted">{en}</p></li>)}
+          {g.ex.map(([de, en]) => <li key={de} className="py-3"><p lang="de" className="font-serif text-xl font-medium leading-snug">{de}</p><p className="mt-0.5 text-ui text-muted">{en}</p></li>)}
         </ul>
       </section>
       <section className={`${panel} p-5 sm:p-6`}>
-        <h2 className="text-lg font-medium">Try it</h2>
+        <h2 className="text-xl font-bold">Try it</h2>
         <ol className="mt-3 space-y-5">
           {g.q.map((q, i) => (
             <li key={q.s}>
@@ -157,7 +141,7 @@ export function Write({ n }: { n: number }) {
     <div className="grid items-start gap-4 lg:grid-cols-[22rem_minmax(0,1fr)]">
       <section className={`${panel} p-5`}>
         <p className="text-sm text-muted">Write an {w.kind} to {w.to}</p>
-        <p className="mt-2 text-[17px] leading-relaxed">{w.task}</p>
+        <p className="mt-2 text-lg leading-relaxed">{w.task}</p>
         <fieldset className="mt-4"><legend className="text-sm text-muted">Tick each point when it is in your text</legend>
           {w.points.map((x) => <label key={x} className="flex min-h-11 items-center gap-3"><input type="checkbox" checked={ticked.includes(x)} onChange={() => setTicked((t) => (t.includes(x) ? t.filter((y) => y !== x) : [...t, x]))} className="h-5 w-5 shrink-0 accent-[var(--color-good)]" />{x}</label>)}
         </fieldset>
@@ -173,7 +157,7 @@ export function Write({ n }: { n: number }) {
           <div className="mt-5 border-t border-line pt-5" role="group" aria-label="Checklist">
             <h2 className="mb-2 font-medium">Before you send it</h2>
             <WritingCheck text={text} task={w} />
-            {ticked.length < 3 && <p className="mt-1.5 text-[15px] text-muted">{3 - ticked.length} of 3 points not ticked yet</p>}
+            {ticked.length < 3 && <p className="mt-1.5 text-ui text-muted">{3 - ticked.length} of 3 points not ticked yet</p>}
             <p className="mt-2 text-sm text-muted">This list can&apos;t see grammar mistakes or missing points. A person has to read the text for that.</p>
           </div>
         )}
@@ -197,21 +181,21 @@ export function Speak({ n }: { n: number }) {
   return (
     <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <section className={`${panel} p-5 sm:p-6`}>
-        <p className="text-[17px] leading-relaxed">{s.task}</p>
-        <div className="my-6 flex min-h-44 items-center justify-center rounded-2xl bg-mark-soft p-6 text-center">
+        <p className="text-lg leading-relaxed">{s.task}</p>
+        <div className="my-6 flex min-h-44 items-center justify-center rounded-xl bg-mark-soft p-6 text-center">
           {end ? <p className="text-xl font-medium">All cards done. Now try again without the phrases</p> : <p key={i} lang="de" className="rise font-serif text-3xl font-medium">{s.cards[i]}</p>}
         </div>
         <div className="flex items-center gap-3">
           {end ? <><Back n={n} /><button onClick={() => setI(0)} className={btn.secondary}>Again</button></> : <><button onClick={() => { if (i === s.cards.length - 1) { finish(n, "speak"); countActivity(5); } setI(i + 1); }} className={`${btn.primary} flex-1 sm:flex-none sm:px-8`}>I said it</button><span className="text-sm tabular-nums text-muted">Card {i + 1} of {s.cards.length}</span></>}
         </div>
         <div className="mt-6 space-y-5 border-t border-line pt-5"><Recorder /><Sample n={n} />
-          {s.teil === 3 && levelOf(n).id === "a2" && <p className="text-[15px]">Practise with a partner who answers: <Link href="/sprechen/teil-3" className="underline underline-offset-4">Find a time together</Link></p>}
+          {s.teil === 3 && levelOf(n).id === "a2" && <p className="text-ui">Practise with a partner who answers: <Link href="/sprechen/teil-3" className="underline underline-offset-4">Find a time together</Link></p>}
         </div>
       </section>
       <aside className={`${panel} p-5`}>
-        <h2 className="text-lg font-medium">Phrases that help</h2>
+        <h2 className="text-xl font-bold">Phrases that help</h2>
         <ul className="mt-2 divide-y divide-line">{s.say.map((x) => <li key={x} lang="de" className="py-2.5 font-serif text-lg leading-snug">{x}</li>)}</ul>
-        <p className="mt-4 border-t border-line pt-4 text-[15px] leading-relaxed text-muted">Speak out loud. It works best with someone from your <Link href="/groups" className="underline underline-offset-4 hover:text-ink">study group</Link>, in one room or on a call.</p>
+        <p className="mt-4 border-t border-line pt-4 text-ui leading-relaxed text-muted">Speak out loud. It works best with someone from your <Link href="/groups" className="underline underline-offset-4 hover:text-ink">study group</Link>, in one room or on a call.</p>
       </aside>
       <NotChecked />
     </div>

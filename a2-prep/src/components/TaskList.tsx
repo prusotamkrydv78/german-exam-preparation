@@ -20,7 +20,7 @@ export default function TaskList({ step }: { step: "write" | "speak" }) {
     <div className="grid items-start gap-4 lg:grid-cols-2">
       {groups.map((g) => (
         <section key={g.title} className={`${panel} overflow-hidden`}>
-          <h2 className="p-5 pb-3 text-lg font-medium">{g.title}</h2>
+          <h2 className="p-5 pb-3 text-xl font-bold">{g.title}</h2>
           <ul className="divide-y divide-line border-t border-line">
             {stages.map((s, i) => g.on(s) && (
               <li key={s.title}>

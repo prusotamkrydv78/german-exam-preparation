@@ -57,7 +57,7 @@ function List({ code: first }: { code: string }) {
               {data.mine.map((g) => (
                 <li key={g.id}><Link href={`/groups/view?id=${g.id}`} className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-tint">
                   <span className="min-w-0 flex-1">
-                    <span className="flex items-center gap-2 font-medium">{g.name}{g.unread && <span className="rounded bg-mark px-1.5 text-xs text-[#1b1b1a]">New messages</span>}</span>
+                    <span className="flex items-center gap-2 font-medium">{g.name}{g.unread && <span className="rounded bg-mark px-1.5 text-xs text-on-mark">New messages</span>}</span>
                     <span className="mb-2 block text-sm tabular-nums text-muted">{levelText(g.level)}, {people(g.members)}, {g.week} of {g.goal} answers this week</span>
                     <Bar value={Math.min(g.week, g.goal)} total={g.goal} />
                   </span><ChevronRight size={16} strokeWidth={1.5} className="shrink-0 text-muted" aria-hidden /></Link></li>
@@ -80,7 +80,7 @@ function List({ code: first }: { code: string }) {
           <Form onSend={() => join({ code })} button="Join group"><Field label="Group code" hint="6 letters and numbers from a friend or teacher" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} required maxLength={8} autoComplete="off" autoCapitalize="characters" /></Form>
         </section>
         <section className={`${panel} p-5`}>
-          {making ? <GroupForm button="Start group" onSend={async (d) => go((await api<{ id: string }>("groups", d)).id)} /> : <><p className="mb-3 text-[15px] leading-relaxed text-muted">Learning with your class or friends? Start a group and share its code.</p><button onClick={() => setMaking(true)} className={`${btn.secondary} w-full`}>Start a group</button></>}
+          {making ? <GroupForm button="Start group" onSend={async (d) => go((await api<{ id: string }>("groups", d)).id)} /> : <><p className="mb-3 text-ui leading-relaxed text-muted">Learning with your class or friends? Start a group and share its code.</p><button onClick={() => setMaking(true)} className={`${btn.secondary} w-full`}>Start a group</button></>}
         </section>
       </div>
     </div>
@@ -93,9 +93,9 @@ function GroupForm({ start, button, onSend }: { start?: GroupData; button: strin
     <Form onSend={() => onSend(d)} button={button}>
       <Field label="Name" value={d.name} onChange={(e) => setD({ ...d, name: e.target.value })} required minLength={3} maxLength={50} />
       <Area label="What is it for? (optional)" rows={2} maxLength={200} value={d.about} onChange={(e) => setD({ ...d, about: e.target.value })} />
-      <label className="block text-[15px]">Level<select value={d.level} onChange={(e) => setD({ ...d, level: e.target.value })} className="mt-1.5 h-11 w-full rounded-lg border border-line bg-paper px-3">{LEVELS.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}<option value="">All levels</option></select></label>
-      <label className="block text-[15px]">Answers per week, all together<select value={d.goal} onChange={(e) => setD({ ...d, goal: Number(e.target.value) })} className="mt-1.5 h-11 w-full rounded-lg border border-line bg-paper px-3 tabular-nums">{GOALS.map((g) => <option key={g}>{g}</option>)}</select></label>
-      <label className="flex items-start gap-2.5 text-[15px]"><input type="checkbox" checked={d.open} onChange={(e) => setD({ ...d, open: e.target.checked })} className="mt-1 h-4 w-4 accent-[var(--ink)]" />Show it in the list, so anyone can join</label>
+      <label className="block text-ui">Level<select value={d.level} onChange={(e) => setD({ ...d, level: e.target.value })} className="mt-1.5 h-11 w-full rounded-lg border border-line bg-paper px-3">{LEVELS.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}<option value="">All levels</option></select></label>
+      <label className="block text-ui">Answers per week, all together<select value={d.goal} onChange={(e) => setD({ ...d, goal: Number(e.target.value) })} className="mt-1.5 h-11 w-full rounded-lg border border-line bg-paper px-3 tabular-nums">{GOALS.map((g) => <option key={g}>{g}</option>)}</select></label>
+      <label className="flex items-start gap-2.5 text-ui"><input type="checkbox" checked={d.open} onChange={(e) => setD({ ...d, open: e.target.checked })} className="mt-1 h-4 w-4 accent-[var(--ink)]" />Show it in the list, so anyone can join</label>
     </Form>
   );
 }
@@ -117,10 +117,10 @@ function One() {
   return (
     <>
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-        <div className="min-w-0"><h1 className="text-[1.75rem] font-medium leading-tight tracking-tight">{g.name}</h1>{g.about && <p className="mt-1 text-muted">{g.about}</p>}</div>
+        <div className="min-w-0"><h1 className="text-3xl font-medium leading-tight tracking-tight">{g.name}</h1>{g.about && <p className="mt-1 text-muted">{g.about}</p>}</div>
         <Invite g={g} />
       </div>
-      <div className="mb-4 flex rounded-[10px] bg-tint p-1 lg:hidden" role="group" aria-label="View">
+      <div className="mb-4 flex rounded-lg bg-tint p-1 lg:hidden" role="group" aria-label="View">
         {(["chat", "group"] as const).map((t) => <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)} className={`h-10 flex-1 rounded-md ${tab === t ? "bg-surface font-medium" : "text-muted"}`}>{t === "chat" ? "Chat" : "Goal and students"}</button>)}
       </div>
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_21rem]">
@@ -229,8 +229,8 @@ function Chat({ g, onPlay }: { g: Group; onPlay: (id: number) => void }) {
             <div key={m.id} className={`flex flex-col ${mine ? "items-end" : "items-start"}`}>
               {!same && <p className="mb-1 px-1 text-xs text-muted">{mine ? "" : `${m.name}, `}{ago(m.created)}</p>}
               <div className={`flex max-w-[85%] items-center gap-1 ${mine ? "flex-row-reverse" : ""}`}>
-                {m.challengeId ? <button onClick={() => onPlay(m.challengeId!)} className="rounded-2xl border border-line bg-surface px-4 py-3 text-left transition-colors hover:bg-tint"><span className="block text-sm text-muted">Word challenge</span><span className="block font-medium">{m.body}</span><span className="mt-1 block text-sm underline underline-offset-4">Open</span></button>
-                  : <p className={`whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 leading-relaxed [overflow-wrap:anywhere] ${mine ? "bg-mark-soft" : "bg-tint"}`}>{m.body}</p>}
+                {m.challengeId ? <button onClick={() => onPlay(m.challengeId!)} className="rounded-xl border border-line bg-surface px-4 py-3 text-left transition-colors hover:bg-tint"><span className="block text-sm text-muted">Word challenge</span><span className="block font-medium">{m.body}</span><span className="mt-1 block text-sm underline underline-offset-4">Open</span></button>
+                  : <p className={`whitespace-pre-wrap break-words rounded-xl px-3.5 py-2 leading-relaxed [overflow-wrap:anywhere] ${mine ? "bg-mark-soft" : "bg-tint"}`}>{m.body}</p>}
                 <More a={{ kind: "message", id: m.id, userId: m.userId, by: m.name, mine }} canDelete={g.owner} onDone={() => void poll.current(true)} />
               </div>
             </div>
@@ -239,8 +239,8 @@ function Chat({ g, onPlay }: { g: Group; onPlay: (id: number) => void }) {
       </div>
       {error && <p role="alert" className="px-4 pb-2 text-sm text-bad">{error}</p>}
       <form onSubmit={(e) => { e.preventDefault(); void send(); }} className="flex items-end gap-2 border-t border-line p-3">
-        <textarea aria-label="Message" placeholder="Message" rows={1} maxLength={1000} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(); } }} className="max-h-32 min-h-11 flex-1 resize-none rounded-[10px] border border-line bg-paper px-3 py-2.5 text-base outline-none [field-sizing:content] focus:border-ink" />
-        <button aria-label="Send" disabled={!text.trim()} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-ink text-paper transition-opacity hover:opacity-90 disabled:opacity-35"><Send size={18} strokeWidth={1.5} aria-hidden /></button>
+        <textarea aria-label="Message" placeholder="Message" rows={1} maxLength={1000} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void send(); } }} className="max-h-32 min-h-11 flex-1 resize-none rounded-lg border border-line bg-paper px-3 py-2.5 text-base outline-none [field-sizing:content] focus:border-ink" />
+        <button aria-label="Send" disabled={!text.trim()} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-ink text-paper transition-opacity hover:opacity-90 disabled:opacity-35"><Send size={18} strokeWidth={1.5} aria-hidden /></button>
       </form>
     </section>
   );
@@ -261,11 +261,11 @@ function Challenges({ g, onPlay, reload }: { g: Group; onPlay: (id: number) => v
   return (
     <section className={`${panel} p-5`}>
       <SectionTitle title="Word challenges" />
-      {g.challenges.length === 0 && !making && <p className="mb-3 text-[15px] leading-relaxed text-muted">Everyone answers the same 10 words. Then you see how the group did.</p>}
+      {g.challenges.length === 0 && !making && <p className="mb-3 text-ui leading-relaxed text-muted">Everyone answers the same 10 words. Then you see how the group did.</p>}
       <ul className="divide-y divide-line">
         {g.challenges.slice(0, 5).map((c) => <li key={c.id}><button onClick={() => onPlay(c.id)} className="flex w-full items-center gap-3 rounded-lg py-3 text-left hover:bg-tint"><span className="min-w-0 flex-1"><span className="block font-medium leading-snug">{c.title}</span><span className="block text-sm text-muted">By {c.by}, {c.done} done</span></span><span className="shrink-0 text-sm font-medium tabular-nums">{c.mine === null ? "Play" : `${c.mine} / 10`}</span></button></li>)}
       </ul>
-      {making ? <div className="mt-3 border-t border-line pt-4"><Form onSend={make} button="Send to the group"><label className="block text-[15px]">Words from<select value={n} onChange={(e) => setStage(Number(e.target.value))} className="mt-1.5 h-11 w-full rounded-lg border border-line bg-paper px-3">{LEVELS.map((l) => <optgroup key={l.id} label={l.name}>{l.stages.map((s, i) => <option key={s.title} value={l.base + i + 1}>Stage {i + 1}: {s.title}</option>)}</optgroup>)}</select></label></Form></div>
+      {making ? <div className="mt-3 border-t border-line pt-4"><Form onSend={make} button="Send to the group"><label className="block text-ui">Words from<select value={n} onChange={(e) => setStage(Number(e.target.value))} className="mt-1.5 h-11 w-full rounded-lg border border-line bg-paper px-3">{LEVELS.map((l) => <optgroup key={l.id} label={l.name}>{l.stages.map((s, i) => <option key={s.title} value={l.base + i + 1}>Stage {i + 1}: {s.title}</option>)}</optgroup>)}</select></label></Form></div>
         : <button onClick={() => setMaking(true)} className={`${btn.secondary} mt-3 w-full`}>New challenge</button>}
     </section>
   );
@@ -286,15 +286,15 @@ function Play({ id, onClose }: { id: number; onClose: () => void }) {
   const total = data?.results.reduce((n, r) => n + r.score, 0) ?? 0;
   const next = () => { const all = [...picks, pick!]; setPicks(all); setPick(null); if (all.length === data!.words.length) void send(all); };
   return (
-    <dialog ref={ref} onClose={onClose} aria-label="Word challenge" className="m-auto w-[min(30rem,calc(100vw-2rem))] rounded-2xl border border-line bg-surface p-0 text-ink backdrop:bg-black/40">
+    <dialog ref={ref} onClose={onClose} aria-label="Word challenge" className="m-auto w-[min(30rem,calc(100vw-2rem))] rounded-xl border border-line bg-surface p-0 text-ink backdrop:bg-black/40">
       <div className="p-5">
-        <div className="flex items-start justify-between gap-3"><h2 className="text-lg font-medium leading-snug">{data?.title ?? "Word challenge"}</h2><button onClick={() => ref.current?.close()} aria-label="Close" className="-mr-2 -mt-1.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted hover:bg-tint"><X size={20} strokeWidth={1.5} aria-hidden /></button></div>
+        <div className="flex items-start justify-between gap-3"><h2 className="text-xl font-bold leading-snug">{data?.title ?? "Word challenge"}</h2><button onClick={() => ref.current?.close()} aria-label="Close" className="-mr-2 -mt-1.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted hover:bg-tint"><X size={20} strokeWidth={1.5} aria-hidden /></button></div>
         {!data ? (error ? <Problem text={error} retry={reload} /> : <Loading />) : data.done ? (
           <div className="mt-3">
             <p className="text-muted">Together: <span className="font-medium tabular-nums text-ink">{total} of {data.results.length * data.words.length}</span></p>
             <ul className="mt-2 divide-y divide-line border-y border-line">{data.results.map((r) => <li key={r.id} className="flex justify-between py-2.5"><span>{r.name}</span><span className="tabular-nums">{r.score} / {data.words.length}</span></li>)}</ul>
             <h3 className="mt-5 font-medium">The words</h3>
-            <ul className="mt-1 divide-y divide-line">{data.words.map((x, i) => { const y = wordOf(x.w); return y && <li key={x.w} className="flex items-baseline justify-between gap-4 py-2"><span lang="de" className={`font-serif text-lg font-medium ${picks[i] && picks[i] !== x.w ? "text-bad" : ""}`}>{label(y)}</span><span className="text-right text-[15px] text-muted">{meaning(y).main}</span></li>; })}</ul>
+            <ul className="mt-1 divide-y divide-line">{data.words.map((x, i) => { const y = wordOf(x.w); return y && <li key={x.w} className="flex items-baseline justify-between gap-4 py-2"><span lang="de" className={`font-serif text-lg font-medium ${picks[i] && picks[i] !== x.w ? "text-bad" : ""}`}>{label(y)}</span><span className="text-right text-ui text-muted">{meaning(y).main}</span></li>; })}</ul>
           </div>
         ) : q && w ? (
           <div className="mt-2">
@@ -302,7 +302,7 @@ function Play({ id, onClose }: { id: number; onClose: () => void }) {
             <p lang="de" className="py-7 text-center font-serif text-3xl font-medium">{label(w)}</p>
             <div className="grid gap-2">
               {q.o.map((o) => { const x = wordOf(o); if (!x) return null; const good = !!pick && o === q.w, bad = pick === o && !good; const m = meaning(x);
-                return <button key={o} disabled={!!pick} onClick={() => { setPick(o); countActivity(); }} className={`min-h-12 rounded-[10px] border px-4 py-2 text-left transition-colors ${good ? "border-good bg-good-soft" : bad ? "border-bad bg-bad-soft" : "border-line hover:bg-tint"}`}>{m.main}{m.sub && <span className="ml-2 text-[15px] text-muted">{m.sub}</span>}{(good || bad) && <span className="sr-only"> ({good ? "right" : "wrong"})</span>}</button>; })}
+                return <button key={o} disabled={!!pick} onClick={() => { setPick(o); countActivity(); }} className={`min-h-12 rounded-lg border px-4 py-2 text-left transition-colors ${good ? "border-good bg-good-soft" : bad ? "border-bad bg-bad-soft" : "border-line hover:bg-tint"}`}>{m.main}{m.sub && <span className="ml-2 text-ui text-muted">{m.sub}</span>}{(good || bad) && <span className="sr-only"> ({good ? "right" : "wrong"})</span>}</button>; })}
             </div>
             <button disabled={!pick} onClick={next} className={`${btn.primary} mt-4 w-full`}>{picks.length + 1 === data.words.length ? "Finish" : "Next"}</button>
           </div>

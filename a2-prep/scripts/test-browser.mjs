@@ -312,6 +312,24 @@ await Promise.all([
     assert.deepEqual(await saved(p, "slips"), {});
     await on("Play the dialogue").waitFor();
   }),
+  test("product page: a visitor answers Anil and starts; a student never sees it", async (p, context) => {
+    await p.goto(site + "/");
+    await p.getByRole("heading", { name: "Learn German, explained in Nepali" }).waitFor();
+    assert.equal(await p.getByRole("navigation", { name: "Main" }).count(), 0);
+    await button(p, "Gute Nacht!").click();
+    await p.getByText("That means good night").waitFor();
+    await button(p, "Ich heiße Maya.").click();
+    await button(p, "Go on with lesson 1").click();
+    await p.getByRole("button", { name: /Lesson 1: Hallo/ }).waitFor();
+    const plain = await context.browser().newContext({ javaScriptEnabled: false }), q = await plain.newPage(); // like a search engine
+    await q.goto(site + "/");
+    assert.ok(await q.getByRole("heading", { name: "Learn German, explained in Nepali" }).isVisible());
+    await plain.close();
+    await p.route("**/_next/static/**/*.js", (r) => r.abort()); // the moment before the app wakes up
+    await p.goto(site + "/");
+    assert.equal(await p.locator(".landing").isVisible(), false);
+    assert.equal((await p.goto(site + "/nothing-here")).status(), 404);
+  }),
   test("a student from before the levels stays in A2 and keeps the exam date", async (p) => {
     await p.addInitScript(() => { if (!localStorage.getItem("a2prep:path")) localStorage.setItem("a2prep:path", JSON.stringify({ "1-write": 1 })); });
     await p.goto(site + "/");

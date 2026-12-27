@@ -40,11 +40,11 @@ export function Auth({ mode }: { mode: "join" | "login" | "recover" }) {
         <Field label={mode === "recover" ? "New password" : "Password"} hint={mode === "login" ? undefined : "At least 8 characters"} type="password" value={v.password} onChange={set("password")} required minLength={mode === "login" ? undefined : 8} autoComplete={mode === "login" ? "current-password" : "new-password"} />
         {mode !== "join" && words > 0 && (owner()
           ? <p className="text-sm leading-relaxed text-muted">This device still has the progress of the last student. If you log in with another account, it is removed here.</p>
-          : <label className="flex items-start gap-2.5 text-[15px]"><input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} className="mt-1 h-4 w-4 accent-[var(--ink)]" />Add the {words} words learned on this device to my account</label>)}
-        {mode === "join" && words > 0 && owner() && <label className="flex items-start gap-2.5 text-[15px] leading-relaxed"><input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} className="mt-1.5 h-4 w-4 accent-[var(--ink)]" /><span>Add the {words} words learned on this device to my new account.<span className="block text-sm text-muted">{keep ? "Take the tick away if they belong to someone else." : "They will be removed from this device."}</span></span></label>}
-        {mode === "join" && <label className="flex items-start gap-2.5 text-[15px] leading-relaxed"><input type="checkbox" required checked={accept} onChange={(e) => setAccept(e.target.checked)} className="mt-1.5 h-4 w-4 accent-[var(--ink)]" /><span>I accept the <RulesLink /> and the <Link href="/privacy" className={linkCls}>privacy page</Link>. I am 16 or older, or my parent or teacher agreed.</span></label>}
+          : <label className="flex items-start gap-2.5 text-ui"><input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} className="mt-1 h-4 w-4 accent-[var(--ink)]" />Add the {words} words learned on this device to my account</label>)}
+        {mode === "join" && words > 0 && owner() && <label className="flex items-start gap-2.5 text-ui leading-relaxed"><input type="checkbox" checked={keep} onChange={(e) => setKeep(e.target.checked)} className="mt-1.5 h-4 w-4 accent-[var(--ink)]" /><span>Add the {words} words learned on this device to my new account.<span className="block text-sm text-muted">{keep ? "Take the tick away if they belong to someone else." : "They will be removed from this device."}</span></span></label>}
+        {mode === "join" && <label className="flex items-start gap-2.5 text-ui leading-relaxed"><input type="checkbox" required checked={accept} onChange={(e) => setAccept(e.target.checked)} className="mt-1.5 h-4 w-4 accent-[var(--ink)]" /><span>I accept the <RulesLink /> and the <Link href="/privacy" className={linkCls}>privacy page</Link>. I am 16 or older, or my parent or teacher agreed.</span></label>}
       </Form>
-      <p className="mt-5 border-t border-line pt-4 text-[15px] text-muted">
+      <p className="mt-5 border-t border-line pt-4 text-ui text-muted">
         {mode === "join" ? <>Already have an account? <Link href={`/login${q}`} className={linkCls}>Log in</Link></>
           : mode === "login" ? <><Link href={`/join${q}`} className={linkCls}>Create an account</Link> or <Link href={`/recover${q}`} className={linkCls}>use your recovery code</Link></>
           : <Link href={`/login${q}`} className={linkCls}>Back to login</Link>}
@@ -88,16 +88,16 @@ function Mine() {
       {note && <p role="status" className="rounded-xl bg-good-soft px-4 py-3">{note}</p>}
       <div className="grid items-start gap-4 lg:grid-cols-2">
         <section className={block}>
-          <h2 className="mb-4 text-lg font-medium">{me.username}</h2>
+          <h2 className="mb-4 text-xl font-bold">{me.username}</h2>
           <Form onSend={() => save("me", { name }, "Name saved")} button="Save name"><Field label="Name for other students" value={name} onChange={(e) => setName(e.target.value)} required maxLength={40} /></Form>
           <div className="mt-5 border-t border-line pt-5">
             <button onClick={async () => { setError(""); try { await leave(); } catch (e) { setError(errorText(e)); } }} className={btn.secondary}>Log out</button>
             <p className="mt-2 text-sm text-muted">Your progress is saved in your account and removed from this device</p>
-            {error && <p role="alert" className="mt-2 text-[15px] text-bad">You are still logged in, because the last answers could not be saved. {error}</p>}
+            {error && <p role="alert" className="mt-2 text-ui text-bad">You are still logged in, because the last answers could not be saved. {error}</p>}
           </div>
         </section>
         <section className={block}>
-          <h2 className="mb-4 text-lg font-medium">Change password</h2>
+          <h2 className="mb-4 text-xl font-bold">Change password</h2>
           <Form onSend={async () => { await save("me", pw, "Password changed. Other devices are logged out."); setPw({ old: "", password: "" }); }} button="Change password">
             <Field label="Old password" type="password" autoComplete="current-password" required value={pw.old} onChange={(e) => setPw({ ...pw, old: e.target.value })} />
             <Field label="New password" type="password" autoComplete="new-password" required minLength={8} value={pw.password} onChange={(e) => setPw({ ...pw, password: e.target.value })} />
@@ -105,7 +105,7 @@ function Mine() {
         </section>
         {!!blocked.data?.users.length && (
           <section className={block}>
-            <h2 className="mb-2 text-lg font-medium">Blocked students</h2>
+            <h2 className="mb-2 text-xl font-bold">Blocked students</h2>
             <ul className="divide-y divide-line">{blocked.data.users.map((u) => <li key={u.id} className="flex min-h-12 items-center justify-between gap-3">{u.name}<button onClick={async () => { await api("block", { userId: u.id, on: false }).catch(() => {}); void blocked.reload(); }} className={btn.small}>Unblock</button></li>)}</ul>
           </section>
         )}
@@ -115,7 +115,7 @@ function Mine() {
         </details>
         <details className={block}>
           <summary className="cursor-pointer text-lg font-medium">Delete my account</summary>
-          <p className="mt-2 text-[15px] leading-relaxed text-muted">This removes your progress, posts, answers and messages for good.</p>
+          <p className="mt-2 text-ui leading-relaxed text-muted">This removes your progress, posts, answers and messages for good.</p>
           <div className="mt-4"><Form onSend={async () => { if (!window.confirm("Delete your account for good?")) return; await api("me/delete", { password: del }); await deleteEverything(); }} button="Delete account"><Field label="Your password" type="password" autoComplete="current-password" required value={del} onChange={(e) => setDel(e.target.value)} /></Form></div>
         </details>
       </div>

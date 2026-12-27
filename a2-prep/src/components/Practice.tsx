@@ -68,9 +68,9 @@ export default function Practice({ id, set, teilNumber, minutes, next }: Props) 
     <div>
       {/* Phone: switch between text and questions */}
       <div className="sticky top-0 z-10 -mx-4 bg-paper px-4 pb-3 pt-1 lg:hidden">
-        <div className="grid grid-cols-2 rounded-[10px] bg-tint p-1" role="group" aria-label="Show">
+        <div className="grid grid-cols-2 rounded-lg bg-tint p-1" role="group" aria-label="Show">
           {(["text", "questions"] as const).map((v) => (
-            <button key={v} onClick={() => setView(v)} aria-pressed={view === v} className={`h-10 rounded-md text-[15px] transition-colors ${view === v ? "bg-surface font-medium" : "text-muted"}`}>
+            <button key={v} onClick={() => setView(v)} aria-pressed={view === v} className={`h-10 rounded-md text-ui transition-colors ${view === v ? "bg-surface font-medium" : "text-muted"}`}>
               {v === "text" ? "Text" : `Questions ${answered}/${total}`}
             </button>
           ))}
@@ -80,17 +80,17 @@ export default function Practice({ id, set, teilNumber, minutes, next }: Props) 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-start">
         <section aria-label="Text" className={`${view === "text" ? "" : "hidden"} ${panel} lg:sticky lg:top-6 lg:flex lg:max-h-[calc(100dvh-3rem)] lg:flex-col`}>
           <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-2">
-            <p className="min-w-0 text-[15px]" aria-live="polite">
+            <p className="min-w-0 text-ui" aria-live="polite">
               {word ? <><span lang="de" className="font-serif font-medium">{word.de}</span> <span className="text-muted">= {word.en}</span></> : <span className="text-muted">{help ? "Tap an underlined word" : `Aim for about ${minutes} minutes`}</span>}
             </p>
-            <button onClick={() => { setHelp((h) => !h); setWord(null); }} aria-pressed={help} className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors ${help ? "bg-mark text-[#1b1b1a]" : "bg-tint hover:bg-line"}`}>
+            <button onClick={() => { setHelp((h) => !h); setWord(null); }} aria-pressed={help} className={`inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors ${help ? "bg-mark text-on-mark" : "bg-tint hover:bg-line"}`}>
               <Languages size={16} strokeWidth={1.5} aria-hidden /> Word help
             </button>
           </div>
           <div ref={textRef} className="overflow-y-auto p-5 sm:p-7">
             <Passage passage={set.passage} marks={proofQ ? evidence(proofQ.explain, text) : []} markAd={proofQ?.answer} glossary={help ? set.glossary : []} onWord={setWord} />
             {help && (
-              <dl className="mt-6 grid gap-x-6 border-t border-line pt-3 text-[15px] sm:grid-cols-2">
+              <dl className="mt-6 grid gap-x-6 border-t border-line pt-3 text-ui sm:grid-cols-2">
                 {set.glossary.map((g) => (
                   <div key={g.de} className="flex justify-between gap-3 py-1.5"><dt lang="de" className="font-serif font-medium">{g.de}</dt><dd className="text-right text-muted">{g.en}</dd></div>
                 ))}
@@ -124,7 +124,7 @@ export default function Practice({ id, set, teilNumber, minutes, next }: Props) 
               const hasProof = checked && (evidence(q.explain, text).length > 0 || (isAds && q.answer !== "x"));
               const options = isAds ? AD_OPTIONS.map((k) => ({ key: k, text: "" })) : q.options;
               return (
-                <li key={q.id} id={`q-${q.id}`} className={`scroll-mt-24 rounded-2xl border bg-surface p-4 sm:p-5 ${missing ? "border-warn" : "border-line"}`}>
+                <li key={q.id} id={`q-${q.id}`} className={`scroll-mt-24 rounded-xl border bg-surface p-4 sm:p-5 ${missing ? "border-warn" : "border-line"}`}>
                   <fieldset>
                     <legend lang="de" className="flex gap-2.5 font-medium leading-relaxed"><span className="tabular-nums text-muted">{i + 1}</span>{q.prompt}</legend>
                     <div className={isAds ? "mt-3 grid grid-cols-7 gap-1.5" : "mt-3 space-y-2"}>
@@ -135,7 +135,7 @@ export default function Practice({ id, set, teilNumber, minutes, next }: Props) 
                           ? right ? "border-good bg-good-soft" : on ? "border-bad bg-bad-soft" : "border-line opacity-60"
                           : on ? "border-ink bg-mark-soft" : "border-line hover:bg-tint";
                         return (
-                          <button key={o.key} type="button" lang="de" onClick={() => choose(q.id, o.key)} aria-pressed={on} aria-disabled={checked} className={`flex min-h-12 w-full items-center gap-3 rounded-[10px] border transition-colors ${isAds ? "justify-center font-medium" : "px-3.5 py-2 text-left"} ${style}`}>
+                          <button key={o.key} type="button" lang="de" onClick={() => choose(q.id, o.key)} aria-pressed={on} aria-disabled={checked} className={`flex min-h-12 w-full items-center gap-3 rounded-lg border transition-colors ${isAds ? "justify-center font-medium" : "px-3.5 py-2 text-left"} ${style}`}>
                             {o.key.length === 1 && <span className={isAds ? "" : "w-4 shrink-0 text-muted"}>{o.key}</span>}
                             {!isAds && <span className="flex-1 leading-snug">{o.text}</span>}
                             {!isAds && checked && right && <Check size={18} className="shrink-0 text-good" aria-label="Correct answer" />}
@@ -147,14 +147,14 @@ export default function Practice({ id, set, teilNumber, minutes, next }: Props) 
                   </fieldset>
                   {missing && <p className="mt-2 text-sm text-warn">Not answered yet. In the exam, always guess: wrong answers cost nothing</p>}
                   {checked && (
-                    <div className="mt-4 border-t border-line pt-3 text-[15px] leading-relaxed">
+                    <div className="mt-4 border-t border-line pt-3 text-ui leading-relaxed">
                       <p className={`flex items-center gap-1.5 font-medium ${ok ? "text-good" : "text-bad"}`}>
                         {ok ? <Check size={18} aria-hidden /> : <X size={18} aria-hidden />}
                         {ok ? "Correct" : `${chosen ? `You chose ${chosen}` : "No answer"}, the answer is ${q.answer}`}
                       </p>
                       <p className="mt-1">{q.explain}</p>
                       {hasProof && (
-                        <button onClick={() => { setProof(q.id); setView("text"); }} className={`${btn.small} mt-2.5 ${proof === q.id ? "bg-mark! text-[#1b1b1a]!" : ""}`}>Show in the text</button>
+                        <button onClick={() => { setProof(q.id); setView("text"); }} className={`${btn.small} mt-2.5 ${proof === q.id ? "bg-mark! text-on-mark!" : ""}`}>Show in the text</button>
                       )}
                     </div>
                   )}

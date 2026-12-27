@@ -99,7 +99,7 @@ export default function Listen({ id, set, teil, next }: { id: string; set: Hoere
   };
 
   const transcript = (lines: Line[], marks: string[]) => (
-    <div lang="de" className="mt-3 space-y-2 font-serif text-[17px] leading-relaxed">
+    <div lang="de" className="mt-3 space-y-2 font-serif text-lg leading-relaxed">
       {lines.map(([who, text], i) => (
         <p key={i} className={lines.length > 1 ? "grid grid-cols-[3.25rem_1fr] gap-2" : ""}>
           {lines.length > 1 && <span className="font-sans text-sm leading-[1.9] text-muted">{who === "m" ? "Mann" : "Frau"}</span>}
@@ -139,12 +139,12 @@ export default function Listen({ id, set, teil, next }: { id: string; set: Hoere
         <section aria-label="Pictures" className={`${panel} mb-4 p-5`}>
           <ul lang="de" className="grid grid-cols-3 gap-2">
             {set.pics.map((p) => (
-              <li key={p.key} className="flex flex-col items-center gap-1 rounded-[10px] border border-line px-1 py-3 text-center">
+              <li key={p.key} className="flex flex-col items-center gap-1 rounded-lg border border-line px-1 py-3 text-center">
                 <span className="text-sm text-muted">{p.key}</span><Picture pic={p} named={checked} />
               </li>
             ))}
           </ul>
-          {set.example && <p className="mt-3 text-[15px] text-muted">Example: <span lang="de">{set.example.prompt}</span> = {set.example.answer}. Use each picture only once.</p>}
+          {set.example && <p className="mt-3 text-ui text-muted">Example: <span lang="de">{set.example.prompt}</span> = {set.example.answer}. Use each picture only once.</p>}
         </section>
       )}
 
@@ -157,7 +157,7 @@ export default function Listen({ id, set, teil, next }: { id: string; set: Hoere
           const lines = set.tracks.find((t) => t.id === q.track)!.lines;
           const say = (k?: string) => q.options.find((o) => o.key === k && k.length > 1)?.text ?? k;
           return (
-            <li key={q.id} id={`q-${q.id}`} className={`scroll-mt-24 rounded-2xl border bg-surface p-4 sm:p-5 ${missing ? "border-warn" : "border-line"}`}>
+            <li key={q.id} id={`q-${q.id}`} className={`scroll-mt-24 rounded-xl border bg-surface p-4 sm:p-5 ${missing ? "border-warn" : "border-line"}`}>
               <fieldset>
                 <legend lang="de" className="flex gap-2.5 font-medium leading-relaxed"><span className="tabular-nums text-muted">{q.id}</span>{q.prompt}</legend>
                 {!shared && <div className="mt-3">{player(q.track)}</div>}
@@ -169,7 +169,7 @@ export default function Listen({ id, set, teil, next }: { id: string; set: Hoere
                       : on ? "border-ink bg-mark-soft" : "border-line hover:bg-tint";
                     return (
                       <button key={o.key} type="button" lang="de" onClick={() => !checked && setAnswers((a) => ({ ...a, [q.id]: o.key }))} aria-pressed={on} aria-disabled={checked}
-                        className={`flex min-h-12 w-full items-center gap-3 rounded-[10px] border transition-colors ${letters ? "justify-center font-medium" : o.pic ? "flex-col justify-center gap-1! px-1 py-3" : "px-3.5 py-2 text-left"} ${style}`}>
+                        className={`flex min-h-12 w-full items-center gap-3 rounded-lg border transition-colors ${letters ? "justify-center font-medium" : o.pic ? "flex-col justify-center gap-1! px-1 py-3" : "px-3.5 py-2 text-left"} ${style}`}>
                         {o.key.length === 1 && <span className={letters ? "" : o.pic ? "text-sm text-muted" : "w-4 shrink-0 text-muted"}>{o.key}</span>}
                         {o.pic && <Picture pic={o.pic} named={checked} />}
                         {o.text && <span className="flex-1 leading-snug">{o.text}</span>}
@@ -180,7 +180,7 @@ export default function Listen({ id, set, teil, next }: { id: string; set: Hoere
               </fieldset>
               {missing && <p className="mt-2 text-sm text-warn">Not answered yet. In the exam, always guess: wrong answers cost nothing</p>}
               {checked && (
-                <div className="mt-4 border-t border-line pt-3 text-[15px] leading-relaxed">
+                <div className="mt-4 border-t border-line pt-3 text-ui leading-relaxed">
                   <p className={`flex items-center gap-1.5 font-medium ${ok ? "text-good" : "text-bad"}`}>
                     {ok ? <Check size={18} aria-hidden /> : <X size={18} aria-hidden />}
                     {ok ? "Correct" : `${chosen ? `You chose ${say(chosen)}` : "No answer"}, the answer is ${say(q.answer)}`}
@@ -196,14 +196,14 @@ export default function Listen({ id, set, teil, next }: { id: string; set: Hoere
 
       {checked ? (
         <section className="mt-6" aria-label="Words">
-          <h2 className="text-lg font-medium">Words from the recordings</h2>
+          <h2 className="text-xl font-bold">Words from the recordings</h2>
           <dl className="mt-2 grid gap-x-8 sm:grid-cols-2">
             {set.glossary.map((g) => <div key={g.de} className="flex justify-between gap-3 border-t border-line py-2"><dt lang="de" className="font-serif font-medium">{g.de}</dt><dd className="text-right text-muted">{g.en}</dd></div>)}
           </dl>
         </section>
       ) : (
         <div className="sticky bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-10 -mx-4 mt-6 flex items-center justify-between gap-3 border-t border-line bg-paper px-4 py-3 md:bottom-0">
-          <span className="text-[15px] tabular-nums text-muted">{answered} of {total} answered</span>
+          <span className="text-ui tabular-nums text-muted">{answered} of {total} answered</span>
           <button onClick={check} disabled={answered === 0} className={btn.primary}>{warned && answered < total ? "Check anyway" : "Check"}</button>
         </div>
       )}

@@ -18,8 +18,8 @@ export function PageHead({ title, meta, back, aside }: { title: string; meta?: R
       )}
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div className="min-w-0">
-          <h1 className="text-[1.75rem] font-medium leading-tight tracking-tight text-balance">{title}</h1>
-          {meta && <p className="mt-1 max-w-2xl text-[15px] leading-relaxed text-muted">{meta}</p>}
+          <h1 className="text-4xl font-bold leading-[1.1] text-balance">{title}</h1>
+          {meta && <p className="mt-1.5 max-w-2xl text-lg leading-snug text-muted">{meta}</p>}
         </div>
         {aside}
       </div>
@@ -30,27 +30,34 @@ export function PageHead({ title, meta, back, aside }: { title: string; meta?: R
 export function SectionTitle({ title, meta }: { title: string; meta?: ReactNode }) {
   return (
     <div className="mb-3 flex items-baseline justify-between gap-4">
-      <h2 className="text-lg font-medium">{title}</h2>
+      <h2 className="text-xl font-bold">{title}</h2>
       {meta && <span className="text-sm tabular-nums text-muted">{meta}</span>}
     </div>
   );
 }
 
 export const btn = {
+  sign:
+    "inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-on-mark px-6 font-medium text-white transition-opacity hover:opacity-85",
   primary:
-    "inline-flex h-12 items-center justify-center gap-2 rounded-[10px] bg-ink px-5 font-medium text-paper transition-[opacity,transform] hover:opacity-90 active:scale-[0.98] disabled:opacity-35",
+    "inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-ink px-5 font-medium text-paper transition-[opacity,transform] hover:opacity-90 active:scale-[0.98] disabled:opacity-35",
   secondary:
-    "inline-flex h-12 items-center justify-center gap-2 rounded-[10px] border border-line bg-surface px-5 font-medium transition-colors hover:bg-tint",
+    "inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-line bg-surface px-5 font-medium transition-colors hover:bg-tint",
   small:
     "inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-sm font-medium transition-colors hover:bg-tint",
 };
 
-export const panel = "rounded-2xl border border-line bg-surface";
+export const panel = "rounded-xl border border-line bg-surface";
 
-export function Bar({ value, total, className = "" }: { value: number; total: number; className?: string }) {
+/** A German town sign. One on a screen at most: it marks the next thing to do. */
+export function Sign({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <span className="block rounded-xl bg-mark p-1.5 text-on-mark"><span className={`block rounded-md border-[3px] border-on-mark p-4 sm:px-6 sm:py-5 ${className}`}>{children}</span></span>;
+}
+
+export function Bar({ value, total, className = "", onSign = false }: { value: number; total: number; className?: string; onSign?: boolean }) {
   return (
-    <div className={`h-1.5 overflow-hidden rounded-full bg-tint ${className}`} aria-hidden>
-      <div className="h-full w-full origin-left bg-good transition-transform duration-300" style={{ transform: `scaleX(${total ? value / total : 0})` }} />
-    </div>
+    <span className={`block h-1.5 overflow-hidden rounded-full ${onSign ? "bg-on-mark/20" : "bg-tint"} ${className}`} aria-hidden>
+      <span className={`block h-full w-full origin-left transition-transform duration-300 ${onSign ? "bg-on-mark" : "bg-good"}`} style={{ transform: `scaleX(${total ? value / total : 0})` }} />
+    </span>
   );
 }

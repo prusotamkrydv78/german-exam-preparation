@@ -33,8 +33,8 @@ const MB = Math.round(AUDIO.reduce((n, id) => n + (id[0] === "h" ? 165 : id.star
 function Block({ title, text, children }: { title: string; text?: ReactNode; children: ReactNode }) {
   return (
     <section className={`${panel} p-5`}>
-      <h2 className="text-lg font-medium">{title}</h2>
-      {text && <p className="mt-1 max-w-[60ch] text-[15px] leading-relaxed text-muted">{text}</p>}
+      <h2 className="text-xl font-bold">{title}</h2>
+      {text && <p className="mt-1 max-w-[60ch] text-ui leading-relaxed text-muted">{text}</p>}
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -45,14 +45,14 @@ export default function Settings({ urls }: { urls: string[] }) {
   return (
     <div className="grid items-start gap-4 lg:grid-cols-2">
       <Block title="Meanings" text="Core words and grammar are also in Nepali. All other words show English.">
-        <div className="flex rounded-[10px] bg-tint p-1" role="group" aria-label="Meaning language">
+        <div className="flex rounded-lg bg-tint p-1" role="group" aria-label="Meaning language">
           {LANGS.map((x) => (
-            <button key={x.id} onClick={() => lang.set(x.id)} aria-pressed={l === x.id} className={`h-10 flex-1 whitespace-nowrap rounded-md px-2 text-[15px] transition-colors ${l === x.id ? "bg-surface font-medium" : "text-muted hover:text-ink"}`}>{x.label}</button>
+            <button key={x.id} onClick={() => lang.set(x.id)} aria-pressed={l === x.id} className={`h-10 flex-1 whitespace-nowrap rounded-md px-2 text-ui transition-colors ${l === x.id ? "bg-surface font-medium" : "text-muted hover:text-ink"}`}>{x.label}</button>
           ))}
         </div>
         <div className="mt-4 flex items-baseline gap-4 border-t border-line pt-4">
           <span lang="de" className="font-serif text-lg font-medium">{TOPICS[0].words[0].word}</span>
-          <Meaning w={TOPICS[0].words[0]} className="text-[17px]" />
+          <Meaning w={TOPICS[0].words[0]} className="text-lg" />
         </div>
       </Block>
       <Offline urls={urls} />
@@ -84,10 +84,10 @@ function Reminder() {
   return (
     <Block title="Daily reminder" text="Puts “Deutsch lernen” into the calendar of your phone, every day until your exam. The calendar reminds you, so it also works without internet.">
       <div className="flex flex-wrap items-end gap-3">
-        <label className="text-[15px]">Time<input type="time" required value={time} onChange={(e) => { if (e.target.value) setTime(e.target.value); setDone(false); }} className="mt-1.5 block h-12 rounded-lg border border-line bg-paper px-3 text-base tabular-nums" /></label>
+        <label className="text-ui">Time<input type="time" required value={time} onChange={(e) => { if (e.target.value) setTime(e.target.value); setDone(false); }} className="mt-1.5 block h-12 rounded-lg border border-line bg-paper px-3 text-base tabular-nums" /></label>
         <button onClick={save} className={btn.secondary}>Add to my calendar</button>
       </div>
-      {done && <p role="status" className="mt-3 text-[15px] text-muted">Open the file “deutsch-lernen.ics” and tap Add or Save. To stop the reminder, delete the entry in your calendar.</p>}
+      {done && <p role="status" className="mt-3 text-ui text-muted">Open the file “deutsch-lernen.ics” and tap Add or Save. To stop the reminder, delete the entry in your calendar.</p>}
     </Block>
   );
 }
@@ -102,7 +102,7 @@ function Clear() {
   return (
     <Block title="Clear this device" text="Removes every word, score, setting and saved file from this device and logs you out. To delete your account too, go to Account.">
       <button onClick={clear} className={`${btn.secondary} text-bad`}>Clear this device</button>
-      {error && <p role="alert" className="mt-3 text-[15px] text-bad">Nothing was removed, because you can&apos;t be logged out right now. {error}</p>}
+      {error && <p role="alert" className="mt-3 text-ui text-bad">Nothing was removed, because you can&apos;t be logged out right now. {error}</p>}
     </Block>
   );
 }
@@ -129,7 +129,7 @@ function Offline({ urls }: { urls: string[] }) {
   return (
     <Block title="Use without internet" text="Save the lessons first, then the sound. Do it on Wi-Fi if mobile data is expensive.">
       {state && !state.ok ? (
-        <p className="text-[15px]">Saving works in the published version of the site, in a normal browser window.</p>
+        <p className="text-ui">Saving works in the published version of the site, in a normal browser window.</p>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2">
           <button disabled={!!busy || !state} onClick={() => run("pages")} className={pagesDone ? btn.secondary : btn.primary}><Download size={18} strokeWidth={1.5} aria-hidden />{pagesDone ? "Update lessons" : "Save lessons"}</button>
@@ -137,8 +137,8 @@ function Offline({ urls }: { urls: string[] }) {
         </div>
       )}
       {busy && <div role="status" className="mt-4"><p className="mb-2 text-sm text-muted">Saving {busy.what === "pages" ? "lessons" : "sound"}: {Math.round(busy.share * 100)}%</p><Bar value={busy.share} total={1} /></div>}
-      {error && <p role="alert" className="mt-3 text-[15px] text-bad">Not everything was saved. Check your internet and try again. It continues where it stopped.</p>}
-      {state && !busy && !error && pagesDone && <p className="mt-3 text-[15px] text-good">Lessons are saved on this device</p>}
+      {error && <p role="alert" className="mt-3 text-ui text-bad">Not everything was saved. Check your internet and try again. It continues where it stopped.</p>}
+      {state && !busy && !error && pagesDone && <p className="mt-3 text-ui text-good">Lessons are saved on this device</p>}
     </Block>
   );
 }
@@ -154,7 +154,7 @@ function Install() {
   return (
     <Block title="Put it on your home screen" text="It opens like an app. On an iPhone this also protects your progress, because Safari deletes the data of sites you don't visit for a week.">
       {prompt && <button onClick={() => { void prompt.prompt(); setPrompt(null); }} className={`${btn.primary} mb-4`}>Add to home screen</button>}
-      <dl className="grid gap-3 text-[15px] leading-relaxed">
+      <dl className="grid gap-3 text-ui leading-relaxed">
         <div><dt className="font-medium">Android, Chrome</dt><dd className="text-muted">Tap the three dots, then “Add to home screen”</dd></div>
         <div><dt className="font-medium">iPhone, Safari</dt><dd className="text-muted">Tap the Share button, then “Add to Home Screen”. Make a backup first and restore it in the new app, because it starts empty.</dd></div>
       </dl>
@@ -200,13 +200,13 @@ function Backup() {
         <button onClick={file} className={btn.secondary}>Save as file</button>
       </div>
       <p className="mt-2 text-sm text-muted">{last ? `Last backup: ${last}` : "No backup yet"}</p>
-      <label className="mt-4 block border-t border-line pt-4 text-[15px]">Restore: paste your code here
+      <label className="mt-4 block border-t border-line pt-4 text-ui">Restore: paste your code here
         <textarea value={text} onChange={(e) => read(e.target.value)} rows={2} spellCheck={false} className="mt-1.5 w-full rounded-lg border border-line bg-paper p-2.5 font-mono text-sm outline-none focus:border-ink" />
       </label>
       <label className="mt-2 inline-block cursor-pointer text-sm text-muted underline underline-offset-4 hover:text-ink">or open a backup file
         <input type="file" accept=".txt,text/plain" className="sr-only" onChange={async (e) => { const f = e.target.files?.[0]; if (f) await read(await f.text()); }} />
       </label>
-      {note && <p role="status" className="mt-2 text-[15px]">{note}</p>}
+      {note && <p role="status" className="mt-2 text-ui">{note}</p>}
       {found && (
         <div className="mt-3 rounded-xl bg-mark-soft p-4">
           <p>This backup has {found.words} {found.words === 1 ? "word" : "words"}. {me ? "It is joined with your account. If a word is in both, the newer answer stays." : "It replaces the progress on this device."}</p>
@@ -224,9 +224,9 @@ function Group() {
     <Block title="Share my week" text="For test groups. It shows how much you practised and how much you remembered. No name is in it, and nothing is sent unless you send it.">
       {text ? (
         <>
-          <pre className="whitespace-pre-wrap rounded-lg bg-tint p-3 font-sans text-[15px] leading-relaxed">{text}</pre>
+          <pre className="whitespace-pre-wrap rounded-lg bg-tint p-3 font-sans text-ui leading-relaxed">{text}</pre>
           <button onClick={async () => setNote((await sendText("My week", text)) === "copied" ? "Copied. Paste it in your group." : "")} className={`${btn.primary} mt-3`}>Send</button>
-          {note && <p role="status" className="mt-2 text-[15px]">{note}</p>}
+          {note && <p role="status" className="mt-2 text-ui">{note}</p>}
         </>
       ) : <button onClick={() => setText(weekSummary())} className={btn.secondary}>Show my week</button>}
     </Block>

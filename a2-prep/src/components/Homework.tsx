@@ -31,7 +31,7 @@ export default function Homework({ groupId, owner, ownerId, list, members, reloa
   return (
     <section className={`${panel} p-5`}>
       <SectionTitle title="Homework" />
-      {!list.length && !adding && <p className="mb-3 text-[15px] leading-relaxed text-muted">Set a task for the group. You see who has done it.</p>}
+      {!list.length && !adding && <p className="mb-3 text-ui leading-relaxed text-muted">Set a task for the group. You see who has done it.</p>}
       <ul className="divide-y divide-line">
         {list.map((h) => {
           const t = taskOf(h.k, h.i), late = h.due !== null && h.due < today && !h.mine && !owner;
@@ -58,13 +58,13 @@ export default function Homework({ groupId, owner, ownerId, list, members, reloa
       {owner && (adding ? (
         <div className="mt-3 border-t border-line pt-4">
           <Form onSend={add} button="Set homework">
-            <label className="block text-[15px]">Task
+            <label className="block text-ui">Task
               <select required value={pick} onChange={(e) => setPick(e.target.value)} className="mt-1.5 h-11 w-full rounded-lg border border-line bg-paper px-3 text-base">
                 <option value="" disabled>Choose</option>
                 {TASKS.map((g) => <optgroup key={g.group} label={g.group}>{g.tasks.map((t) => <option key={t.i} value={`${t.k}|${t.i}`}>{t.title}</option>)}</optgroup>)}
               </select>
             </label>
-            <label className="block text-[15px]">Until (optional)<input type="date" value={due} onChange={(e) => setDue(e.target.value)} className="mt-1.5 h-11 w-full rounded-lg border border-line bg-paper px-3 text-base" /></label>
+            <label className="block text-ui">Until (optional)<input type="date" value={due} onChange={(e) => setDue(e.target.value)} className="mt-1.5 h-11 w-full rounded-lg border border-line bg-paper px-3 text-base" /></label>
           </Form>
           <button onClick={() => setAdding(false)} className={`${btn.small} mt-3`}>Cancel</button>
         </div>

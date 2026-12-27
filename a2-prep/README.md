@@ -25,6 +25,8 @@ Start both with `../start.cmd`. How to put it online: `../md/launch/Hosting the 
 - `src/data/levels.ts`: the levels. A new one (B1) is one more entry here, plus its id in `a2-api/Levels.cs`. Stage numbers are fixed: A2 is 1 to 20, A1 is 101 to 112.
 - `src/data/a1.ts`, `lesen.a1.ts`, `hoeren.a1.ts`, `a1.set2.ts`: everything of A1. The A1 practice exam uses set 2. Words that only A1 teaches are in `content-src/a1.txt`.
 - `src/data/course.ts`: the 20 stages of A2 with grammar, writing and speaking.
+- Design: open `/design` for the rules, colours, type and parts. `src/app/globals.css` holds the values, `src/components/ui.tsx` and `Route.tsx` the parts.
+- `src/components/Landing.tsx`: the product page that visitors see at `/`. Students who have started see Today there. Set `SITE_URL` when you build, for link previews and the sitemap.
 - `src/data/lessons.ts`: the real lessons (dialogue, words, one grammar point, exercises, speaking), so far for A1 stage 1. A stage with lessons needs one word list per lesson in its course file. Record changed dialogue lines again.
 - `src/data/hoeren.ts`: the listening practice. After a change in a dialogue, record it again: see the top of `scripts/make-dialogues.py`. It lists sentences to check by ear.
 - `src/data/sprechen.ts`: the spoken sample answers and the calendar task, recorded in the same way.

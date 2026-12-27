@@ -257,14 +257,14 @@ function Summary({ cfg, total, misses, onClose, onOpen }: { cfg: SessionConfig; 
         </p>
       </div>
       {misses.length > 0 && (
-        <ul className="mt-6 divide-y divide-line rounded-2xl border border-line bg-surface">
+        <ul className="mt-6 divide-y divide-line rounded-xl border border-line bg-surface">
           {misses.map(({ w, given }) => (
             <li key={w.id} className="flex items-center gap-3 px-4 py-2.5">
               <div className="min-w-0 flex-1">
                 <p lang="de" className={`font-serif text-lg font-medium leading-snug ${genderText(w)}`}>{label(w)}</p>
                 {test && <p className="text-sm text-muted">{given ? <>You wrote: <span className="font-serif">{given}</span></> : "No answer"}</p>}
               </div>
-              <p className="max-w-[45%] text-right text-[15px] text-muted">{meaning(w).main}</p>
+              <p className="max-w-[45%] text-right text-ui text-muted">{meaning(w).main}</p>
             </li>
           ))}
         </ul>

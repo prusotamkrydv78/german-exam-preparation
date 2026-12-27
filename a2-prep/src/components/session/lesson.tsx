@@ -11,6 +11,7 @@ import { levelOf } from "@/data/levels";
 import { checkText, type Verdict } from "@/lib/answer";
 import { sayLine, stopAudio } from "@/lib/audio";
 import { finish } from "@/lib/path";
+import { useMe } from "@/lib/me";
 import { lang } from "@/lib/settings";
 import { shuffle } from "@/lib/speak";
 import Recorder from "../Recorder";
@@ -29,7 +30,7 @@ export function lessonConfig(stage: number, i: number): SessionConfig {
 }
 
 /** A text in the student's language: Nepali first when both are shown. */
-export function Two({ t, className = "", small = "text-[15px]" }: { t: Pair; className?: string; small?: string }) {
+export function Two({ t, className = "", small = "text-ui" }: { t: Pair; className?: string; small?: string }) {
   const l = lang.use();
   return (
     <span className={`block ${className}`}>
@@ -40,7 +41,7 @@ export function Two({ t, className = "", small = "text-[15px]" }: { t: Pair; cla
 }
 const Go = ({ children, onClick, disabled }: { children: ReactNode; onClick: () => void; disabled?: boolean }) => <Foot><button autoFocus onClick={onClick} disabled={disabled} className={`${btn.primary} flex-1`}>{children}</button></Foot>;
 const Say = ({ stage, i, line, text, big = false }: { stage: number; i: number; line: number; text: string; big?: boolean }) => (
-  <button type="button" onClick={() => void sayLine(lineKey(stage, i, line), text)} aria-label={big ? "Listen again" : `Listen: ${text}`} className={`flex shrink-0 items-center justify-center rounded-full transition-colors ${big ? "mx-auto h-20 w-20 bg-mark text-[#1b1b1a] active:scale-95" : "h-11 w-11 text-muted hover:bg-tint hover:text-ink"}`}>
+  <button type="button" onClick={() => void sayLine(lineKey(stage, i, line), text)} aria-label={big ? "Listen again" : `Listen: ${text}`} className={`flex shrink-0 items-center justify-center rounded-full transition-colors ${big ? "mx-auto h-20 w-20 bg-mark text-on-mark active:scale-95" : "h-11 w-11 text-muted hover:bg-tint hover:text-ink"}`}>
     <Volume2 size={big ? 32 : 20} strokeWidth={1.5} aria-hidden />
   </button>
 );
@@ -69,8 +70,8 @@ export function Scene({ stage, i, onNext }: { stage: number; i: number; onNext: 
   const right = l.gist.o[0];
   return (
     <Frame how="Listen first. You don't have to understand every word" foot={<Go onClick={onNext} disabled={!picked}>Continue</Go>}>
-      <h2 lang="de" className="text-center font-serif text-[1.75rem] font-medium leading-tight">{l.title}</h2>
-      <Two t={l.place} className="mt-3 text-center text-[17px] leading-relaxed" />
+      <h2 lang="de" className="text-center font-serif text-3xl font-medium leading-tight">{l.title}</h2>
+      <Two t={l.place} className="mt-3 text-center text-lg leading-relaxed" />
       <div className="my-6 text-center">
         <button onClick={() => { setStarted(true); void play(); }} className={`${started ? btn.secondary : btn.primary} min-w-48`}><Play size={18} aria-hidden />{now !== null ? `${l.talk[now].who} is speaking` : started ? "Listen again" : "Play the dialogue"}</button>
       </div>
@@ -96,11 +97,11 @@ export function Read({ stage, i, onNext }: { stage: number; i: number; onNext: (
       </div>
       <ul className="space-y-2.5">
         {l.talk.map((x, k) => (
-          <li key={k} className={`flex items-start gap-1 rounded-2xl border p-3 pl-4 ${now === k ? "border-ink bg-mark-soft" : "border-line bg-surface"} ${x.who === "Anil" ? "sm:ml-10" : "sm:mr-10"}`}>
+          <li key={k} className={`flex items-start gap-1 rounded-xl border p-3 pl-4 ${now === k ? "border-ink bg-mark-soft" : "border-line bg-surface"} ${x.who === "Anil" ? "sm:ml-10" : "sm:mr-10"}`}>
             <button type="button" onClick={() => setShown((s) => (s.includes(k) ? s.filter((y) => y !== k) : [...s, k]))} aria-expanded={shown.includes(k)} className="min-w-0 flex-1 text-left">
               <span className="block text-sm text-muted">{x.who}</span>
               <span lang="de" className="block font-serif text-lg font-medium leading-snug">{x.de}</span>
-              {shown.includes(k) && <Two t={x.t} className="mt-1 text-[15px]" small="text-sm" />}
+              {shown.includes(k) && <Two t={x.t} className="mt-1 text-ui" small="text-sm" />}
             </button>
             <Say stage={stage} i={i} line={k} text={x.de} />
           </li>
@@ -115,12 +116,12 @@ export function Rule({ stage, i, onNext }: { stage: number; i: number; onNext: (
   const r = LESSONS[stage][i].rule;
   return (
     <Frame how="One thing to notice" foot={<Go onClick={onNext}>Try it</Go>}>
-      <section className="rounded-2xl border border-line bg-surface p-5">
+      <section className="rounded-xl border border-line bg-surface p-5">
         <h2 lang="de" className="font-serif text-2xl font-medium">{r.title}</h2>
         <ul className="my-4 space-y-2 border-y border-line py-4">
-          {r.ex.map((x) => <li key={x} lang="de" className="font-serif text-xl">{parts(x).map((s, k) => (k % 2 ? <mark key={k} className="rounded bg-mark px-0.5 text-[#1b1b1a]">{s}</mark> : s))}</li>)}
+          {r.ex.map((x) => <li key={x} lang="de" className="font-serif text-xl">{parts(x).map((s, k) => (k % 2 ? <mark key={k} className="rounded bg-mark px-0.5 text-on-mark">{s}</mark> : s))}</li>)}
         </ul>
-        <Two t={r.text} className="text-[17px] leading-relaxed" />
+        <Two t={r.text} className="text-lg leading-relaxed" />
         <p className="mt-4 text-xs text-muted">Not checked by a teacher yet</p>
       </section>
     </Frame>
@@ -147,7 +148,7 @@ function Why({ v, show, why, onNext }: { v: Verdict | null; show: string; why: P
       <div className="mx-auto flex max-h-[45dvh] w-full max-w-xl flex-col gap-3 overflow-y-auto px-4 py-3.5 sm:flex-row sm:items-center">
         <div className="flex min-w-0 flex-1 gap-3">
           <Icon size={22} strokeWidth={2} className={`mt-0.5 shrink-0 ${text}`} aria-hidden />
-          <div className="min-w-0"><p className={`font-medium ${text}`}>{head}{v.note && <span className="font-normal"> · {v.note}</span>}</p><p lang="de" className="font-serif text-lg font-medium leading-snug">{show}</p><Two t={why} className="mt-1 text-[15px] leading-relaxed" small="text-sm" /></div>
+          <div className="min-w-0"><p className={`font-medium ${text}`}>{head}{v.note && <span className="font-normal"> · {v.note}</span>}</p><p lang="de" className="font-serif text-lg font-medium leading-snug">{show}</p><Two t={why} className="mt-1 text-ui leading-relaxed" small="text-sm" /></div>
         </div>
         <button autoFocus onClick={onNext} className={`${btn.primary} shrink-0`}>Continue</button>
       </div>
@@ -188,7 +189,7 @@ function Pick({ task, stage, lesson, done, onAnswer }: { task: Extract<Task, { k
       ) : (
         <div className="mb-6 text-center">
           {task.t && <Two t={task.t} className="mb-3" />}
-          <p lang="de" className="font-serif text-[1.75rem] font-medium leading-snug">{task.de.split("___")[0]}{done ? <span className="rounded bg-mark-soft px-1">{task.o[0]}</span> : <span aria-label="gap" className="inline-block w-20 border-b-2 border-ink" />}{task.de.split("___")[1]}</p>
+          <p lang="de" className="font-serif text-3xl font-medium leading-snug">{task.de.split("___")[0]}{done ? <span className="rounded bg-mark-soft px-1">{task.o[0]}</span> : <span aria-label="gap" className="inline-block w-20 border-b-2 border-ink" />}{task.de.split("___")[1]}</p>
         </div>
       )}
       <div className="space-y-2.5">{options.map((o) => <Option key={name(o)} o={o} onPick={() => pick(o)} state={!picked ? "open" : o === right ? "right" : o === picked ? "wrong" : "off"} />)}</div>
@@ -236,22 +237,23 @@ export function SayIt({ stage, i, onNext }: { stage: number; i: number; onNext: 
     <Frame how="Now you. Say it out loud" foot={<Go onClick={onNext}>I said it</Go>}>
       <Two t={s.task} className="text-center text-lg font-medium leading-relaxed" />
       <ul lang="de" className="my-5 flex flex-wrap justify-center gap-2">{s.help.map((x) => <li key={x} className="rounded-lg bg-mark-soft px-3 py-1.5 font-serif text-lg">{x}</li>)}</ul>
-      <div className="rounded-2xl border border-line bg-surface p-4"><Recorder /></div>
+      <div className="rounded-xl border border-line bg-surface p-4"><Recorder /></div>
       <div className="mt-4 text-center">{sample ? <p lang="de" className="rise font-serif text-lg leading-relaxed">{s.sample}</p> : <button type="button" onClick={() => setSample(true)} className={btn.small}>Show a sample</button>}</div>
     </Frame>
   );
 }
 
 export function LessonEnd({ cfg, right, total, slips, onClose, onOpen }: { cfg: SessionConfig; right: number; total: number; slips: number; onClose: () => void; onOpen: (c: SessionConfig) => void }) {
-  const { stage, i } = cfg.lesson!, l = LESSONS[stage][i];
+  const { stage, i } = cfg.lesson!, l = LESSONS[stage][i], me = useMe();
   useEffect(() => finish(stage, `l${i + 1}`), [stage, i]);
   return (
     <Frame how={cfg.title} foot={<Foot><button onClick={onClose} className={`${btn.secondary} flex-1`}>Done</button>{cfg.next ? <button autoFocus onClick={() => onOpen(cfg.next!.config())} className={`${btn.primary} flex-[2]`}>{cfg.next.label}</button> : <Link href={`/learn/${stage}/grammar`} className={`${btn.primary} flex-[2]`}>Check yourself</Link>}</Foot>}>
       <div className="text-center"><h2 className="text-3xl font-medium">Now you can</h2></div>
-      <ul className="mt-5 divide-y divide-line rounded-2xl border border-line bg-surface">
-        {l.can.map((c) => <li key={c[0]} className="flex gap-3 px-5 py-3.5"><Check size={20} strokeWidth={2} className="mt-0.5 shrink-0 text-good" aria-hidden /><Two t={c} className="text-[17px]" /></li>)}
+      <ul className="mt-5 divide-y divide-line rounded-xl border border-line bg-surface">
+        {l.can.map((c) => <li key={c[0]} className="flex gap-3 px-5 py-3.5"><Check size={20} strokeWidth={2} className="mt-0.5 shrink-0 text-good" aria-hidden /><Two t={c} className="text-lg" /></li>)}
       </ul>
       <p className="mt-5 text-center text-muted">{right} of {total} right on the first try. The words come back tomorrow{slips > 0 ? `, and ${slips === 1 ? "the exercise you missed comes" : "the exercises you missed come"} back in a later lesson` : ""}.</p>
+      {!me && <div className="mt-5 rounded-xl border-2 border-ink p-4 text-center"><Two t={["Your progress is only on this device. Save it with a free account.", "तपाईंको प्रगति यही उपकरणमा मात्र छ। निःशुल्क खाता बनाएर सेभ गर्नुहोस्।"]} /><Link href={`/join?next=/learn/${stage}`} className={`${btn.secondary} mt-3`}>Create an account</Link></div>}
       <p className="mt-2 text-center text-sm text-muted">Lesson {i + 1} of {LESSONS[stage].length} in stage {inLevel(stage)}</p>
     </Frame>
   );

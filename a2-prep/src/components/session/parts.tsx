@@ -18,7 +18,7 @@ export function Frame({ how, children, foot }: { how: string; children: ReactNod
     <>
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="rise mx-auto flex min-h-full w-full max-w-xl flex-col justify-center px-4 py-3">
-          <p className="mb-3 text-center text-[15px] text-muted">{how}</p>
+          <p className="mb-3 text-center text-ui text-muted">{how}</p>
           {children}
         </div>
       </div>
@@ -61,7 +61,7 @@ export function Listen({ w }: { w: Word }) {
     </button>
   );
 }
-export const big = (s: string) => (s.length > 16 ? "text-[1.75rem]" : "text-[2.25rem]");
+export const big = (s: string) => (s.length > 16 ? "text-3xl" : "text-4xl");
 export function German({ w }: { w: Word }) {
   return <p lang="de" className={`font-serif font-medium leading-tight hyphens-auto break-words ${big(w.word)} ${genderText(w)}`}>{w.word}</p>;
 }
@@ -94,8 +94,8 @@ export function FeedbackBar({ fb, onNext }: { fb: Feedback | null; onNext: () =>
             <t.Icon size={22} strokeWidth={2} className={`mt-0.5 shrink-0 ${t.text}`} aria-hidden />
             <div className="min-w-0">
               <p className={`font-medium ${t.text}`}>{t.head}{fb.v.note && <span className="font-normal"> · {fb.v.note}</span>}</p>
-              <p><span lang="de" className="font-serif text-lg font-medium">{fb.show ?? label(fb.w)}</span> <span className="text-[15px]">= {meaning(fb.w).main}</span></p>
-              {fb.v.art === false && articleReason(fb.w) && <p className="text-[15px]">{articleReason(fb.w)}</p>}
+              <p><span lang="de" className="font-serif text-lg font-medium">{fb.show ?? label(fb.w)}</span> <span className="text-ui">= {meaning(fb.w).main}</span></p>
+              {fb.v.art === false && articleReason(fb.w) && <p className="text-ui">{articleReason(fb.w)}</p>}
             </div>
           </div>
           <button autoFocus onClick={onNext} className={`${btn.primary} shrink-0`}>Continue</button>

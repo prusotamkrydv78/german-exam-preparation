@@ -24,9 +24,9 @@ export async function generateMetadata({ params }: PageProps<"/lesen/[teil]">): 
 function Tips({ title, items }: { title: string; items: string[] }) {
   return (
     <section>
-      <h2 className="mb-1 text-lg font-medium">{title}</h2>
+      <h2 className="mb-1 text-xl font-bold">{title}</h2>
       <ul>
-        {items.map((it) => <li key={it} className="border-b border-line py-3 text-[15px] leading-relaxed last:border-0">{it}</li>)}
+        {items.map((it) => <li key={it} className="border-b border-line py-3 text-ui leading-relaxed last:border-0">{it}</li>)}
       </ul>
     </section>
   );
@@ -43,7 +43,7 @@ export default async function TeilPage({ params }: PageProps<"/lesen/[teil]">) {
       <PageHead
         back={{ href: "/lesen", label: "Lesen" }}
         title={`${own.name}, Teil ${t.number}: ${t.name}`}
-        meta={`${t.textType}. ${t.task.replace(/\.$/, "")}. About ${t.minutes} minutes.`}
+        meta={`${t.textType}. ${t.task.replace(/[.]$/, "").replace(/[^?]$/, "$&.")} About ${t.minutes} minutes.`}
         aside={next && <Link href={`/lesen/${next.slug}`} className="hidden text-sm text-muted transition-colors hover:text-ink sm:block">Next: Teil {next.number}</Link>}
       />
       <div className={`${panel} divide-y divide-line overflow-hidden`}>

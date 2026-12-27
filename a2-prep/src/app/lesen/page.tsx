@@ -18,7 +18,7 @@ export default function LesenPage() {
       <section className="mt-10">
         <SectionTitle title="Exam rules" />
         <ul className="grid gap-x-8 gap-y-3 leading-relaxed sm:grid-cols-2">
-          {LESEN_OVERVIEW.rules.map((r) => <li key={r} className="border-t border-line pt-3 text-[15px]">{r}</li>)}
+          {LESEN_OVERVIEW.rules.map((r) => <li key={r} className="border-t border-line pt-3 text-ui">{r}</li>)}
         </ul>
       </section>
     </Page>
@@ -32,8 +32,8 @@ function Parts({ level }: { level: LevelId }) {
         <li key={t.slug} className={`${panel} flex flex-col overflow-hidden`}>
           <div className="flex flex-1 items-start justify-between gap-4 p-5">
             <div>
-              <h2 className="text-lg font-medium"><span className="text-muted">Teil {t.number}</span> {t.name}</h2>
-              <p className="mt-1 text-[15px] leading-relaxed text-muted">{t.task.replace(/\.$/, "")}. About {t.minutes} minutes.</p>
+              <h2 className="text-xl font-bold"><span className="text-muted">Teil {t.number}</span> {t.name}</h2>
+              <p className="mt-1 text-ui leading-relaxed text-muted">{t.task.replace(/[.]$/, "").replace(/[^?]$/, "$&.")} About {t.minutes} minutes.</p>
             </div>
             <Link href={`/lesen/${t.slug}`} className={`${btn.small} shrink-0`}>Tips</Link>
           </div>

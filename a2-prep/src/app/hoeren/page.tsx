@@ -24,9 +24,9 @@ function Parts({ level }: { level: LevelId }) {
       {getLevel(level).hoeren.map((t) => (
         <li key={t.slug} className={`${panel} flex flex-col overflow-hidden`}>
           <div className="flex-1 p-5">
-            <h2 className="text-lg font-medium"><span className="text-muted">Teil {t.number}</span> {t.name}</h2>
-            <p className="mt-1 text-[15px] leading-relaxed text-muted">{t.task}. Plays {t.plays === 1 ? "once" : "twice"}.</p>
-            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed">{t.tips.map((x) => <li key={x}>{x}</li>)}</ul>
+            <h2 className="text-xl font-bold"><span className="text-muted">Teil {t.number}</span> {t.name}</h2>
+            <p className="mt-1 text-ui leading-relaxed text-muted">{t.task}. Plays {t.plays === 1 ? "once" : "twice"}.</p>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-ui leading-relaxed">{t.tips.map((x) => <li key={x}>{x}</li>)}</ul>
           </div>
           <div className="divide-y divide-line border-t border-line">
             {t.sets.map((s) => <SetLink key={s.slug} id={hoerenId(t.slug, s.slug)} title={s.title} topic={s.topic} total={s.questions.length} />)}

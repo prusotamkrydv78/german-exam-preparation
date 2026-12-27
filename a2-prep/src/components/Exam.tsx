@@ -75,7 +75,7 @@ function Ask({ id, n, prompt, options, value }: { id: string; n: number; prompt:
       <div className={`mt-3 ${letters ? "grid grid-cols-8 gap-1.5" : pics ? "grid grid-cols-3 gap-2" : options.length === 2 ? "grid grid-cols-2 gap-2" : "space-y-2"}`}>
         {options.map((o) => (
           <button key={o.key} type="button" lang="de" aria-pressed={value === o.key} onClick={() => choose(id, o.key)}
-            className={`flex min-h-12 w-full items-center gap-3 rounded-[10px] border transition-colors ${letters ? "justify-center font-medium" : o.pic ? "flex-col justify-center gap-1! px-1 py-3" : "px-3.5 py-2 text-left"} ${value === o.key ? "border-ink bg-mark-soft" : "border-line hover:bg-tint"}`}>
+            className={`flex min-h-12 w-full items-center gap-3 rounded-lg border transition-colors ${letters ? "justify-center font-medium" : o.pic ? "flex-col justify-center gap-1! px-1 py-3" : "px-3.5 py-2 text-left"} ${value === o.key ? "border-ink bg-mark-soft" : "border-line hover:bg-tint"}`}>
             {o.key.length === 1 && <span className={letters ? "" : "text-sm text-muted"}>{o.key}</span>}
             {o.pic && <Picture pic={o.pic} named={false} />}
             {o.text && <span className="flex-1 leading-snug">{o.text}</span>}
@@ -174,8 +174,8 @@ function Hoeren({ run, intro }: { run: Run; intro?: ReactNode }) {
         {parts.map((p) => (
           <div key={p.number} className="space-y-3">
             {p.set.intro && <p lang="de" className="text-lg font-medium">{p.set.intro}</p>}
-            {p.set.pics && <ul lang="de" className={`${panel} grid grid-cols-3 gap-2 p-4`}>{p.set.pics.map((x) => <li key={x.key} className="flex flex-col items-center gap-1 rounded-[10px] border border-line py-3"><span className="text-sm text-muted">{x.key}</span><Picture pic={x} named={false} /></li>)}</ul>}
-            {p.set.example && <p className="text-[15px] text-muted">Example: <span lang="de">{p.set.example.prompt}</span> = {p.set.example.answer}</p>}
+            {p.set.pics && <ul lang="de" className={`${panel} grid grid-cols-3 gap-2 p-4`}>{p.set.pics.map((x) => <li key={x.key} className="flex flex-col items-center gap-1 rounded-lg border border-line py-3"><span className="text-sm text-muted">{x.key}</span><Picture pic={x} named={false} /></li>)}</ul>}
+            {p.set.example && <p className="text-ui text-muted">Example: <span lang="de">{p.set.example.prompt}</span> = {p.set.example.answer}</p>}
             {p.set.questions.map((q) => (
               <div key={q.id} className={cue.teil && q.track !== cue.track ? "opacity-50" : ""}>
                 <Ask id={hKey(q)} n={Number(q.id)} prompt={q.prompt} value={run.answers[hKey(q)]}
@@ -207,7 +207,7 @@ function Schreiben({ run }: { run: Run & { ends: number } }) {
             <h3 lang="de" className="border-t border-line pt-4 font-medium">{form.form}</h3>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {form.fields.map((f) => (
-                <label key={f.label} className="flex flex-col justify-end text-[15px]"><span lang="de">{f.label}</span>
+                <label key={f.label} className="flex flex-col justify-end text-ui"><span lang="de">{f.label}</span>
                   <input lang="de" value={f.value ?? run.answers[fKey(f.label)] ?? ""} readOnly={!f.ok} onChange={(e) => choose(fKey(f.label), e.target.value)} maxLength={60} autoComplete="off" spellCheck={false}
                     className={`mt-1.5 h-11 w-full rounded-lg border border-line px-3 font-serif text-lg ${f.ok ? "bg-paper" : "bg-tint text-muted"}`} />
                 </label>
@@ -237,7 +237,7 @@ function Result({ run }: { run: Run }) {
     ...HOEREN_PART.flatMap((p) => p.set.questions.map((q) => ({ q, part: "Hören", n: Number(q.id), got: run.answers[hKey(q)], teil: p.number }))),
   ];
   const mark = (key: string, { label, bands, texts }: Mark) => (
-    <label key={key} className="mt-3 block text-[15px]">{label}
+    <label key={key} className="mt-3 block text-ui">{label}
       <select value={run.marks[key] ?? ""} onChange={(e) => change({ marks: { ...run.marks, [key]: Number(e.target.value) } })} className="mt-1.5 h-11 w-full rounded-lg border border-line bg-paper px-3 text-base">
         <option value="" disabled>Choose</option>
         {bands.map((b, i) => <option key={b} value={b}>{"ABCDE"[i]}, {b}: {texts[i]}</option>)}
@@ -257,12 +257,12 @@ function Result({ run }: { run: Run }) {
 
       {form && (
         <section>
-          <h2 className="mb-3 text-lg font-medium">Your form: {formScore(x, run.answers)} of {form.fields.filter((f) => f.ok).length} right</h2>
+          <h2 className="mb-3 text-xl font-bold">Your form: {formScore(x, run.answers)} of {form.fields.filter((f) => f.ok).length} right</h2>
           <ul className={`${panel} divide-y divide-line`}>
             {form.fields.filter((f) => f.ok).map((f) => {
               const said = run.answers[fKey(f.label)] ?? "", ok = formRight(f.ok!, said);
               return (
-                <li key={f.label} className="flex gap-3 px-5 py-3 text-[15px]">
+                <li key={f.label} className="flex gap-3 px-5 py-3 text-ui">
                   {ok ? <Check size={18} className="mt-0.5 shrink-0 text-good" aria-label="Right" /> : <X size={18} className="mt-0.5 shrink-0 text-bad" aria-label="Wrong" />}
                   <p><span lang="de" className="text-muted">{f.label}:</span> <span lang="de" className="font-medium">{said || "–"}</span>{!ok && <>. The answer is <span lang="de" className="font-medium">{f.ok![0]}</span></>}</p>
                 </li>
@@ -273,7 +273,7 @@ function Result({ run }: { run: Run }) {
       )}
 
       <section>
-        <h2 className="text-lg font-medium">Mark your writing</h2>
+        <h2 className="text-xl font-bold">Mark your writing</h2>
         <p className="mb-3 mt-1 max-w-[65ch] text-muted">Be strict, or better, ask a teacher or a friend. The levels are the ones of the exam, in short.</p>
         <div className="grid gap-4 lg:grid-cols-2">
           {WRITE_PART.map((letter, i) => (
@@ -282,21 +282,21 @@ function Result({ run }: { run: Run }) {
               <p lang="de" className="whitespace-pre-line rounded-xl bg-tint p-4 font-serif text-lg leading-relaxed">{run.texts[i] || "–"}</p>
               <div className="mt-4"><WritingCheck text={run.texts[i]} task={letter} /></div>
               {tooShort(x, i, run.texts[i]) ? <p className="mt-3 font-medium">0 points, because {x.level === "a2" ? "the text is too short" : "there is no text"}</p> : x.marks(i).map((m) => mark(`${i}-${m.id}`, m))}
-              <details className="mt-4"><summary className="cursor-pointer text-[15px] underline underline-offset-4">Show a sample</summary><p lang="de" className="mt-2 whitespace-pre-line font-serif text-lg leading-relaxed">{letter.sample}</p></details>
+              <details className="mt-4"><summary className="cursor-pointer text-ui underline underline-offset-4">Show a sample</summary><p lang="de" className="mt-2 whitespace-pre-line font-serif text-lg leading-relaxed">{letter.sample}</p></details>
             </div>
           ))}
         </div>
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-medium">Your answers</h2>
+        <h2 className="mb-3 text-xl font-bold">Your answers</h2>
         <ul className={`${panel} divide-y divide-line`}>
           {rows.map(({ q, part, n, got, teil }) => {
             const ok = got === q.answer;
             return (
               <li key={part + n} className="flex gap-3 px-5 py-3">
                 {ok ? <Check size={18} className="mt-1 shrink-0 text-good" aria-label="Right" /> : <X size={18} className="mt-1 shrink-0 text-bad" aria-label="Wrong" />}
-                <div className="min-w-0 text-[15px] leading-relaxed">
+                <div className="min-w-0 text-ui leading-relaxed">
                   <p><span className="text-muted">{part} {n}, Teil {teil}</span> <span lang="de" className="font-medium">{q.prompt}</span></p>
                   {!ok && <p>{got ? `You chose ${got}` : "No answer"}, the answer is {q.answer}. {q.explain}</p>}
                 </div>

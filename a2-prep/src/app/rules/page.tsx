@@ -26,8 +26,8 @@ export default function RulesPage() {
     <Page>
       <PageHead title="Rules" meta="For groups and the community" />
       <div className="grid gap-10 lg:grid-cols-2">
-        <section lang="ne"><h2 className="text-lg font-medium">नेपालीमा</h2><List items={NE} /></section>
-        <section><h2 className="text-lg font-medium">In English</h2><List items={EN} /></section>
+        <section lang="ne"><h2 className="text-xl font-bold">नेपालीमा</h2><List items={NE} /></section>
+        <section><h2 className="text-xl font-bold">In English</h2><List items={EN} /></section>
       </div>
     </Page>
   );

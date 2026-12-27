@@ -39,10 +39,10 @@ export default function TopicList() {
         <label className="relative flex-1">
           <span className="sr-only">Search German, Nepali or English</span>
           <Search size={18} strokeWidth={1.5} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search German, Nepali or English" className="h-11 w-full rounded-[10px] border border-line bg-surface pl-10 pr-10 outline-none placeholder:text-muted focus:border-ink" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search German, Nepali or English" className="h-11 w-full rounded-lg border border-line bg-surface pl-10 pr-10 outline-none placeholder:text-muted focus:border-ink" />
           {q && <button onClick={() => setQ("")} aria-label="Clear search" className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center text-muted"><X size={16} strokeWidth={1.5} aria-hidden /></button>}
         </label>
-        <div className="flex rounded-[10px] bg-tint p-1" role="group" aria-label="Filter topics">
+        <div className="flex rounded-lg bg-tint p-1" role="group" aria-label="Filter topics">
           {FILTERS.map((f) => (
             <button key={f} onClick={() => setFilter(f)} aria-pressed={filter === f} className={`h-9 flex-1 whitespace-nowrap rounded-md px-3 text-sm transition-colors ${filter === f ? "bg-surface font-medium" : "text-muted hover:text-ink"}`}>{f}</button>
           ))}
@@ -55,8 +55,8 @@ export default function TopicList() {
           {results.map(({ w, t }) => (
             <li key={w.id} className="flex items-center gap-2 px-2 py-1 sm:px-4">
               <button onClick={() => void sayWord(w)} aria-label={`Listen to ${label(w)}`} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-tint hover:text-ink"><Volume2 size={18} strokeWidth={1.5} aria-hidden /></button>
-              <span lang="de" className={`min-w-0 flex-1 font-serif text-[17px] font-medium break-words ${genderText(w)}`}>{label(w)}</span>
-              <span className="min-w-0 flex-1"><Meaning w={w} long className="text-[15px]" /></span>
+              <span lang="de" className={`min-w-0 flex-1 font-serif text-lg font-medium break-words ${genderText(w)}`}>{label(w)}</span>
+              <span className="min-w-0 flex-1"><Meaning w={w} long className="text-ui" /></span>
               <Link href={`/vocab/${t.id}`} className="hidden text-sm text-muted hover:text-ink sm:block">{t.title}</Link>
             </li>
           ))}
@@ -75,11 +75,11 @@ export default function TopicList() {
                     <li key={t.id}>
                       <Link href={`/vocab/${t.id}`} className={`${panel} flex h-[72px] items-center gap-3 px-4 transition-colors hover:bg-tint`}>
                         <span className="min-w-0 flex-1">
-                          <span className="flex items-center gap-2"><span className="truncate font-medium">{t.title}</span>{t.id === current && <span className="shrink-0 rounded bg-mark px-1.5 text-xs leading-5 text-[#1b1b1a]">Next</span>}</span>
+                          <span className="flex items-center gap-2"><span className="truncate font-medium">{t.title}</span>{t.id === current && <span className="shrink-0 rounded bg-mark px-1.5 text-xs leading-5 text-on-mark">Next</span>}</span>
                           {s.met > 0 ? (
                             <span className="mt-2 flex items-center gap-3"><Bar value={s.known} total={t.words.length} className="flex-1" /><span className="text-sm tabular-nums text-muted">{s.known} / {t.words.length}</span></span>
                           ) : (
-                            <span lang="de" className="mt-0.5 block truncate font-serif text-[15px] text-muted">{t.words.slice(0, 6).map((w) => w.word).join(", ")}</span>
+                            <span lang="de" className="mt-0.5 block truncate font-serif text-ui text-muted">{t.words.slice(0, 6).map((w) => w.word).join(", ")}</span>
                           )}
                         </span>
                         {s.met === 0 && <span className="text-sm tabular-nums text-muted">{t.words.length}</span>}

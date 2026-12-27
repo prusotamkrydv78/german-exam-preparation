@@ -27,17 +27,17 @@ export default function ReportButton({ w, className = "" }: { w: Word; className
         <Flag size={16} strokeWidth={1.5} aria-hidden />
       </button>
       {/* keys typed here must not answer the question behind the dialog */}
-      <dialog ref={box} onKeyDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); if (e.target === box.current) box.current?.close(); }} aria-label="Report a mistake" className="m-auto w-[min(26rem,calc(100vw-2rem))] rounded-2xl border border-line bg-surface p-0 text-left text-ink backdrop:bg-black/40">
+      <dialog ref={box} onKeyDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); if (e.target === box.current) box.current?.close(); }} aria-label="Report a mistake" className="m-auto w-[min(26rem,calc(100vw-2rem))] rounded-xl border border-line bg-surface p-0 text-left text-ink backdrop:bg-black/40">
         <div className="p-5">
           {saved ? (
             <>
-              <h2 className="text-lg font-medium">Thank you</h2>
-              <p role="status" className="mt-1 text-[15px] leading-relaxed text-muted">{sent || "Sending"}</p>
+              <h2 className="text-xl font-bold">Thank you</h2>
+              <p role="status" className="mt-1 text-ui leading-relaxed text-muted">{sent || "Sending"}</p>
               <button onClick={() => box.current?.close()} className={`${btn.secondary} mt-4 w-full`}>Close</button>
             </>
           ) : (
             <form onSubmit={(e) => { e.preventDefault(); if (what) void save(); }}>
-              <h2 className="text-lg font-medium">What is wrong with <span lang="de" className="font-serif">{label(w)}</span>?</h2>
+              <h2 className="text-xl font-bold">What is wrong with <span lang="de" className="font-serif">{label(w)}</span>?</h2>
               <div className="mt-3 grid gap-1">
                 {WHAT.map((x) => (
                   <label key={x} className="flex min-h-10 items-center gap-2.5 rounded-lg px-2 hover:bg-tint">

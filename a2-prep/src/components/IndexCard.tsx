@@ -7,7 +7,7 @@ export const genderText = (w: Word) =>
 
 // The article always appears as text on the tab, so colour is never the only signal.
 export function ArticleTab({ word, small = false }: { word: Word; small?: boolean }) {
-  const size = small ? "px-2 py-0.5 text-[13px]" : "px-3.5 py-1 text-lg";
+  const size = small ? "px-2 py-0.5 text-sm" : "px-3.5 py-1 text-lg";
   if (word.art)
     return <span className={`inline-block rounded-t-lg font-serif font-semibold text-surface ${size} ${TAB[word.art]}`}>{word.art === "pl" ? "die (plural)" : word.art}</span>;
   return <span className={`inline-block rounded-t-lg bg-line text-muted ${size}`}>{kind(word) === "verb" ? "Verb" : "Wort"}</span>;
@@ -20,7 +20,7 @@ export default function IndexCard({ word, hideTab = false, children, className =
       <div className="flex h-9 items-end pl-5">
         {hideTab ? <span className="inline-block rounded-t-lg bg-line px-3.5 py-1 text-lg text-muted">?</span> : <ArticleTab word={word} />}
       </div>
-      <div className="relative rounded-2xl border border-line bg-surface px-12 py-7 text-center shadow-[0_1px_2px_rgba(0,0,0,0.05)]">{children}</div>
+      <div className="relative rounded-xl border border-line bg-surface px-12 py-7 text-center shadow-[0_1px_2px_rgba(0,0,0,0.05)]">{children}</div>
     </div>
   );
 }

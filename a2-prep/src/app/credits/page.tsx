@@ -6,7 +6,7 @@ import { Page, PageHead } from "@/components/ui";
 export const metadata: Metadata = { title: "How the word list was made" };
 
 const Part = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <section className="max-w-[65ch]"><h2 className="text-lg font-medium">{title}</h2><div className="mt-2 space-y-3 leading-relaxed">{children}</div></section>
+  <section className="max-w-[65ch]"><h2 className="text-xl font-bold">{title}</h2><div className="mt-2 space-y-3 leading-relaxed">{children}</div></section>
 );
 
 export default function CreditsPage() {
@@ -30,7 +30,7 @@ export default function CreditsPage() {
         <Part title="Not an official product">
           <p>This is independent practice for learners preparing for the Goethe exams Start Deutsch 1 (A1) and Goethe-Zertifikat A2. It is not affiliated with or endorsed by the Goethe-Institut.</p>
         </Part>
-        <Part title="Open tools"><p>Wikidata (CC0), Next.js and React (MIT), Lucide icons (ISC), and the fonts Geist and Source Serif 4 (SIL Open Font License).</p></Part>
+        <Part title="Open tools"><p>Wikidata (CC0), Next.js and React (MIT), Lucide icons (ISC), and the fonts Gabarito, Figtree and Source Serif 4 (SIL Open Font License).</p></Part>
       </div>
     </Page>
   );

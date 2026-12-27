@@ -25,7 +25,7 @@ export default function ExamHub() {
     <div className="space-y-8">
       {level.id === "a1" && <A1Exam />}
       <section className={`${panel} p-5 sm:p-6`}>
-        <h2 className="text-lg font-medium">Practice exam</h2>
+        <h2 className="text-xl font-bold">Practice exam</h2>
         <p className="mt-1 max-w-[65ch] leading-relaxed text-muted">{level.id === "a1" ? "Hören, Lesen and Schreiben in one go, about 55 minutes" : "Lesen, Hören and Schreiben in one go, about 75 minutes"}, with points at the end. It uses set {level.id === "a1" ? "2 of every part, so do the exam before you practise those" : "2 of every Lesen part"}. Do it when you have time and quiet.</p>
         {best[exam.id] !== undefined && <p className="mt-3 tabular-nums">Best result in Lesen and Hören: {best[exam.id]} of 50</p>}
         <Link href={exam.href} className={`${btn.primary} mt-4`}>{running ? "Go on with your exam" : run ? "See your result" : "Open the practice exam"}</Link>
@@ -67,7 +67,7 @@ const A1_PARTS = [
 function A1Exam() {
   return (
     <section className={`${panel} p-5 sm:p-6`}>
-      <h2 className="text-lg font-medium">The exam Start Deutsch 1</h2>
+      <h2 className="text-xl font-bold">The exam Start Deutsch 1</h2>
       <p className="mt-1 max-w-[65ch] leading-relaxed text-muted">Four parts with 25 points each. You pass with 60 of 100 points.</p>
       <dl className="mt-4 divide-y divide-line border-t border-line">
         {A1_PARTS.map(([name, time, what]) => <div key={name} className="grid gap-x-4 py-2.5 sm:grid-cols-[7rem_14rem_1fr]"><dt className="font-medium">{name}</dt><dd className="text-muted">{time}</dd><dd>{what}</dd></div>)}

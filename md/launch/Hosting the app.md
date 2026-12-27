@@ -17,7 +17,7 @@ Create an SQL Server database, for example Azure SQL Database, or the database o
 
 ## 3. Website
 1. On Vercel: import the repository and choose `a2-prep` as the root directory.
-2. Set `API_URL` to the address of your backend, without `/` at the end. It is read during the build, so build again after a change.
+2. Set `API_URL` to the address of your backend, without `/` at the end. It is read during the build, so build again after a change. Also set `SITE_URL` to the address of the website, such as `https://example.com`. Link previews and the sitemap use it, and it is read during the build too.
 3. Deploy and open the address. Create your account, then type the moderator code in Account → For moderators.
 
 ## 4. Check with two phones

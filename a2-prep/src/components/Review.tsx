@@ -43,8 +43,8 @@ export default function Review() {
         )}
       </section>
       <section className={`${panel} p-5 sm:p-6`}>
-        <h2 className="text-lg font-medium">Your card box</h2>
-        <p className="mb-5 mt-1 text-[15px] text-muted">Remember a word on the day it is due and its card moves right. Forget it, and it goes back to the first slot.</p>
+        <h2 className="text-xl font-bold">Your card box</h2>
+        <p className="mb-5 mt-1 text-ui text-muted">Remember a word on the day it is due and its card moves right. Forget it, and it goes back to the first slot.</p>
         <Karteikasten words={met} />
       </section>
       {node}

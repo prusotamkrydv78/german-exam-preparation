@@ -84,7 +84,7 @@ export default function WordSet({ name, units, testId, mix = false }: { name: st
             return (
               <li key={u.id}>
                 <div className="flex items-center gap-3 px-4 py-2.5">
-                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm tabular-nums ${done ? "bg-good-soft text-good" : i === nextIdx && !mix ? "bg-mark text-[#1b1b1a]" : "bg-tint text-muted"}`}>
+                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm tabular-nums ${done ? "bg-good-soft text-good" : i === nextIdx && !mix ? "bg-mark text-on-mark" : "bg-tint text-muted"}`}>
                     {done ? <Check size={16} strokeWidth={2} aria-label="Done" /> : i + 1}
                   </span>
                   <button onClick={() => setShown(isOpen ? null : u.id)} aria-expanded={isOpen} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 text-left">
@@ -93,7 +93,7 @@ export default function WordSet({ name, units, testId, mix = false }: { name: st
                       {met > 0 && !done ? (
                         <span className="block text-sm tabular-nums text-muted">{met} of {u.words.length} met</span>
                       ) : (
-                        <span lang="de" className="block truncate font-serif text-[15px] text-muted">{u.words.slice(0, 5).map((w) => w.word).join(", ")}</span>
+                        <span lang="de" className="block truncate font-serif text-ui text-muted">{u.words.slice(0, 5).map((w) => w.word).join(", ")}</span>
                       )}
                     </span>
                     <ChevronDown size={18} strokeWidth={1.5} className={`shrink-0 text-muted transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden />
@@ -136,7 +136,7 @@ function PracticeRow({ onClick, title, hint, icon }: { onClick: () => void; titl
   return (
     <button onClick={onClick} className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-tint">
       <span className="text-muted">{icon}</span>
-      <span className="flex-1"><span className="block text-[15px] font-medium leading-snug">{title}</span><span className="block text-sm text-muted">{hint}</span></span>
+      <span className="flex-1"><span className="block text-ui font-medium leading-snug">{title}</span><span className="block text-sm text-muted">{hint}</span></span>
       <ArrowRight size={16} strokeWidth={1.5} className="text-muted" aria-hidden />
     </button>
   );
@@ -165,11 +165,11 @@ function WordTable({ words }: { words: Word[] }) {
             <button onClick={() => void sayWord(w)} aria-label={`Listen to ${label(w)}`} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg px-2 text-left transition-colors hover:bg-tint">
               <Volume2 size={16} strokeWidth={1.5} className="shrink-0 text-muted" aria-hidden />
               <span className="min-w-0">
-                <span lang="de" className={`block font-serif text-[17px] font-medium leading-snug break-words ${genderText(w)}`}>{label(w)}</span>
+                <span lang="de" className={`block font-serif text-lg font-medium leading-snug break-words ${genderText(w)}`}>{label(w)}</span>
                 <Forms w={w} className="block text-sm leading-snug" />
               </span>
             </button>
-            <span className="w-[42%] shrink-0 pt-1.5"><Meaning w={w} long className="text-[15px]" /></span>
+            <span className="w-[42%] shrink-0 pt-1.5"><Meaning w={w} long className="text-ui" /></span>
           </div>
           <Sentence w={w} />
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-2">

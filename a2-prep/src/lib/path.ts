@@ -31,6 +31,12 @@ export function currentStage(p: Progress, best: Record<string, number>, done: Do
   for (let n = base + 1; n <= last; n++) { const s = stageState(n, p, best, done); if (s.count < s.total) return n; }
   return last;
 }
+/** How much of a level is done, from 0 to 1: where the train stands. */
+export function useTrip() {
+  const { state } = usePath(), { base, stages } = getLevel(useLevel());
+  const all = stages.map((_, i) => state(base + i + 1));
+  return all.reduce((s, x) => s + x.count, 0) / all.reduce((s, x) => s + x.total, 0);
+}
 export function usePath() {
   const p = useProgress(), best = useAllBest(), done = useDone(), level = useLevel();
   return { current: currentStage(p, best, done, level), state: (n: number) => stageState(n, p, best, done) };

@@ -32,7 +32,7 @@ function Feed() {
   return (
     <>
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <div className="flex flex-1 rounded-[10px] bg-tint p-1 sm:flex-none" role="group" aria-label="Show">{TABS.map(([k, t]) => <button key={k} aria-pressed={tab === k} onClick={() => setTab(k)} className={`h-10 flex-1 whitespace-nowrap rounded-md px-3 text-[15px] sm:px-4 ${tab === k ? "bg-surface font-medium" : "text-muted"}`}>{t}</button>)}</div>
+        <div className="flex flex-1 rounded-lg bg-tint p-1 sm:flex-none" role="group" aria-label="Show">{TABS.map(([k, t]) => <button key={k} aria-pressed={tab === k} onClick={() => setTab(k)} className={`h-10 flex-1 whitespace-nowrap rounded-md px-3 text-ui sm:px-4 ${tab === k ? "bg-surface font-medium" : "text-muted"}`}>{t}</button>)}</div>
         {tab !== "mine" && <button onClick={() => setAll(!all)} aria-pressed={all} className={btn.small}>{all ? "Showing all levels" : `Only ${level.toUpperCase()}`}</button>}
         <Link href="/community/new" className={`${btn.primary} w-full sm:ml-auto sm:w-auto`}>Ask a question</Link>
       </div>
@@ -87,8 +87,8 @@ function One() {
       <article className={`${panel} p-5 sm:p-6`}>
         <div className="flex items-start gap-3"><h1 className="flex-1 text-2xl font-medium leading-tight [overflow-wrap:anywhere]">{p.title}</h1><More a={{ kind: "post", id: p.id, userId: p.userId, by: p.by, mine: p.mine }} onDone={() => router.replace("/community")} /></div>
         <p className="mt-1 text-sm text-muted">{p.mine ? "You" : p.by}, {ago(p.created)}</p>
-        {p.kind === "writing" && task && <p className="mt-4 text-[15px] leading-relaxed text-muted">Task: {task.task} {task.points.join(". ")}.</p>}
-        {p.body && <p lang={p.kind === "writing" ? "de" : undefined} className={`mt-4 whitespace-pre-wrap leading-relaxed [overflow-wrap:anywhere] ${p.kind === "writing" ? "font-serif text-xl" : "text-[17px]"}`}>{p.body}</p>}
+        {p.kind === "writing" && task && <p className="mt-4 text-ui leading-relaxed text-muted">Task: {task.task} {task.points.join(". ")}.</p>}
+        {p.body && <p lang={p.kind === "writing" ? "de" : undefined} className={`mt-4 whitespace-pre-wrap leading-relaxed [overflow-wrap:anywhere] ${p.kind === "writing" ? "font-serif text-xl" : "text-lg"}`}>{p.body}</p>}
       </article>
       <section className="mt-6">
         <SectionTitle title={p.kind === "writing" ? "Corrections and answers" : "Answers"} meta={replies.length || undefined} />

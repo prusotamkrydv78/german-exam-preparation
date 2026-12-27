@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
-/* Paper index cards and a highlighter.
+/* Morning in the hills, a yellow town sign and paper cards.
    mark = the one accent (highlighter yellow). Red only ever means "die" or "wrong". */
 :root {
   color-scheme: light dark;
-  --paper: #f7f7f5;
+  --paper: #f3f7f5;
   --surface: #ffffff;
-  --tint: #eeeeeb;
-  --ink: #1b1b1a;
-  --muted: #62625e;
-  --line: #e1e1dc;
+  --tint: #e6eeea;
+  --ink: #12312c;
+  --muted: #52665f;
+  --line: #d5e0db;
   --mark: #ffd84a;
   --mark-soft: #fff2bd;
+  --on-mark: #12312c; /* text on yellow, in both themes */
   --good: #1a7044;
   --good-soft: #e3f3e9;
   --bad: #b3261e;
@@ -22,16 +23,32 @@
   --die: #b3262f;
   --das: #0b6b4f;
   --pl: #7a5200;
+  --scene-sky: #c6e6ec;
+  --scene-sun: #ffd84a;
+  --scene-peak: #7fb0c4;
+  --scene-shade: #6398af;
+  --scene-snow: #ffffff;
+  --scene-hill: #5fa287;
+  --scene-field: #2f7260;
+  --scene-pine: #1c5246;
+  --scene-ground: #12312c;
+  --scene-white: #fdfaf1;
+  --scene-wall: #f0dfbe;
+  --scene-gold: #f2b632;
+  --scene-brick: #a9573d;
+  --scene-roof: #b8452f;
+  --scene-timber: #4a3227;
+  --scene-window: #4d7f92;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #141415;
-    --surface: #1c1c1e;
-    --tint: #29292c;
-    --ink: #ededeb;
-    --muted: #a3a3a0;
-    --line: #323235;
+    --paper: #0e1a1c;
+    --surface: #152427;
+    --tint: #1f3235;
+    --ink: #e9f1ee;
+    --muted: #9fb3ae;
+    --line: #2a3f42;
     --mark: #f2c93a;
     --mark-soft: #453a14;
     --good: #62c792;
@@ -44,6 +61,22 @@
     --die: #ff9a94;
     --das: #63cfa9;
     --pl: #e3b661;
+    --scene-sky: #12283a;
+    --scene-sun: #f3ecd2;
+    --scene-peak: #2c4f68;
+    --scene-shade: #223f55;
+    --scene-snow: #a9c4d2;
+    --scene-hill: #1f4a4a;
+    --scene-field: #153836;
+    --scene-pine: #0d2625;
+    --scene-ground: #081112;
+    --scene-white: #8fa5a8;
+    --scene-wall: #7d8782;
+    --scene-gold: #c9952c;
+    --scene-brick: #5e3a32;
+    --scene-roof: #5b2f2b;
+    --scene-timber: #1b2422;
+    --scene-window: #ffd36b;
   }
 }
 
@@ -56,6 +89,7 @@
   --color-line: var(--line);
   --color-mark: var(--mark);
   --color-mark-soft: var(--mark-soft);
+  --color-on-mark: var(--on-mark);
   --color-good: var(--good);
   --color-good-soft: var(--good-soft);
   --color-bad: var(--bad);
@@ -66,9 +100,48 @@
   --color-die: var(--die);
   --color-das: var(--das);
   --color-pl: var(--pl);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-text);
+  --font-sign: var(--font-title), var(--font-text);
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1.25rem;
+  --text-sm: 0.9rem;
+  --text-sm--line-height: 1.45;
+  --text-ui: 1rem;
+  --text-ui--line-height: 1.5;
   --font-serif: var(--font-serif);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+h1,
+h2 {
+  letter-spacing: -0.015em;
+  font-family: var(--font-title), var(--font-text);
+}
+/* The trip from Kathmandu to Germany: see Scene.tsx */
+.scene {
+  background: var(--scene-sky);
+  container-type: inline-size;
+}
+.scene-train {
+  transform: translateX(calc(2cqw + var(--at) * (96cqw - 100%)));
+  transition: transform 1800ms cubic-bezier(0.45, 0, 0.2, 1);
+}
+/* The road between two stops */
+.road::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+.road[data-state="done"]::before {
+  background: var(--ink);
+}
+.road:first-child::before {
+  top: 24px;
 }
 
 body {
@@ -85,6 +158,13 @@ button:not(:disabled) {
 :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
+}
+
+/* The product page: no app menu for visitors, and never shown to students while the page wakes up. */
+html[data-student] .landing:not(.landing-on),
+html:not([data-student]) body:has(.landing) .app-chrome,
+body:has(.landing-on) .app-chrome {
+  display: none;
 }
 
 @keyframes rise {

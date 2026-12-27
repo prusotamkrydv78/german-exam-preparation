@@ -130,7 +130,7 @@ function Mark({ picked, id, correct }: { picked: string | null; id: string; corr
   return null;
 }
 const Key = ({ n }: { n: number }) => (
-  <span aria-hidden className="hidden h-6 w-6 shrink-0 items-center justify-center rounded-[5px] border border-line text-xs text-muted sm:flex">{n}</span>
+  <span aria-hidden className="hidden h-6 w-6 shrink-0 items-center justify-center rounded-md border border-line text-xs text-muted sm:flex">{n}</span>
 );
 
 function Choice({ step, fb, onNext, onAnswer }: { step: Extract<Step, { k: "choice" }> } & ViewProps) {
@@ -235,7 +235,7 @@ function Match({ step, onNext, onMatched }: { step: Extract<Step, { k: "match" }
         <ul className="space-y-2.5">
           {step.words.map((w) => (
             <li key={w.id}>
-              <button lang="de" onClick={() => tapDe(w)} aria-pressed={de === w.id} aria-disabled={done.includes(w.id)} className={`${tile(done.includes(w.id), de === w.id, bad?.[0] === w.id)} font-serif text-[17px] break-words hyphens-auto`}>
+              <button lang="de" onClick={() => tapDe(w)} aria-pressed={de === w.id} aria-disabled={done.includes(w.id)} className={`${tile(done.includes(w.id), de === w.id, bad?.[0] === w.id)} font-serif text-lg break-words hyphens-auto`}>
                 <span className="min-w-0">{label(w)}</span>{done.includes(w.id) && <Check size={16} strokeWidth={2} className="shrink-0" aria-label="matched" />}
               </button>
             </li>
@@ -244,8 +244,8 @@ function Match({ step, onNext, onMatched }: { step: Extract<Step, { k: "match" }
         <ul className="space-y-2.5">
           {right.map((w) => (
             <li key={w.id}>
-              <button onClick={() => tapEn(w)} aria-pressed={en === w.id} aria-disabled={doneEn.includes(w.id)} className={`${tile(doneEn.includes(w.id), en === w.id, bad?.[1] === w.id)} text-[15px]`}>
-                <Meaning w={w} className="text-[15px]" />
+              <button onClick={() => tapEn(w)} aria-pressed={en === w.id} aria-disabled={doneEn.includes(w.id)} className={`${tile(doneEn.includes(w.id), en === w.id, bad?.[1] === w.id)} text-ui`}>
+                <Meaning w={w} className="text-ui" />
               </button>
             </li>
           ))}
@@ -263,7 +263,7 @@ function Type({ w, test, pool, fb, onNext, onAnswer }: { w: Word } & ViewProps) 
       how={HOW.type!}
       foot={<TypeFoot fb={fb} empty={!value.trim()} test={test} onSkip={() => submit("")} onNext={onNext} />}
     >
-      <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+      <div className="rounded-xl border border-line bg-surface p-5 sm:p-6">
         <div className="text-center"><Meaning w={w} long className="text-2xl font-medium" /></div>
         <p className="mt-1 text-center text-sm text-muted">{w.art === "pl" ? "Plural, with die" : w.art ? "Noun, with der, die or das" : kind(w) === "verb" ? "Verb" : "Word"}</p>
         <GermanInput value={value} setValue={setValue} locked={!!fb} onSubmit={() => submit(value)} />
@@ -324,7 +324,7 @@ function Gap({ w, fb, onNext, onAnswer }: { w: Word } & ViewProps) {
   const submit = (text: string) => { if (!fb) onAnswer(w, checkGap(text, want, w), text); };
   return (
     <Frame how={HOW.gap!} foot={<TypeFoot fb={fb} empty={!value.trim()} onSkip={() => submit("")} onNext={onNext} />}>
-      <div className="rounded-2xl border border-line bg-surface p-5 text-center sm:p-6">
+      <div className="rounded-xl border border-line bg-surface p-5 text-center sm:p-6">
         <p lang="de" className="font-serif text-2xl leading-relaxed">
           {pieces.map((s, i) => (i % 2 ? (
             fb ? <span key={i} className="rounded bg-mark-soft px-1 font-medium">{s}</span> : <span key={i} aria-label="gap" className="mx-1 inline-block w-20 border-b-2 border-ink align-baseline">&nbsp;</span>
@@ -342,8 +342,8 @@ function Form({ w, fb, onNext, onAnswer }: { w: Word } & ViewProps) {
   const submit = (text: string) => { if (!fb) onAnswer(w, checkForm(text, w), text, otherForm(w)!); };
   return (
     <Frame how={w.art ? "What is the plural?" : "What is the Perfekt? For example: hat gemacht"} foot={<TypeFoot fb={fb} empty={!value.trim()} onSkip={() => submit("")} onNext={onNext} />}>
-      <div className="rounded-2xl border border-line bg-surface p-5 text-center sm:p-6">
-        <p lang="de" className={`font-serif text-[1.75rem] font-medium leading-tight ${genderText(w)}`}>{label(w)}</p>
+      <div className="rounded-xl border border-line bg-surface p-5 text-center sm:p-6">
+        <p lang="de" className={`font-serif text-3xl font-medium leading-tight ${genderText(w)}`}>{label(w)}</p>
         <div className="mt-2 text-muted"><Meaning w={w} className="text-base" /></div>
         <GermanInput value={value} setValue={setValue} locked={!!fb} onSubmit={() => submit(value)} />
       </div>
@@ -375,7 +375,7 @@ function Hear({ w, onRated }: { w: Word } & ViewProps) {
         {open ? (
           <><German w={w} /><div className="mt-4 border-t border-line pt-4"><Meaning w={w} long /><Sentence w={w} className="mt-3" /></div></>
         ) : (
-          <button onClick={() => void sayWord(w)} aria-label="Hear it again" className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-mark text-[#1b1b1a] transition-transform active:scale-[0.97]"><Volume2 size={36} strokeWidth={1.5} aria-hidden /></button>
+          <button onClick={() => void sayWord(w)} aria-label="Hear it again" className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-mark text-on-mark transition-transform active:scale-[0.97]"><Volume2 size={36} strokeWidth={1.5} aria-hidden /></button>
         )}
       </IndexCard>
     </Frame>
@@ -399,7 +399,7 @@ function Help({ w, pool, onNext }: { w: Word } & ViewProps) {
         <Listen w={w} />
       </IndexCard>
       {twin && (
-        <div className="mt-3 rounded-xl border border-line bg-surface px-4 py-3 text-[15px]">
+        <div className="mt-3 rounded-xl border border-line bg-surface px-4 py-3 text-ui">
           <p className="text-sm text-muted">Easy to mix up with</p>
           <p className="mt-0.5"><span lang="de" className={`font-serif text-lg font-medium ${genderText(twin)}`}>{label(twin)}</span> = {short(twin.en)}</p>
         </div>

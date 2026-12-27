@@ -17,15 +17,15 @@ export default function FormTask({ task, next }: { task: Task; next: string | nu
   const check = () => { setChecked(true); saveBest(formId(task.slug), score); countActivity(open.length); };
   return (
     <div className="grid items-start gap-4 lg:grid-cols-2">
-      <section className={`${panel} p-5 sm:p-6`}><p lang="de" className="font-serif text-[18px] leading-[1.7]">{task.text}</p></section>
+      <section className={`${panel} p-5 sm:p-6`}><p lang="de" className="font-serif text-lg leading-[1.7]">{task.text}</p></section>
       <form onSubmit={(e) => { e.preventDefault(); check(); }} className={`${panel} p-5 sm:p-6`}>
-        <h2 lang="de" className="text-lg font-medium">{task.form}</h2>
+        <h2 lang="de" className="text-xl font-bold">{task.form}</h2>
         <div className="mt-4 space-y-4">
           {task.fields.map((f) => {
             const good = !!f.ok && formRight(f.ok, said[f.label] ?? "");
             return (
               <div key={f.label}>
-                <label className="block text-[15px]"><span lang="de">{f.label}</span>
+                <label className="block text-ui"><span lang="de">{f.label}</span>
                   <input lang="de" value={f.value ?? said[f.label] ?? ""} readOnly={!f.ok || checked} onChange={(e) => setSaid({ ...said, [f.label]: e.target.value })} maxLength={60} autoComplete="off" spellCheck={false}
                     className={`mt-1.5 h-11 w-full rounded-lg border px-3 font-serif text-lg ${!f.ok ? "border-line bg-tint text-muted" : checked ? (good ? "border-good bg-good-soft" : "border-bad bg-bad-soft") : "border-line bg-paper"}`} />
                 </label>

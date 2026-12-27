@@ -22,7 +22,7 @@ export function Meaning({ w, className = "text-xl", long = false }: { w: Word; c
   return (
     <span className="block">
       <span lang={m.ne ? "ne" : "en"} className={`block leading-snug ${className}`}>{m.main}</span>
-      {m.sub && <span className="mt-0.5 block text-[15px] leading-snug text-muted">{m.sub}</span>}
+      {m.sub && <span className="mt-0.5 block text-ui leading-snug text-muted">{m.sub}</span>}
     </span>
   );
 }
@@ -34,7 +34,7 @@ export function Sentence({ w, className = "" }: { w: Word; className?: string })
   return (
     <button type="button" onClick={(e) => { e.stopPropagation(); void saySentence(w); }} aria-label="Listen to the sentence" className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-left transition-colors hover:bg-tint ${className}`}>
       <Volume2 size={16} strokeWidth={1.5} className="shrink-0 text-muted" aria-hidden />
-      <span lang="de" className="font-serif text-[17px] leading-snug">
+      <span lang="de" className="font-serif text-lg leading-snug">
         {parts(c.de).map((s, i) => (i % 2 ? <span key={i} className="rounded bg-mark-soft px-0.5 font-medium">{s}</span> : s))}
       </span>
     </button>
