@@ -26,6 +26,8 @@ const test = async (name, f) => {
 const saved = (p, k) => p.evaluate((k) => JSON.parse(localStorage.getItem("a2prep:" + k) ?? "null"), k);
 const session = (p) => p.locator('div[role="dialog"][aria-modal="true"]');
 const button = (p, name) => p.getByRole("button", { name, exact: true });
+/** The server shows the A2 list first, then the page changes to the student's level: wait for the right number. */
+const stages = (p, n) => p.waitForFunction((n) => document.querySelectorAll("main ol > li").length === n, n);
 const signUp = async (p, user) => {
   await p.getByLabel("Username").fill(user + run);
   await p.getByLabel("Name for other students").fill("Test " + user);
@@ -246,13 +248,13 @@ await Promise.all([
     await button(p, "Start lesson").click();
     await session(p).waitFor();
     await p.goto(site + "/learn");
-    assert.equal(await p.locator("main ol > li").count(), 12);
+    await stages(p, 12);
     await p.goto(site + "/learn/101/speak");
     for (let i = 0; i < 4; i++) await button(p, "I said it").click();
     assert.ok((await saved(p, "path"))["101-speak"]);
     await p.getByRole("group", { name: "Level" }).getByRole("button", { name: "A2" }).first().click();
     await p.goto(site + "/learn");
-    assert.equal(await p.locator("main ol > li").count(), 20);
+    await stages(p, 20);
     await p.getByRole("group", { name: "Level" }).getByRole("button", { name: "A1" }).first().click();
     await p.goto(site + "/join");
     await signUp(p, "lea");
