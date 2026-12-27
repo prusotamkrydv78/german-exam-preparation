@@ -14,6 +14,7 @@ import { useMeaning } from "../Meaning";
 import { btn } from "../ui";
 import { build, buildLesson, lessonSize, type Mode, type Step } from "./build";
 import { LessonEnd } from "./lesson";
+import { Train } from "../Scene";
 import { addSlip, clearSlip } from "@/lib/slips";
 import { countActivity } from "@/lib/activity";
 import { Foot, Frame, type Feedback } from "./parts";
@@ -28,6 +29,10 @@ export type SessionConfig = {
   next?: { label: string; config: () => SessionConfig };
   lesson?: { stage: number; i: number }; // a real lesson from lessons.ts
 };
+
+// The parts of a real lesson. Each one is a stop on the line at the top.
+const PART: Partial<Record<Step["k"], string>> = { scene: "Listen", intro: "Words", match: "Words", choice: "Words", read: "Understand", rule: "Understand", task: "Practise", card: "Remember", help: "Remember", say: "Speak" };
+const partOf = (s: Step) => (s.k === "task" && s.old ? "Repeat" : PART[s.k]);
 
 /** Opens a full-screen session. The phone's back button closes it instead of leaving the page. */
 export function useSession() {
@@ -72,6 +77,7 @@ function Session({ cfg, guardRef, onClose, onOpen }: { cfg: SessionConfig; guard
   const test = cfg.mode === "test";
   const step = queue[i];
   const finished = i >= queue.length;
+  const stops = cfg.lesson ? queue.flatMap((s, k) => (k > 0 && partOf(s) !== partOf(queue[k - 1]) ? [k] : [])) : [];
 
   const shownAt = useRef(0);
   useEffect(() => { shownAt.current = Date.now(); }, [i]);
@@ -195,15 +201,18 @@ function Session({ cfg, guardRef, onClose, onOpen }: { cfg: SessionConfig; guard
 
   return (
     <div role="dialog" aria-modal="true" aria-label={cfg.title} className="fixed inset-0 z-50 flex h-dvh flex-col bg-paper">
-      <header className="mx-auto flex h-14 w-full max-w-3xl shrink-0 items-center gap-3 px-4">
-        <button onClick={onClose} aria-label="Close" className="-ml-2 flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-tint hover:text-ink">
-          <X size={20} strokeWidth={1.5} aria-hidden />
+      <header className="shrink-0 bg-[var(--scene-sky)]"><div className="mx-auto flex h-16 w-full max-w-3xl items-center gap-3 px-4">
+        <button onClick={onClose} aria-label="Close" className="-ml-2 flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-surface/50">
+          <X size={22} strokeWidth={2} aria-hidden />
         </button>
-        <div className="h-2 flex-1 overflow-hidden rounded-full bg-tint" role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={i}>
-          <div className="h-full origin-left rounded-full bg-mark transition-transform duration-300" style={{ transform: `scaleX(${queue.length ? i / queue.length : 1})` }} />
+        <div className="track relative h-9 min-w-0 flex-1" role="progressbar" aria-label="Progress" aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={i}>
+          <span className="absolute inset-x-0 bottom-1.5 h-[3px] rounded-full bg-ink/25" />
+          <span className="absolute inset-x-0 bottom-1.5 h-[3px] origin-left rounded-full bg-ink transition-transform duration-500" style={{ transform: `scaleX(${queue.length ? i / queue.length : 1})` }} />
+          {stops.map((k) => <span key={k} className={`absolute bottom-[3px] h-2.5 w-2.5 -translate-x-1/2 rounded-full border-2 border-ink ${k <= i ? "bg-ink" : "bg-[var(--scene-sky)]"}`} style={{ left: `${(k / queue.length) * 100}%` }} />)}
+          <span className="scene-train absolute bottom-[9px] left-0 block w-16" style={{ "--at": queue.length ? Math.min(1, i / queue.length) : 1 } as React.CSSProperties}><Train /></span>
         </div>
-        <span className="min-w-12 text-right text-sm tabular-nums text-muted">{Math.min(i + 1, queue.length)}/{queue.length}</span>
-      </header>
+        <span className="min-w-16 text-right text-sm font-medium tabular-nums">{cfg.lesson && step ? partOf(step) : `${Math.min(i + 1, queue.length)}/${queue.length}`}</span>
+      </div></header>
 
       {finished && cfg.lesson ? (
         <LessonEnd cfg={cfg} right={asked.length - misses.length - slips.length} total={asked.length} slips={slips.length} onClose={onClose} onOpen={onOpen} />
@@ -246,9 +255,9 @@ function Summary({ cfg, total, misses, onClose, onOpen }: { cfg: SessionConfig; 
         </Foot>
       }
     >
-      <div className="text-center">
-        <p className="text-5xl font-medium tabular-nums tracking-tight">{right}<span className="text-muted"> / {total}</span></p>
-        <p className="mt-2 text-muted">
+      <div>
+        <p className="font-sign text-6xl font-bold tabular-nums">{right}<span className="text-muted"> / {total}</span></p>
+        <p className="mt-2 text-lg text-muted">
           {test ? `${Math.round((right / Math.max(total, 1)) * 100)}% correct`
             : check ? (right > 0 ? "known already. You skip their lesson, and they come back once in 4 days to make sure" : "known already")
             : ["cards", "learn", "review", "stubborn"].includes(cfg.mode) ? "remembered on the first try"

@@ -13,7 +13,9 @@ export type Task = { why: Pair } & (
   | { k: "order"; de: string; t: Pair } // put the words in order
   | { k: "write"; a: string[]; t: Pair } // write it in German
 );
+export type Place = "class" | "tea" | "office" | "evening"; // drawn in People.tsx
 export type Lesson = {
+  at: Place;
   title: string;
   place: Pair;
   talk: Spoken[];
@@ -26,6 +28,7 @@ export type Lesson = {
 
 const STAGE_101: Lesson[] = [
   {
+    at: "class",
     title: "Hallo, ich heiße Anil!",
     place: ["It is the first day of the German course in Kathmandu. Anil sits down next to a new student.", "काठमाडौँमा जर्मन कोर्सको पहिलो दिन हो। अनिल एक जना नयाँ विद्यार्थीको छेउमा बस्छन्।"],
     talk: [
@@ -48,6 +51,7 @@ const STAGE_101: Lesson[] = [
     can: [["say hello and thank you", "अभिवादन गर्न र धन्यवाद भन्न"], ["say your name", "आफ्नो नाम भन्न"], ["ask a friend for their name", "साथीको नाम सोध्न"]],
   },
   {
+    at: "tea",
     title: "Woher kommst du?",
     place: ["After the lesson Anil and Maya drink tea. They want to know more about each other.", "कक्षापछि अनिल र माया चिया पिउँछन्। उनीहरू एकअर्काको बारेमा अझ जान्न चाहन्छन्।"],
     talk: [
@@ -72,6 +76,7 @@ const STAGE_101: Lesson[] = [
     can: [["say where you come from", "कहाँबाट हो भन्न"], ["say where you live", "कहाँ बस्नुहुन्छ भन्न"], ["ask a friend the same", "साथीलाई त्यही सोध्न"]],
   },
   {
+    at: "class",
     title: "Wer ist das?",
     place: ["The next day there are more people in the classroom. Maya does not know them yet.", "भोलिपल्ट कक्षामा अरू मान्छे पनि छन्। माया उनीहरूलाई अझै चिन्दिनन्।"],
     talk: [
@@ -96,6 +101,7 @@ const STAGE_101: Lesson[] = [
     can: [["ask who somebody is", "कोही को हो भनेर सोध्न"], ["introduce other people", "अरूलाई चिनाउन"], ["use bin, bist, ist and sind", "bin, bist, ist र sind प्रयोग गर्न"]],
   },
   {
+    at: "office",
     title: "Wie ist Ihr Name, bitte?",
     place: ["Anil needs a student card. He goes to the office of the school and talks to Frau Berger.", "अनिललाई विद्यार्थी कार्ड चाहिन्छ। उनी स्कुलको कार्यालय जान्छन् र फ्राउ बर्गरसँग कुरा गर्छन्।"],
     talk: [
@@ -120,6 +126,7 @@ const STAGE_101: Lesson[] = [
     can: [["talk politely to adults you don't know", "नचिनेका वयस्कसँग आदरपूर्वक बोल्न"], ["say your first and last name", "पहिलो नाम र थर भन्न"], ["choose between du and Sie", "du र Sie मध्ये छान्न"]],
   },
   {
+    at: "evening",
     title: "Tschüss und gute Nacht!",
     place: ["It is evening. Anil leaves the school and meets Frau Berger at the door. Later he calls Maya.", "साँझ परेको छ। अनिल स्कुलबाट निस्कँदा ढोकामा फ्राउ बर्गरलाई भेट्छन्। पछि उनी मायालाई फोन गर्छन्।"],
     talk: [

@@ -1,0 +1,81 @@
+// The people of the story and the places where they meet, drawn in the style of Scene.tsx.
+import type { Place } from "@/data/lessons";
+
+type Look = { skin: string; hair: string; top: string; collar: string; style: "short" | "long" | "bob" | "tail" | "beard" };
+const LOOKS: Record<string, Look> = {
+  Anil: { skin: "#c98d5e", hair: "#231a17", top: "#2f7f6b", collar: "#f4ecd8", style: "short" },
+  Maya: { skin: "#d39a6b", hair: "#2b1b18", top: "#f0a92e", collar: "#c9412f", style: "long" },
+  "Frau Berger": { skin: "#f0c8a4", hair: "#a9aeb0", top: "#3f6f9c", collar: "#ffffff", style: "bob" },
+  Lena: { skin: "#f3cfae", hair: "#d8a13c", top: "#c9553f", collar: "#fbe8d3", style: "tail" },
+  Paul: { skin: "#eec2a0", hair: "#8a4a2b", top: "#5c6b8a", collar: "#e9edf5", style: "beard" },
+};
+
+/** Head and shoulders in a box of 100 by 110. */
+function Figure({ who, talking }: { who: string; talking: boolean }) {
+  const l = LOOKS[who] ?? LOOKS.Anil;
+  return (
+    <g>
+      {l.style === "long" && <path d="M22 44C20 12 80 12 78 44L82 88H18Z" fill={l.hair} />}
+      {l.style === "bob" && <path d="M22 44C20 12 80 12 78 44L79 64H21Z" fill={l.hair} />}
+      {l.style === "tail" && <path d="M70 26C92 26 92 58 84 72 78 62 78 46 70 40Z" fill={l.hair} />}
+      <path d="M6 110C8 86 24 78 40 76H60C76 78 92 86 94 110Z" fill={l.top} />
+      <path d="M41 60H59V76C59 86 41 86 41 76Z" fill={l.skin} /><path d="M41 72Q50 80 59 72V76Q50 86 41 76Z" fill="#000" opacity=".12" />
+      <path d="M36 77 50 94 64 77 58 74Q50 84 42 74Z" fill={l.collar} />
+      <ellipse cx="50" cy="44" rx="22" ry="25" fill={l.skin} />
+      {l.style === "beard" && <path d="M28 46C29 76 71 76 72 46 66 58 62 56 50 56S34 58 28 46Z" fill={l.hair} />}
+      <path d={l.style === "short" || l.style === "beard" ? "M27 42C22 12 78 10 73 42 70 32 64 28 52 28 40 30 32 30 27 42Z" : l.style === "bob" ? "M26 48C22 12 78 12 74 48 72 34 62 30 44 27 40 34 30 36 26 48Z" : "M27 44C22 12 78 12 73 44 70 32 60 28 50 22 42 30 30 32 27 44Z"} fill={l.hair} />
+      <circle cx="41" cy="45" r="2.6" fill="#231a17" /><circle cx="59" cy="45" r="2.6" fill="#231a17" />
+      {l.style === "bob" && <path d="M34 45a7 7 0 1 0 14 0 7 7 0 1 0-14 0M52 45a7 7 0 1 0 14 0 7 7 0 1 0-14 0M48 44h4" fill="none" stroke="#3a3f42" strokeWidth="1.8" />}
+      {talking ? <ellipse cx="50" cy="58" rx="5.5" ry="4.5" fill="#7a2b22" /> : <path d="M43 56.5Q50 62.5 57 56.5" fill="none" stroke="#7a2b22" strokeWidth="2.2" strokeLinecap="round" />}
+    </g>
+  );
+}
+
+const BACK: Record<string, string> = { Anil: "#cfe6dd", Maya: "#fbe3b5", "Frau Berger": "#cfdfee", Lena: "#f6d6cc", Paul: "#d9deea" };
+export function Face({ who, className = "h-12 w-12" }: { who: string; className?: string }) {
+  return <svg viewBox="4 10 92 92" className={`shrink-0 rounded-full ${className}`} style={{ background: BACK[who] }} aria-hidden><Figure who={who} talking={false} /></svg>;
+}
+
+function Backdrop({ place }: { place: Place }) {
+  if (place === "class") return <>
+    <rect width="640" height="300" fill="#f3e2bd" /><rect x="170" y="34" width="300" height="140" rx="6" fill="#8a5a3b" /><rect x="180" y="44" width="280" height="120" fill="#1f5748" />
+    <text x="320" y="98" textAnchor="middle" fontSize="38" fontWeight="600" fill="#f7f7f2" fontFamily="var(--font-serif)">Deutsch A1</text><path d="M236 122H404M262 140H378" stroke="#f7f7f2" strokeWidth="3" opacity=".5" />
+    <rect x="40" y="52" width="86" height="96" fill="#bfe0e8" stroke="#fff" strokeWidth="7" /><path d="M44 144 74 92 92 118 104 104 122 144Z" fill="#7fb0c4" /><path d="M83 52V148" stroke="#fff" strokeWidth="5" />
+    <rect x="520" y="60" width="76" height="8" fill="#8a5a3b" /><path d="M528 28h12v32h-12z" fill="#c9553f" /><path d="M542 34h10v26h-10z" fill="#3f6f9c" /><path d="M554 24h13v36h-13z" fill="#f0a92e" /><path d="M570 32h11v28h-11z" fill="#2f7f6b" />
+  </>;
+  if (place === "tea") return <>
+    <rect width="640" height="300" fill="#f7d9a8" /><rect x="150" y="26" width="340" height="160" fill="#bfe0e8" stroke="#8a4f33" strokeWidth="10" /><path d="M156 182 230 90 272 132 332 58 398 134 428 110 484 182Z" fill="#7fb0c4" /><path d="M332 58 356 86 342 82 330 98 318 82 306 90ZM230 90 247 107 236 106 228 116 218 104Z" fill="#fff" /><path d="M320 28V182" stroke="#8a4f33" strokeWidth="7" />
+    {[70, 570].map((x) => <g key={x}><path d={`M${x} 0V44`} stroke="#8a4f33" strokeWidth="3" /><path d={`M${x - 26} 72 ${x - 12} 44H${x + 12}L${x + 26} 72Z`} fill="#c9412f" /><circle cx={x} cy="75" r="8" fill="#fff3c4" /></g>)}
+  </>;
+  if (place === "office") return <>
+    <rect width="640" height="300" fill="#d5e4e6" /><rect x="200" y="30" width="240" height="140" fill="#b9ced2" />{[0, 1, 2].map((r) => <g key={r}><rect x="200" y={70 + r * 46} width="240" height="6" fill="#7f999e" />{[0, 1, 2, 3, 4, 5, 6].map((k) => <rect key={k} x={210 + k * 32} y={36 + r * 46} width="22" height="34" fill={["#c9553f", "#3f6f9c", "#f0a92e", "#2f7f6b"][(k + r) % 4]} />)}</g>)}
+    <circle cx="106" cy="76" r="34" fill="#fff" stroke="#12312c" strokeWidth="6" /><path d="M106 76V54M106 76H122" stroke="#12312c" strokeWidth="5" strokeLinecap="round" />
+    <rect x="502" y="44" width="92" height="64" rx="4" fill="#ffd84a" /><rect x="508" y="50" width="80" height="52" rx="2" fill="none" stroke="#12312c" strokeWidth="3" /><text x="548" y="84" textAnchor="middle" fontSize="22" fontWeight="700" fill="#12312c" fontFamily="var(--font-title)">Büro</text>
+  </>;
+  return <>
+    <rect width="640" height="300" fill="#1b3450" /><circle cx="520" cy="58" r="28" fill="#f3ecd2" /><path d="M0 190 110 90 180 150 270 70 380 170 460 120 640 210V300H0Z" fill="#2c4f68" />
+    {[[30, 110, 96], [140, 130, 80], [232, 96, 70], [312, 124, 88], [410, 104, 78], [498, 128, 100]].map(([x, y, w], k) => <g key={x}><path d={`M${x} ${y + 60}h${w}v140h-${w}z`} fill={k % 2 ? "#5d6f7a" : "#6f6a66"} /><path d={`M${x - 6} ${y + 60}l${w / 2 + 6}-44 ${w / 2 + 6} 44z`} fill="#5b2f2b" /><path d={`M${x + 14} ${y + 76}h16v20h-16zM${x + w - 30} ${y + 76}h16v20h-16z`} fill="#ffd36b" /></g>)}
+    <path d="M320 300V96" stroke="#0d1f30" strokeWidth="6" /><path d="M306 96h28l-5-24h-18z" fill="#ffe7a0" />
+  </>;
+}
+
+/** Two people in a place. The one who speaks stands closer and has a bubble with sound waves. */
+export function Meeting({ place, left, right, now, className = "" }: { place: Place; left: string; right: string; now: string | null; className?: string }) {
+  const person = (who: string, side: "left" | "right") => {
+    const on = now === who, x = side === "left" ? 92 : 388;
+    return <g key={side} style={{ transform: `translate(${x}px, ${on ? 104 : 120}px) scale(1.72)`, transition: "transform 260ms var(--ease-out)" }}><Figure who={who} talking={on} /></g>;
+  };
+  return (
+    <div className={`relative overflow-hidden rounded-xl ${className}`} aria-hidden>
+      <svg viewBox="0 0 640 300" className="block w-full">
+        <Backdrop place={place} />{person(left, "left")}{person(right, "right")}
+        {place === "tea" && <><rect y="272" width="640" height="28" fill="#8a4f33" />{[250, 352].map((x) => <path key={x} d={`M${x} 248h38v14q0 12-12 12h-14q-12 0-12-12zM${x + 38} 252q12 0 12 7t-13 7`} fill="#fff" stroke="#c9b79a" strokeWidth="2" />)}</>}
+        {place === "office" && <rect y="266" width="640" height="34" fill="#8a5a3b" />}
+        {place === "class" && <rect y="276" width="640" height="24" fill="#b98256" />}
+      </svg>
+      {now && <span key={now} className={`rise absolute top-[8%] flex h-10 items-center gap-1 rounded-xl bg-white px-4 text-on-mark sm:h-12 ${now === left ? "left-[30%] rounded-bl-md" : "right-[30%] rounded-br-md"}`}>{[0, 1, 2, 3, 4].map((k) => <span key={k} className="wave h-5 w-1 rounded-full bg-current" style={{ animationDelay: `${k * 110}ms` }} />)}</span>}
+      <Name side="left" who={left} on={now === left} /><Name side="right" who={right} on={now === right} />
+    </div>
+  );
+}
+const Name = ({ side, who, on }: { side: "left" | "right"; who: string; on: boolean }) => <span className={`absolute bottom-2 rounded-md px-2 py-0.5 text-sm font-semibold ${side === "left" ? "left-2" : "right-2"} ${on ? "bg-mark text-on-mark" : "bg-white/90 text-on-mark"}`}>{who}</span>;

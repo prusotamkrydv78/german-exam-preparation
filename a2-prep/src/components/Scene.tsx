@@ -53,7 +53,7 @@ export function Landscape({ className = "" }: { className?: string }) {
   );
 }
 
-function Train() {
+export function Train() {
   const car = (x: number) => <g key={x}><rect x={x} y="6" width="62" height="28" rx="3" fill="#d8402f" /><path d={`M${x + 6} 12h12v9h-12zM${x + 25} 12h12v9h-12zM${x + 44} 12h12v9h-12z`} fill="#dff1f4" /><path d={`M${x} 26h62`} stroke="#fff" strokeWidth="2.5" /></g>;
   return (
     <svg viewBox="0 0 206 42" className="block w-full" aria-hidden>

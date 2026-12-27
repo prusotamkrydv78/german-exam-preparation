@@ -18,13 +18,13 @@ export default function Karteikasten({ words }: { words: Word[] }) {
         const cards = n === 0 ? 0 : Math.max(1, Math.round((n / max) * 9));
         return (
           <li key={i}>
-            <div className="flex h-24 flex-col justify-end rounded-b-lg border-x border-b border-line bg-tint px-1 pb-1 sm:px-2" aria-hidden>
+            <div className="flex h-32 flex-col justify-end rounded-lg bg-tint px-1.5 pb-1.5 sm:px-3" aria-hidden>
               {Array.from({ length: cards }, (_, c) => (
                 <span key={c} className={`-mb-0.5 h-2.5 rounded-t-[4px] border border-line ${i === 4 ? "bg-mark" : "bg-surface"}`} />
               ))}
             </div>
-            <p className="mt-2 text-center text-lg font-medium leading-none tabular-nums">{n}</p>
-            <p className="mt-1 text-center text-xs text-muted"><span className="sr-only">Slot {i + 1}, comes back in </span>{WHEN[i]}</p>
+            <p className="mt-2.5 font-sign text-3xl font-bold leading-none tabular-nums">{n}</p>
+            <p className="mt-1 text-sm text-muted"><span className="sr-only">Slot {i + 1}, comes back in </span>{WHEN[i]}</p>
           </li>
         );
       })}

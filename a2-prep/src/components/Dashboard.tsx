@@ -22,14 +22,16 @@ import { LESSONS } from "@/data/lessons";
 import { useSession } from "./session/Session";
 import { lessonConfig } from "./session/lesson";
 import { LEARN_SIZE, lessonSize, mixedBatch } from "./session/build";
-import { ArticleTab } from "./IndexCard";
 import Karteikasten from "./Karteikasten";
 import { Meaning } from "./Meaning";
+import { Meeting } from "./People";
 import Scene from "./Scene";
 import { Bar, btn, panel } from "./ui";
 
 // In A2 the other words of the list follow after the course. The words of A1 count as known there.
 const A2_WORDS = TOPIC_WORDS.filter((w) => !A1_ONLY.has(w.id));
+
+const FILL: Record<string, string> = { der: "bg-der", die: "bg-die", das: "bg-das" };
 
 export default function Dashboard() {
   const level = getLevel(useLevel()), a1 = level.id === "a1", course = levelWords(level.id);
@@ -79,7 +81,7 @@ export default function Dashboard() {
   const learn = (words: typeof fresh) => open({ title: "New words", mode: "learn", words, pool: a1 ? course : TOPIC_WORDS });
   const view = {
     review: { kicker: plan.behind ? "Welcome back" : "First, before they fade", title: `Review ${n}`, note: plan.behind ? `Only ${plan.left} today, the weakest first. The rest is spread over the next days, and new words wait` : `${due.length} due today, the weakest first`, button: "Start review", run: () => open({ title: "Review", mode: "review", words: batch, pool: ALL_WORDS }) },
-    learn: lesson ? { kicker: `Stage ${inLevel(path.current)}, lesson ${at + 1}`, title: lesson.title, note: `${lesson.rule.title}. ${path.state(path.current).words.length - at} lessons left in this stage, about 10 minutes each`, button: "Start lesson", run: () => open(lessonConfig(path.current, at)) } : { kicker: "New words", title: `Learn ${n}`, note: useful ? `The next words of your course: ${from.join(", ")}` : `A mix from ${from.join(", ")}`, button: "Start lesson", run: () => learn(fresh) },
+    learn: lesson ? { kicker: `Stage ${inLevel(path.current)}, lesson ${at + 1}`, title: lesson.title, note: `${lesson.rule.title}. ${here.words.length - at === 1 ? "The last lesson in this stage, about 10 minutes" : `${here.words.length - at} lessons left in this stage, about 10 minutes each`}`, button: "Start lesson", run: () => open(lessonConfig(path.current, at)) } : { kicker: "New words", title: `Learn ${n}`, note: useful ? `The next words of your course: ${from.join(", ")}` : `A mix from ${from.join(", ")}`, button: "Start lesson", run: () => learn(fresh) },
     done: {
       kicker: finalWeek ? "Last week before the exam" : "Today",
       title: finalWeek ? "No new words now" : "Done for today",
@@ -89,68 +91,71 @@ export default function Dashboard() {
     },
   }[step];
 
-  const nouns = batch.filter((w) => ["der", "die", "das"].includes(w.art) && w.word.length < 13);
+  const nouns = batch.filter((w) => ["der", "die", "das"].includes(w.art) && w.word.length < 11);
   // one card per article when the lesson has them
   const firsts = ["der", "die", "das"].flatMap((a) => nouns.find((w) => w.art === a) ?? []);
   const sample = [...firsts, ...nouns.filter((w) => !firsts.includes(w))].slice(0, 3);
+  const story = step === "learn" && lesson, partner = story ? story.talk.find((x) => x.who !== "Anil")!.who : "";
 
   return (
-    <div className="space-y-4">
-      <Scene at={trip} from="Hallo" to={level.name} label={`${Math.round(trip * 100)} percent of ${level.name} done`} className="h-36 rounded-xl sm:aspect-[16/4.7] sm:h-auto" />
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_19rem]">
-        {/* Next step */}
-        <section className={step === "done" ? `${panel} flex` : "rounded-xl bg-mark p-1.5 text-on-mark"}>
-          <div className={`flex h-full flex-1 flex-col overflow-hidden sm:flex-row ${step === "done" ? "" : "rounded-md border-[3px] border-on-mark"}`}>
-          <div className="flex flex-1 flex-col justify-center p-5 sm:p-7">
-            <p className={step === "done" ? "text-muted" : "font-medium"}>{view.kicker}</p>
-            <h2 className="mt-1 text-4xl font-bold leading-[1.1] sm:text-5xl">{view.title}</h2>
-            <p className={`mt-2 max-w-[52ch] text-lg leading-snug ${step === "done" ? "text-muted" : ""}`}>{view.note}</p>
-            {(batch.length > 0 || (step === "learn" && lesson)) && <button onClick={view.run} className={`${step === "done" ? btn.secondary : btn.sign} mt-5 w-full sm:w-fit sm:px-8`}>{view.button}</button>}
+    <>
+      {/* The next step, in the landscape of the trip. The train stands where the student is. */}
+      <section className="relative overflow-hidden bg-[var(--scene-sky)]">
+        <div className="absolute inset-x-0 bottom-0"><Scene at={trip} from="Hallo" to={level.name} label={`${Math.round(trip * 100)} percent of ${level.name} done`} className="h-44 sm:aspect-[16/4.6] sm:h-auto" /></div>
+        <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-10 px-4 pb-48 pt-7 sm:px-8 sm:pb-[max(10rem,17.5vw)] sm:pt-10 lg:grid-cols-[minmax(0,1fr)_25rem]">
+          <div>
+            <h1 className="sr-only">Today</h1>
+            <p className="text-lg font-semibold">{view.kicker}</p>
+            <h2 className="mt-1 max-w-[14ch] text-5xl font-extrabold leading-none text-balance sm:text-6xl">{view.title}</h2>
+            <p className="mt-4 max-w-[34ch] text-lg leading-snug">{view.note}</p>
+            {(batch.length > 0 || story) && <button onClick={view.run} className={`${step === "done" ? `${btn.secondary} h-14` : "inline-flex h-14 items-center justify-center rounded-lg bg-mark font-semibold text-on-mark transition-transform active:scale-[0.98]"} mt-6 w-full px-9 text-lg sm:w-auto`}>{view.button}</button>}
             {step === "done" && !finalWeek && !plan.behind && unseen > 0 && (
-              <button onClick={() => (lesson ? open(lessonConfig(path.current, at)) : learn(lessonOf(LEARN_SIZE)))} className="mt-3 h-9 text-left text-sm text-muted underline underline-offset-4 hover:text-ink sm:w-fit">{lesson ? "Do the next lesson anyway" : "Learn 12 more anyway"}</button>
+              <button onClick={() => (lesson ? open(lessonConfig(path.current, at)) : learn(lessonOf(LEARN_SIZE)))} className="mt-3 block h-9 text-left underline underline-offset-4">{lesson ? "Do the next lesson anyway" : "Learn 12 more anyway"}</button>
             )}
           </div>
-          {sample.length === 3 && (
-            <div aria-hidden className="relative order-first h-40 shrink-0 overflow-hidden text-ink sm:order-none sm:h-auto sm:min-h-64 sm:w-72">
+          {story ? <Meeting place={story.at} left="Anil" right={partner} now={null} className="hidden border-[6px] border-white lg:block" /> : sample.length === 3 && (
+            <div aria-hidden className="hidden justify-center lg:flex">
               {sample.map((w, i) => (
-                <div key={w.id} className="absolute left-1/2 w-52" style={{ top: 14 + i * 46, transform: `translateX(-50%) rotate(${[-3, 2, -1][i]}deg)` }}>
-                  <div className="flex justify-end pr-3"><ArticleTab word={w} small /></div>
-                  <div className="h-36 rounded-xl border border-line bg-surface px-4 py-2 shadow-[0_2px_8px_rgba(0,0,0,0.10)]">
-                    <p className="font-serif text-xl font-medium leading-tight">{w.word}</p>
-                    {i === 2 && <div className="mt-1.5 border-t border-line pt-1.5"><Meaning w={w} className="text-ui" /></div>}
-                  </div>
+                <div key={w.id} className={`flex h-56 w-36 shrink-0 flex-col rounded-xl p-4 text-surface shadow-[0_6px_18px_rgba(0,0,0,0.22)] ${FILL[w.art]} ${["-rotate-6", "z-10 -mx-2 -translate-y-3", "rotate-6"][i]}`}>
+                  <p className="font-serif text-xl">{w.art}</p>
+                  <p className={`mt-auto font-serif font-medium leading-tight ${w.word.length > 7 ? "text-xl" : "text-3xl"}`}>{w.word}</p>
+                  <div className="mt-2 min-h-14 [&_.text-muted]:text-inherit"><Meaning w={w} className="text-lg" /></div>
                 </div>
               ))}
             </div>
           )}
-          </div>
-        </section>
-
-        {/* Exam */}
-        <ExamPanel days={days} unseen={unseen} newToday={newToday} pace={pace} />
-      </div>
-
-      <ul className={`${panel} divide-y divide-line overflow-hidden`}>
-        <Row href={`/learn/${path.current}`} kind="Course" title={`Stage ${inLevel(path.current)}: ${getStage(path.current)!.title}`} meta={`${here.count} / ${here.total}`} />
-        {stubborn.length > 0 && <Row onClick={() => open({ title: "Stubborn words", mode: "stubborn", words: stubborn.slice(0, 6), pool: ALL_WORDS })} kind="Help" title="Words you keep forgetting" meta={String(stubborn.length)} />}
-        {unsure.length > 0 && !finalWeek && <Row onClick={() => open({ title: "Quick check", mode: "check", words: unsure, pool: a1 ? course : TOPIC_WORDS })} kind="Check" title="Skip words you already know" meta={`${unsure.length} cards`} />}
-        {topics.length > 0 && <Row href={`/vocab/${topics[0].id}`} kind="Topic" title={topics[0].title} meta={`${topics[0].words.filter((w) => isKnown(p, w.id)).length} / ${topics[0].words.length} known`} />}
-        {set && <Row href={`/lesen/${set.t.slug}/${set.s.slug}`} kind="Lesen" title={set.s.title} meta={best[set.id] === undefined ? `Teil ${set.t.number}` : `Best ${best[set.id]} / ${set.s.questions.length}`} />}
-        <Row href="/exam" kind="Exam" title={a1 ? "The four parts of the exam" : "Practice exam and the four parts"} meta="" />
-        {audio && <Row href={`/${audio.id}`} kind="Hören" title={audio.s.title} meta={best[audio.id] === undefined ? `Teil ${audio.t.number}` : `Best ${best[audio.id]} / ${audio.s.questions.length}`} />}
-        {kapitel && <Row href={`/class/${kapitel.id}`} kind="Class" title={kapitel.title} meta={`${kapitel.words.filter((w) => isKnown(p, w.id)).length} / ${kapitel.words.length} known`} />}
-      </ul>
-
-      <section className={`${panel} p-5 sm:p-6`}>
-        <div className="mb-5 flex items-baseline justify-between gap-4">
-          <h2 className="text-xl font-bold">Your card box</h2>
-          <p className="text-sm tabular-nums text-muted">{met.length === 0 ? "Fills up as you learn" : `${met.length} ${met.length === 1 ? "card" : "cards"}`}</p>
         </div>
-        <Karteikasten words={met} />
       </section>
-      <p className="text-sm text-muted">{me ? "Your progress is saved in your account" : <>Your progress is only on this device. <Link href="/join" className="underline underline-offset-4 hover:text-ink">Create a free account</Link> to keep it safe and learn with others.</>}</p>
+
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+        <div className="mt-10 grid items-start gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <section>
+            <h2 className="mb-2 text-3xl font-bold">More to do</h2>
+            <ul className="divide-y divide-line">
+              <Row href={`/learn/${path.current}`} kind="Your course" title={`Stage ${inLevel(path.current)}: ${getStage(path.current)!.title}`} meta={`${here.count} / ${here.total}`} />
+              {stubborn.length > 0 && <Row onClick={() => open({ title: "Stubborn words", mode: "stubborn", words: stubborn.slice(0, 6), pool: ALL_WORDS })} kind="Extra help" title="Words you keep forgetting" meta={String(stubborn.length)} />}
+              {unsure.length > 0 && !finalWeek && <Row onClick={() => open({ title: "Quick check", mode: "check", words: unsure, pool: a1 ? course : TOPIC_WORDS })} kind="Quick check" title="Skip words you already know" meta={`${unsure.length} cards`} />}
+              {topics.length > 0 && <Row href={`/vocab/${topics[0].id}`} kind="Word topic" title={topics[0].title} meta={`${topics[0].words.filter((w) => isKnown(p, w.id)).length} / ${topics[0].words.length} known`} />}
+              {set && <Row href={`/lesen/${set.t.slug}/${set.s.slug}`} kind="Reading (Lesen)" title={set.s.title} meta={best[set.id] === undefined ? `Teil ${set.t.number}` : `Best ${best[set.id]} / ${set.s.questions.length}`} />}
+              {audio && <Row href={`/${audio.id}`} kind="Listening (Hören)" title={audio.s.title} meta={best[audio.id] === undefined ? `Teil ${audio.t.number}` : `Best ${best[audio.id]} / ${audio.s.questions.length}`} />}
+              <Row href="/exam" kind={level.exam} title={a1 ? "The four parts of the exam" : "Practice exam and the four parts"} meta="" />
+              {kapitel && <Row href={`/class/${kapitel.id}`} kind="Class" title={kapitel.title} meta={`${kapitel.words.filter((w) => isKnown(p, w.id)).length} / ${kapitel.words.length} known`} />}
+            </ul>
+          </section>
+          <ExamPanel days={days} unseen={unseen} newToday={newToday} pace={pace} />
+        </div>
+
+        <section className="mt-12">
+          <div className="mb-5 flex items-baseline justify-between gap-4">
+            <h2 className="text-3xl font-bold">Your card box</h2>
+            <p className="tabular-nums text-muted">{met.length === 0 ? "Fills up as you learn" : `${met.length} ${met.length === 1 ? "card" : "cards"}`}</p>
+          </div>
+          <Karteikasten words={met} />
+        </section>
+        <p className="mt-8 text-sm text-muted">{me ? "Your progress is saved in your account" : <>Your progress is only on this device. <Link href="/join" className="underline underline-offset-4 hover:text-ink">Create a free account</Link> to keep it safe and learn with others.</>}</p>
+      </div>
       {node}
-    </div>
+    </>
   );
 }
 
@@ -160,14 +165,11 @@ function ExamPanel({ days, unseen, newToday, pace }: { days: number | null; unse
   const about = more > 50 ? Math.round(more / 10) * 10 : more;
   const finalWeek = days !== null && days > 0 && days <= FINAL_WEEK;
   return (
-    <section className={`${panel} flex flex-col p-5`}>
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          {over ? <p className="font-sign text-xl font-bold">No exam date</p> : <><p className="font-sign text-5xl font-semibold leading-none tabular-nums">{days ?? " "}</p><p className="mt-1.5 text-muted">{days === 1 ? "day" : "days"} left</p></>}
-        </div>
-        <label className="text-right text-sm text-muted">
-          <span className="sr-only">Exam date</span>
-          <input type="date" value={over ? "" : exam} onChange={(e) => e.target.value && setExamDate(e.target.value)} className="h-9 rounded-lg border border-line bg-paper px-2 text-ink" />
+    <section aria-label="Exam plan" className={`${panel} p-6`}>
+      <div>
+          {over ? <p className="font-sign text-3xl font-bold leading-tight">No exam date</p> : <p className="font-sign text-3xl font-bold leading-tight"><span className="text-7xl font-extrabold leading-none tabular-nums">{days ?? " "}</span> {days === 1 ? "day" : "days"} left</p>}
+        <label className="mt-4 block text-sm text-muted">Exam date
+          <input type="date" value={over ? "" : exam} onChange={(e) => e.target.value && setExamDate(e.target.value)} className="mt-1 h-12 w-full rounded-lg border-2 border-line bg-paper px-3 text-base text-ink" />
         </label>
       </div>
       {over && <p className="mt-4 text-ui leading-relaxed">Do you have an exam? Set its date to get a plan</p>}
@@ -179,7 +181,7 @@ function ExamPanel({ days, unseen, newToday, pace }: { days: number | null; unse
         <>
           <label className="mt-4 flex items-center justify-between gap-3 text-ui">
             New words a day
-            <select value={pace} onChange={(e) => setPace(Number(e.target.value))} className="h-9 rounded-lg border border-line bg-paper px-2 tabular-nums">
+            <select value={pace} onChange={(e) => setPace(Number(e.target.value))} className="h-11 rounded-lg border-2 border-line bg-paper px-2.5 tabular-nums">
               {PACES.map((n) => <option key={n}>{n}</option>)}
             </select>
           </label>
@@ -189,9 +191,9 @@ function ExamPanel({ days, unseen, newToday, pace }: { days: number | null; unse
         </>
       ) : null}
       {!finalWeek && (
-        <div className="mt-auto pt-4">
+        <div className="mt-5">
           <p className="flex justify-between text-sm"><span className="text-muted">New words today</span><span className="tabular-nums">{newToday} / {pace}</span></p>
-          <Bar value={Math.min(newToday, pace)} total={pace} className="mt-2" />
+          <Bar value={Math.min(newToday, pace)} total={pace} className="mt-2 h-2.5!" />
         </div>
       )}
     </section>
@@ -199,13 +201,12 @@ function ExamPanel({ days, unseen, newToday, pace }: { days: number | null; unse
 }
 
 function Row({ href, onClick, kind, title, meta }: { href?: string; onClick?: () => void; kind: string; title: string; meta: string }) {
-  const cls = "flex min-h-14 w-full items-center gap-3 px-5 py-2.5 text-left transition-colors hover:bg-tint";
+  const cls = "flex group min-h-19 w-full items-center gap-4 py-3.5 text-left";
   const inside = (
     <>
-      <span className="w-12 shrink-0 text-sm sm:w-20 text-muted">{kind}</span>
-      <span className="min-w-0 flex-1 font-medium leading-snug">{title}</span>
-      <span className="shrink-0 text-sm tabular-nums text-muted">{meta}</span>
-      <ChevronRight size={16} strokeWidth={1.5} className="shrink-0 text-muted" aria-hidden />
+      <span className="min-w-0 flex-1"><span className="block font-sign text-xl font-bold leading-snug underline-offset-4 group-hover:underline">{title}</span><span className="block text-muted">{kind}</span></span>
+      <span className="shrink-0 tabular-nums text-muted">{meta}</span>
+      <ChevronRight size={20} strokeWidth={2} className="shrink-0 text-muted" aria-hidden />
     </>
   );
   return <li>{href ? <Link href={href} className={cls}>{inside}</Link> : <button onClick={onClick} className={cls}>{inside}</button>}</li>;

@@ -5,7 +5,6 @@ import { LEVELS, getLevel, type LevelId } from "@/data/levels";
 import { setLevel, useChosen, useLevel } from "@/lib/level";
 import Dashboard from "./Dashboard";
 import Landing from "./Landing";
-import { Page, PageHead } from "./ui";
 
 /** Shows what belongs to the student's level. */
 export function ByLevel(parts: Record<LevelId, ReactNode>) {
@@ -33,5 +32,5 @@ export default function Home() {
 
 function Today() {
   const level = getLevel(useLevel());
-  return <Page><PageHead title="Today" meta={`German ${level.name}, step by step to the exam ${level.exam}`} /><Dashboard key={level.id} /></Page>;
+  return <Dashboard key={level.id} />;
 }
