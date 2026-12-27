@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Settings" };
 export default function SettingsPage() {
   // every page that can be saved for use without internet
   const urls = [
-    "/", "/learn", "/vocab", "/vocab/review", "/lesen", "/hoeren", "/schreiben", "/sprechen", "/sprechen/teil-3", "/exam", "/exam/1", "/settings", "/privacy", "/credits",
+    "/", "/learn", "/vocab", "/vocab/review", "/lesen", "/hoeren", "/schreiben", "/sprechen", "/sprechen/teil-3", "/exam", "/exam/1", "/exam/a1", "/settings", "/privacy", "/credits",
     ...ALL_STAGES.flatMap(({ n }) => [`/learn/${n}`, ...STEPS.map((s) => `/learn/${n}/${s}`)]),
     ...FORMS.map((f) => `/schreiben/${f.slug}`),
     ...TOPICS.map((t) => `/vocab/${t.id}`),

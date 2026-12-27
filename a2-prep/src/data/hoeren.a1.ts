@@ -2,6 +2,7 @@
 // All texts are original, written in the style of the exam. Not official Goethe material.
 // The recordings are made from these lines by scripts/make-dialogues.py: record again after a change.
 import type { HoerenTeil, Pic } from "./hoeren";
+import { HOEREN_2 } from "./a1.set2";
 
 const abc = (a: string, b: string, c: string) => [{ key: "a", text: a }, { key: "b", text: b }, { key: "c", text: c }];
 const pics = (...p: [string, string][]): Pic[] => p.map(([icon, label], i) => ({ key: "abc"[i], icon, label }));
@@ -30,7 +31,7 @@ export const HOEREN_A1: HoerenTeil[] = [
         { id: "6", track: "6", prompt: "Was macht Tom am Samstag?", options: [], pics: pics(["Goal", "Fußball"], ["Waves", "schwimmen"], ["Cake", "Geburtstag"]), answer: "c", explain: "\"am Samstag hat mein Bruder Geburtstag\". Swimming is what she does on Sunday." },
       ],
       glossary: [{ de: "der Pullover", en: "jumper" }, { de: "der Termin", en: "appointment" }, { de: "kaputt", en: "broken" }, { de: "voll", en: "full" }, { de: "die Ampel", en: "traffic lights" }],
-    }],
+    }, HOEREN_2[0]],
   },
   {
     slug: "a1-teil-2", number: 2, name: "Announcements", task: "4 announcements: richtig or falsch", plays: 1,
@@ -50,7 +51,7 @@ export const HOEREN_A1: HoerenTeil[] = [
         { id: "10", track: "10", prompt: "Frau Kaya soll zur Information kommen.", options: RF, answer: "richtig", explain: "\"bitte kommen Sie zur Information\"." },
       ],
       glossary: [{ de: "die Kasse", en: "checkout" }, { de: "die Verspätung", en: "delay" }, { de: "der Ausgang", en: "exit" }, { de: "schließen", en: "to close" }],
-    }],
+    }, HOEREN_2[1]],
   },
   {
     slug: "a1-teil-3", number: 3, name: "Phone messages", task: "5 messages, one question each (a, b, c)", plays: 2,
@@ -72,6 +73,6 @@ export const HOEREN_A1: HoerenTeil[] = [
         { id: "15", track: "15", prompt: "Wie ist die Telefonnummer?", options: abc("4 7 2 1 8", "4 7 2 8 1", "7 4 2 1 8"), answer: "a", explain: "\"Unsere Nummer ist vier, sieben, zwei, eins, acht.\"" },
       ],
       glossary: [{ de: "halb acht", en: "half past seven" }, { de: "die Praxis", en: "doctor's surgery" }, { de: "das Ei, die Eier", en: "egg, eggs" }, { de: "anrufen", en: "to call" }, { de: "das Möbelhaus", en: "furniture shop" }],
-    }],
+    }, HOEREN_2[2]],
   },
 ];

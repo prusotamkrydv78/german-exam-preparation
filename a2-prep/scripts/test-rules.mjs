@@ -142,7 +142,7 @@ console.log(`${n} tests passed`);
     }
   });
   test("listening A1: 6, 4 and 5 questions, every answer is possible and quoted from the recording", () => {
-    assert.deepEqual(HOEREN_A1.map((t) => `${t.plays}x${t.sets[0].questions.length}`), ["2x6", "1x4", "2x5"]);
+    assert.deepEqual(HOEREN_A1.map((t) => t.sets.map((s) => `${t.plays}x${s.questions.length}`).join()), ["2x6,2x6", "1x4,1x4", "2x5,2x5"]);
     for (const t of HOEREN_A1) for (const s of t.sets) for (const q of s.questions) {
       assert.ok((q.pics ?? q.options).some((o) => o.key === q.answer), q.id);
       assert.ok(evidence(q.explain, s.tracks.find((x) => x.id === q.track).lines.map((l) => l[1]).join("\n")).length, `${s.slug} ${q.id}`);
@@ -183,20 +183,38 @@ console.log(`${n} tests passed`);
 }
 {
   const X = await import(src + "lib/exam.ts");
-  test("practice exam: 40 different questions, every recording as often as in the exam, points as in the exam", () => {
-    const keys = [...X.LESEN_PART.flatMap((p) => p.set.questions.map((q) => [X.lKey(p.number, q), q.answer])), ...X.HOEREN_PART.flatMap((p) => p.set.questions.map((q) => [X.hKey(q), q.answer]))];
+  const { FORM_2 } = await import(src + "data/a1.set2.ts");
+  const keysOf = (x) => [...x.lesen.flatMap((p) => p.set.questions.map((q) => [X.lKey(p.number, q), q.answer])), ...x.hoeren.flatMap((p) => p.set.questions.map((q) => [X.hKey(q), q.answer]))];
+  const playsOf = (x) => x.hoeren.map((p) => x.cues.filter((c) => c.play && c.teil === p.number).length);
+  const long = "wort ".repeat(40);
+  test("practice exam A2: 40 different questions, every recording as often as in the exam, points as in the exam", () => {
+    const x = X.EXAMS.a2, keys = keysOf(x), all = Object.fromEntries(keys);
     assert.equal(new Set(keys.map((k) => k[0])).size, 40);
-    const all = Object.fromEntries(keys);
-    assert.deepEqual([X.lesenRight(all), X.hoerenRight(all), X.lesenRight({})], [20, 20, 0]);
-    const plays = X.CUES.filter((c) => c.play);
-    assert.deepEqual([1, 2, 3, 4].map((t) => plays.filter((c) => c.teil === t).length), [10, 1, 5, 2]);
-    assert.ok(X.CUES.every((c) => !!c.wait !== !!c.play));
-    assert.deepEqual(X.WRITE_PART.map((w) => w.kind), ["SMS", "E-Mail"]);
-    const long = "wort ".repeat(40), full = { "0-task": 5, "0-language": 5, "1-task": 5, "1-language": 5 };
-    assert.equal(X.writingPoints([long, long], full), 25);
-    assert.equal(X.writingPoints(["kurz", long], full), 12.5); // under half the words: nothing
-    assert.equal(X.writingPoints([long, long], { ...full, "0-task": 0 }), 12.5); // E in the task: nothing for the text
-    assert.equal(X.writingPoints([long, long], { "0-task": 5 }), null);
+    assert.deepEqual([X.lesenRight(x, all), X.hoerenRight(x, all), X.lesenRight(x, {})], [20, 20, 0]);
+    assert.deepEqual(playsOf(x), [10, 1, 5, 2]);
+    assert.ok(x.cues.every((c) => !!c.wait !== !!c.play));
+    assert.deepEqual(x.letters.map((w) => w.kind), ["SMS", "E-Mail"]);
+    const full = { "0-task": 5, "0-language": 5, "1-task": 5, "1-language": 5 };
+    assert.equal(X.writingPoints(x, [long, long], full), 25);
+    assert.equal(X.writingPoints(x, ["kurz", long], full), 12.5); // under half the words: nothing
+    assert.equal(X.writingPoints(x, [long, long], { ...full, "0-task": 0 }), 12.5); // E in the task: nothing for the text
+    assert.equal(X.writingPoints(x, [long, long], { "0-task": 5 }), null);
+    assert.match(X.verdict(x, 25, 20), /^Passed/); assert.match(X.verdict(x, 25, 10), /10 points are missing/); assert.match(X.verdict(x, 10, null), /no longer possible/);
+  });
+  test("practice exam A1: 30 different questions, a form and a letter, 25 points for every part", () => {
+    const x = X.EXAMS.a1, keys = keysOf(x), all = Object.fromEntries(keys), near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is not ${b}`);
+    assert.equal(new Set(keys.map((k) => k[0])).size, 30);
+    near(X.lesenRight(x, all) * x.point, 25); near(X.hoerenRight(x, all) * x.point, 25);
+    assert.deepEqual(playsOf(x), [12, 4, 10]);
+    assert.deepEqual([x.order[0], X.nextPart(x, "hoeren"), X.nextPart(x, "lesen"), X.nextPart(x, "schreiben")], ["hoeren", "lesen", "schreiben", "result"]);
+    const form = Object.fromEntries(FORM_2.fields.filter((f) => f.ok).map((f) => [X.fKey(f.label), f.ok[0]]));
+    const full = { "0-point0": 3, "0-point1": 3, "0-point2": 3, "0-form": 1 };
+    near(X.writingPoints(x, [long], full, form), 25);
+    near(X.writingPoints(x, [long], full, {}), 50 / 3); // no form
+    near(X.writingPoints(x, [""], {}, form), 25 / 3); // no text
+    near(X.writingPoints(x, [long], { "0-point0": 0, "0-point1": 0, "0-point2": 0, "0-form": 1 }, form), 25 / 3); // nothing about the task
+    assert.equal(X.writingPoints(x, [long], { "0-point0": 3 }, form), null);
+    assert.match(X.verdict(x, 50, 25), /even before speaking/); assert.match(X.verdict(x, 30, 10), /20 of 25 points from speaking/); assert.match(X.verdict(x, 20, 10), /Not enough yet/);
   });
   console.log(`${n} tests with the practice exam`);
 }
@@ -239,6 +257,7 @@ console.log(`${n} tests passed`);
   const L = await import(src + "data/levels.ts");
   const { A1_STAGES } = await import(src + "data/a1.ts");
   const { FORMS, TEILE_A1, formRight } = await import(src + "data/lesen.a1.ts");
+  const { LETTER } = await import(src + "data/a1.set2.ts");
   const P = await import(src + "data/path.ts");
   const { passageText } = await import(src + "lib/passage.ts");
   const { evidence } = await import(src + "lib/evidence.ts");
@@ -268,16 +287,18 @@ console.log(`${n} tests passed`);
     }
   });
   test("A1 reading: three parts of five, every reason is quoted from the text", () => {
-    assert.deepEqual(TEILE_A1.map((t) => t.sets.map((s) => s.questions.length).join()), ["5", "5", "5"]);
+    assert.deepEqual(TEILE_A1.map((t) => t.sets.map((s) => s.questions.length).join()), ["5,5", "5,5", "5,5"]);
     for (const t of TEILE_A1) for (const s of t.sets) for (const x of s.questions) {
       assert.ok(x.options.some((o) => o.key === x.answer), x.prompt);
       assert.ok(evidence(x.explain, passageText(s.passage)).length, `${s.slug} ${x.id}`);
     }
+    assert.deepEqual(checkWriting(LETTER.sample, LETTER).filter((h) => !h.ok), []);
+    for (const f of FORMS) for (const x of f.fields.filter((v) => v.ok)) assert.ok(formRight(x.ok, x.ok[0]));
     for (const f of FORMS) assert.equal(f.fields.filter((x) => x.ok).length, 5);
     assert.ok(formRight(["am Abend"], " Am  abend. ") && !formRight(["Rita"], "Rito") && !formRight(["Rita"], ""));
   });
   test("A1 is measured on its own", () => {
-    const best = { "a1-teil-1/neu-in-hamburg": 5, "a1-teil-2/wo-finden-sie-das": 5, "teil-1/momos-in-berlin": 1 };
+    const best = { "a1-teil-1/neu-in-hamburg": 5, "a1-teil-2/wo-finden-sie-das": 5, "a1-teil-3/schilder": 4, "teil-1/momos-in-berlin": 1 };
     assert.equal(readiness(best, { "101-write": 1 }, "a1").map((m) => m.level).join(), "good,new,practise,new");
     assert.equal(readiness(best, { "101-write": 1 }, "a1")[2].next, "/learn/102/write");
     assert.equal(readiness(best, { "101-write": 1 }, "a2")[2].level, "new");

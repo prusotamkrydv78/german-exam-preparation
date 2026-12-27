@@ -5,8 +5,8 @@ import { BookOpenText, ChevronRight, Headphones, MessageCircle, PenLine } from "
 import { getLevel } from "@/data/levels";
 import { levelWords } from "@/data/path";
 import { useLevel } from "@/lib/level";
-import { EXAM_ID } from "@/lib/exam";
-import { useRun } from "@/lib/examRun";
+import { EXAMS } from "@/lib/exam";
+import { RUNS } from "@/lib/examRun";
 import { useDone } from "@/lib/path";
 import { readiness } from "@/lib/ready";
 import { useAllBest } from "@/lib/scores";
@@ -17,18 +17,19 @@ const ICONS = [BookOpenText, Headphones, PenLine, MessageCircle];
 const LEVEL = { new: ["Not started", "text-muted"], practise: ["Keep practising", ""], good: ["Good level", "text-good"] } as const;
 
 export default function ExamHub() {
-  const best = useAllBest(), done = useDone(), p = useProgress(), run = useRun();
-  const level = getLevel(useLevel()), course = levelWords(level.id);
+  const best = useAllBest(), done = useDone(), p = useProgress(), runs = { a1: RUNS.a1.useRun(), a2: RUNS.a2.useRun() };
+  const level = getLevel(useLevel()), exam = EXAMS[level.id], run = runs[level.id], course = levelWords(level.id);
   const words = course.filter((w) => isKnown(p, w.id)).length;
   const running = !!run && run.part !== "result";
   return (
     <div className="space-y-8">
-      {level.id === "a1" ? <A1Exam /> : <section className={`${panel} p-5 sm:p-6`}>
+      {level.id === "a1" && <A1Exam />}
+      <section className={`${panel} p-5 sm:p-6`}>
         <h2 className="text-lg font-medium">Practice exam</h2>
-        <p className="mt-1 max-w-[65ch] leading-relaxed text-muted">Lesen, Hören and Schreiben in one go, about 75 minutes, with points at the end. Do it when you have time and quiet.</p>
-        {best[EXAM_ID] !== undefined && <p className="mt-3 tabular-nums">Best result in Lesen and Hören: {best[EXAM_ID]} of 50</p>}
-        <Link href="/exam/1" className={`${btn.primary} mt-4`}>{running ? "Go on with your exam" : run ? "See your result" : "Open the practice exam"}</Link>
-      </section>}
+        <p className="mt-1 max-w-[65ch] leading-relaxed text-muted">{level.id === "a1" ? "Hören, Lesen and Schreiben in one go, about 55 minutes" : "Lesen, Hören and Schreiben in one go, about 75 minutes"}, with points at the end. It uses set {level.id === "a1" ? "2 of every part, so do the exam before you practise those" : "2 of every Lesen part"}. Do it when you have time and quiet.</p>
+        {best[exam.id] !== undefined && <p className="mt-3 tabular-nums">Best result in Lesen and Hören: {best[exam.id]} of 50</p>}
+        <Link href={exam.href} className={`${btn.primary} mt-4`}>{running ? "Go on with your exam" : run ? "See your result" : "Open the practice exam"}</Link>
+      </section>
 
       <section>
         <SectionTitle title="Ready for the exam?" />
@@ -71,7 +72,6 @@ function A1Exam() {
       <dl className="mt-4 divide-y divide-line border-t border-line">
         {A1_PARTS.map(([name, time, what]) => <div key={name} className="grid gap-x-4 py-2.5 sm:grid-cols-[7rem_14rem_1fr]"><dt className="font-medium">{name}</dt><dd className="text-muted">{time}</dd><dd>{what}</dd></div>)}
       </dl>
-      <p className="mt-4 text-sm text-muted">There is no complete practice exam for A1 here yet. Practise the four parts one by one below.</p>
     </section>
   );
 }

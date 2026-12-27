@@ -1,6 +1,7 @@
 // Lesen (reading) for "Start Deutsch 1", the Goethe exam for A1: 3 Teile, 15 questions, 25 minutes.
 // All texts are original, written in the style of the exam. Not official Goethe material.
 import type { Option, Teil } from "./lesen";
+import { FORM_2, LESEN_2 } from "./a1.set2";
 
 const RF: Option[] = [{ key: "richtig", text: "Richtig" }, { key: "falsch", text: "Falsch" }];
 const ab = (a: string, b: string): Option[] => [{ key: "a", text: a }, { key: "b", text: b }];
@@ -26,7 +27,7 @@ export const TEILE_A1: Teil[] = [
         { id: "5", prompt: "Frau Klein soll Maya Gurung anrufen.", options: RF, answer: "falsch", explain: "\"Bitte schreiben Sie mir eine E-Mail.\" She asks for an e-mail, not a call." },
       ],
       glossary: [{ de: "die Küche", en: "kitchen" }, { de: "beginnen", en: "to begin" }, { de: "der Vormittag", en: "morning (before noon)" }, { de: "das Fieber", en: "fever" }, { de: "die Hausaufgaben", en: "homework" }],
-    }],
+    }, LESEN_2[0]],
   },
   {
     slug: "a1-teil-2", number: 2, name: "Which ad fits?", german: "Anzeigen", textType: "Pairs of short ads",
@@ -51,7 +52,7 @@ export const TEILE_A1: Teil[] = [
         { id: "5", prompt: "Sie möchten ein Fahrrad kaufen. Es soll billig sein.", options: ab("Radladen Müller", "Fahrrad-Haus"), answer: "a", explain: "\"Alte Fahrräder ab 50 Euro.\" New ones start at 900 euros." },
       ],
       glossary: [{ de: "der Fahrplan", en: "timetable" }, { de: "der Anfänger", en: "beginner" }, { de: "die Miete", en: "rent" }, { de: "reparieren", en: "to repair" }],
-    }],
+    }, LESEN_2[1]],
   },
   {
     slug: "a1-teil-3", number: 3, name: "Signs", german: "Schilder", textType: "Five short signs and notices",
@@ -76,7 +77,7 @@ export const TEILE_A1: Teil[] = [
         { id: "5", prompt: "Im Garten darf man rauchen.", options: RF, answer: "richtig", explain: "\"Rauchen können Sie im Garten.\" It is only forbidden inside." },
       ],
       glossary: [{ de: "geschlossen", en: "closed" }, { de: "das Gleis", en: "platform" }, { de: "rauchen", en: "to smoke" }, { de: "der Raum", en: "room" }],
-    }],
+    }, LESEN_2[2]],
   },
 ];
 
@@ -93,6 +94,7 @@ export const FORMS: FormTask[] = [
     text: "Ihr Freund Anil Rai macht im August Urlaub in Bremen. Seine Frau und seine zwei Kinder kommen auch mit. Sie kommen am 3. August an und bleiben fünf Nächte. Anil möchte mit Kreditkarte bezahlen. Seine E-Mail-Adresse kennt das Hotel schon.",
     fields: [{ label: "Vorname", value: "Anil" }, { label: "Familienname", ok: ["Rai"] }, { label: "Wie viele Personen?", ok: ["4", "vier", "4 Personen", "vier Personen"] }, { label: "Ankunft", ok: ["3. August", "3.8.", "3.8", "03.08.", "03.08", "am 3. August", "3 August"] }, { label: "Wie viele Nächte?", ok: ["5", "fünf", "5 Nächte", "fünf Nächte"] }, { label: "Bezahlung", ok: ["Kreditkarte", "mit Kreditkarte"] }],
   },
+  FORM_2,
 ];
 const tidy = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ").replace(/\.$/, "");
 export const formRight = (ok: string[], said: string) => ok.some((x) => tidy(x) === tidy(said));

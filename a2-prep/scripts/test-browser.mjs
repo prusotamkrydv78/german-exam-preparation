@@ -135,6 +135,35 @@ await Promise.all([
     assert.match(await p.getByRole("status").innerText(), /10\.63 \/ 25/);
     assert.ok((await saved(p, "lesen-best"))["exam/1"] >= 1);
   }),
+  test("the A1 practice exam: listening first, then a form and a letter, own points", async (p) => {
+    await p.addInitScript(() => { localStorage.setItem("a2prep:level", "a1"); const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.muted = true; this.playbackRate = 16; return play.call(this); }; });
+    await p.clock.install();
+    p.on("dialog", (d) => void d.accept());
+    await p.goto(site + "/exam");
+    await p.getByRole("link", { name: "Open the practice exam" }).click();
+    await button(p, "Start listening").click();
+    await p.getByText("Teil 1: Read the question").waitFor();
+    await p.getByRole("group", { name: "Question 1", exact: true }).getByRole("button").nth(2).click(); // right
+    const reading = button(p, "Start with Lesen");
+    for (let i = 0; i < 400 && !(await reading.isVisible()); i++) { await p.clock.fastForward(1000 * 61); await p.waitForTimeout(100); }
+    await reading.click();
+    await p.getByRole("group", { name: "Question 1", exact: true }).getByRole("button", { name: "Richtig" }).click(); // right
+    await p.reload();
+    assert.equal(await p.getByRole("group", { name: "Question 1", exact: true }).getByRole("button", { name: "Richtig" }).getAttribute("aria-pressed"), "true");
+    await button(p, "Teil 3").first().click();
+    await p.getByRole("group", { name: "Question 15", exact: true }).waitFor();
+    await button(p, "Finish Lesen").click();
+    await button(p, "Start writing").click();
+    await p.getByLabel("Familienname").fill("Gurung");
+    await p.getByLabel("Beruf").fill("Lehrer");
+    await p.getByLabel(/25 to 35 words/).fill("Sehr geehrte Damen und Herren, ich komme im August.");
+    await button(p, "Finish the exam").click();
+    await p.getByText("Your form: 1 of 5 right").waitFor();
+    for (const [label, v] of [["Say why you are writing", "3"], ["Ask for addresses", "0"], ["Ask what you can see", "0"], ["Greeting, goodbye", "0.5"]]) await p.getByLabel(label).selectOption(v);
+    assert.match(await p.getByRole("status").innerText(), /10\.83\s*\/ 75[\s\S]*Not enough yet[\s\S]*7\.5 \/ 25/); // 2 answers, 1 field, 3.5 for the letter
+    assert.equal((await saved(p, "lesen-best"))["exam/a1"], 3);
+    assert.equal((await saved(p, "lesen-best"))["exam/1"], undefined);
+  }),
   test("the writing checklist sees what is missing", async (p) => {
     await p.goto(site + "/learn/4/write");
     await p.getByLabel("Your text").fill("Hallo, hast du die Wohnung noch?");

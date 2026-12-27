@@ -1,7 +1,7 @@
 import { hoerenId } from "@/data/hoeren";
 import { LEVELS } from "@/data/levels";
 import { FORMS, formId } from "@/data/lesen.a1";
-import { EXAM_ID } from "./exam";
+import { EXAMS } from "./exam";
 
 /** Everything a teacher can set. k and i are the same as in the saved progress, so "done" needs no extra step. */
 export type Task = { k: "p" | "l"; i: string; title: string; href: string };
@@ -14,8 +14,8 @@ export const TASKS: { group: string; tasks: Task[] }[] = LEVELS.flatMap(({ name,
     step("Speaking", "speak", (s) => s.title),
     { group: `${name} Lesen`, tasks: lesen.flatMap((t) => t.sets.map((s): Task => ({ k: "l", i: `${t.slug}/${s.slug}`, title: `${name} Lesen Teil ${t.number}: ${s.title}`, href: `/lesen/${t.slug}/${s.slug}` }))) },
     { group: `${name} Hören`, tasks: hoeren.flatMap((t) => t.sets.map((s): Task => ({ k: "l", i: hoerenId(t.slug, s.slug), title: `${name} Hören Teil ${t.number}: ${s.title}`, href: `/${hoerenId(t.slug, s.slug)}` }))) },
-    id === "a1" ? { group: "A1 Forms", tasks: FORMS.map((f): Task => ({ k: "l", i: formId(f.slug), title: `A1 form: ${f.title}`, href: `/schreiben/${f.slug}` })) }
-      : { group: "A2 Exam", tasks: [{ k: "l", i: EXAM_ID, title: "A2 practice exam", href: "/exam/1" }] },
+    ...(id === "a1" ? [{ group: "A1 Forms", tasks: FORMS.map((f): Task => ({ k: "l", i: formId(f.slug), title: `A1 form: ${f.title}`, href: `/schreiben/${f.slug}` })) }] : []),
+    { group: `${name} Exam`, tasks: [{ k: "l" as const, i: EXAMS[id].id, title: `${name} practice exam`, href: EXAMS[id].href }] },
   ];
 });
 const ALL = new Map(TASKS.flatMap((g) => g.tasks.map((t) => [`${t.k}|${t.i}`, t])));

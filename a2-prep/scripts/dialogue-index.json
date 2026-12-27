@@ -1,4 +1,58 @@
 {
+"h/a1-anrufe-3-11": [
+[
+"m",
+"Hallo Lena, hier ist Tom. Ich kann heute leider nicht kommen. Mein Sohn ist krank. Hast du am Freitag Zeit? Tschüss!"
+]
+],
+"h/a1-anrufe-3-12": [
+[
+"m",
+"Guten Tag, Herr Rai. Hier ist die Werkstatt Klein. Ihr Fahrrad ist fertig. Es kostet vierzig Euro. Wir haben bis achtzehn Uhr geöffnet."
+]
+],
+"h/a1-anrufe-3-13": [
+[
+"m",
+"Hallo Maya, hier ist Anil. Ich sitze schon im Zug und komme um drei Uhr an. Bitte hol mich am Bahnhof ab. Bis gleich!"
+]
+],
+"h/a1-anrufe-3-14": [
+[
+"w",
+"Guten Tag, hier ist die Sprachschule. Ihr Deutschkurs beginnt nicht am Montag, sondern am Mittwoch. Der Kurs ist in Raum sieben. Auf Wiederhören."
+]
+],
+"h/a1-anrufe-3-15": [
+[
+"m",
+"Hallo Nina, hier ist Paul. Heute Abend essen wir bei mir. Ich koche Reis mit Gemüse. Wasser habe ich auch. Bring bitte Saft mit!"
+]
+],
+"h/a1-ansagen-2-10": [
+[
+"m",
+"Meine Damen und Herren, auf dem Parkplatz steht ein rotes Auto. Ein Fenster ist offen, und es regnet. Ist das Ihr Auto? Dann kommen Sie bitte zur Information."
+]
+],
+"h/a1-ansagen-2-7": [
+[
+"m",
+"Liebe Kunden, es ist gleich zwanzig Uhr. Unser Supermarkt schließt in fünf Minuten. Bitte gehen Sie jetzt zur Kasse."
+]
+],
+"h/a1-ansagen-2-8": [
+[
+"w",
+"Eine Information für alle Gäste nach Köln. Der Bus nach Köln fährt heute nicht. Bitte nehmen Sie den Zug."
+]
+],
+"h/a1-ansagen-2-9": [
+[
+"m",
+"Achtung bitte! Das Flugzeug nach Wien startet heute von Ausgang zwölf. Bitte gehen Sie nicht zu Ausgang zehn, sondern zu Ausgang zwölf."
+]
+],
 "h/a1-durchsagen-2-10": [
 [
 "m",
@@ -155,6 +209,102 @@
 [
 "m",
 "Guten Tag, hier ist das Möbelhaus Lang. Ihr neuer Tisch ist da. Bitte rufen Sie uns an. Unsere Nummer ist vier, sieben, zwei, eins, acht."
+]
+],
+"h/a1-unterwegs-1-1": [
+[
+"m",
+"Entschuldigung, wie spät ist es?"
+],
+[
+"w",
+"Es ist Viertel nach neun."
+],
+[
+"m",
+"Oh, schon? Mein Zug fährt um halb zehn!"
+]
+],
+"h/a1-unterwegs-1-2": [
+[
+"w",
+"Guten Tag, was möchten Sie essen?"
+],
+[
+"m",
+"Haben Sie Fisch?"
+],
+[
+"w",
+"Nein, heute nicht. Wir haben Suppe und Pizza."
+],
+[
+"m",
+"Dann nehme ich die Suppe."
+]
+],
+"h/a1-unterwegs-1-3": [
+[
+"m",
+"Anna, wo ist denn dein Handy? In der Tasche?"
+],
+[
+"w",
+"Nein, in der Tasche ist es nicht."
+],
+[
+"m",
+"Auf dem Tisch ist es auch nicht. Ah, da ist es ja! Es ist unter dem Stuhl."
+]
+],
+"h/a1-unterwegs-1-4": [
+[
+"m",
+"Frau Kaya, sind Sie Ärztin?"
+],
+[
+"w",
+"Nein, aber meine Schwester ist Ärztin."
+],
+[
+"m",
+"Und was machen Sie? Arbeiten Sie noch als Köchin?"
+],
+[
+"w",
+"Ja, ich arbeite in einem Hotel."
+]
+],
+"h/a1-unterwegs-1-5": [
+[
+"w",
+"Paul, warst du am Sonntag im Park?"
+],
+[
+"m",
+"Nein, am Samstag war ich im Park. Am Sonntag war ich mit den Kindern im Zoo."
+],
+[
+"w",
+"Das ist aber schön!"
+]
+],
+"h/a1-unterwegs-1-6": [
+[
+"w",
+"Oma hat morgen Geburtstag. Kaufen wir Blumen?"
+],
+[
+"m",
+"Blumen hat sie schon. Und Bücher hat sie auch."
+],
+[
+"w",
+"Dann backen wir einen Kuchen!"
+],
+[
+"m",
+"Gute Idee, wir backen einen Kuchen."
 ]
 ],
 "h/kochschule-4-1": [

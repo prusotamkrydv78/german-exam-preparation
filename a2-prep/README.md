@@ -23,7 +23,7 @@ Start both with `../start.cmd`. How to put it online: `../md/launch/Hosting the 
 - `content-src/*.txt`: core words with Nepali meaning and sentence.
 - `content-src/checks.csv`: what people have checked. If a text changes, its check no longer counts.
 - `src/data/levels.ts`: the levels. A new one (B1) is one more entry here, plus its id in `a2-api/Levels.cs`. Stage numbers are fixed: A2 is 1 to 20, A1 is 101 to 112.
-- `src/data/a1.ts`, `lesen.a1.ts`, `hoeren.a1.ts`: everything of A1. Words that only A1 teaches are in `content-src/a1.txt`.
+- `src/data/a1.ts`, `lesen.a1.ts`, `hoeren.a1.ts`, `a1.set2.ts`: everything of A1. The A1 practice exam uses set 2. Words that only A1 teaches are in `content-src/a1.txt`.
 - `src/data/course.ts`: the 20 stages of A2 with grammar, writing and speaking.
 - `src/data/hoeren.ts`: the listening practice. After a change in a dialogue, record it again: see the top of `scripts/make-dialogues.py`. It lists sentences to check by ear.
 - `src/data/sprechen.ts`: the spoken sample answers and the calendar task, recorded in the same way.
