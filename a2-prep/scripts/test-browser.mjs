@@ -1,20 +1,27 @@
 // Tests the built site in Chrome with a running test backend. Run: npm run test:browser -- http://localhost:3100
 // It makes accounts and deletes them again.
 import assert from "node:assert/strict";
+import { availableParallelism } from "node:os";
 import { chromium } from "playwright-core";
 
 const site = process.argv[2] ?? "http://localhost:3000";
 const run = Math.random().toString(36).slice(2, 7), PASSWORD = "Momo-Laden 77";
 const chrome = await chromium.launch({ channel: "chrome", args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"] });
 let failed = 0;
+// Not more tests at once than the computer has cores: on a small one, all together are too slow.
+let free = Number(process.env.TESTS_AT_ONCE) || availableParallelism();
+const waiting = [];
 const test = async (name, f) => {
+  if (free > 0) free--; else await new Promise((go) => waiting.push(go));
   const context = await chrome.newContext({ serviceWorkers: "block" });
   const p = await context.newPage();
   p.setDefaultTimeout(15_000);
   const broken = [];
   p.on("pageerror", (e) => broken.push(e.message));
-  try { await f(p, context); assert.deepEqual(broken, []); console.log("ok ", name); } catch (e) { failed++; console.error("FAILED", name, "\n", e); }
+  try { await f(p, context); assert.deepEqual(broken, []); console.log("ok ", name); } catch (e) { failed++; console.error("FAILED", name, "\n", e); if (process.env.GITHUB_ACTIONS) console.log(`::error title=${name}::${String(e.message).split("\n")[0]}`); }
   await context.close();
+  const next = waiting.shift();
+  if (next) next(); else free++;
 };
 const saved = (p, k) => p.evaluate((k) => JSON.parse(localStorage.getItem("a2prep:" + k) ?? "null"), k);
 const session = (p) => p.locator('div[role="dialog"][aria-modal="true"]');
