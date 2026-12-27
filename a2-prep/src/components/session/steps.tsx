@@ -15,8 +15,9 @@ import ReportButton from "../ReportButton";
 import { btn } from "../ui";
 import { FeedbackBar, Foot, Forms, Frame, German, Listen, big, useKeys, type Feedback, type ViewProps } from "./parts";
 import type { Step } from "./build";
+import { Read, Rule, SayIt, Scene, TaskView } from "./lesson";
 
-const HOW: Record<Step["k"], string> = {
+const HOW: Partial<Record<Step["k"], string>> = {
   intro: "New word. Say it out loud",
   card: "What does it mean?",
   choice: "Choose the right answer",
@@ -51,6 +52,16 @@ export default function StepView({ step, ...p }: { step: Step } & ViewProps) {
       return <Hear w={step.w} {...p} />;
     case "help":
       return <Help w={step.w} {...p} />;
+    case "scene":
+      return <Scene stage={step.stage} i={step.i} onNext={p.onNext} />;
+    case "read":
+      return <Read stage={step.stage} i={step.i} onNext={p.onNext} />;
+    case "rule":
+      return <Rule stage={step.stage} i={step.i} onNext={p.onNext} />;
+    case "say":
+      return <SayIt stage={step.stage} i={step.i} onNext={p.onNext} />;
+    case "task":
+      return <TaskView step={step} onResult={p.onResult} onNext={p.onNext} />;
   }
 }
 
@@ -58,7 +69,7 @@ export default function StepView({ step, ...p }: { step: Step } & ViewProps) {
 function Intro({ w, onNext }: { w: Word; onNext: () => void }) {
   useEffect(() => { void sayWord(w); }, [w]);
   return (
-    <Frame how={HOW.intro} foot={<Foot><button autoFocus onClick={onNext} className={`${btn.primary} flex-1`}>Got it</button></Foot>}>
+    <Frame how={HOW.intro!} foot={<Foot><button autoFocus onClick={onNext} className={`${btn.primary} flex-1`}>Got it</button></Foot>}>
       <IndexCard word={w}>
         <German w={w} />
         <p className="mt-1.5 min-h-6"><Forms w={w} /></p>
@@ -82,7 +93,7 @@ function Flip({ w, check, onRated }: { w: Word; check?: boolean } & ViewProps) {
   });
   return (
     <Frame
-      how={check ? "Do you know this word already?" : HOW.card}
+      how={check ? "Do you know this word already?" : HOW.card!}
       foot={
         <Foot>
           {open ? (
@@ -162,7 +173,7 @@ function Article({ w, fb, onNext, onAnswer }: { w: Word } & ViewProps) {
   const arts = ["der", "die", "das"];
   useKeys((e) => { const a = arts[Number(e.key) - 1]; if (a) pick(a); });
   return (
-    <Frame how={HOW.article} foot={<FeedbackBar fb={fb} onNext={onNext} />}>
+    <Frame how={HOW.article!} foot={<FeedbackBar fb={fb} onNext={onNext} />}>
       <IndexCard word={w} hideTab={!picked}>
         <p lang="de" className={`font-serif font-medium leading-tight break-words ${big(w.word)} ${picked ? genderText(w) : ""}`}>{w.word}</p>
         <div className="mt-2 text-muted"><Meaning w={w} className="text-base" /></div>
@@ -219,7 +230,7 @@ function Match({ step, onNext, onMatched }: { step: Extract<Step, { k: "match" }
       matched ? "border-line bg-good-soft text-good" : wrong ? "border-bad bg-bad-soft" : on ? "border-ink bg-mark-soft" : "border-line bg-surface hover:bg-tint"
     }`;
   return (
-    <Frame how={HOW.match} foot={<Foot><button disabled={!all} onClick={onNext} className={`${btn.primary} flex-1`}>{all ? "Continue" : `${done.length} of ${step.words.length} pairs`}</button></Foot>}>
+    <Frame how={HOW.match!} foot={<Foot><button disabled={!all} onClick={onNext} className={`${btn.primary} flex-1`}>{all ? "Continue" : `${done.length} of ${step.words.length} pairs`}</button></Foot>}>
       <div className="grid grid-cols-2 gap-x-3">
         <ul className="space-y-2.5">
           {step.words.map((w) => (
@@ -249,7 +260,7 @@ function Type({ w, test, pool, fb, onNext, onAnswer }: { w: Word } & ViewProps) 
   const submit = (text: string) => { if (!fb) onAnswer(w, checkGerman(text, w, pool), text); };
   return (
     <Frame
-      how={HOW.type}
+      how={HOW.type!}
       foot={<TypeFoot fb={fb} empty={!value.trim()} test={test} onSkip={() => submit("")} onNext={onNext} />}
     >
       <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
@@ -312,7 +323,7 @@ function Gap({ w, fb, onNext, onAnswer }: { w: Word } & ViewProps) {
   const want = pieces.filter((_, i) => i % 2).join(" ");
   const submit = (text: string) => { if (!fb) onAnswer(w, checkGap(text, want, w), text); };
   return (
-    <Frame how={HOW.gap} foot={<TypeFoot fb={fb} empty={!value.trim()} onSkip={() => submit("")} onNext={onNext} />}>
+    <Frame how={HOW.gap!} foot={<TypeFoot fb={fb} empty={!value.trim()} onSkip={() => submit("")} onNext={onNext} />}>
       <div className="rounded-2xl border border-line bg-surface p-5 text-center sm:p-6">
         <p lang="de" className="font-serif text-2xl leading-relaxed">
           {pieces.map((s, i) => (i % 2 ? (
@@ -350,7 +361,7 @@ function Hear({ w, onRated }: { w: Word } & ViewProps) {
     else if (open && (e.key === "1" || e.key === "2")) { e.preventDefault(); onRated(w, e.key === "2"); }
   });
   return (
-    <Frame how={HOW.hear} foot={
+    <Frame how={HOW.hear!} foot={
       <Foot>
         {open ? (
           <>

@@ -40,6 +40,7 @@ export type ViewProps = {
   onAnswer: (w: Word, v: Verdict, given?: string, show?: string) => void;
   onRated: (w: Word, ok: boolean) => void;
   onMatched: (w: Word, ok: boolean) => void;
+  onResult: (ok: boolean) => void; // an exercise of a real lesson
 };
 
 /* ---------- Word pieces ---------- */

@@ -52,6 +52,15 @@ export function checkGerman(input: string, w: Word, pool: Word[] = []): Verdict 
   return { state: "wrong", counts: false };
 }
 
+/** A whole sentence. No forgiving of single letters here: heiße and heißt differ in one, and that is the grammar. */
+export function checkText(input: string, answers: string[]): Verdict {
+  const given = clean(input);
+  if (answers.some((a) => clean(a) === given)) return { state: "right", counts: true };
+  if (answers.some((a) => wide(clean(a)) === wide(given))) return { state: "right", counts: true };
+  if (answers.some((a) => bare(clean(a)) === bare(given))) return { state: "almost", counts: true, note: "Watch the ä, ö, ü or ß" };
+  return { state: "wrong", counts: false };
+}
+
 /** The missing word in a sentence. The dictionary form is close enough to count. */
 export function checkGap(input: string, want: string, w: Word): Verdict {
   const given = clean(input).replace(/^(der|die|das|den|dem|ein|eine|einen) (?=\S)/, "");

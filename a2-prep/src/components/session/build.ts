@@ -4,6 +4,8 @@ import { otherForm } from "@/lib/answer";
 import { isKnown, pickWeakest, type Progress } from "@/lib/vocabProgress";
 import { mixFrom, spreadGroups } from "@/lib/mix";
 import { shuffle } from "@/lib/speak";
+import { LESSONS, type Task } from "@/data/lessons";
+import { findTask, oldSlips, taskId } from "@/lib/slips";
 
 export type Mode = "learn" | "cards" | "match" | "write" | "articles" | "review" | "test" | "check" | "forms" | "gap" | "listen" | "stubborn";
 export type Step =
@@ -16,7 +18,10 @@ export type Step =
   | { k: "gap"; w: Word } // the word's sentence with a gap
   | { k: "form"; w: Word } // plural or Perfekt
   | { k: "hear"; w: Word }
-  | { k: "help"; w: Word };
+  | { k: "help"; w: Word }
+  // the parts of a real lesson (lessons.ts)
+  | { k: "scene" | "read" | "rule" | "say"; stage: number; i: number }
+  | { k: "task"; id: string; task: Task; stage: number; lesson: number; old: boolean };
 
 export function choice(w: Word, pool: Word[], toEn: boolean): Step {
   const seen = new Set([short(w.en).toLowerCase()]);
@@ -97,6 +102,23 @@ export function build(mode: Mode, words: Word[], pool: Word[], p: Progress): Ste
     case "stubborn":
       return [...words.map((w): Step => ({ k: "help", w })), ...shuffle(words).map((w): Step => ({ k: "card", w }))];
   }
+}
+
+/** A real lesson: old mistakes, the dialogue, its words, one grammar point, exercises, the words from memory, speaking. */
+export function buildLesson(stage: number, i: number, words: Word[], pool: Word[], p: Progress): Step[] {
+  const here = { stage, i };
+  const task = (id: string, old: boolean): Step[] => { const f = findTask(id); return f ? [{ k: "task", id, old, ...f }] : []; };
+  const learn = spreadGroups(words).flatMap((g): Step[] => [
+    ...g.filter((w) => !p[w.id]).map((w): Step => ({ k: "intro", w })),
+    ...(g.length > 2 ? [{ k: "match", words: g, scored: false } as Step] : g.map((w) => choice(w, pool, true))),
+  ]);
+  return [
+    ...oldSlips(stage, i).flatMap((id) => task(id, true)),
+    { k: "scene", ...here }, ...learn, { k: "read", ...here }, { k: "rule", ...here },
+    ...LESSONS[stage][i].tasks.flatMap((_, n) => task(taskId(stage, i, n), false)),
+    ...shuffle(words).map((w): Step => ({ k: "card", w })),
+    { k: "say", ...here },
+  ];
 }
 
 /** Words the learner should be able to say and write: the core words and the class words. */

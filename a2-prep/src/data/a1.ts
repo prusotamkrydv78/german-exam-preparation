@@ -12,10 +12,12 @@ const both = (...x: string[]): Line[] => x.map((t, i) => [i % 2 ? "m" : "w", t])
 export const A1_STAGES: A1Stage[] = [
   {
     title: "Hello!", can: "Greet people and say who you are",
-    words: [
-      "greetings-hallo greetings-guten-morgen greetings-guten-tag greetings-guten-abend greetings-gute-nacht greetings-tschuess greetings-auf-wiedersehen little-ja little-nein little-bitte little-danke",
-      "little-ich little-du little-er little-sie little-wir verbs-sein person-heissen person-name-der person-vorname-der person-nachname-der greetings-entschuldigung",
-      "person-kommen-aus person-wohnen person-land-das countries-nepal countries-deutschland little-wer little-wie little-wo little-woher little-und greetings-willkommen",
+    words: [ // one list for each lesson in lessons.ts
+      "greetings-hallo little-ich little-du person-heissen little-und greetings-willkommen little-danke",
+      "little-woher person-kommen-aus countries-nepal little-wo person-wohnen little-nein countries-deutschland little-ja",
+      "greetings-entschuldigung little-wer verbs-sein little-er little-sie little-wir",
+      "greetings-guten-tag little-wie person-name-der little-bitte person-vorname-der person-nachname-der",
+      "greetings-guten-morgen greetings-guten-abend person-land-das greetings-auf-wiedersehen greetings-tschuess greetings-gute-nacht",
     ],
     grammar: { title: "I am, you are: sein and other verbs", text: "The verb changes with the person. Most verbs: ich komme, du kommst, er/sie kommt, wir kommen, Sie kommen. The verb sein is special: ich bin, du bist, er/sie ist, wir sind, Sie sind. Say du to friends and Sie to adults you don't know.",
       ex: [["Ich bin Maya.", "I am Maya."], ["Du kommst aus Nepal.", "You come from Nepal."], ["Er wohnt in Berlin.", "He lives in Berlin."], ["Wie heißen Sie?", "What is your name? (formal)"]],

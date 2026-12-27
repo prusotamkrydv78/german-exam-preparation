@@ -1,6 +1,7 @@
 "use client";
 
 import { STEPS, type StepName } from "@/data/course";
+import { LESSONS } from "@/data/lessons";
 import { getLevel, getStage, type LevelId } from "@/data/levels";
 import { stageWords } from "@/data/path";
 import { useLevel } from "./level";
@@ -13,12 +14,13 @@ export type Done = Record<string, number>;
 const store = createStore<Done>("a2prep:path", {}, (raw) => JSON.parse(raw));
 export const readDone = store.get;
 export const useDone = store.use;
-export const finish = (stage: number, step: StepName) => { const k = `${stage}-${step}`; if (!store.get()[k]) store.set({ ...store.get(), [k]: Date.now() }); };
+export const finish = (stage: number, step: StepName | `l${number}`) => { const k = `${stage}-${step}`; if (!store.get()[k]) store.set({ ...store.get(), [k]: Date.now() }); };
 
-/** How far one stage is: one point per word lesson and per step. n: see levels.ts. */
+/** How far one stage is: one point per lesson and per step. words: the lessons, or the word lists where a stage has no real lessons yet. n: see levels.ts. */
 export function stageState(n: number, p: Progress, best: Record<string, number>, done: Done) {
   const s = getStage(n)!;
-  const words = stageWords(n).map((l) => l.every((w) => isStarted(p, w.id)));
+  // Who did the grammar and met the words before there were lessons does not have to start again.
+  const words = stageWords(n).map((l, i) => (LESSONS[n] ? !!done[`${n}-l${i + 1}`] || (!!done[`${n}-grammar`] && l.every((w) => isStarted(p, w.id))) : l.every((w) => isStarted(p, w.id))));
   const steps = Object.fromEntries(STEPS.map((x) => [x, !!done[`${n}-${x}`]])) as Record<StepName, boolean>;
   const read = s.read ? best[s.read] !== undefined : null;
   const all = [...words, ...STEPS.map((x) => steps[x]), ...(read === null ? [] : [read])];

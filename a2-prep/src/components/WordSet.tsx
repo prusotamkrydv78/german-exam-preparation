@@ -47,7 +47,7 @@ export default function WordSet({ name, units, testId, mix = false }: { name: st
     mode: "learn",
     words: units[i].words,
     pool: all,
-    ...(units[i + 1] && { next: { label: `Next: ${units[i + 1].title}`, config: { title: units[i + 1].title, mode: "learn" as Mode, words: units[i + 1].words, pool: all } } }),
+    ...(units[i + 1] && { next: { label: `Next: ${units[i + 1].title}`, config: () => ({ title: units[i + 1].title, mode: "learn" as Mode, words: units[i + 1].words, pool: all }) } }),
   });
   const practise = (mode: Mode) => open({ title: name, mode, words: all, pool: all });
   const nouns = all.filter(isNoun).length;

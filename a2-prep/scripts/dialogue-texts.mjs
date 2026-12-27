@@ -11,4 +11,5 @@ registerHooks({ resolve(s, c, n) {
 } });
 const { HOEREN_DIALOGUES } = await import(src + "data/hoeren.ts");
 const { SPRECHEN_DIALOGUES } = await import(src + "data/sprechen.ts");
-process.stdout.write(JSON.stringify({ ...HOEREN_DIALOGUES, ...SPRECHEN_DIALOGUES }));
+const { LESSON_DIALOGUES } = await import(src + "data/lessons.ts");
+process.stdout.write(JSON.stringify({ ...HOEREN_DIALOGUES, ...SPRECHEN_DIALOGUES, ...LESSON_DIALOGUES }));

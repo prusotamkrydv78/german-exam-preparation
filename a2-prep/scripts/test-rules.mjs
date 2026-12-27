@@ -121,6 +121,7 @@ console.log(`${n} tests passed`);
 {
   const { HOEREN, HOEREN_DIALOGUES } = await import(src + "data/hoeren.ts");
   const { HOEREN_A1 } = await import(src + "data/hoeren.a1.ts");
+  const { LESSON_DIALOGUES } = await import(src + "data/lessons.ts");
   const { SAMPLES, CALENDAR, SPRECHEN_DIALOGUES } = await import(src + "data/sprechen.ts");
   const { evidence } = await import(src + "lib/evidence.ts");
   const { existsSync, readFileSync } = await import("node:fs");
@@ -150,7 +151,7 @@ console.log(`${n} tests passed`);
     }
   });
   test("listening: every recording exists and says today's text", () => {
-    const all = { ...HOEREN_DIALOGUES, ...SPRECHEN_DIALOGUES };
+    const all = { ...HOEREN_DIALOGUES, ...SPRECHEN_DIALOGUES, ...LESSON_DIALOGUES };
     assert.deepEqual(Object.keys(recorded).sort(), Object.keys(all).sort());
     for (const key in all) {
       assert.deepEqual(recorded[key], all[key], `${key}: record it again with make-dialogues.py`);
@@ -270,11 +271,32 @@ console.log(`${n} tests passed`);
     assert.equal(L.getStage(113), undefined);
     for (const { n, stage } of L.ALL_STAGES) assert.equal(L.getStage(n), stage);
   });
+  const { LESSONS } = await import(src + "data/lessons.ts");
+  const { checkText } = await import(src + "lib/answer.ts");
+  test("real lessons: one word list each, complete, every exercise can be solved", () => {
+    const ne = (t) => assert.ok(t[0] && /[\u0900-\u097F]/.test(t[1]), String(t));
+    for (const [n, lessons] of Object.entries(LESSONS)) {
+      assert.equal(lessons.length, P.stageWords(Number(n)).length);
+      for (const l of lessons) {
+        [l.place, l.gist.ask, ...l.gist.o, l.rule.text, l.say.task, ...l.can, ...l.talk.map((x) => x.t), ...l.tasks.map((t) => t.why)].forEach(ne);
+        for (const x of l.rule.ex) assert.equal(x.split("*").length % 2, 1, x);
+        for (const t of l.tasks) {
+          if (t.o) assert.equal(new Set(t.o.map(String)).size, t.o.length);
+          if (t.k === "pick") assert.equal(t.de.split("___").length, 2, t.de);
+          if (t.k === "hear") assert.ok(l.talk[t.line - 1], String(t.line));
+          if (t.k === "order") assert.match(t.de, /[.?!]$/);
+          if (t.k === "write") for (const a of t.a) assert.equal(checkText(a, t.a).state, "right");
+        }
+      }
+    }
+    assert.equal(checkText("ich heisse maya", ["Ich heiße Maya"]).counts, true);
+    assert.equal(checkText("Ich heißt Maya", ["Ich heiße Maya"]).counts, false);
+  });
   test("A1 course: known words, each taught once, every word that only A1 has is taught", () => {
     const words = P.levelWords("a1");
     assert.ok(words.every(Boolean));
     assert.equal(new Set(words).size, words.length);
-    for (const l of P.A1_STAGE_WORDS.flat()) assert.ok(l.length >= 10 && l.length <= 12, String(l.length));
+    P.A1_STAGE_WORDS.forEach((s, i) => s.forEach((l) => { const [min, max] = LESSONS[101 + i] ? [6, 8] : [10, 12]; assert.ok(l.length >= min && l.length <= max, `${i + 1}: ${l.length}`); }));
     for (const id of A1_ONLY) assert.ok(words.some((x) => x.id === id), id);
     for (const x of words) assert.ok(CORE[x.id], x.id);
   });

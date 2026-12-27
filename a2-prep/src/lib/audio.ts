@@ -28,4 +28,6 @@ export const saySentence = (w: Word) => {
   const c = core(w.id);
   return c ? play(`/audio/s/${w.id}.mp3`, plain(c.de)) : sayWord(w);
 };
+/** One line of a dialogue. */
+export const sayLine = (key: string, text: string) => play(`/audio/${key}.mp3`, text);
 export const stopAudio = () => player?.pause();

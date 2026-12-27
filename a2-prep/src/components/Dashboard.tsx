@@ -18,7 +18,9 @@ import { isStubborn, useMarks } from "@/lib/marks";
 import { FINAL_WEEK, PACES, newLeftToday, reachable, reviewPlan } from "@/lib/schedule";
 import { useAllBest } from "@/lib/scores";
 import { setExamDate, setPace, useDaysLeft, useExamDate, useExamOver, usePace } from "@/lib/examDate";
+import { LESSONS } from "@/data/lessons";
 import { useSession } from "./session/Session";
+import { lessonConfig } from "./session/lesson";
 import { LEARN_SIZE, lessonSize, mixedBatch } from "./session/build";
 import { ArticleTab } from "./IndexCard";
 import Karteikasten from "./Karteikasten";
@@ -60,6 +62,8 @@ export default function Dashboard() {
   const from = [...new Set(fresh.map(topicOf))].slice(0, 3);
   const path = usePath();
   const here = path.state(path.current);
+  // Where the course has real lessons, the next one comes instead of a list of new words.
+  const real = LESSONS[path.current], at = real ? here.words.indexOf(false) : -1, lesson = at < 0 ? null : real[at];
 
   const sets = level.lesen.flatMap((t) => t.sets.map((s) => ({ t, s, id: `${t.slug}/${s.slug}` })));
   const set = sets.find((x) => best[x.id] === undefined) ?? sets.find((x) => best[x.id] < x.s.questions.length);
@@ -68,13 +72,13 @@ export default function Dashboard() {
   const kapitel = CLASS_TOPICS.find((t) => t.words.some((w) => !isKnown(p, w.id)));
 
   // One next step: review first, then today's new words, then you are done.
-  const step = plan.left > 0 ? "review" : fresh.length > 0 ? "learn" : "done";
+  const step = plan.left > 0 ? "review" : fresh.length > 0 || (lesson && left > 0) ? "learn" : "done";
   const batch = step === "review" ? pickWeakest(due, p, Math.min(20, plan.left)) : step === "learn" ? fresh : pickWeakest(met, p, 20);
   const n = `${batch.length} ${batch.length === 1 ? "word" : "words"}`;
   const learn = (words: typeof fresh) => open({ title: "New words", mode: "learn", words, pool: a1 ? course : TOPIC_WORDS });
   const view = {
     review: { kicker: plan.behind ? "Welcome back" : "First, before they fade", title: `Review ${n}`, note: plan.behind ? `Only ${plan.left} today, the weakest first. The rest is spread over the next days, and new words wait` : `${due.length} due today, the weakest first`, button: "Start review", run: () => open({ title: "Review", mode: "review", words: batch, pool: ALL_WORDS }) },
-    learn: { kicker: "New words", title: `Learn ${n}`, note: useful ? `The next words of your course: ${from.join(", ")}` : `A mix from ${from.join(", ")}`, button: "Start lesson", run: () => learn(fresh) },
+    learn: lesson ? { kicker: `Stage ${inLevel(path.current)}, lesson ${at + 1}`, title: lesson.title, note: `${lesson.rule.title}. ${path.state(path.current).words.length - at} lessons left in this stage, about 10 minutes each`, button: "Start lesson", run: () => open(lessonConfig(path.current, at)) } : { kicker: "New words", title: `Learn ${n}`, note: useful ? `The next words of your course: ${from.join(", ")}` : `A mix from ${from.join(", ")}`, button: "Start lesson", run: () => learn(fresh) },
     done: {
       kicker: finalWeek ? "Last week before the exam" : "Today",
       title: finalWeek ? "No new words now" : "Done for today",
@@ -98,9 +102,9 @@ export default function Dashboard() {
             <p className="text-sm text-muted">{view.kicker}</p>
             <h2 className="mt-1 text-2xl font-medium leading-tight">{view.title}</h2>
             <p className="mt-1.5 text-muted">{view.note}</p>
-            {batch.length > 0 && <button onClick={view.run} className={`${step === "done" ? btn.secondary : btn.primary} mt-5 w-full sm:w-fit sm:px-8`}>{view.button}</button>}
+            {(batch.length > 0 || (step === "learn" && lesson)) && <button onClick={view.run} className={`${step === "done" ? btn.secondary : btn.primary} mt-5 w-full sm:w-fit sm:px-8`}>{view.button}</button>}
             {step === "done" && !finalWeek && !plan.behind && unseen > 0 && (
-              <button onClick={() => learn(lessonOf(LEARN_SIZE))} className="mt-3 h-9 text-left text-sm text-muted underline underline-offset-4 hover:text-ink sm:w-fit">Learn 12 more anyway</button>
+              <button onClick={() => (lesson ? open(lessonConfig(path.current, at)) : learn(lessonOf(LEARN_SIZE)))} className="mt-3 h-9 text-left text-sm text-muted underline underline-offset-4 hover:text-ink sm:w-fit">{lesson ? "Do the next lesson anyway" : "Learn 12 more anyway"}</button>
             )}
           </div>
           {sample.length === 3 && (

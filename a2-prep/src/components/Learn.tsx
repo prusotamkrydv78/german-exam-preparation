@@ -17,7 +17,9 @@ import { finish, usePath } from "@/lib/path";
 import { countWords, lengthOf } from "@/lib/writing";
 import { isStarted, useProgress } from "@/lib/vocabProgress";
 import { useRouter } from "next/navigation";
+import { LESSONS } from "@/data/lessons";
 import { useSession } from "./session/Session";
+import { lessonConfig } from "./session/lesson";
 import { Area, Form } from "./social";
 import Recorder from "./Recorder";
 import Sample from "./Sample";
@@ -56,11 +58,12 @@ export function StageSteps({ n }: { n: number }) {
   const p = useProgress();
   const { open, node } = useSession();
   const rows: { Icon: typeof Check; title: string; meta: string; done: boolean; href?: string; run?: () => void }[] = [
-    ...lessons.map((words, i) => ({
+    ...(LESSONS[n] ?? []).map((l, i) => ({ Icon: BookOpenText, title: `Lesson ${i + 1}: ${l.title}`, meta: `${l.rule.title}, ${lessons[i].length} words, about 10 minutes`, done: st.words[i], run: () => open(lessonConfig(n, i)) })),
+    ...(LESSONS[n] ? [] : lessons).map((words, i) => ({
       Icon: Languages, title: `Words ${i + 1}`, meta: [...new Set(words.map(topicOf))].slice(0, 2).join(", ") + (words.some((w) => isStarted(p, w.id)) && !st.words[i] ? `, ${words.filter((w) => isStarted(p, w.id)).length} of ${words.length} met` : ` and more, ${words.length} words`), done: st.words[i],
       run: () => open({ title: `Stage ${inLevel(n)}, words ${i + 1}`, mode: st.words[i] ? "cards" : "learn", words, pool: levelWords(level.id) }),
     })),
-    { Icon: Shapes, title: "Grammar", meta: s.grammar.title, done: st.steps.grammar, href: `/learn/${n}/grammar` },
+    { Icon: Shapes, title: LESSONS[n] ? "Check yourself" : "Grammar", meta: s.grammar.title, done: st.steps.grammar, href: `/learn/${n}/grammar` },
     ...(s.read ? [{ Icon: BookOpenText, title: "Reading", meta: "Lesen, 5 questions", done: !!st.read, href: `/lesen/${s.read}` }] : []),
     { Icon: PenLine, title: "Writing", meta: `${s.write.kind} to ${s.write.to}`, done: st.steps.write, href: `/learn/${n}/write` },
     { Icon: MessageCircle, title: "Speaking", meta: `Sprechen Teil ${s.speak.teil}, with a partner or alone`, done: st.steps.speak, href: `/learn/${n}/speak` },

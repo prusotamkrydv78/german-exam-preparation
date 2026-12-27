@@ -6,6 +6,7 @@ import { ChevronRight, Download } from "lucide-react";
 import { ALL_WORDS } from "@/data/allWords";
 import { HOEREN_DIALOGUES } from "@/data/hoeren";
 import { SPRECHEN_DIALOGUES } from "@/data/sprechen";
+import { LESSON_DIALOGUES } from "@/data/lessons";
 import { isCore } from "@/data/core";
 import { TOPICS } from "@/data/vocab";
 import { errorText } from "@/lib/api";
@@ -26,7 +27,7 @@ const LANGS: { id: Lang; label: string }[] = [
   { id: "ne", label: "नेपाली" },
   { id: "en", label: "English" },
 ];
-const AUDIO = [...ALL_WORDS.flatMap((w) => [`w/${w.id}`, ...(isCore(w.id) ? [`s/${w.id}`] : [])]), ...Object.keys(HOEREN_DIALOGUES), ...Object.keys(SPRECHEN_DIALOGUES)];
+const AUDIO = [...ALL_WORDS.flatMap((w) => [`w/${w.id}`, ...(isCore(w.id) ? [`s/${w.id}`] : [])]), ...Object.keys(HOEREN_DIALOGUES), ...Object.keys(SPRECHEN_DIALOGUES), ...Object.keys(LESSON_DIALOGUES)];
 const MB = Math.round(AUDIO.reduce((n, id) => n + (id[0] === "h" ? 165 : id.startsWith("sp/") ? 95 : id[0] === "s" ? 9.5 : 4.3), 0) / 1024);
 
 function Block({ title, text, children }: { title: string; text?: ReactNode; children: ReactNode }) {

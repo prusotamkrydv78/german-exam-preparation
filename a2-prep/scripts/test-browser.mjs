@@ -266,6 +266,52 @@ await Promise.all([
     assert.equal(await p.evaluate(() => localStorage.getItem("a2prep:level")), "a1");
     assert.equal(await deleteAccount(p), 200);
   }),
+  test("a real lesson: from the dialogue to \"Now you can\", and a mistake comes back in the next one", async (p) => {
+    await p.addInitScript(() => { localStorage.setItem("a2prep:level", "a1"); const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { this.muted = true; this.playbackRate = 16; return play.call(this); }; });
+    await p.goto(site + "/learn/101");
+    await p.getByRole("button", { name: /Lesson 1: Hallo/ }).click();
+    const s = session(p), on = (name) => s.getByRole("button", { name, exact: true });
+    await on("Play the dialogue").click();
+    await s.getByRole("button", { name: /They tell each other/ }).click();
+    await on("Continue").click();
+    const seen = new Set(), done = s.getByText("Now you can");
+    let missed = 0;
+    for (let i = 0; i < 80 && !(await done.isVisible()); i++) {
+      const text = await s.innerText(), has = (name) => on(name).isVisible();
+      if (text.includes("Fill the gap")) {
+        seen.add("pick");
+        if (/Wie\s/.test(text)) await on("heißt").click();
+        else await on(missed++ ? "heiße" : "heißt").click();
+      } else if (text.includes("Who is speaking?")) { seen.add("hear"); await on("Maya").click(); }
+      else if (text.includes("What is a good answer?")) await on("Danke!").click();
+      else if (text.includes("Put the words in order")) {
+        seen.add("order");
+        for (const w of ["Hallo,", "ich", "heiße", "Anil"]) await s.getByRole("group", { name: "Words" }).getByRole("button", { name: w, exact: true }).click();
+        await on("Check").click();
+      } else if (text.includes("Write it in German")) { seen.add("write"); await s.getByLabel("Your sentence").fill("ich heisse Maya"); await on("Check").click(); }
+      else if (/\d of \d pairs/.test(text)) {
+        const left = s.locator("ul").first().getByRole("button"), right = s.locator("ul").nth(1).getByRole("button");
+        for (let d = 0; d < await left.count(); d++) for (let e = 0; e < await right.count() && await left.nth(d).getAttribute("aria-disabled") !== "true"; e++) {
+          if (await right.nth(e).getAttribute("aria-disabled") === "true") continue;
+          await left.nth(d).click(); await right.nth(e).click();
+        }
+      } else if (await has("Show meaning")) { await on("Show meaning").click(); await on("I knew it").click(); continue; }
+      else if (await has("I said it")) { seen.add("say"); await on("I said it").click(); continue; }
+      else if (await has("Got it")) { await on("Got it").click(); continue; }
+      else if (await has("Try it")) { await on("Try it").click(); continue; }
+      await on("Continue").click();
+    }
+    assert.deepEqual([...seen].sort(), ["hear", "order", "pick", "say", "write"]);
+    assert.equal(missed, 2); // the wrong one came again
+    assert.ok((await saved(p, "path"))["101-l1"]);
+    assert.deepEqual(Object.keys(await saved(p, "slips")), ["101-0-1"]);
+    await on("Lesson 2").click();
+    await s.getByText("From an earlier lesson: fill the gap").waitFor();
+    await on("heiße").click();
+    await on("Continue").click();
+    assert.deepEqual(await saved(p, "slips"), {});
+    await on("Play the dialogue").waitFor();
+  }),
   test("a student from before the levels stays in A2 and keeps the exam date", async (p) => {
     await p.addInitScript(() => { if (!localStorage.getItem("a2prep:path")) localStorage.setItem("a2prep:path", JSON.stringify({ "1-write": 1 })); });
     await p.goto(site + "/");

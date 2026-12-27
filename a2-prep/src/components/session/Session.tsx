@@ -12,7 +12,10 @@ import { saySentence, sayWord, stopAudio } from "@/lib/audio";
 import { genderText } from "../IndexCard";
 import { useMeaning } from "../Meaning";
 import { btn } from "../ui";
-import { build, lessonSize, type Mode, type Step } from "./build";
+import { build, buildLesson, lessonSize, type Mode, type Step } from "./build";
+import { LessonEnd } from "./lesson";
+import { addSlip, clearSlip } from "@/lib/slips";
+import { countActivity } from "@/lib/activity";
 import { Foot, Frame, type Feedback } from "./parts";
 import StepView from "./steps";
 
@@ -22,7 +25,8 @@ export type SessionConfig = {
   words: Word[];
   pool: Word[];
   testId?: string; // where to save a test score
-  next?: { label: string; config: SessionConfig };
+  next?: { label: string; config: () => SessionConfig };
+  lesson?: { stage: number; i: number }; // a real lesson from lessons.ts
 };
 
 /** Opens a full-screen session. The phone's back button closes it instead of leaving the page. */
@@ -59,11 +63,12 @@ type Miss = { w: Word; given?: string };
 
 function Session({ cfg, guardRef, onClose, onOpen }: { cfg: SessionConfig; guardRef: RefObject<(() => boolean) | null>; onClose: () => void; onOpen: (c: SessionConfig) => void }) {
   const progress = useProgress();
-  const [queue, setQueue] = useState<Step[]>(() => build(cfg.mode, cfg.words, cfg.pool, progress));
+  const [queue, setQueue] = useState<Step[]>(() => (cfg.lesson ? buildLesson(cfg.lesson.stage, cfg.lesson.i, cfg.words, cfg.pool, progress) : build(cfg.mode, cfg.words, cfg.pool, progress)));
   const [i, setI] = useState(0);
   const [fb, setFb] = useState<Feedback | null>(null);
   const [misses, setMisses] = useState<Miss[]>([]);
   const [asked, setAsked] = useState<string[]>([]);
+  const [slips, setSlips] = useState<string[]>([]); // exercises that were wrong on the first try
   const test = cfg.mode === "test";
   const step = queue[i];
   const finished = i >= queue.length;
@@ -131,6 +136,20 @@ function Session({ cfg, guardRef, onClose, onOpen }: { cfg: SessionConfig; guard
     else if (step.k !== "form") void sayWord(w);
   };
 
+  // An exercise of a real lesson. A mistake is saved at once and comes again at the end of the exercises.
+  const result = (ok: boolean) => {
+    if (step?.k !== "task") return;
+    countActivity();
+    if (!asked.includes(step.id)) {
+      setAsked((a) => [...a, step.id]);
+      if (!ok) { setSlips((s) => [...s, step.id]); addSlip(step.id); } else if (step.old) clearSlip(step.id);
+    }
+    if (!ok) setQueue((q) => {
+      const last = q.findLastIndex((s) => s.k === "task"), at = Math.max(last, i) + 1;
+      return [...q.slice(0, at), step, ...q.slice(at)];
+    });
+  };
+
   const rated = (w: Word, ok: boolean) => {
     const check = step.k === "card" && step.check;
     log(w, check ? "check" : step.k, ok);
@@ -186,12 +205,14 @@ function Session({ cfg, guardRef, onClose, onOpen }: { cfg: SessionConfig; guard
         <span className="min-w-12 text-right text-sm tabular-nums text-muted">{Math.min(i + 1, queue.length)}/{queue.length}</span>
       </header>
 
-      {finished ? (
+      {finished && cfg.lesson ? (
+        <LessonEnd cfg={cfg} right={asked.length - misses.length - slips.length} total={asked.length} slips={slips.length} onClose={onClose} onOpen={onOpen} />
+      ) : finished ? (
         <Summary cfg={cfg} total={asked.length} misses={misses} onClose={onClose} onOpen={onOpen} />
       ) : (
         <StepView key={i} step={step} test={test} pool={cfg.pool} fb={fb} onNext={next} onAnswer={answer}
-          onRated={rated}
-          onMatched={(w, ok) => { log(w, "match", ok); if (step.k === "match" && step.scored) score(w, ok); }}
+          onRated={rated} onResult={result}
+          onMatched={(w, ok) => { log(w, "match", ok); if (step.k === "match" && step.scored) score(w, ok); if (cfg.lesson) grade(w.id, ok, "warmup"); }}
         />
       )}
     </div>
@@ -220,7 +241,7 @@ function Summary({ cfg, total, misses, onClose, onOpen }: { cfg: SessionConfig; 
           {misses.length > 0 ? (
             <button autoFocus onClick={again} className={`${btn.primary} flex-[2]`}>{check ? `Learn ${learnNow.length} new` : `Practise ${misses.length} missed`}</button>
           ) : cfg.next ? (
-            <button autoFocus onClick={() => onOpen(cfg.next!.config)} className={`${btn.primary} flex-[2]`}>{cfg.next.label}</button>
+            <button autoFocus onClick={() => onOpen(cfg.next!.config())} className={`${btn.primary} flex-[2]`}>{cfg.next.label}</button>
           ) : null}
         </Foot>
       }
