@@ -12,6 +12,7 @@ export type StopProps = {
   meta: ReactNode;
   side?: string; // short text at the end of the row, like 2 / 8
   action?: string; // the words on the button of the sign
+  pic?: ReactNode; // a picture of what happens there
   progress?: { value: number; total: number };
   href?: string;
   run?: () => void;
@@ -21,10 +22,11 @@ export function Road({ children, className = "" }: { children: ReactNode; classN
   return <ol className={className}>{children}</ol>;
 }
 
-export function Stop({ state, mark, title, meta, side, action = "Start", progress, href, run }: StopProps) {
+export function Stop({ state, mark, title, meta, side, action = "Start", pic, progress, href, run }: StopProps) {
   const here = state === "here";
   const inside = here ? (
     <Sign className="sm:flex sm:items-center sm:gap-6">
+      {pic && <span className="mb-4 block shrink-0 sm:mb-0 sm:w-64">{pic}</span>}
       <span className="block min-w-0 flex-1">
         <span className="block font-sign text-2xl font-bold leading-tight sm:text-3xl">{title}</span>
         <span className="mt-1 block leading-snug">{meta}</span>
@@ -33,8 +35,9 @@ export function Stop({ state, mark, title, meta, side, action = "Start", progres
       <span className={`${btn.sign} mt-4 w-full sm:mt-0 sm:w-auto`}>{action}</span>
     </Sign>
   ) : (
-    <span className="flex min-h-14 items-center gap-3 rounded-lg px-3 py-2 transition-colors group-hover:bg-tint">
-      <span className="min-w-0 flex-1"><span className={`block text-lg font-medium leading-snug ${state === "done" ? "text-muted" : ""}`}>{title}</span><span className="block text-ui leading-snug text-muted">{meta}</span></span>
+    <span className="flex min-h-16 items-center gap-4 rounded-lg px-3 py-2.5 transition-colors group-hover:bg-tint">
+      {pic && <span className="hidden w-32 shrink-0 text-[0px] sm:block [&_.rounded-md]:hidden">{pic}</span>}
+      <span className="min-w-0 flex-1"><span className={`block font-sign text-xl font-bold leading-snug ${state === "done" ? "text-muted" : ""}`}>{title}</span><span className="block text-ui leading-snug text-muted">{meta}</span></span>
       {side && <span className="shrink-0 text-sm tabular-nums text-muted">{side}</span>}
       <ChevronRight size={16} strokeWidth={1.5} className="shrink-0 text-muted" aria-hidden />
     </span>
@@ -42,7 +45,7 @@ export function Stop({ state, mark, title, meta, side, action = "Start", progres
   const cls = `group block w-full rounded-xl text-left ${here ? "transition-transform active:scale-[0.99]" : ""}`;
   return (
     <li className={`road relative pl-11 sm:pl-14 ${here ? "py-3" : "py-0.5"}`} data-state={state}>
-      <span aria-hidden className={`absolute left-0 z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 text-sm font-semibold tabular-nums ${here ? "top-9 border-on-mark bg-mark text-on-mark" : state === "done" ? "top-3.5 border-ink bg-ink text-paper" : "top-3.5 border-line bg-paper text-muted"}`}>
+      <span aria-hidden className={`absolute left-0 z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 text-sm font-semibold tabular-nums ${here ? "top-9 border-on-mark bg-mark text-on-mark" : state === "done" ? "top-4 border-ink bg-ink text-paper" : "top-4 border-line bg-paper text-muted"}`}>
         {state === "done" ? <Check size={16} strokeWidth={2.5} /> : mark}
       </span>
       {state === "done" && <span className="sr-only">Done: </span>}

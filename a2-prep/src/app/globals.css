@@ -142,6 +142,80 @@ h2 {
 .wave {
   animation: wave 700ms ease-in-out infinite;
 }
+/* The course as a railway line (Learn.tsx). On a phone it runs straight down. */
+.line-map > li {
+  position: relative;
+}
+.line-map .line {
+  position: absolute;
+  left: 19px;
+  top: 22px;
+  bottom: -22px;
+  width: 6px;
+  background: rgb(255 255 255 / 0.3);
+}
+.line-map > li[data-done] .line {
+  background: #fff;
+}
+.line-map .curve {
+  display: none;
+}
+@media (min-width: 64rem) {
+  .line-map {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 13rem;
+  }
+  .line-map > li {
+    grid-row: var(--row);
+    grid-column: var(--col);
+  }
+  .line-map .line {
+    left: 22px;
+    right: -22px;
+    top: 19px;
+    bottom: auto;
+    width: auto;
+    height: 6px;
+  }
+  /* rows that run back: the piece beside a stop leads to the stop before it */
+  .line-map > li[data-back][data-done]:not([data-before]) .line {
+    background: rgb(255 255 255 / 0.3);
+  }
+  .line-map > li[data-back][data-before] .line {
+    background: #fff;
+  }
+  .line-map > li[data-turn] .line,
+  .line-map > li[data-back][style*="--col: 4"] .line,
+  .line-map > li[data-back][style*="--col:4"] .line {
+    right: 0;
+  }
+  .line-map > li[data-back][data-turn] .line {
+    right: -22px;
+  }
+  .line-map > li[data-turn] .curve {
+    display: block;
+    position: absolute;
+    top: 19px;
+    height: calc(100% + 6px);
+    width: 32px;
+    right: -32px;
+    border: 6px solid rgb(255 255 255 / 0.3);
+    border-left: 0;
+    border-radius: 0 32px 32px 0;
+  }
+  .line-map > li[data-back][data-turn] .curve {
+    right: auto;
+    left: -14px;
+    width: 36px;
+    border-left: 6px solid rgb(255 255 255 / 0.3);
+    border-right: 0;
+    border-radius: 32px 0 0 32px;
+  }
+  .line-map > li[data-turn][data-done] .curve {
+    border-color: #fff;
+  }
+}
 /* The road between two stops */
 .road::before {
   content: "";
