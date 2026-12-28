@@ -389,6 +389,7 @@ await Promise.all([
     await button(p, "Work in Germany").click();
     await p.getByRole("button", { name: /Nothing, or a few words/ }).click();
     await p.getByRole("button", { name: /Not yet/ }).click();
+    await p.getByText("Question 4 of 5").waitFor();
     await p.goBack(); // the phone's back button is one question back
     await p.getByText("Question 3 of 5").waitFor();
     await p.getByRole("button", { name: /Not yet/ }).click();
