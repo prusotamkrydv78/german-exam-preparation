@@ -292,6 +292,19 @@ console.log(`${n} tests passed`);
     assert.equal(checkText("ich heisse maya", ["Ich heiße Maya"]).counts, true);
     assert.equal(checkText("Ich heißt Maya", ["Ich heiße Maya"]).counts, false);
   });
+  const S = await import(src + "lib/slips.ts");
+  test("short test: after every third stage, one exercise from each lesson, never the same twice", () => {
+    assert.deepEqual(S.quizStages(103), [101, 102, 103]);
+    assert.deepEqual([102, 104, 3, 112].map(S.quizStages), [null, null, null, null]);
+    for (const last of [103, 106]) for (let turn = 0; turn < 10; turn++) {
+      const ids = S.quizTasks(last, turn);
+      assert.equal(ids.length, 15); assert.equal(new Set(ids).size, 15);
+      assert.ok(ids.every((id) => S.findTask(id)), ids.join());
+      const kinds = ids.map((id) => S.findTask(id).task.k);
+      for (const k of ["hear", "pick", "order", "write"]) assert.ok(kinds.includes(k), `${last} ${turn}: ${k}`);
+    }
+    assert.notDeepEqual(S.quizTasks(103, 0), S.quizTasks(103, 1));
+  });
   test("A1 course: known words, each taught once, every word that only A1 has is taught", () => {
     const words = P.levelWords("a1");
     assert.ok(words.every(Boolean));

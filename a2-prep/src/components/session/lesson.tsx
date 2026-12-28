@@ -169,7 +169,7 @@ export function TaskView({ step, onResult, onNext }: TaskProps) {
   const [ready, setReady] = useState(false); // something to check
   const answer = (x: Verdict) => { if (v) return; setV(x); onResult(x.counts); };
   const line = task.k === "hear" ? LESSONS[stage][lesson].talk[task.line - 1] : null;
-  const show = task.k === "pick" ? task.de.replace("___", task.o[0]) : task.k === "order" ? task.de : task.k === "write" ? `${task.a[0]}${/^(W|Bist|Kommst|Wohnst)/.test(task.a[0]) ? "?" : "."}` : line!.de;
+  const show = task.k === "pick" ? task.de.replace("___", task.o[0]) : task.k === "order" ? task.de : task.k === "write" ? `${task.a[0]}${task.t[0].includes("?") ? "?" : "."}` : line!.de;
   const how = { pick: "Fill the gap", hear: "Listen", order: "Put the words in order", write: "Write it in German" }[task.k];
   useEffect(() => { if (line) void sayLine(lineKey(stage, lesson, (task as { line: number }).line - 1), line.de); return stopAudio; }, [line, stage, lesson, task]);
   return (

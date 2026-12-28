@@ -80,10 +80,12 @@ export const A1_STAGES: A1Stage[] = [
   },
   {
     title: "Shopping", can: "Ask for things and prices in a shop",
-    words: [
-      "shopping-kaufen shopping-geschaeft-das shopping-supermarkt-der shopping-markt-der shopping-baeckerei-die shopping-kasse-die shopping-preis-der shopping-kosten shopping-bezahlen services-geld-das shopping-euro-der",
-      "home-billig home-teuer shopping-brauchen shopping-flasche-die shopping-stueck-das shopping-packung-die shopping-kilo-das numbers-wie-viel numbers-viel numbers-wenig little-nicht little-kein",
-      "looks-kleidung-die looks-hose-die looks-hemd-das looks-schuh-der looks-jacke-die looks-kleid-das looks-tasche-die looks-farbe-die looks-rot looks-blau looks-schwarz looks-weiss",
+    words: [ // one list for each lesson in lessons.ts
+      "shopping-kaufen shopping-geschaeft-das shopping-supermarkt-der shopping-markt-der shopping-baeckerei-die home-billig home-teuer",
+      "shopping-kosten shopping-preis-der shopping-euro-der services-geld-das numbers-wie-viel shopping-bezahlen shopping-kasse-die",
+      "shopping-brauchen shopping-flasche-die shopping-stueck-das shopping-packung-die shopping-kilo-das numbers-viel numbers-wenig",
+      "looks-kleidung-die looks-hose-die looks-jacke-die looks-schuh-der looks-tasche-die little-nicht little-kein",
+      "looks-hemd-das looks-kleid-das looks-farbe-die looks-rot looks-blau looks-schwarz looks-weiss",
     ],
     grammar: { title: "nicht and kein", text: "Use kein where you would say ein, or where a noun has no article: Ich habe kein Geld. It takes the same endings as ein: kein, keine, keinen. Use nicht for everything else, for example with a verb or an adjective: Ich komme nicht. Das ist nicht teuer.",
       ex: [["Ich brauche keine Tasche.", "I don't need a bag."], ["Ich habe keinen Hunger.", "I am not hungry."], ["Die Hose ist nicht teuer.", "The trousers are not expensive."]],
@@ -95,10 +97,12 @@ export const A1_STAGES: A1Stage[] = [
   },
   {
     title: "Time and my day", can: "Tell the time and describe your day",
-    words: [
-      "time-montag-der time-dienstag-der time-mittwoch-der time-donnerstag-der time-freitag-der time-samstag-der time-sonntag-der freetime-wochenende-das time-woche-die time-tag-der",
-      "looks-uhr-die school-stunde-die time-minute-die time-halb numbers-viertel-das time-wann time-heute time-morgen time-gestern time-jetzt routine-frueh routine-spaet",
-      "routine-morgen-der routine-nachmittag-der routine-abend-der routine-nacht-die routine-aufstehen routine-schlafen routine-kochen routine-gehen routine-arbeit-die routine-immer routine-oft routine-nie",
+    words: [ // one list for each lesson in lessons.ts
+      "time-montag-der time-dienstag-der time-mittwoch-der time-donnerstag-der time-freitag-der time-samstag-der time-sonntag-der",
+      "looks-uhr-die school-stunde-die time-minute-die time-halb numbers-viertel-das time-jetzt routine-spaet",
+      "routine-aufstehen routine-schlafen routine-frueh routine-morgen-der routine-gehen routine-arbeit-die routine-immer",
+      "routine-nachmittag-der routine-abend-der routine-nacht-die routine-kochen routine-oft routine-nie",
+      "freetime-wochenende-das time-woche-die time-tag-der time-wann time-gestern time-heute time-morgen",
     ],
     grammar: { title: "um, am, im and the second place", text: "Um is for clock times, am for days and parts of the day, im for months: um acht Uhr, am Montag, am Abend, im Mai. But: in der Nacht. When a sentence starts with the time, the verb still comes second and the person comes after it: Am Abend koche ich.",
       ex: [["Der Kurs beginnt um neun Uhr.", "The course starts at nine."], ["Am Montag arbeite ich.", "On Monday I work."], ["Im Mai habe ich Geburtstag.", "My birthday is in May."]],

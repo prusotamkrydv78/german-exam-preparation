@@ -13,7 +13,7 @@ export type Task = { why: Pair } & (
   | { k: "order"; de: string; t: Pair } // put the words in order
   | { k: "write"; a: string[]; t: Pair } // write it in German
 );
-export type Place = "class" | "tea" | "office" | "evening" | "home" | "market"; // drawn in People.tsx
+export type Place = "class" | "tea" | "office" | "evening" | "home" | "market" | "shop"; // drawn in People.tsx
 export type Lesson = {
   at: Place;
   title: string;
@@ -531,6 +531,261 @@ const STAGE_104: Lesson[] = [
   },
 ];
 
+const STAGE_105: Lesson[] = [
+  {
+    at: "home",
+    title: "Wo kaufst du Brot?",
+    place: ["Lena is new in Patan and needs a few things. She asks Maya where to go shopping.", "लेना पाटनमा नयाँ छिन् र उनलाई केही सामान चाहिएको छ। किनमेल कहाँ गर्ने भनेर उनी मायालाई सोध्छिन्।"],
+    talk: [
+      { who: "Lena", v: "w", de: "Maya, wo kaufst du Brot?", t: ["Maya, where do you buy bread?", "माया, तिमी पाउरोटी कहाँ किन्छौ?"] },
+      { who: "Maya", v: "w", de: "In der Bäckerei. Das Brot ist dort sehr gut.", t: ["At the bakery. The bread is very good there.", "बेकरीमा। त्यहाँको पाउरोटी धेरै राम्रो छ।"] },
+      { who: "Lena", v: "w", de: "Und Gemüse? Im Supermarkt?", t: ["And vegetables? At the supermarket?", "अनि तरकारी? सुपरमार्केटमा?"] },
+      { who: "Maya", v: "w", de: "Nein, der Supermarkt ist teuer. Ich kaufe Gemüse auf dem Markt.", t: ["No, the supermarket is expensive. I buy vegetables at the market.", "होइन, सुपरमार्केट महँगो छ। म तरकारी बजारमा किन्छु।"] },
+      { who: "Lena", v: "w", de: "Ist der Markt billig?", t: ["Is the market cheap?", "बजार सस्तो छ?"] },
+      { who: "Maya", v: "w", de: "Ja, und das Geschäft hier ist auch gut.", t: ["Yes, and the shop here is good too.", "हो, अनि यहाँको पसल पनि राम्रो छ।"] },
+    ],
+    gist: { ask: ["What does Lena want to know?", "लेना के जान्न चाहन्छिन्?"], o: [["Where to buy food", "खानेकुरा कहाँ किन्ने"], ["What Maya cooks", "माया के पकाउँछिन्"], ["Where Maya lives", "माया कहाँ बस्छिन्"]] },
+    rule: { title: "im Supermarkt, in der Bäckerei", text: ["To say where you buy something, use in. With der and das words, in dem becomes im: im Supermarkt, im Geschäft. With die words it is in der: in der Bäckerei. The market is special: auf dem Markt. Learn it as one piece.", "कहाँ किन्नुहुन्छ भन्न in प्रयोग हुन्छ। der र das शब्दसँग in dem छोटिएर im हुन्छ: im Supermarkt, im Geschäft। die शब्दसँग in der हुन्छ: in der Bäckerei। बजार फरक छ: auf dem Markt। यसलाई एकै टुक्रा जस्तै सिक्नुहोस्।"], ex: ["Ich kaufe Käse *im* Supermarkt.", "Ich kaufe Brot *in der* Bäckerei.", "Ich kaufe Obst *auf dem* Markt."] },
+    tasks: [
+      { k: "hear", line: 2, ask: ["Where does Maya buy bread?", "माया पाउरोटी कहाँ किन्छिन्?"], o: [["At the bakery", "बेकरीमा"], ["At the supermarket", "सुपरमार्केटमा"], ["At the market", "बजारमा"]], why: ["You hear: In der Bäckerei.", "सुनिन्छ: In der Bäckerei."] },
+      { k: "pick", de: "Ich kaufe Milch ___ Supermarkt.", o: ["im", "in der", "auf"], why: ["der Supermarkt: in and dem together are im.", "der Supermarkt: in र dem मिलेर im हुन्छ।"] },
+      { k: "pick", de: "Er kauft Kuchen in ___ Bäckerei.", o: ["der", "dem", "die"], why: ["die Bäckerei: after in, for a place, die becomes der.", "die Bäckerei: ठाउँ बताउँदा in पछि die बदलिएर der हुन्छ।"] },
+      { k: "hear", line: 4, ask: ["Why does Maya not go to the supermarket?", "माया किन सुपरमार्केट जाँदिनन्?"], o: [["It is expensive", "महँगो छ"], ["It is far away", "टाढा छ"], ["It is closed", "बन्द छ"]], why: ["teuer is expensive, billig is cheap.", "teuer महँगो, billig सस्तो हो।"] },
+      { k: "order", de: "Wo kaufst du Gemüse?", t: ["Where do you buy vegetables?", "तिमी तरकारी कहाँ किन्छौ?"], why: ["Question word, verb, person, then the thing.", "प्रश्नवाचक शब्द, क्रिया, व्यक्ति, त्यसपछि चीज।"] },
+      { k: "write", a: ["Der Markt ist billig"], t: ["The market is cheap.", "बजार सस्तो छ।"], why: ["der Markt, and billig does not change after ist.", "der Markt, र ist पछि billig बदलिँदैन।"] },
+    ],
+    say: { task: ["Say where you buy bread, vegetables and milk. Then ask a friend.", "पाउरोटी, तरकारी र दूध कहाँ किन्नुहुन्छ भन्नुहोस्। त्यसपछि साथीलाई सोध्नुहोस्।"], help: ["Ich kaufe … im Supermarkt.", "in der Bäckerei, auf dem Markt", "Wo kaufst du …?"], sample: "Ich kaufe Brot in der Bäckerei und Gemüse auf dem Markt. Milch kaufe ich im Supermarkt. Wo kaufst du Obst?" },
+    can: [["name the shops you need", "चाहिने पसलहरूको नाम भन्न"], ["say where you buy something", "कुनै चीज कहाँ किन्नुहुन्छ भन्न"], ["say cheap and expensive", "सस्तो र महँगो भन्न"]],
+  },
+  {
+    at: "class",
+    title: "Was kostet das?",
+    place: ["Frau Berger has made a small shop in the classroom, with euros made of paper. Anil is the customer.", "बर्गर म्याडमले कक्षामा कागजका युरोसहित एउटा सानो पसल बनाएकी छिन्। अनिल ग्राहक हुन्।"],
+    talk: [
+      { who: "Anil", v: "m", de: "Guten Tag! Was kostet der Kaffee?", t: ["Hello! How much is the coffee?", "नमस्कार! कफीको कति पर्छ?"] },
+      { who: "Frau Berger", v: "w", de: "Der Kaffee kostet drei Euro.", t: ["The coffee is three euros.", "कफीको तीन युरो पर्छ।"] },
+      { who: "Anil", v: "m", de: "Und was kosten die Äpfel?", t: ["And how much are the apples?", "अनि स्याउको कति पर्छ?"] },
+      { who: "Frau Berger", v: "w", de: "Zwei Euro. Das ist ein guter Preis!", t: ["Two euros. That is a good price!", "दुई युरो। यो राम्रो मूल्य हो!"] },
+      { who: "Anil", v: "m", de: "Gut. Wie viel Geld ist das zusammen?", t: ["Good. How much money is that together?", "हुन्छ। जम्मा कति पैसा भयो?"] },
+      { who: "Frau Berger", v: "w", de: "Fünf Euro. Bitte bezahlen Sie an der Kasse.", t: ["Five euros. Please pay at the checkout.", "पाँच युरो। कृपया काउन्टरमा तिर्नुहोस्।"] },
+    ],
+    gist: { ask: ["What does Anil ask about?", "अनिल केको बारेमा सोध्छन्?"], o: [["Prices", "मूल्य"], ["The time", "समय"], ["The way", "बाटो"]] },
+    rule: { title: "Was kostet …? Was kosten …?", text: ["Ask for one thing with kostet and for several things with kosten: Was kostet der Kaffee? Was kosten die Äpfel? You read a price like this: 2,50 € is zwei Euro fünfzig. The word Euro stays the same: ein Euro, zehn Euro.", "एउटा चीजको मूल्य kostet र धेरै चीजको kosten ले सोधिन्छ: Was kostet der Kaffee? Was kosten die Äpfel? मूल्य यसरी पढिन्छ: 2,50 € भनेको zwei Euro fünfzig। Euro शब्द बदलिँदैन: ein Euro, zehn Euro।"], ex: ["Was kost*et* der Kaffee?", "Was kost*en* die Äpfel?", "Das kostet zwei *Euro* fünfzig."] },
+    tasks: [
+      { k: "hear", line: 2, ask: ["How much is the coffee?", "कफीको कति पर्छ?"], o: ["3 €", "2 €", "13 €"], why: ["You hear: drei Euro.", "सुनिन्छ: drei Euro."] },
+      { k: "pick", de: "Was ___ das Brot?", o: ["kostet", "kosten", "kaufen"], why: ["One bread, so kostet.", "एउटा पाउरोटी, त्यसैले kostet।"] },
+      { k: "pick", de: "Was ___ die Tomaten?", o: ["kosten", "kostet", "bezahlen"], why: ["Several tomatoes, so kosten.", "धेरै गोलभेँडा, त्यसैले kosten।"] },
+      { k: "hear", line: 6, ask: ["Where does Anil have to pay?", "अनिलले कहाँ तिर्नुपर्छ?"], o: [["At the checkout", "काउन्टरमा"], ["At the bakery", "बेकरीमा"], ["He pays nothing", "केही तिर्नु पर्दैन"]], why: ["die Kasse is where you pay in a shop.", "die Kasse पसलमा पैसा तिर्ने ठाउँ हो।"] },
+      { k: "order", de: "Das ist ein guter Preis!", t: ["That is a good price!", "यो राम्रो मूल्य हो!"], why: ["der Preis: ein guter Preis. Learn it as one piece.", "der Preis: ein guter Preis। एकै टुक्रा जस्तै सिक्नुहोस्।"] },
+      { k: "write", a: ["Was kostet der Kaffee", "Wie viel kostet der Kaffee"], t: ["How much is the coffee?", "कफीको कति पर्छ?"], why: ["Was kostet or wie viel kostet: both are right.", "Was kostet वा wie viel kostet: दुवै ठीक हो।"] },
+    ],
+    say: { task: ["You are in a shop. Greet, ask for two prices and say that you would like to pay.", "तपाईं पसलमा हुनुहुन्छ। अभिवादन गर्नुहोस्, दुई चीजको मूल्य सोध्नुहोस् र पैसा तिर्न चाहन्छु भन्नुहोस्।"], help: ["Was kostet …?", "Was kosten …?", "Ich möchte bezahlen."], sample: "Guten Tag! Was kostet der Käse? Und was kosten die Bananen? Danke, ich möchte bezahlen." },
+    can: [["ask for a price", "मूल्य सोध्न"], ["understand prices in euros", "युरोमा भनिएको मूल्य बुझ्न"], ["say that you want to pay", "पैसा तिर्न चाहेको भन्न"]],
+  },
+  {
+    at: "shop",
+    title: "Zwei Flaschen Wasser, bitte",
+    place: ["Paul and Maya are in the supermarket. They buy food for a party.", "पल र माया सुपरमार्केटमा छन्। उनीहरू पार्टीका लागि खानेकुरा किन्छन्।"],
+    talk: [
+      { who: "Maya", v: "w", de: "Paul, was brauchen wir?", t: ["Paul, what do we need?", "पल, हामीलाई के के चाहिन्छ?"] },
+      { who: "Paul", v: "m", de: "Wir brauchen zwei Flaschen Wasser und ein Kilo Tomaten.", t: ["We need two bottles of water and a kilo of tomatoes.", "हामीलाई दुई बोतल पानी र एक किलो गोलभेँडा चाहिन्छ।"] },
+      { who: "Maya", v: "w", de: "Und eine Packung Reis?", t: ["And a packet of rice?", "अनि एक प्याकेट चामल?"] },
+      { who: "Paul", v: "m", de: "Ja. Und ein Stück Käse, bitte.", t: ["Yes. And a piece of cheese, please.", "हो। अनि एक टुक्रा चिज पनि।"] },
+      { who: "Maya", v: "w", de: "Das ist wenig! Wir sind zehn Personen.", t: ["That is not much! There are ten of us.", "यो त थोरै भयो! हामी दस जना छौँ।"] },
+      { who: "Paul", v: "m", de: "Gut, dann brauchen wir viel Käse!", t: ["All right, then we need a lot of cheese!", "ठीक छ, त्यसो भए हामीलाई धेरै चिज चाहिन्छ!"] },
+    ],
+    gist: { ask: ["What are they talking about?", "उनीहरू केको कुरा गर्दै छन्?"], o: [["What and how much they need", "के र कति चाहिन्छ"], ["Who comes to the party", "पार्टीमा को आउँछ"], ["Where the checkout is", "काउन्टर कहाँ छ"]] },
+    rule: { title: "ein Kilo Tomaten: no word for of", text: ["After an amount the food comes directly, without a word for of: ein Kilo Tomaten, ein Stück Käse. Flasche and Packung get an ending when there are more: zwei Flaschen, zwei Packungen. Kilo and Stück stay the same: zwei Kilo, zwei Stück. Brauchen is a regular verb: ich brauche, du brauchst.", "परिमाणपछि खानेकुराको नाम सीधै आउँछ, नेपालीमा जस्तै: ein Kilo Tomaten, ein Stück Käse। धेरै हुँदा Flasche र Packung को अन्त्य बदलिन्छ: zwei Flaschen, zwei Packungen। Kilo र Stück उस्तै रहन्छन्: zwei Kilo, zwei Stück। brauchen नियमित क्रिया हो: ich brauche, du brauchst।"], ex: ["*ein Kilo* Tomaten", "zwei Flasche*n* Wasser", "Ich brauch*e* eine Packung Reis."] },
+    tasks: [
+      { k: "hear", line: 2, ask: ["How many bottles of water do they need?", "उनीहरूलाई कति बोतल पानी चाहिन्छ?"], o: ["2", "1", "10"], why: ["You hear: zwei Flaschen Wasser.", "सुनिन्छ: zwei Flaschen Wasser."] },
+      { k: "pick", de: "Ich möchte eine ___ Wasser.", o: ["Flasche", "Kilo", "Stück"], why: ["Water comes in a bottle, and eine fits die Flasche.", "पानी बोतलमा आउँछ, र eine die Flasche सँग मिल्छ।"] },
+      { k: "pick", de: "Wir brauchen zwei ___ Kartoffeln.", o: ["Kilo", "Kilos", "Flaschen"], why: ["After a number, Kilo stays the same.", "सङ्ख्यापछि Kilo बदलिँदैन।"] },
+      { k: "hear", line: 5, ask: ["What does Maya think?", "मायालाई के लाग्छ?"], o: [["It is not enough", "पुग्दैन"], ["It is too expensive", "धेरै महँगो छ"], ["It is too much", "धेरै भयो"]], why: ["wenig is little, viel is a lot.", "wenig थोरै, viel धेरै हो।"] },
+      { k: "order", de: "Wir brauchen ein Kilo Tomaten.", t: ["We need a kilo of tomatoes.", "हामीलाई एक किलो गोलभेँडा चाहिन्छ।"], why: ["First the amount, then the food, with nothing between them.", "पहिले परिमाण, त्यसपछि खानेकुरा, बीचमा केही आउँदैन।"] },
+      { k: "write", a: ["Ich brauche eine Packung Reis"], t: ["I need a packet of rice.", "मलाई एक प्याकेट चामल चाहिन्छ।"], why: ["die Packung, so eine Packung.", "die Packung, त्यसैले eine Packung।"] },
+    ],
+    say: { task: ["Make a shopping list for a party. Say what you need and how much.", "पार्टीका लागि किनमेलको सूची बनाउनुहोस्। के र कति चाहिन्छ भन्नुहोस्।"], help: ["Wir brauchen …", "ein Kilo, eine Packung", "zwei Flaschen, ein Stück"], sample: "Wir brauchen zwei Kilo Kartoffeln, eine Packung Reis und vier Flaschen Saft. Wir brauchen auch ein Stück Käse." },
+    can: [["say what you need", "के चाहिन्छ भन्न"], ["say how much you want", "कति चाहिन्छ भन्न"], ["make a shopping list", "किनमेलको सूची बनाउन"]],
+  },
+  {
+    at: "shop",
+    title: "Ich brauche keine Jacke",
+    place: ["Anil wants to buy clothes for his trip to Germany. Lena goes with him.", "अनिल जर्मनी जानका लागि लुगा किन्न चाहन्छन्। लेना उनीसँगै जान्छिन्।"],
+    talk: [
+      { who: "Lena", v: "w", de: "Hier ist die Kleidung. Brauchst du eine Jacke?", t: ["Here are the clothes. Do you need a jacket?", "लुगा यहाँ छन्। तिमीलाई ज्याकेट चाहिन्छ?"] },
+      { who: "Anil", v: "m", de: "Nein, ich brauche keine Jacke. Ich brauche eine Hose.", t: ["No, I don't need a jacket. I need trousers.", "चाहिँदैन, मलाई ज्याकेट होइन, प्यान्ट चाहिन्छ।"] },
+      { who: "Lena", v: "w", de: "Die Hose hier ist gut. Und sie ist nicht teuer.", t: ["These trousers are good. And they are not expensive.", "यो प्यान्ट राम्रो छ। अनि महँगो पनि छैन।"] },
+      { who: "Anil", v: "m", de: "Ja, gut. Und wo sind die Schuhe?", t: ["Yes, good. And where are the shoes?", "हो, राम्रो छ। अनि जुत्ता कहाँ छन्?"] },
+      { who: "Lena", v: "w", de: "Hier! Möchtest du auch eine Tasche?", t: ["Here they are! Would you like a bag too?", "यी हेर! झोला पनि चाहिन्छ?"] },
+      { who: "Anil", v: "m", de: "Nein, danke. Ich habe kein Geld mehr!", t: ["No, thank you. I have no money left!", "पर्दैन, धन्यवाद। मसँग अब पैसा छैन!"] },
+    ],
+    gist: { ask: ["What does Anil need?", "अनिललाई के चाहिन्छ?"], o: [["Trousers and shoes", "प्यान्ट र जुत्ता"], ["A jacket and a bag", "ज्याकेट र झोला"], ["Only a bag", "झोला मात्र"]] },
+    rule: { title: "kein or nicht", text: ["Kein says no to a thing. It is ein with a k: eine Jacke, keine Jacke, einen Saft, keinen Saft. Use it also where there is no article: kein Geld. Nicht says no to everything else, for example how something is: Die Hose ist nicht teuer.", "kein ले चीजलाई नकार्छ। यो ein को अगाडि k थपेको जस्तै हो: eine Jacke, keine Jacke, einen Saft, keinen Saft। आर्टिकल नभएको नामसँग पनि यही आउँछ: kein Geld। अरू सबैलाई nicht ले नकार्छ, जस्तै कस्तो छ भन्दा: Die Hose ist nicht teuer।"], ex: ["Ich brauche *keine* Jacke.", "Ich habe *kein* Geld.", "Die Hose ist *nicht* teuer."] },
+    tasks: [
+      { k: "hear", line: 2, ask: ["What does Anil not need?", "अनिललाई के चाहिँदैन?"], o: [["A jacket", "ज्याकेट"], ["Trousers", "प्यान्ट"], ["Shoes", "जुत्ता"]], why: ["You hear: keine Jacke.", "सुनिन्छ: keine Jacke."] },
+      { k: "pick", de: "Ich brauche ___ Tasche.", o: ["keine", "nicht", "keinen"], why: ["die Tasche: eine becomes keine.", "die Tasche: eine बाट keine हुन्छ।"] },
+      { k: "pick", de: "Die Schuhe sind ___ billig.", o: ["nicht", "keine", "kein"], why: ["billig says how something is, so nicht.", "billig ले कस्तो छ भन्छ, त्यसैले nicht।"] },
+      { k: "pick", de: "Er hat ___ Geld.", o: ["kein", "nicht", "keine"], why: ["das Geld is a thing, and it is a das word: kein.", "das Geld चीज हो र das शब्द हो: kein।"] },
+      { k: "order", de: "Die Hose ist nicht teuer.", t: ["The trousers are not expensive.", "प्यान्ट महँगो छैन।"], why: ["nicht comes right before teuer. German trousers are one thing: die Hose ist.", "nicht ठीक teuer अगाडि आउँछ। जर्मनमा प्यान्ट एकवचन हो: die Hose ist।"] },
+      { k: "write", a: ["Ich brauche keine Jacke"], t: ["I don't need a jacket.", "मलाई ज्याकेट चाहिँदैन।"], why: ["A thing with eine: so keine.", "eine भएको चीज, त्यसैले keine।"] },
+    ],
+    say: { task: ["You are in a clothes shop. Say what you need, what you don't need, and that something is not expensive.", "तपाईं लुगा पसलमा हुनुहुन्छ। के चाहिन्छ, के चाहिँदैन र के महँगो छैन भन्नुहोस्।"], help: ["Ich brauche …", "Ich brauche keine …", "… ist nicht teuer."], sample: "Ich brauche eine Hose und Schuhe. Ich brauche keine Tasche. Die Hose ist nicht teuer." },
+    can: [["name clothes", "लुगाको नाम भन्न"], ["say what you don't need", "के चाहिँदैन भन्न"], ["choose kein or nicht", "kein वा nicht छान्न"]],
+  },
+  {
+    at: "shop",
+    title: "Das Hemd ist blau",
+    place: ["Paul needs something nice for the party. Maya helps him to choose.", "पललाई पार्टीका लागि राम्रो लुगा चाहिएको छ। माया उसलाई छान्न सघाउँछिन्।"],
+    talk: [
+      { who: "Paul", v: "m", de: "Maya, wie findest du das Hemd?", t: ["Maya, what do you think of the shirt?", "माया, यो कमिज कस्तो लाग्छ?"] },
+      { who: "Maya", v: "w", de: "Welche Farbe hat es? Schwarz?", t: ["What colour is it? Black?", "यो कुन रङको हो? कालो?"] },
+      { who: "Paul", v: "m", de: "Nein, es ist blau.", t: ["No, it is blue.", "होइन, यो निलो हो।"] },
+      { who: "Maya", v: "w", de: "Blau ist schön. Ich nehme das Kleid. Es ist rot und weiß.", t: ["Blue is nice. I'll take the dress. It is red and white.", "निलो राम्रो छ। म यो ड्रेस लिन्छु। यो रातो र सेतो छ।"] },
+      { who: "Paul", v: "m", de: "Super! Und wo ist die Kasse?", t: ["Great! And where is the checkout?", "गजब! अनि काउन्टर कहाँ छ?"] },
+      { who: "Maya", v: "w", de: "Sie ist dort. Hast du Geld?", t: ["It is over there. Do you have money?", "ऊ त्यहाँ छ। तिमीसँग पैसा छ?"] },
+    ],
+    gist: { ask: ["What do Paul and Maya buy?", "पल र माया के किन्छन्?"], o: [["A shirt and a dress", "कमिज र ड्रेस"], ["Two jackets", "दुई वटा ज्याकेट"], ["Shoes and a bag", "जुत्ता र झोला"]] },
+    rule: { title: "er, es, sie for things", text: ["In English a thing is always it. In German it follows the article: der Schuh, er; das Hemd, es; die Hose, sie. So you can say: Die Kasse? Sie ist dort. To ask for a colour, say: Welche Farbe hat das Hemd? After ist the colour does not change: Das Hemd ist blau.", "जर्मनमा चीजको सर्वनाम आर्टिकलअनुसार हुन्छ: der Schuh, er; das Hemd, es; die Hose, sie। त्यसैले भन्न सकिन्छ: Die Kasse? Sie ist dort। रङ सोध्न: Welche Farbe hat das Hemd? ist पछि रङको शब्द बदलिँदैन: Das Hemd ist blau।"], ex: ["*Das* Hemd? *Es* ist blau.", "*Die* Hose? *Sie* ist schwarz.", "*Der* Schuh? *Er* ist weiß."] },
+    tasks: [
+      { k: "hear", line: 3, ask: ["What colour is the shirt?", "कमिज कुन रङको छ?"], o: [["Blue", "निलो"], ["Black", "कालो"], ["Red", "रातो"]], why: ["You hear: es ist blau.", "सुनिन्छ: es ist blau."] },
+      { k: "pick", de: "Das Kleid ist schön. ___ ist rot.", o: ["Es", "Er", "Sie"], why: ["das Kleid: das goes with es.", "das Kleid: das सँग es आउँछ।"] },
+      { k: "pick", de: "Die Hose ist billig. ___ kostet zehn Euro.", o: ["Sie", "Es", "Er"], why: ["die Hose: die goes with sie.", "die Hose: die सँग sie आउँछ।"] },
+      { k: "hear", line: 4, ask: ["What colour is the dress?", "ड्रेस कुन रङको छ?"], o: [["Red and white", "रातो र सेतो"], ["Blue and white", "निलो र सेतो"], ["Red and black", "रातो र कालो"]], why: ["You hear: rot und weiß.", "सुनिन्छ: rot und weiß."] },
+      { k: "order", de: "Welche Farbe hat das Hemd?", t: ["What colour is the shirt?", "कमिज कुन रङको छ?"], why: ["In German a thing has a colour: hat, not ist.", "जर्मनमा चीजसँग रङ हुन्छ भनिन्छ: hat, ist होइन।"] },
+      { k: "write", a: ["Das Hemd ist weiß", "Das Hemd ist weiss"], t: ["The shirt is white.", "कमिज सेतो छ।"], why: ["Colours are small in German: weiß.", "जर्मनमा रङको नाम सानो अक्षरले लेखिन्छ: weiß।"] },
+    ],
+    say: { task: ["Describe the clothes you are wearing today and their colours.", "आज लगाएको लुगा र तिनको रङ बताउनुहोस्।"], help: ["Das Hemd ist …", "Die Hose? Sie ist …", "rot, blau, schwarz, weiß"], sample: "Das Hemd ist weiß. Die Hose ist blau. Die Jacke? Sie ist schwarz. Die Schuhe sind auch schwarz." },
+    can: [["name colours", "रङहरूको नाम भन्न"], ["describe clothes", "लुगाको वर्णन गर्न"], ["use er, es and sie for things", "चीजका लागि er, es र sie प्रयोग गर्न"]],
+  },
+];
+
+const STAGE_106: Lesson[] = [
+  {
+    at: "class",
+    title: "Hast du am Montag Zeit?",
+    place: ["After the lesson Anil and Maya want to find a day to study together.", "कक्षापछि अनिल र माया सँगै पढ्ने दिन मिलाउन चाहन्छन्।"],
+    talk: [
+      { who: "Anil", v: "m", de: "Maya, hast du am Montag Zeit?", t: ["Maya, do you have time on Monday?", "माया, सोमबार तिमीसँग समय छ?"] },
+      { who: "Maya", v: "w", de: "Nein, am Montag und Dienstag arbeite ich.", t: ["No, on Monday and Tuesday I work.", "छैन, सोमबार र मङ्गलबार म काम गर्छु।"] },
+      { who: "Anil", v: "m", de: "Und am Mittwoch?", t: ["And on Wednesday?", "अनि बुधबार?"] },
+      { who: "Maya", v: "w", de: "Am Mittwoch und Donnerstag habe ich Kurs.", t: ["On Wednesday and Thursday I have a course.", "बुधबार र बिहीबार मेरो कोर्स छ।"] },
+      { who: "Anil", v: "m", de: "Am Freitag spiele ich Fußball. Und am Samstag?", t: ["On Friday I play football. And on Saturday?", "शुक्रबार म फुटबल खेल्छु। अनि शनिबार?"] },
+      { who: "Maya", v: "w", de: "Am Samstag und Sonntag habe ich Zeit!", t: ["On Saturday and Sunday I have time!", "शनिबार र आइतबार मसँग समय छ!"] },
+    ],
+    gist: { ask: ["When can they study together?", "उनीहरू कहिले सँगै पढ्न सक्छन्?"], o: [["On Saturday or Sunday", "शनिबार वा आइतबार"], ["On Monday", "सोमबार"], ["On Friday", "शुक्रबार"]] },
+    rule: { title: "am Montag, im Mai", text: ["Days take am: am Montag, am Samstag. Months take im: im Mai, im Juli. All days are der words. In Germany the week starts on Monday, and most people do not work on Saturday and Sunday.", "दिनसँग am आउँछ: am Montag, am Samstag। महिनासँग im आउँछ: im Mai, im Juli। सबै दिन der शब्द हुन्। जर्मनीमा हप्ता सोमबार सुरु हुन्छ, र धेरैजसो मानिस शनिबार र आइतबार काम गर्दैनन्।"], ex: ["*Am* Montag arbeite ich.", "Hast du *am* Samstag Zeit?", "*Im* Mai habe ich Geburtstag."] },
+    tasks: [
+      { k: "hear", line: 2, ask: ["When does Maya work?", "माया कहिले काम गर्छिन्?"], o: [["Monday and Tuesday", "सोमबार र मङ्गलबार"], ["Monday and Thursday", "सोमबार र बिहीबार"], ["Tuesday and Friday", "मङ्गलबार र शुक्रबार"]], why: ["You hear: am Montag und Dienstag.", "सुनिन्छ: am Montag und Dienstag."] },
+      { k: "pick", de: "Ich habe ___ Freitag Zeit.", o: ["am", "im", "um"], why: ["Days take am.", "दिनसँग am आउँछ।"] },
+      { k: "pick", de: "Heute ist Dienstag. Morgen ist ___.", o: ["Mittwoch", "Montag", "Donnerstag"], why: ["Montag, Dienstag, Mittwoch. Morgen is tomorrow.", "Montag, Dienstag, Mittwoch। Morgen को अर्थ भोलि हो।"] },
+      { k: "pick", de: "___ Juli habe ich Geburtstag.", o: ["Im", "Am", "Um"], why: ["Juli is a month, so im.", "Juli महिना हो, त्यसैले im।"] },
+      { k: "order", de: "Hast du am Samstag Zeit?", t: ["Do you have time on Saturday?", "शनिबार तिमीसँग समय छ?"], why: ["A yes or no question starts with the verb.", "हो वा होइन उत्तर आउने प्रश्न क्रियाबाट सुरु हुन्छ।"] },
+      { k: "write", a: ["Am Sonntag habe ich Zeit", "Ich habe am Sonntag Zeit"], t: ["On Sunday I have time.", "आइतबार मसँग समय छ।"], why: ["The verb is in second place: Am Sonntag habe ich.", "क्रिया दोस्रो स्थानमा आउँछ: Am Sonntag habe ich।"] },
+    ],
+    say: { task: ["Say on which days you work or study and when you have time. Then ask a friend.", "कुन कुन दिन काम गर्नुहुन्छ वा पढ्नुहुन्छ र कहिले समय छ भन्नुहोस्। त्यसपछि साथीलाई सोध्नुहोस्।"], help: ["Am Montag …", "Am … habe ich Zeit.", "Hast du am … Zeit?"], sample: "Am Montag und Mittwoch habe ich Kurs. Am Freitag arbeite ich. Am Sonntag habe ich Zeit. Hast du am Sonntag Zeit?" },
+    can: [["name the days of the week", "हप्ताका दिनको नाम भन्न"], ["ask if somebody has time", "समय छ कि छैन सोध्न"], ["say on which day you do something", "कुन दिन के गर्नुहुन्छ भन्न"]],
+  },
+  {
+    at: "tea",
+    title: "Wie spät ist es?",
+    place: ["Anil and Lena are drinking tea. The German course starts soon.", "अनिल र लेना चिया पिउँदै छन्। जर्मन कोर्स छिट्टै सुरु हुन्छ।"],
+    talk: [
+      { who: "Lena", v: "w", de: "Anil, wie spät ist es jetzt?", t: ["Anil, what time is it now?", "अनिल, अहिले कति बज्यो?"] },
+      { who: "Anil", v: "m", de: "Es ist halb neun.", t: ["It is half past eight.", "साढे आठ बज्यो।"] },
+      { who: "Lena", v: "w", de: "Und wann beginnt der Kurs?", t: ["And when does the course start?", "अनि कोर्स कति बजे सुरु हुन्छ?"] },
+      { who: "Anil", v: "m", de: "Um Viertel nach neun.", t: ["At a quarter past nine.", "सवा नौ बजे।"] },
+      { who: "Lena", v: "w", de: "Gut, dann haben wir noch viel Zeit.", t: ["Good, then we still have a lot of time.", "राम्रो, त्यसो भए हामीसँग अझै धेरै समय छ।"] },
+      { who: "Anil", v: "m", de: "Nein! Der Bus kommt in zehn Minuten!", t: ["No! The bus comes in ten minutes!", "छैन! बस दस मिनेटमा आउँछ!"] },
+    ],
+    gist: { ask: ["Why do they have to hurry?", "उनीहरूले किन हतार गर्नुपर्छ?"], o: [["The bus comes soon", "बस छिट्टै आउँछ"], ["The course is over", "कोर्स सकियो"], ["The tea is cold", "चिया चिसो भयो"]] },
+    rule: { title: "halb neun is 8:30", text: ["Be careful: halb neun means half of the ninth hour, so 8:30, not 9:30. Viertel nach is a quarter past, Viertel vor is a quarter to: Viertel nach neun is 9:15. For the time when something happens use um: um neun Uhr. An Uhr is a clock or a clock time, a Stunde is 60 minutes long.", "ध्यान दिनुहोस्: halb neun भनेको साढे आठ (8:30) हो, साढे नौ होइन। Viertel nach सवा र Viertel vor पौने हो: Viertel nach neun सवा नौ (9:15) हो। केही हुने समय भन्न um आउँछ: um neun Uhr। Uhr घडी वा बजे हो, Stunde ६० मिनेट लामो घण्टा हो।"], ex: ["Es ist *halb neun*. (8:30)", "Es ist *Viertel nach* neun. (9:15)", "Der Kurs beginnt *um* neun Uhr."] },
+    tasks: [
+      { k: "hear", line: 2, ask: ["What time is it?", "कति बज्यो?"], o: ["8:30", "9:30", "9:00"], why: ["halb neun is half an hour before nine.", "halb neun नौ बज्न आधा घण्टा बाँकी हो।"] },
+      { k: "pick", de: "Es ist 7:30 Uhr. Es ist halb ___.", o: ["acht", "sieben", "neun"], why: ["Look at the next hour: halb acht.", "आउने घण्टा हेर्नुहोस्: halb acht।"] },
+      { k: "hear", line: 4, ask: ["When does the course start?", "कोर्स कति बजे सुरु हुन्छ?"], o: ["9:15", "8:45", "9:30"], why: ["Viertel nach is a quarter past.", "Viertel nach को अर्थ सवा हो।"] },
+      { k: "pick", de: "Der Kurs beginnt ___ zehn Uhr.", o: ["um", "am", "im"], why: ["Clock times take um.", "घडीको समयसँग um आउँछ।"] },
+      { k: "pick", de: "Eine Stunde hat 60 ___.", o: ["Minuten", "Uhr", "Tage"], why: ["One hour, eine Stunde, has 60 minutes.", "एक घण्टा, eine Stunde, मा ६० मिनेट हुन्छ।"] },
+      { k: "order", de: "Wann beginnt der Kurs?", t: ["When does the course start?", "कोर्स कहिले सुरु हुन्छ?"], why: ["Question word first, then the verb.", "पहिले प्रश्नवाचक शब्द, त्यसपछि क्रिया।"] },
+      { k: "write", a: ["Wie spät ist es", "Wie spät ist es jetzt", "Wie viel Uhr ist es"], t: ["What time is it?", "कति बज्यो?"], why: ["You ask how late it is: wie spät. Wie viel Uhr ist es? is also right.", "जर्मनमा कति ढिलो भयो भनेर सोधिन्छ: wie spät। Wie viel Uhr ist es? पनि ठीक हो।"] },
+    ],
+    say: { task: ["Look at a clock. Say what time it is and when your course or your work starts.", "घडी हेर्नुहोस्। कति बज्यो र तपाईंको कोर्स वा काम कति बजे सुरु हुन्छ भन्नुहोस्।"], help: ["Es ist …", "halb, Viertel nach, Viertel vor", "… beginnt um …"], sample: "Es ist halb acht. Der Kurs beginnt um neun Uhr. Ich habe noch viel Zeit." },
+    can: [["ask for the time", "समय सोध्न"], ["understand halb and Viertel", "halb र Viertel बुझ्न"], ["say when something starts", "केही कति बजे सुरु हुन्छ भन्न"]],
+  },
+  {
+    at: "office",
+    title: "Ich stehe früh auf",
+    place: ["Frau Berger comes to the office early in the morning. Paul is already there.", "बर्गर म्याडम बिहान सबेरै अफिस आउँछिन्। पल पहिल्यै त्यहाँ छ।"],
+    talk: [
+      { who: "Frau Berger", v: "w", de: "Guten Morgen, Paul! Sie sind früh hier!", t: ["Good morning, Paul! You are here early!", "शुभ प्रभात, पल! तपाईं सबेरै आउनुभयो!"] },
+      { who: "Paul", v: "m", de: "Ja, ich stehe immer um fünf Uhr auf.", t: ["Yes, I always get up at five.", "हजुर, म सधैँ पाँच बजे उठ्छु।"] },
+      { who: "Frau Berger", v: "w", de: "Um fünf Uhr? Ich schlafe am Morgen gern lange.", t: ["At five? I like to sleep long in the morning.", "पाँच बजे? मलाई त बिहान ढिलोसम्म सुत्न मन पर्छ।"] },
+      { who: "Paul", v: "m", de: "Und wann gehen Sie zur Arbeit?", t: ["And when do you go to work?", "अनि तपाईं कति बजे काममा जानुहुन्छ?"] },
+      { who: "Frau Berger", v: "w", de: "Um acht Uhr. Und ich trinke immer zuerst Kaffee!", t: ["At eight. And I always drink coffee first!", "आठ बजे। अनि म सधैँ पहिले कफी पिउँछु!"] },
+    ],
+    gist: { ask: ["Who gets up early?", "को सबेरै उठ्छ?"], o: [["Paul", "पल"], ["Frau Berger", "बर्गर म्याडम"], ["Both of them", "दुवै जना"]] },
+    rule: { title: "aufstehen: ich stehe auf", text: ["Some verbs have two parts. In a sentence they separate: the verb is in second place and the small part goes to the very end. So aufstehen becomes: Ich stehe um fünf Uhr auf. In a question too: Wann stehst du auf? Don't forget the small part at the end.", "केही क्रियाका दुई भाग हुन्छन्। वाक्यमा ती छुट्टिन्छन्: क्रिया दोस्रो स्थानमा र सानो भाग सबैभन्दा अन्त्यमा जान्छ। aufstehen यस्तो हुन्छ: Ich stehe um fünf Uhr auf। प्रश्नमा पनि: Wann stehst du auf? अन्त्यको सानो भाग नबिर्सनुहोस्।"], ex: ["Ich *stehe* früh *auf*.", "Wann *stehst* du *auf*?", "Paul *steht* um fünf Uhr *auf*."] },
+    tasks: [
+      { k: "hear", line: 2, ask: ["When does Paul get up?", "पल कति बजे उठ्छ?"], o: ["5:00", "8:00", "9:00"], why: ["You hear: um fünf Uhr.", "सुनिन्छ: um fünf Uhr."] },
+      { k: "pick", de: "Ich stehe um sechs Uhr ___.", o: ["auf", "an", "um"], why: ["aufstehen: the part auf goes to the end.", "aufstehen: auf भाग अन्त्यमा जान्छ।"] },
+      { k: "pick", de: "Wann ___ du auf?", o: ["stehst", "stehe", "steht"], why: ["With du the verb ends in -st.", "du सँग क्रियाको अन्त्यमा -st आउँछ।"] },
+      { k: "hear", line: 3, ask: ["What does Frau Berger like?", "बर्गर म्याडमलाई के मन पर्छ?"], o: [["Sleeping long", "ढिलोसम्म सुत्न"], ["Getting up early", "सबेरै उठ्न"], ["Working in the evening", "साँझ काम गर्न"]], why: ["schlafen is to sleep, gern means she likes it.", "schlafen सुत्नु हो, gern ले मन पर्छ भन्ने बुझाउँछ।"] },
+      { k: "order", de: "Ich stehe immer früh auf.", t: ["I always get up early.", "म सधैँ सबेरै उठ्छु।"], why: ["stehe is second, auf is last.", "stehe दोस्रो, auf अन्तिममा।"] },
+      { k: "write", a: ["Ich stehe um sieben Uhr auf", "Ich stehe um 7 Uhr auf", "Um sieben Uhr stehe ich auf", "Um 7 Uhr stehe ich auf"], t: ["I get up at seven.", "म सात बजे उठ्छु।"], why: ["um for the time, and auf at the end.", "समयसँग um, र अन्त्यमा auf।"] },
+    ],
+    say: { task: ["Tell a friend about your morning: when you get up, what you drink and when you go to work or to the course.", "साथीलाई आफ्नो बिहानको कुरा भन्नुहोस्: कति बजे उठ्नुहुन्छ, के पिउनुहुन्छ र कति बजे काम वा कोर्समा जानुहुन्छ।"], help: ["Ich stehe um … auf.", "Ich trinke immer …", "Ich gehe um … zur Arbeit."], sample: "Ich stehe um sechs Uhr auf. Ich trinke immer Tee. Ich gehe um acht Uhr zur Arbeit. Wann stehst du auf?" },
+    can: [["say when you get up", "कति बजे उठ्नुहुन्छ भन्न"], ["use a verb with two parts", "दुई भाग भएको क्रिया प्रयोग गर्न"], ["talk about your morning", "आफ्नो बिहानको कुरा गर्न"]],
+  },
+  {
+    at: "evening",
+    title: "Am Abend koche ich",
+    place: ["Lena and Maya walk home after the course. They talk about their evenings.", "कोर्सपछि लेना र माया घरतिर हिँड्दै छन्। उनीहरू आफ्नो साँझको कुरा गर्छन्।"],
+    talk: [
+      { who: "Lena", v: "w", de: "Was machst du am Abend, Maya?", t: ["What do you do in the evening, Maya?", "तिमी साँझ के गर्छौ, माया?"] },
+      { who: "Maya", v: "w", de: "Am Abend koche ich oft. Und du?", t: ["In the evening I often cook. And you?", "साँझ म प्रायः खाना पकाउँछु। अनि तिमी?"] },
+      { who: "Lena", v: "w", de: "Ich koche nie! Am Nachmittag lerne ich Deutsch.", t: ["I never cook! In the afternoon I study German.", "म कहिल्यै पकाउँदिनँ! दिउँसो म जर्मन पढ्छु।"] },
+      { who: "Maya", v: "w", de: "Lernst du auch in der Nacht?", t: ["Do you study at night too?", "राति पनि पढ्छौ?"] },
+      { who: "Lena", v: "w", de: "Nein, in der Nacht schlafe ich!", t: ["No, at night I sleep!", "होइन, राति त म सुत्छु!"] },
+    ],
+    gist: { ask: ["Who cooks in the evening?", "साँझ कसले खाना पकाउँछ?"], o: [["Maya", "माया"], ["Lena", "लेना"], ["Nobody", "कसैले पनि होइन"]] },
+    rule: { title: "The verb stays in second place", text: ["You can start a sentence with the time. Then the verb still comes second, and the person comes after it: Am Abend koche ich. Parts of the day take am: am Morgen, am Nachmittag, am Abend. Only the night is different: in der Nacht.", "वाक्य समयबाट सुरु गर्न सकिन्छ। तब पनि क्रिया दोस्रो स्थानमै रहन्छ र व्यक्ति त्यसपछि आउँछ: Am Abend koche ich। दिनका भागसँग am आउँछ: am Morgen, am Nachmittag, am Abend। रात मात्र फरक छ: in der Nacht।"], ex: ["Am Abend *koche* ich.", "Am Nachmittag *lerne* ich Deutsch.", "*In der* Nacht schlafe ich."] },
+    tasks: [
+      { k: "hear", line: 3, ask: ["What does Lena do in the afternoon?", "लेना दिउँसो के गर्छिन्?"], o: [["She studies German", "जर्मन पढ्छिन्"], ["She cooks", "खाना पकाउँछिन्"], ["She sleeps", "सुत्छिन्"]], why: ["You hear: Am Nachmittag lerne ich Deutsch.", "सुनिन्छ: Am Nachmittag lerne ich Deutsch."] },
+      { k: "pick", de: "Am Abend ___.", o: ["koche ich", "ich koche", "kochen ich"], why: ["The verb comes second, right after the time.", "क्रिया दोस्रो स्थानमा, समयको ठीक पछि आउँछ।"] },
+      { k: "pick", de: "___ Nacht schlafe ich.", o: ["In der", "Am", "Um"], why: ["The night is special: in der Nacht.", "रात फरक छ: in der Nacht।"] },
+      { k: "pick", de: "Lena kocht ___. Sie mag es nicht.", o: ["nie", "oft", "immer"], why: ["nie is never, oft is often, immer is always.", "nie कहिल्यै होइन, oft प्रायः, immer सधैँ हो।"] },
+      { k: "order", de: "Am Nachmittag lerne ich Deutsch.", t: ["In the afternoon I study German.", "दिउँसो म जर्मन पढ्छु।"], why: ["Time, verb, person, and then the rest.", "समय, क्रिया, व्यक्ति, त्यसपछि बाँकी कुरा।"] },
+      { k: "write", a: ["Am Abend koche ich", "Ich koche am Abend"], t: ["In the evening I cook.", "साँझ म खाना पकाउँछु।"], why: ["Am Abend, then the verb koche.", "Am Abend, त्यसपछि koche क्रिया।"] },
+    ],
+    say: { task: ["Say what you do in the afternoon, in the evening and at night. Start each sentence with the time.", "दिउँसो, साँझ र राति के गर्नुहुन्छ भन्नुहोस्। हरेक वाक्य समयबाट सुरु गर्नुहोस्।"], help: ["Am Nachmittag …", "Am Abend … ich oft …", "In der Nacht …"], sample: "Am Nachmittag arbeite ich. Am Abend koche ich oft und lerne Deutsch. In der Nacht schlafe ich." },
+    can: [["name the parts of the day", "दिनका भागहरूको नाम भन्न"], ["say how often you do something", "कत्तिको गर्नुहुन्छ भन्न"], ["start a sentence with the time", "समयबाट वाक्य सुरु गर्न"]],
+  },
+  {
+    at: "tea",
+    title: "Was machst du am Wochenende?",
+    place: ["It is Friday. Paul and Anil have a break and talk about the weekend.", "आज शुक्रबार हो। पल र अनिल आराम गर्दै सप्ताहन्तको कुरा गर्छन्।"],
+    talk: [
+      { who: "Paul", v: "m", de: "Heute ist Freitag! Was machst du am Wochenende?", t: ["Today is Friday! What are you doing at the weekend?", "आज शुक्रबार! तिमी सप्ताहन्तमा के गर्छौ?"] },
+      { who: "Anil", v: "m", de: "Morgen spiele ich Fußball. Und du?", t: ["Tomorrow I am playing football. And you?", "भोलि म फुटबल खेल्छु। अनि तिमी?"] },
+      { who: "Paul", v: "m", de: "Ich schlafe den ganzen Tag. Die Woche war lang.", t: ["I'm going to sleep all day. The week was long.", "म दिनभरि सुत्छु। यो हप्ता लामो थियो।"] },
+      { who: "Anil", v: "m", de: "Warst du gestern auch müde?", t: ["Were you tired yesterday too?", "तिमी हिजो पनि थाकेका थियौ?"] },
+      { who: "Paul", v: "m", de: "Ja, sehr! Wann beginnt das Spiel?", t: ["Yes, very! When does the match start?", "थिएँ, धेरै! खेल कति बजे सुरु हुन्छ?"] },
+      { who: "Anil", v: "m", de: "Um zehn Uhr. Komm doch auch!", t: ["At ten. Why don't you come too!", "दस बजे। तिमी पनि आऊ न!"] },
+    ],
+    gist: { ask: ["What does Paul want to do at the weekend?", "पल सप्ताहन्तमा के गर्न चाहन्छ?"], o: [["Sleep", "सुत्न"], ["Work", "काम गर्न"], ["Cook", "खाना पकाउन"]] },
+    rule: { title: "gestern, heute, morgen", text: ["For tomorrow German uses the normal verb: Morgen spiele ich Fußball. For yesterday, sein becomes war: ich war, du warst, er war. Be careful with morgen: small and alone it means tomorrow, with a capital letter der Morgen is the morning.", "भोलिका लागि पनि जर्मनमा साधारण क्रिया नै आउँछ: Morgen spiele ich Fußball। हिजोका लागि sein बदलिएर war हुन्छ: ich war, du warst, er war। morgen मा ध्यान दिनुहोस्: सानो अक्षरको morgen भोलि हो, ठूलो अक्षरको der Morgen बिहान हो।"], ex: ["*Gestern war* ich müde.", "*Heute ist* Freitag.", "*Morgen spiele* ich Fußball."] },
+    tasks: [
+      { k: "hear", line: 2, ask: ["When does Anil play football?", "अनिल कहिले फुटबल खेल्छन्?"], o: [["Tomorrow", "भोलि"], ["Today", "आज"], ["In the morning, every day", "हरेक दिन बिहान"]], why: ["Morgen at the start, without am, is tomorrow.", "am बिना सुरुमा आएको Morgen को अर्थ भोलि हो।"] },
+      { k: "pick", de: "Heute ist Montag. Gestern war ___.", o: ["Sonntag", "Dienstag", "Samstag"], why: ["Yesterday, the day before Monday, was Sunday.", "सोमबारको अघिल्लो दिन आइतबार हो।"] },
+      { k: "pick", de: "Gestern ___ ich müde.", o: ["war", "bin", "ist"], why: ["Yesterday is over, so bin becomes war.", "हिजो बितिसक्यो, त्यसैले bin बदलिएर war हुन्छ।"] },
+      { k: "pick", de: "Eine Woche hat sieben ___.", o: ["Tage", "Stunden", "Minuten"], why: ["A week has seven days: der Tag, die Tage.", "एक हप्तामा सात दिन हुन्छ: der Tag, die Tage।"] },
+      { k: "order", de: "Morgen spiele ich Fußball.", t: ["Tomorrow I am playing football.", "भोलि म फुटबल खेल्छु।"], why: ["morgen first, then the verb, then ich.", "पहिले morgen, त्यसपछि क्रिया, अनि ich।"] },
+      { k: "write", a: ["Was machst du am Wochenende"], t: ["What are you doing at the weekend? (to a friend)", "तिमी सप्ताहन्तमा के गर्छौ? (साथीलाई)"], why: ["das Wochenende takes am, like the days.", "das Wochenende सँग पनि दिनसँग जस्तै am आउँछ।"] },
+    ],
+    say: { task: ["Say how yesterday was, what you are doing today and your plan for the weekend.", "हिजो कस्तो थियो, आज के गर्दै हुनुहुन्छ र सप्ताहन्तको योजना के छ भन्नुहोस्।"], help: ["Gestern war ich …", "Heute …", "Am Wochenende …"], sample: "Gestern war ich müde. Heute lerne ich Deutsch. Am Wochenende spiele ich Fußball. Was machst du am Wochenende?" },
+    can: [["talk about your weekend", "सप्ताहन्तको कुरा गर्न"], ["say yesterday, today and tomorrow", "हिजो, आज र भोलि भन्न"], ["say how yesterday was", "हिजो कस्तो थियो भन्न"]],
+  },
+];
+
 /** The two people in the picture: the learner of the story on the left, the first other speaker on the right. */
 export function pair(l: Lesson): [left: string, right: string] {
   const left = ["Anil", "Maya", "Paul"].find((w) => l.talk.some((x) => x.who === w))!;
@@ -538,7 +793,7 @@ export function pair(l: Lesson): [left: string, right: string] {
 }
 
 /** The lessons of a stage, by its number on the platform. Stages that are not here still have separate steps. */
-export const LESSONS: Record<number, Lesson[]> = { 101: STAGE_101, 102: STAGE_102, 103: STAGE_103, 104: STAGE_104 };
+export const LESSONS: Record<number, Lesson[]> = { 101: STAGE_101, 102: STAGE_102, 103: STAGE_103, 104: STAGE_104, 105: STAGE_105, 106: STAGE_106 };
 export const lineKey = (stage: number, lesson: number, line: number) => `le/${stage}-${lesson + 1}-${line + 1}`; // lesson and line from 0
 const VOICES: Record<string, Line[0]> = { "Frau Berger": "b", Lena: "l" }; // so that three women do not sound the same
 export const LESSON_DIALOGUES: Record<string, Line[]> = Object.fromEntries(Object.entries(LESSONS).flatMap(([n, ls]) => ls.flatMap((l, i) => l.talk.map((x, k) => [lineKey(Number(n), i, k), [[VOICES[x.who] ?? x.v, x.de]] as Line[]]))));

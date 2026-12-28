@@ -14,8 +14,9 @@ import { useMeaning } from "../Meaning";
 import { btn } from "../ui";
 import { build, buildLesson, lessonSize, type Mode, type Step } from "./build";
 import { LessonEnd } from "./lesson";
+import { QuizEnd } from "./quiz";
 import { Train } from "../Scene";
-import { addSlip, clearSlip } from "@/lib/slips";
+import { addSlip, clearSlip, findTask, quizId } from "@/lib/slips";
 import { countActivity } from "@/lib/activity";
 import { Foot, Frame, type Feedback } from "./parts";
 import StepView from "./steps";
@@ -28,6 +29,7 @@ export type SessionConfig = {
   testId?: string; // where to save a test score
   next?: { label: string; config: () => SessionConfig };
   lesson?: { stage: number; i: number }; // a real lesson from lessons.ts
+  quiz?: { last: number; ids: string[] }; // a short test about the three stages up to this one
 };
 
 // The parts of a real lesson. Each one is a stop on the line at the top.
@@ -68,13 +70,13 @@ type Miss = { w: Word; given?: string };
 
 function Session({ cfg, guardRef, onClose, onOpen }: { cfg: SessionConfig; guardRef: RefObject<(() => boolean) | null>; onClose: () => void; onOpen: (c: SessionConfig) => void }) {
   const progress = useProgress();
-  const [queue, setQueue] = useState<Step[]>(() => (cfg.lesson ? buildLesson(cfg.lesson.stage, cfg.lesson.i, cfg.words, cfg.pool, progress) : build(cfg.mode, cfg.words, cfg.pool, progress)));
+  const [queue, setQueue] = useState<Step[]>(() => (cfg.quiz ? cfg.quiz.ids.map((id): Step => ({ k: "task", id, old: false, ...findTask(id)! })) : cfg.lesson ? buildLesson(cfg.lesson.stage, cfg.lesson.i, cfg.words, cfg.pool, progress) : build(cfg.mode, cfg.words, cfg.pool, progress)));
   const [i, setI] = useState(0);
   const [fb, setFb] = useState<Feedback | null>(null);
   const [misses, setMisses] = useState<Miss[]>([]);
   const [asked, setAsked] = useState<string[]>([]);
   const [slips, setSlips] = useState<string[]>([]); // exercises that were wrong on the first try
-  const test = cfg.mode === "test";
+  const test = cfg.mode === "test", quiz = cfg.quiz;
   const step = queue[i];
   const finished = i >= queue.length;
   const stops = cfg.lesson ? queue.flatMap((s, k) => (k > 0 && partOf(s) !== partOf(queue[k - 1]) ? [k] : [])) : [];
@@ -150,6 +152,11 @@ function Session({ cfg, guardRef, onClose, onOpen }: { cfg: SessionConfig; guard
       setAsked((a) => [...a, step.id]);
       if (!ok) { setSlips((s) => [...s, step.id]); addSlip(step.id); } else if (step.old) clearSlip(step.id);
     }
+    if (quiz) {
+      const right = asked.length + 1 - slips.length - (ok ? 0 : 1);
+      if (i === queue.length - 1) saveBest(quizId(quiz.last), Math.round((right / queue.length) * 100));
+      return; // in a test every exercise comes once
+    }
     if (!ok) setQueue((q) => {
       const last = q.findLastIndex((s) => s.k === "task"), at = Math.max(last, i) + 1;
       return [...q.slice(0, at), step, ...q.slice(at)];
@@ -171,7 +178,7 @@ function Session({ cfg, guardRef, onClose, onOpen }: { cfg: SessionConfig; guard
 
   // Every way out (the X, Escape, the phone's back button) goes back in the history and ends up here.
   const mayClose = () => {
-    if (test && i > 0 && !finished && !window.confirm("Stop the test? Your score won't be saved.")) return false;
+    if ((test || quiz) && i > 0 && !finished && !window.confirm("Stop the test? Your score won't be saved.")) return false;
     if (fb) settle(fb);
     stopAudio();
     return true;
@@ -214,7 +221,9 @@ function Session({ cfg, guardRef, onClose, onOpen }: { cfg: SessionConfig; guard
         <span className="min-w-16 text-right text-sm font-medium tabular-nums">{cfg.lesson && step ? partOf(step) : `${Math.min(i + 1, queue.length)}/${queue.length}`}</span>
       </div></header>
 
-      {finished && cfg.lesson ? (
+      {finished && quiz ? (
+        <QuizEnd last={quiz.last} ids={quiz.ids} slips={slips} onClose={onClose} onOpen={onOpen} />
+      ) : finished && cfg.lesson ? (
         <LessonEnd cfg={cfg} right={asked.length - misses.length - slips.length} total={asked.length} slips={slips.length} onClose={onClose} onOpen={onOpen} />
       ) : finished ? (
         <Summary cfg={cfg} total={asked.length} misses={misses} onClose={onClose} onOpen={onOpen} />

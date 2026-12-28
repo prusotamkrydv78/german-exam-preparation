@@ -57,6 +57,11 @@ function Backdrop({ place }: { place: Place }) {
     <path d="M128 60V262M512 60V262" stroke="#8a5a3b" strokeWidth="8" />{[0, 1, 2, 3, 4, 5, 6, 7].map((k) => <path key={k} d={`M${112 + k * 52} 30h52v50q-26 22-52 0z`} fill={k % 2 ? "#fff6e0" : "#c9412f"} />)}
     <rect x="120" y="170" width="400" height="12" fill="#8a5a3b" />{["#d9402f", "#f2c230", "#6fa53a", "#c78f4e"].map((f, k) => <g key={f}>{[0, 1, 2, 3, 4].map((j) => <circle key={j} cx={150 + k * 94 + (j % 3) * 22 + (j > 2 ? 11 : 0)} cy={j > 2 ? 140 : 158} r="11" fill={f} />)}<path d={`M${134 + k * 94} 160h78l-7 22h-64z`} fill="#a9703f" /></g>)}
   </>;
+  if (place === "shop") return <>
+    <rect width="640" height="300" fill="#e6efe4" /><rect y="238" width="640" height="62" fill="#c3cfc0" />
+    <rect x="36" y="40" width="250" height="198" fill="#7f999e" /><rect x="46" y="50" width="230" height="188" fill="#f6f3e8" />{[0, 1, 2].map((r) => <g key={r}><rect x="46" y={104 + r * 58} width="230" height="7" fill="#7f999e" />{[0, 1, 2, 3, 4, 5, 6].map((k) => (r === 1 ? <path key={k} d={`M${56 + k * 31} 162v-26l6-8v-9h8v9l6 8v26z`} fill={["#3f6f9c", "#2f7f6b", "#c9553f"][k % 3]} /> : <rect key={k} x={54 + k * 31} y={(k % 2 ? 70 : 64) + r * 58} width="25" height={k % 2 ? 34 : 40} fill={["#f0a92e", "#c9412f", "#2f7f6b", "#5c6b8a"][(k + r) % 4]} />))}</g>)}
+    <path d="M356 62H604M366 62V238M594 62V238" stroke="#7f999e" strokeWidth="7" strokeLinecap="round" />{["#3f6f9c", "#ffffff", "#c9412f", "#231a17"].map((f, k) => <g key={f}><path d={`M${405 + k * 50} 62v14`} stroke="#5d6f7a" strokeWidth="3" /><path d={`M${391 + k * 50} 78h28l12 16-10 9-3-4v50h-26v-50l-3 4-10-9z`} fill={f} /></g>)}
+  </>;
   if (place === "home") return <>
     <rect width="640" height="300" fill="#ecd9c6" /><rect y="196" width="640" height="104" fill="#a9674a" />
     {[[226, 34, 92, 74], [334, 34, 80, 100], [226, 122, 92, 56]].map(([x, y, w, h], k) => <g key={k}><rect x={x} y={y} width={w} height={h} fill="#fff" stroke="#8a4f33" strokeWidth="6" />{[0.32, 0.68].map((m, j) => <g key={m} fill={["#2f7f6b", "#c9412f", "#3f6f9c", "#f0a92e"][(k + j) % 4]}><path d={`M${x + w * m - 13} ${y + h - 4}q13-30 26 0z`} /><circle cx={x + w * m} cy={y + h - 27} r="8" fill="#c98d5e" /></g>)}</g>)}

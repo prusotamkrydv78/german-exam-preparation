@@ -371,6 +371,33 @@ await Promise.all([
     await p.goto(site + "/exam");
     await p.getByText("The exam Start Deutsch 1").waitFor();
   }),
+  test("short test after stage 3: 15 exercises once each, a result by stage, the score stays", async (p) => {
+    await p.addInitScript(() => { localStorage.setItem("a2prep:level", "a1"); if (!localStorage.getItem("a2prep:path")) localStorage.setItem("a2prep:path", '{"101-l1":1}'); HTMLMediaElement.prototype.play = () => Promise.resolve(); });
+    await p.goto(site + "/learn/103");
+    await p.getByRole("button", { name: /Short test: stages 1 to 3/ }).click();
+    const s = session(p), on = (name) => s.getByRole("button", { name, exact: true });
+    let right = 0;
+    for (let i = 1; i <= 15; i++) {
+      await s.getByText(`${i}/15`, { exact: true }).waitFor();
+      const text = await s.innerText();
+      if (text.includes("Put the words in order")) {
+        const bank = s.getByRole("group", { name: "Words" }).getByRole("button");
+        for (let k = 0; k < await bank.count(); k++) await bank.nth(k).click();
+        await on("Check").click();
+      } else if (text.includes("Write it in German")) { await s.getByLabel("Your sentence").fill("Banane"); await on("Check").click(); }
+      else await s.locator("button[aria-disabled]").first().click();
+      await on("Continue").waitFor();
+      if (/^(Richtig|Fast richtig)/m.test(await s.innerText())) right++;
+      await on("Continue").click();
+    }
+    await s.getByText(/You passed the short test|Not passed yet/).waitFor();
+    assert.match((await s.innerText()).replace(/\s+/g, " "), new RegExp(`${right} ?/ 15`));
+    const best = Math.round((right / 15) * 100);
+    assert.equal((await saved(p, "lesen-best"))["quiz-103"], best);
+    assert.equal(Object.keys(await saved(p, "slips")).length, 15 - right); // they come back in later lessons
+    await on("Done").click();
+    await p.getByText(`Your best result: ${best}%`).waitFor();
+  }),
   test("from visitor to student: level check, lesson 1, account, five questions, plan, profile", async (p) => {
     await p.goto(site + "/try/level");
     for (let i = 0; i < 10; i++) {
