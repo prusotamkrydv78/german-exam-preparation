@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { CLASS_TOPICS, getClassTopic } from "@/data/classWords";
 import { categoriesFor } from "@/data/classCategories";
 import WordSet from "@/components/WordSet";
-import { Page, PageHead } from "@/components/ui";
 
 type KapProps = { params: Promise<{ kap: string }> };
 
@@ -25,9 +24,6 @@ export default async function KapitelPage({ params }: KapProps) {
   if (!t) notFound();
   const units = categoriesFor(t.words).map((c) => ({ id: c.id, title: c.title, words: c.list }));
   return (
-    <Page>
-      <PageHead back={{ href: "/class", label: "Class words" }} title={t.title} meta={`${t.words.length} words in ${units.length} groups by meaning`} />
-      <WordSet mix name={t.title} units={units} testId={`test/${t.id}`} />
-    </Page>
+    <WordSet mix back={{ href: "/class", label: "Class words" }} title={t.title} name={t.title} units={units} testId={`test/${t.id}`} />
   );
 }

@@ -27,6 +27,19 @@ export function PageHead({ title, meta, back, aside }: { title: string; meta?: R
   );
 }
 
+/** The top of a page where the student learns: morning sky, a large title, and the next thing to do. */
+export function SkyHead({ back, title, children }: { back?: { href: string; label: string }; title: string; children?: ReactNode }) {
+  return (
+    <header className="bg-[var(--scene-sky)]">
+      <div className="mx-auto max-w-5xl px-4 pb-7 pt-5 sm:px-8 sm:pb-9 sm:pt-7">
+        {back && <Link href={back.href} className="-ml-1 mb-3 inline-flex min-h-9 items-center gap-1 font-medium underline-offset-4 hover:underline"><ChevronLeft size={18} strokeWidth={2} className="shrink-0" aria-hidden />{back.label}</Link>}
+        <h1 className="text-4xl font-extrabold leading-none text-balance sm:text-6xl">{title}</h1>
+        {children}
+      </div>
+    </header>
+  );
+}
+
 export function SectionTitle({ title, meta }: { title: string; meta?: ReactNode }) {
   return (
     <div className="mb-3 flex items-baseline justify-between gap-4">
@@ -39,6 +52,9 @@ export function SectionTitle({ title, meta }: { title: string; meta?: ReactNode 
 export const btn = {
   sign:
     "inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-on-mark px-6 font-medium text-white transition-opacity hover:opacity-85",
+  /** The next thing to do. One on a screen. */
+  go:
+    "inline-flex min-h-14 items-center justify-center gap-2 rounded-lg bg-mark px-8 text-lg font-semibold text-on-mark transition-transform active:scale-[0.98]",
   primary:
     "inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-ink px-5 font-medium text-paper transition-[opacity,transform] hover:opacity-90 active:scale-[0.98] disabled:opacity-35",
   secondary:
@@ -54,10 +70,10 @@ export function Sign({ children, className = "" }: { children: ReactNode; classN
   return <span className="block rounded-xl bg-mark p-1.5 text-on-mark"><span className={`block rounded-md border-[3px] border-on-mark p-4 sm:px-6 sm:py-5 ${className}`}>{children}</span></span>;
 }
 
-export function Bar({ value, total, className = "", onSign = false }: { value: number; total: number; className?: string; onSign?: boolean }) {
+export function Bar({ value, total, className = "", onSign = false, onSky = false }: { value: number; total: number; className?: string; onSign?: boolean; onSky?: boolean }) {
   return (
-    <span className={`block h-1.5 overflow-hidden rounded-full ${onSign ? "bg-on-mark/20" : "bg-tint"} ${className}`} aria-hidden>
-      <span className={`block h-full w-full origin-left transition-transform duration-300 ${onSign ? "bg-on-mark" : "bg-good"}`} style={{ transform: `scaleX(${total ? value / total : 0})` }} />
+    <span className={`block h-1.5 overflow-hidden rounded-full ${onSign ? "bg-on-mark/20" : onSky ? "bg-ink/20" : "bg-tint"} ${className}`} aria-hidden>
+      <span className={`block h-full w-full origin-left transition-transform duration-300 ${onSign ? "bg-on-mark" : onSky ? "bg-ink" : "bg-good"}`} style={{ transform: `scaleX(${total ? value / total : 0})` }} />
     </span>
   );
 }

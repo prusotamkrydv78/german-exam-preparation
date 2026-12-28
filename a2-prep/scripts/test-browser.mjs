@@ -357,6 +357,31 @@ await Promise.all([
     await p.goto(site + "/exam");
     await p.getByText("The exam Start Deutsch 1").waitFor();
   }),
+  test("words: look through without a grade, then a short lesson; grammar one question at a time", async (p) => {
+    await p.goto(site + "/vocab/person");
+    const deck = p.getByRole("region", { name: "Look through the words" });
+    await deck.getByText("Mein Name ist Maya Gurung.").waitFor();
+    await button(deck, "Hide meanings").click();
+    assert.equal(await deck.getByText("Mein Name ist Maya Gurung.").count(), 0);
+    await button(deck, "What does it mean? Tap to see").click();
+    await deck.getByText("Mein Name ist Maya Gurung.").waitFor();
+    for (let i = 0; i < 11; i++) await button(deck, "Next word").click();
+    await deck.getByText("Word 12 of 12").waitFor();
+    assert.equal(await saved(p, "vocab"), null); // looking is not learning
+    await button(deck, "Check what you remember").click();
+    await session(p).waitFor();
+    await p.goBack();
+    await button(p, "Learn 6 new words").click();
+    await session(p).waitFor();
+    await p.goto(site + "/learn/1/grammar");
+    for (const right of ["fahre ich", "Kommst", "hören wir"]) {
+      await button(p, right).click();
+      await p.getByText("Richtig").waitFor();
+      await p.getByRole("button", { name: /^(Continue|See the result)$/ }).click();
+    }
+    await p.getByText("3 / 3").waitFor();
+    assert.ok((await saved(p, "path"))["1-grammar"]);
+  }),
   test("settings: a reminder file; Nepali menu and grammar", async (p) => {
     await p.goto(site + "/settings");
     const [file] = await Promise.all([p.waitForEvent("download"), button(p, "Add to my calendar").click()]);

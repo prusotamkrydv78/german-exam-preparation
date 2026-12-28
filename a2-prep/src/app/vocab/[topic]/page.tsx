@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TOPICS, getTopic, lessons } from "@/data/vocab";
 import WordSet from "@/components/WordSet";
-import { Page, PageHead } from "@/components/ui";
 
 // Every page is made at build time; any other address is a 404.
 export const dynamicParams = false;
@@ -22,17 +21,12 @@ export default async function TopicPage({ params }: PageProps<"/vocab/[topic]">)
   const t = getTopic(topic);
   if (!t) notFound();
   const next = TOPICS[TOPICS.indexOf(t) + 1];
-  const units = lessons(t.words).map((words, i) => ({ id: String(i), title: `Lesson ${i + 1}`, words }));
+  const units = lessons(t.words).map((words, i) => ({ id: String(i), title: `Part ${i + 1}`, words }));
 
   return (
-    <Page>
-      <PageHead
-        back={{ href: "/vocab", label: "All topics" }}
-        title={t.title}
-        meta={`${t.words.length} words in ${units.length} short lessons`}
-        aside={next && <Link href={`/vocab/${next.id}`} className="hidden text-sm text-muted transition-colors hover:text-ink sm:block">Next topic: {next.title}</Link>}
-      />
-      <WordSet name={t.title} units={units} />
-    </Page>
+    <>
+      <WordSet back={{ href: "/vocab", label: "All topics" }} title={t.title} name={t.title} units={units} />
+      {next && <p className="mx-auto mt-8 max-w-5xl px-4 sm:px-8"><Link href={`/vocab/${next.id}`} className="font-medium underline underline-offset-4">Next topic: {next.title}</Link></p>}
+    </>
   );
 }

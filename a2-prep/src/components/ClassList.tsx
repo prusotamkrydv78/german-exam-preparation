@@ -18,9 +18,9 @@ export default function ClassList({ rows }: { rows: Row[] }) {
         const score = r.testId ? best[r.testId] : undefined;
         return (
           <li key={r.href}>
-            <Link href={r.href} className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-tint">
+            <Link href={r.href} className="flex items-center gap-4 px-5 py-5 transition-colors hover:bg-tint">
               <span className="min-w-0 flex-1">
-                <span className="block font-medium">{r.title}</span>
+                <span className="block font-sign text-2xl font-bold leading-tight">{r.title}</span>
                 <span className="block text-ui text-muted">{r.note}</span>
                 <span className="mt-2.5 flex items-center gap-3"><Bar value={known} total={r.ids.length} className="max-w-72 flex-1" /><span className="text-sm tabular-nums text-muted">{known} / {r.ids.length} known</span></span>
               </span>

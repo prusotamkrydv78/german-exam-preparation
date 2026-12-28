@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { STEPS } from "@/data/course";
 import { ALL_STAGES, getStage, stageName } from "@/data/levels";
-import { Grammar, Speak, Write } from "@/components/Learn";
-import { Page, PageHead } from "@/components/ui";
+import { Grammar, Speak, Write } from "@/components/StageTasks";
+import { SkyHead } from "@/components/ui";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => ALL_STAGES.flatMap(({ n }) => STEPS.map((step) => ({ stage: String(n), step })));
@@ -16,9 +16,9 @@ export default async function StepPage({ params }: PageProps<"/learn/[stage]/[st
   const { stage, step } = await params;
   const n = Number(stage);
   return (
-    <Page>
-      <PageHead back={{ href: `/learn/${n}`, label: `${stageName(n)}: ${getStage(n)!.title}` }} title={title(n, step)} />
-      {step === "grammar" ? <Grammar n={n} /> : step === "write" ? <Write n={n} /> : <Speak n={n} />}
-    </Page>
+    <>
+      <SkyHead back={{ href: `/learn/${n}`, label: `${stageName(n)}: ${getStage(n)!.title}` }} title={title(n, step)} />
+      <div className="mx-auto max-w-5xl px-4 pt-6 sm:px-8 sm:pt-8">{step === "grammar" ? <Grammar n={n} /> : step === "write" ? <Write n={n} /> : <Speak n={n} />}</div>
+    </>
   );
 }
