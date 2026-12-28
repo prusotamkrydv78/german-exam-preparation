@@ -7,7 +7,7 @@ import { DEFAULT_PACE, PACES } from "./schedule";
 // Everything the learner has done, as one piece of text that can be sent to another phone.
 // The answer history is left out because it is large and only used on this device.
 const PREFIX = "A2P1.";
-const KEYS = ["a2prep:vocab", "a2prep:marks", "a2prep:lesen-best", "a2prep:exam-date", "a2prep:pace", "a2prep:lang", "a2prep:level", "a2prep:path", "a2prep:drafts", "a2prep:slips"] as const;
+const KEYS = ["a2prep:vocab", "a2prep:marks", "a2prep:lesen-best", "a2prep:exam-date", "a2prep:pace", "a2prep:lang", "a2prep:level", "a2prep:path", "a2prep:drafts", "a2prep:slips", "a2prep:goal", "a2prep:minutes", "a2prep:days"] as const;
 const LAST = "a2prep:last-backup";
 
 async function squeeze(data: Uint8Array<ArrayBuffer>, how: CompressionStream | DecompressionStream) {
@@ -49,6 +49,9 @@ const CLEAN: Record<(typeof KEYS)[number], (raw: unknown) => string | null> = {
   "a2prep:slips": (raw) => JSON.stringify(Object.fromEntries(Object.entries(record(raw)).filter(([k, v]) => /^\d+-\d+-\d+$/.test(k) && isNum(v)))),
   "a2prep:drafts": (raw) => JSON.stringify(cleanDrafts(String(raw))),
   "a2prep:level": (raw) => (isLevel(raw) ? raw : null),
+  "a2prep:goal": (raw) => (/^(work|study|family|exam|fun)$/.test(String(raw)) ? String(raw) : null),
+  "a2prep:minutes": (raw) => (/^(5|10|20)$/.test(String(raw)) ? String(raw) : null),
+  "a2prep:days": (raw) => (/^(?=.)1?2?3?4?5?6?7?$/.test(String(raw)) ? String(raw) : null),
   "a2prep:lang": (raw) => (["both", "ne", "en"].includes(String(raw)) ? String(raw) : null),
 };
 
@@ -68,6 +71,7 @@ export async function readBackup(text: string) {
     restore: () => {
       for (const k of KEYS) localStorage.removeItem(k);
       for (const [k, v] of values) localStorage.setItem(k, v);
+      localStorage.removeItem("a2prep:guest"); // someone who learned before
       localStorage.removeItem("a2prep:sync"); // with an account: compare everything again
       location.reload();
     },

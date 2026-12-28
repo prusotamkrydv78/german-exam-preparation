@@ -13,7 +13,7 @@ export const useLevel = (): LevelId => store.use() || "a2";
 
 export function setLevel(id: LevelId) {
   // the date that was only assumed until now must not disappear with the first choice
-  if (!store.get() && hasOldProgress() && !localStorage.getItem("a2prep:exam-date")) setExamDate(DEFAULT_EXAM);
+  if (!store.get() && localStorage.getItem("a2prep:guest") !== "1" && hasOldProgress() && !localStorage.getItem("a2prep:exam-date")) setExamDate(DEFAULT_EXAM);
   store.set(id);
 }
 

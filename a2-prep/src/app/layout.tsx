@@ -27,7 +27,8 @@ export const viewport: Viewport = {
 };
 
 // Runs before the page is painted: who has started learning must not see the product page flash by.
-const STUDENT = `try{["level","exam-date","vocab","path","lesen-best","drafts"].some(function(k){var v=localStorage.getItem("a2prep:"+k);return v&&v!=="{}"})&&(document.documentElement.dataset.student="1")}catch(e){}`;
+// Everyone else gets the mark of a visitor (see useGuest in plan.ts).
+const STUDENT = `try{["level","exam-date","vocab","path","lesen-best","drafts"].some(function(k){var v=localStorage.getItem("a2prep:"+k);return v&&v!=="{}"})?(document.documentElement.dataset.student="1"):localStorage.setItem("a2prep:guest","1")}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

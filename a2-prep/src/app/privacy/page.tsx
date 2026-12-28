@@ -4,8 +4,8 @@ import { Page, PageHead } from "@/components/ui";
 export const metadata: Metadata = { title: "Privacy" };
 
 const EN = [
-  "You can learn without an account. Then your words, answers and scores stay only in your own browser.",
-  "With an account we store your username, the name you choose, your password in a scrambled form nobody can read, your learning progress, the texts you write in the writing tasks, how many answers you give per day, and when you were last here. We don't ask for your email, phone number or real name.",
+  "You can try the site without an account. Then your words, answers and scores stay only in your own browser.",
+  "With an account we store your username, the name you choose, your password in a scrambled form nobody can read, your learning progress, your plan (why you learn, minutes a day, learning days and exam date, if you give them), the texts you write in the writing tasks, how many answers you give per day, and when you were last here. We don't ask for your email, phone number or real name.",
   "When you record yourself in a speaking task, the sound stays on that page. It is never sent or saved.",
   "What you write in the community can be read by every student with an account. Group messages can be read by the members of the group.",
   "Members of your groups see your name, the days you practised this week, how many words you know, and if you are here now. If your group has homework, its owner also sees which tasks you have done.",
@@ -15,8 +15,8 @@ const EN = [
   "In Account you can delete your account with everything you wrote. In Settings you can clear this device.",
 ];
 const NE = [
-  "खाता नबनाई पनि सिक्न सकिन्छ। त्यसो गर्दा तपाईंका शब्द, उत्तर र अङ्क तपाईंकै ब्राउजरमा मात्र रहन्छन्।",
-  "खाता बनाएमा हामी तपाईंको युजरनेम, तपाईंले रोजेको नाम, कसैले पढ्न नसक्ने रूपमा बदलिएको पासवर्ड, सिकाइको प्रगति, लेखन अभ्यासमा लेखेका पाठ, दिनमा दिएका उत्तरको सङ्ख्या र तपाईं अन्तिम पटक कहिले आउनुभयो भन्ने राख्छौँ। इमेल, फोन नम्बर वा वास्तविक नाम माग्दैनौँ।",
+  "खाता नबनाई पनि यो साइट चलाएर हेर्न सकिन्छ। त्यसो गर्दा तपाईंका शब्द, उत्तर र अङ्क तपाईंकै ब्राउजरमा मात्र रहन्छन्।",
+  "खाता बनाएमा हामी तपाईंको युजरनेम, तपाईंले रोजेको नाम, कसैले पढ्न नसक्ने रूपमा बदलिएको पासवर्ड, सिकाइको प्रगति, तपाईंको योजना (सिक्ने कारण, दिनको मिनेट, सिक्ने दिन र परीक्षाको मिति, दिनुभएको भए), लेखन अभ्यासमा लेखेका पाठ, दिनमा दिएका उत्तरको सङ्ख्या र तपाईं अन्तिम पटक कहिले आउनुभयो भन्ने राख्छौँ। इमेल, फोन नम्बर वा वास्तविक नाम माग्दैनौँ।",
   "बोल्ने अभ्यासमा आफ्नो आवाज रेकर्ड गर्दा त्यो त्यही पृष्ठमा मात्र रहन्छ। त्यो कतै पठाइँदैन र सेभ हुँदैन।",
   "Community मा लेखेको कुरा खाता भएका सबै विद्यार्थीले पढ्न सक्छन्। समूहका सन्देश समूहका सदस्यले पढ्न सक्छन्।",
   "समूहका सदस्यले तपाईंको नाम, यो हप्ता अभ्यास गरेका दिन, जानेका शब्दको सङ्ख्या र तपाईं अहिले यहाँ हुनुहुन्छ कि हुनुहुन्न भन्ने देख्छन्। समूहमा गृहकार्य भएमा तपाईंले कुन काम सक्नुभयो भन्ने समूहको मालिकले पनि देख्छन्।",

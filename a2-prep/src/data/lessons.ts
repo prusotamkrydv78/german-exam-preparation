@@ -13,7 +13,7 @@ export type Task = { why: Pair } & (
   | { k: "order"; de: string; t: Pair } // put the words in order
   | { k: "write"; a: string[]; t: Pair } // write it in German
 );
-export type Place = "class" | "tea" | "office" | "evening"; // drawn in People.tsx
+export type Place = "class" | "tea" | "office" | "evening" | "home"; // drawn in People.tsx
 export type Lesson = {
   at: Place;
   title: string;
@@ -107,7 +107,7 @@ const STAGE_101: Lesson[] = [
     talk: [
       { who: "Frau Berger", v: "w", de: "Guten Tag! Wie ist Ihr Name, bitte?", t: ["Good day! What is your name, please?", "नमस्कार! तपाईंको नाम के हो?"] },
       { who: "Anil", v: "m", de: "Guten Tag! Mein Name ist Anil Rai.", t: ["Good day! My name is Anil Rai.", "नमस्कार! मेरो नाम अनिल राई हो।"] },
-      { who: "Frau Berger", v: "w", de: "Ist Rai Ihr Vorname?", t: ["Is Rai your first name?", "राई तपाईंको पहिलो नाम हो?"] },
+      { who: "Frau Berger", v: "w", de: "Rai? Ist das Ihr Vorname?", t: ["Rai? Is that your first name?", "राई? त्यो तपाईंको पहिलो नाम हो?"] },
       { who: "Anil", v: "m", de: "Nein, Rai ist mein Nachname. Mein Vorname ist Anil.", t: ["No, Rai is my last name. My first name is Anil.", "होइन, राई मेरो थर हो। मेरो पहिलो नाम अनिल हो।"] },
       { who: "Frau Berger", v: "w", de: "Woher kommen Sie, Herr Rai?", t: ["Where do you come from, Mr Rai?", "तपाईं कहाँबाट हुनुहुन्छ, राईजी?"] },
       { who: "Anil", v: "m", de: "Ich komme aus Nepal.", t: ["I come from Nepal.", "म नेपालबाट हुँ।"] },
@@ -151,7 +151,270 @@ const STAGE_101: Lesson[] = [
   },
 ];
 
+const STAGE_102: Lesson[] = [
+  {
+    at: "tea",
+    title: "Wie ist deine Nummer?",
+    place: ["Anil and Maya want to learn together at the weekend. Maya needs his phone number.", "अनिल र माया सप्ताहन्तमा सँगै पढ्न चाहन्छन्। मायालाई उनको फोन नम्बर चाहिन्छ।"],
+    talk: [
+      { who: "Maya", v: "w", de: "Anil, wie ist deine Telefonnummer?", t: ["Anil, what is your phone number?", "अनिल, तिम्रो फोन नम्बर के हो?"] },
+      { who: "Anil", v: "m", de: "Meine Nummer ist null, eins, zwei, drei, vier.", t: ["My number is zero, one, two, three, four.", "मेरो नम्बर शून्य, एक, दुई, तीन, चार हो।"] },
+      { who: "Maya", v: "w", de: "Und dann?", t: ["And then?", "अनि त्यसपछि?"] },
+      { who: "Anil", v: "m", de: "Dann fünf, zwei, zwei.", t: ["Then five, two, two.", "त्यसपछि पाँच, दुई, दुई।"] },
+      { who: "Maya", v: "w", de: "Danke! Ist das dein Handy?", t: ["Thank you! Is that your mobile phone?", "धन्यवाद! त्यो तिम्रो मोबाइल हो?"] },
+      { who: "Anil", v: "m", de: "Ja, das ist mein Handy.", t: ["Yes, that is my mobile phone.", "हो, त्यो मेरो मोबाइल हो।"] },
+    ],
+    gist: { ask: ["What does Maya want?", "माया के चाहन्छिन्?"], o: [["Anil's phone number", "अनिलको फोन नम्बर"], ["A new phone", "नयाँ मोबाइल"], ["Anil's address", "अनिलको ठेगाना"]] },
+    rule: { title: "Question word, then the verb", text: ["Many questions start with a question word: wie, wo, woher, wer or was. The verb always comes right after it. Wie ist deine Nummer? really says: how is your number? So don't use was here.", "धेरै प्रश्न wie, wo, woher, wer वा was जस्ता प्रश्नवाचक शब्दबाट सुरु हुन्छन्। क्रिया सधैँ त्यसको ठीक पछि आउँछ। नम्बर सोध्दा जर्मनमा wie भनिन्छ, was होइन।"], ex: ["*Wie ist* deine Telefonnummer?", "*Wo wohnst* du?", "*Wer ist* das?"] },
+    tasks: [
+      { k: "hear", line: 4, ask: ["Which numbers do you hear?", "कुन अङ्क सुनिन्छ?"], o: ["5 – 2 – 2", "4 – 2 – 2", "5 – 3 – 3"], why: ["You hear: fünf, zwei, zwei.", "सुनिन्छ: fünf, zwei, zwei."] },
+      { k: "pick", de: "___ ist deine Telefonnummer?", o: ["Wie", "Was", "Wo"], why: ["For a number or a name you ask with wie.", "नम्बर वा नाम सोध्दा wie प्रयोग हुन्छ।"] },
+      { k: "pick", de: "eins, zwei, ___, vier", o: ["drei", "fünf", "null"], why: ["1, 2, 3, 4: eins, zwei, drei, vier.", "१, २, ३, ४: eins, zwei, drei, vier."] },
+      { k: "hear", line: 5, ask: ["What does Maya ask about?", "माया केको बारेमा सोध्छिन्?"], o: [["His mobile phone", "उनको मोबाइल"], ["His name", "उनको नाम"], ["His course", "उनको कोर्स"]], why: ["Das Handy is a mobile phone. It is not an English word with this meaning.", "das Handy को अर्थ मोबाइल हो। अङ्ग्रेजीमा यसको अर्थ फरक छ।"] },
+      { k: "order", de: "Meine Nummer ist null, eins, zwei.", t: ["My number is zero, one, two.", "मेरो नम्बर शून्य, एक, दुई हो।"], why: ["First what you talk about, then the verb ist.", "पहिले विषय, त्यसपछि क्रिया ist।"] },
+      { k: "write", a: ["Wie ist deine Telefonnummer", "Wie ist deine Nummer", "Wie ist deine Handynummer"], t: ["What is your phone number? (to a friend)", "तिम्रो फोन नम्बर के हो? (साथीलाई)"], why: ["Wie, then the verb ist, then deine Telefonnummer.", "पहिले wie, त्यसपछि क्रिया ist, अनि deine Telefonnummer।"] },
+    ],
+    say: { task: ["Say your phone number slowly, one number at a time. Then ask a friend for theirs.", "आफ्नो फोन नम्बर बिस्तारै, एक-एक अङ्क गरी भन्नुहोस्। त्यसपछि साथीको नम्बर सोध्नुहोस्।"], help: ["Meine Nummer ist …", "null, eins, zwei …", "Wie ist deine Nummer?"], sample: "Meine Nummer ist null, eins, zwei, drei, vier, fünf. Wie ist deine Nummer?" },
+    can: [["count from zero to five", "शून्यदेखि पाँचसम्म गन्न"], ["give your phone number", "आफ्नो फोन नम्बर भन्न"], ["ask a friend for their number", "साथीको नम्बर सोध्न"]],
+  },
+  {
+    at: "office",
+    title: "Können Sie das buchstabieren?",
+    place: ["Frau Berger writes Maya's name into the computer. She does not know how to spell it.", "फ्राउ बर्गर मायाको नाम कम्प्युटरमा लेख्दै छिन्। हिज्जे कसरी हो उनलाई थाहा छैन।"],
+    talk: [
+      { who: "Frau Berger", v: "w", de: "Wie ist Ihr Name, bitte?", t: ["What is your name, please?", "तपाईंको नाम के हो?"] },
+      { who: "Maya", v: "w", de: "Mein Name ist Maya Gurung.", t: ["My name is Maya Gurung.", "मेरो नाम माया गुरुङ हो।"] },
+      { who: "Frau Berger", v: "w", de: "Können Sie das buchstabieren?", t: ["Can you spell that?", "यसको हिज्जे भन्न सक्नुहुन्छ?"] },
+      { who: "Maya", v: "w", de: "Ja, ich buchstabiere: G, U, R, U, N, G.", t: ["Yes, I'll spell it: G, U, R, U, N, G.", "हुन्छ, म हिज्जे भन्छु: G, U, R, U, N, G।"] },
+      { who: "Frau Berger", v: "w", de: "Danke. Und wie ist Ihre E-Mail?", t: ["Thank you. And what is your e-mail?", "धन्यवाद। अनि तपाईंको इमेल के हो?"] },
+      { who: "Maya", v: "w", de: "Maya, sechs, sieben, acht, at post Punkt de.", t: ["Maya, six, seven, eight, at post dot de.", "माया, छ, सात, आठ, एट पोस्ट डट डे।"] },
+    ],
+    gist: { ask: ["What does Frau Berger need?", "फ्राउ बर्गरलाई के चाहिन्छ?"], o: [["Maya's name and e-mail", "मायाको नाम र इमेल"], ["Maya's age", "मायाको उमेर"], ["Maya's book", "मायाको किताब"]] },
+    rule: { title: "Spelling in German", text: ["Some letters sound different from English. A is said ah, E is eh, I is ee. J is yot, V is fow and W is veh. German has four more letters: Ä, Ö, Ü and ß. In an e-mail address the dot is Punkt.", "केही अक्षरको उच्चारण अङ्ग्रेजीभन्दा फरक हुन्छ। A आ, E ए, I ई, J योट, V फाउ, W वे। जर्मनमा थप चार अक्षर छन्: Ä, Ö, Ü र ß। इमेल ठेगानामा डटलाई Punkt भनिन्छ।"], ex: ["Ich buchstabier*e*: R, A, I.", "Buchstabier*en Sie* bitte!"] },
+    tasks: [
+      { k: "hear", line: 4, ask: ["Which name does Maya spell?", "माया कुन नामको हिज्जे भन्छिन्?"], o: ["Gurung", "Thapa", "Berger"], why: ["You hear G, U, R, U, N, G.", "G, U, R, U, N, G सुनिन्छ।"] },
+      { k: "hear", line: 6, ask: ["Which numbers are in the e-mail?", "इमेलमा कुन अङ्क छन्?"], o: ["6 7 8", "5 6 7", "7 8 9"], why: ["You hear: sechs, sieben, acht.", "सुनिन्छ: sechs, sieben, acht."] },
+      { k: "pick", de: "sieben, acht, ___, zehn", o: ["neun", "sechs", "null"], why: ["7, 8, 9, 10: neun is nine, and neu is new.", "७, ८, ९, १०: neun भनेको नौ हो, neu भनेको नयाँ।"] },
+      { k: "pick", de: "Wie ist Ihre ___? Maya at post Punkt de.", o: ["E-Mail", "Telefonnummer", "Stadt"], why: ["at and Punkt belong to an e-mail address.", "at र Punkt इमेल ठेगानामा आउँछन्।"] },
+      { k: "order", de: "Können Sie das buchstabieren?", t: ["Can you spell that? (formal)", "यसको हिज्जे भन्न सक्नुहुन्छ?"], why: ["können is in first place, the second verb buchstabieren is at the end.", "können पहिलो स्थानमा, दोस्रो क्रिया buchstabieren अन्त्यमा आउँछ।"] },
+      { k: "write", a: ["Ich buchstabiere"], t: ["I spell", "म हिज्जे भन्छु"], why: ["With ich the verb ends in -e.", "ich सँग क्रियाको अन्त्यमा -e आउँछ।"] },
+    ],
+    say: { task: ["You are in an office. Say your last name and spell it. Then count from six to ten.", "तपाईं कार्यालयमा हुनुहुन्छ। आफ्नो थर भन्नुहोस् र हिज्जे गर्नुहोस्। त्यसपछि छदेखि दशसम्म गन्नुहोस्।"], help: ["Mein Name ist …", "Ich buchstabiere: …", "sechs, sieben, acht …"], sample: "Mein Name ist Rai. Ich buchstabiere: R, A, I. Sechs, sieben, acht, neun, zehn." },
+    can: [["spell your name", "आफ्नो नामको हिज्जे भन्न"], ["count to ten", "दशसम्म गन्न"], ["give your e-mail address", "आफ्नो इमेल ठेगाना भन्न"]],
+  },
+  {
+    at: "class",
+    title: "Wie alt bist du?",
+    place: ["In the break the students talk about their age. Lena wants to guess how old Anil is.", "विश्रामको समयमा विद्यार्थीहरू उमेरको कुरा गर्छन्। लेना अनिलको उमेर अनुमान गर्न चाहन्छिन्।"],
+    talk: [
+      { who: "Lena", v: "w", de: "Anil, wie alt bist du? Siebzehn?", t: ["Anil, how old are you? Seventeen?", "अनिल, तिमी कति वर्षका भयौ? सत्र?"] },
+      { who: "Anil", v: "m", de: "Nein! Ich bin einundzwanzig Jahre alt.", t: ["No! I am twenty-one years old.", "होइन! म एक्काइस वर्षको हुँ।"] },
+      { who: "Lena", v: "w", de: "Und du, Maya?", t: ["And you, Maya?", "अनि तिमी, माया?"] },
+      { who: "Maya", v: "w", de: "Ich bin zwanzig.", t: ["I am twenty.", "म बीस वर्षकी हुँ।"] },
+      { who: "Anil", v: "m", de: "Wir sind zwölf Studenten im Kurs.", t: ["We are twelve students in the course.", "हामी कोर्समा बाह्र जना विद्यार्थी छौँ।"] },
+      { who: "Lena", v: "w", de: "Nein, dreizehn! Paul ist auch hier.", t: ["No, thirteen! Paul is here too.", "होइन, तेह्र! पल पनि यहीँ छ।"] },
+    ],
+    gist: { ask: ["What do they talk about first?", "उनीहरू पहिले केको कुरा गर्छन्?"], o: [["How old they are", "उनीहरूको उमेर"], ["What they eat", "उनीहरू के खान्छन्"], ["Where they live", "उनीहरू कहाँ बस्छन्"]] },
+    rule: { title: "Numbers from 11, and age", text: ["Elf and zwölf are special. From 13 to 19 the ending is -zehn: dreizehn. From 21 you say the small number first: einundzwanzig is one and twenty. In sechzehn and siebzehn a part is missing. For your age, use sein: Ich bin zwanzig Jahre alt.", "elf र zwölf फरक छन्। १३ देखि १९ सम्म अन्त्यमा -zehn आउँछ: dreizehn। २१ देखि सानो अङ्क पहिले भनिन्छ: einundzwanzig भनेको एक र बीस। sechzehn र siebzehn मा केही अक्षर हराउँछन्। उमेर भन्दा sein प्रयोग गर्नुहोस्: Ich bin zwanzig Jahre alt."], ex: ["drei*zehn*", "*ein*und*zwanzig*", "Ich *bin* zwanzig Jahre alt."] },
+    tasks: [
+      { k: "hear", line: 2, ask: ["How old is Anil?", "अनिल कति वर्षका हुन्?"], o: ["21", "12", "20"], why: ["einundzwanzig: one and twenty, so 21.", "einundzwanzig: एक र बीस, त्यसैले २१।"] },
+      { k: "pick", de: "16 = ___", o: ["sechzehn", "sechszehn", "siebzehn"], why: ["sechs loses its s: sechzehn.", "sechs को s हराउँछ: sechzehn."] },
+      { k: "pick", de: "Ich ___ zwanzig Jahre alt.", o: ["bin", "habe", "heiße"], why: ["Age goes with sein, like in English: I am twenty.", "उमेर भन्दा sein आउँछ: ich bin."] },
+      { k: "hear", line: 6, ask: ["How many students are there?", "कति जना विद्यार्थी छन्?"], o: ["13", "30", "12"], why: ["dreizehn is 13. The ending -zehn means plus ten.", "dreizehn भनेको १३ हो। -zehn को अर्थ थप दश हो।"] },
+      { k: "order", de: "Wie alt bist du?", t: ["How old are you? (to a friend)", "तिमी कति वर्षका भयौ?"], why: ["wie alt stays together, then comes the verb.", "wie alt सँगै रहन्छ, त्यसपछि क्रिया आउँछ।"] },
+      { k: "write", a: ["Ich bin zwanzig Jahre alt", "Ich bin zwanzig", "Ich bin 20 Jahre alt"], t: ["I am twenty years old.", "म बीस वर्षको हुँ।"], why: ["bin, then the number, then Jahre alt.", "bin, त्यसपछि सङ्ख्या, अनि Jahre alt।"] },
+    ],
+    say: { task: ["Say how old you are. Then ask a friend.", "आफ्नो उमेर भन्नुहोस्। त्यसपछि साथीलाई सोध्नुहोस्।"], help: ["Ich bin … Jahre alt.", "Und du?", "Wie alt bist du?"], sample: "Ich bin einundzwanzig Jahre alt. Und du? Wie alt bist du?" },
+    can: [["say how old you are", "आफ्नो उमेर भन्न"], ["ask a friend's age", "साथीको उमेर सोध्न"], ["understand numbers up to 21", "२१ सम्मका सङ्ख्या बुझ्न"]],
+  },
+  {
+    at: "office",
+    title: "Wie ist Ihre Adresse?",
+    place: ["Anil's student card is almost ready. Frau Berger still needs his address.", "अनिलको विद्यार्थी कार्ड लगभग तयार छ। फ्राउ बर्गरलाई अझै उनको ठेगाना चाहिन्छ।"],
+    talk: [
+      { who: "Frau Berger", v: "w", de: "Herr Rai, wie ist Ihre Adresse?", t: ["Mr Rai, what is your address?", "राईजी, तपाईंको ठेगाना के हो?"] },
+      { who: "Anil", v: "m", de: "Meine Adresse ist Gartenstraße dreißig.", t: ["My address is Gartenstraße thirty.", "मेरो ठेगाना गार्टेनस्ट्रासे तीस हो।"] },
+      { who: "Frau Berger", v: "w", de: "Ist die Zahl dreizehn oder dreißig?", t: ["Is the number thirteen or thirty?", "सङ्ख्या तेह्र हो कि तीस?"] },
+      { who: "Anil", v: "m", de: "Dreißig. Drei, null.", t: ["Thirty. Three, zero.", "तीस। तीन, शून्य।"] },
+      { who: "Frau Berger", v: "w", de: "Und die Stadt?", t: ["And the city?", "अनि सहर?"] },
+      { who: "Anil", v: "m", de: "Die Stadt ist Kathmandu.", t: ["The city is Kathmandu.", "सहर काठमाडौँ हो।"] },
+    ],
+    gist: { ask: ["What does Frau Berger write down?", "फ्राउ बर्गर के लेख्छिन्?"], o: [["Where Anil lives", "अनिल कहाँ बस्छन्"], ["How old Anil is", "अनिल कति वर्षका हुन्"], ["What Anil eats", "अनिल के खान्छन्"]] },
+    rule: { title: "Ihr Name, but Ihre Adresse", text: ["Your changes with the noun. Name is a der word: dein Name, Ihr Name. Adresse, Stadt and Straße are die words, so there is an extra -e: deine Adresse, Ihre Adresse. In an address the number comes after the street.", "तिम्रो/तपाईंको भन्ने शब्द नामअनुसार बदलिन्छ। Name der शब्द हो: dein Name, Ihr Name। Adresse, Stadt र Straße die शब्द हुन्, त्यसैले -e थपिन्छ: deine Adresse, Ihre Adresse। ठेगानामा सङ्ख्या सडकको नामपछि आउँछ।"], ex: ["Wie ist *Ihr* Name?", "Wie ist Ihr*e* Adresse?", "Mein*e* Stadt ist Kathmandu."] },
+    tasks: [
+      { k: "hear", line: 2, ask: ["Which number is it?", "कुन सङ्ख्या हो?"], o: ["30", "13", "3"], why: ["dreißig is 30 and dreizehn is 13. Listen to the end of the word.", "dreißig ३० र dreizehn १३ हो। शब्दको अन्त्य ध्यान दिएर सुन्नुहोस्।"] },
+      { k: "pick", de: "Wie ist ___ Adresse, Frau Berger?", o: ["Ihre", "Ihr", "dein"], why: ["die Adresse needs -e, and to Frau Berger you say Ihre.", "die Adresse सँग -e चाहिन्छ, र फ्राउ बर्गरलाई Ihre भनिन्छ।"] },
+      { k: "pick", de: "Kathmandu ist eine ___.", o: ["Stadt", "Straße", "Zahl"], why: ["die Stadt is a city, die Straße is a street.", "die Stadt सहर हो, die Straße सडक हो।"] },
+      { k: "hear", line: 5, ask: ["What is a good answer?", "राम्रो जवाफ कुन हो?"], o: ["Kathmandu.", "Dreißig.", "Anil."], why: ["She asks for the city.", "उनी सहर सोध्छिन्।"] },
+      { k: "order", de: "Meine Adresse ist Gartenstraße fünfzig.", t: ["My address is Gartenstraße 50.", "मेरो ठेगाना गार्टेनस्ट्रासे ५० हो।"], why: ["First the street, then the number.", "पहिले सडक, त्यसपछि सङ्ख्या।"] },
+      { k: "write", a: ["Wie ist Ihre Adresse"], t: ["What is your address? (formal)", "तपाईंको ठेगाना के हो?"], why: ["Ihre with a capital I and with -e at the end.", "Ihre ठूलो I बाट सुरु हुन्छ र अन्त्यमा -e आउँछ।"] },
+    ],
+    say: { task: ["Say your street, the number and your city.", "आफ्नो सडक, घर नम्बर र सहर भन्नुहोस्।"], help: ["Meine Adresse ist …", "Die Stadt ist …", "dreißig, fünfzig"], sample: "Meine Adresse ist Gartenstraße dreißig. Die Stadt ist Kathmandu." },
+    can: [["give your address", "आफ्नो ठेगाना भन्न"], ["hear the difference between 13 and 30", "१३ र ३० को फरक सुन्न"], ["ask politely for an address", "आदरपूर्वक ठेगाना सोध्न"]],
+  },
+  {
+    at: "tea",
+    title: "Sprichst du Deutsch?",
+    place: ["Paul comes to the tea shop. He wants to know which languages the others speak.", "पल चिया पसलमा आउँछ। अरूले कुन-कुन भाषा बोल्छन् ऊ जान्न चाहन्छ।"],
+    talk: [
+      { who: "Paul", v: "m", de: "Maya, sprichst du Englisch?", t: ["Maya, do you speak English?", "माया, तिमी अङ्ग्रेजी बोल्छौ?"] },
+      { who: "Maya", v: "w", de: "Ja, ich spreche Nepali und Englisch.", t: ["Yes, I speak Nepali and English.", "हो, म नेपाली र अङ्ग्रेजी बोल्छु।"] },
+      { who: "Paul", v: "m", de: "Und Deutsch?", t: ["And German?", "अनि जर्मन?"] },
+      { who: "Maya", v: "w", de: "Ein bisschen. Ich kenne schon hundert Wörter!", t: ["A little. I already know a hundred words!", "अलि-अलि। मलाई सय वटा शब्द आइसक्यो!"] },
+      { who: "Paul", v: "m", de: "Super! Die Sprache hat aber viele tausend Wörter.", t: ["Great! But the language has many thousand words.", "राम्रो! तर यो भाषामा धेरै हजार शब्द छन्।"] },
+      { who: "Maya", v: "w", de: "Oh nein!", t: ["Oh no!", "ओहो!"] },
+    ],
+    gist: { ask: ["What do Paul and Maya talk about?", "पल र माया केको कुरा गर्छन्?"], o: [["Languages", "भाषा"], ["Phone numbers", "फोन नम्बर"], ["Their families", "परिवार"]] },
+    rule: { title: "Yes or no questions", text: ["When the answer is ja or nein, there is no question word and the verb comes first: Sprichst du Deutsch? The verb sprechen also changes its vowel: ich spreche, du sprichst, er spricht, but Sie sprechen.", "जवाफ ja वा nein हुने प्रश्नमा प्रश्नवाचक शब्द हुँदैन र क्रिया सबैभन्दा पहिले आउँछ: Sprichst du Deutsch? sprechen को स्वर पनि बदलिन्छ: ich spreche, du sprichst, er spricht, तर Sie sprechen।"], ex: ["*Sprichst* du Deutsch?", "*Sprechen* Sie Englisch?", "Maya spr*i*cht Nepali."] },
+    tasks: [
+      { k: "hear", line: 2, ask: ["Which languages does Maya speak?", "माया कुन भाषा बोल्छिन्?"], o: [["Nepali and English", "नेपाली र अङ्ग्रेजी"], ["Nepali and German", "नेपाली र जर्मन"], ["Only English", "अङ्ग्रेजी मात्र"]], why: ["You hear: Nepali und Englisch.", "सुनिन्छ: Nepali und Englisch."] },
+      { k: "pick", de: "___ du Deutsch?", o: ["Sprichst", "Sprechen", "Spreche"], why: ["With du it is sprichst, with i.", "du सँग sprichst हुन्छ, i सहित।"] },
+      { k: "pick", de: "Frau Berger, ___ Sie Englisch?", o: ["sprechen", "sprichst", "spricht"], why: ["With the formal Sie the verb ends in -en.", "औपचारिक Sie सँग क्रियाको अन्त्यमा -en आउँछ।"] },
+      { k: "hear", line: 4, ask: ["How many words does Maya know?", "मायालाई कति शब्द आउँछ?"], o: ["100", "1000", "50"], why: ["hundert is 100, tausend is 1000.", "hundert १००, tausend १००० हो।"] },
+      { k: "order", de: "Ich spreche Nepali und Englisch.", t: ["I speak Nepali and English.", "म नेपाली र अङ्ग्रेजी बोल्छु।"], why: ["Person, verb, then the languages.", "व्यक्ति, क्रिया, त्यसपछि भाषा।"] },
+      { k: "write", a: ["Sprichst du Deutsch"], t: ["Do you speak German? (to a friend)", "तिमी जर्मन बोल्छौ? (साथीलाई)"], why: ["The verb is first. There is no extra word for do.", "क्रिया पहिले आउँछ। अङ्ग्रेजीको do जस्तो थप शब्द चाहिँदैन।"] },
+    ],
+    say: { task: ["Say which languages you speak. Then ask Frau Berger if she speaks English.", "तपाईं कुन भाषा बोल्नुहुन्छ भन्नुहोस्। त्यसपछि फ्राउ बर्गरलाई अङ्ग्रेजी बोल्नुहुन्छ कि भनेर सोध्नुहोस्।"], help: ["Ich spreche …", "ein bisschen Deutsch", "Sprechen Sie …?"], sample: "Ich spreche Nepali, Englisch und ein bisschen Deutsch. Sprechen Sie Englisch?" },
+    can: [["say which languages you speak", "कुन भाषा बोल्नुहुन्छ भन्न"], ["ask a yes or no question", "हो वा होइन जवाफ आउने प्रश्न सोध्न"], ["use hundert and tausend", "hundert र tausend प्रयोग गर्न"]],
+  },
+];
+
+const STAGE_103: Lesson[] = [
+  {
+    at: "home",
+    title: "Das ist meine Familie",
+    place: ["Anil visits Maya at home in Patan. There is a photo on the wall.", "अनिल पाटनमा मायाको घर जान्छन्। भित्तामा एउटा फोटो छ।"],
+    talk: [
+      { who: "Anil", v: "m", de: "Maya, ist das deine Familie?", t: ["Maya, is that your family?", "माया, यो तिम्रो परिवार हो?"] },
+      { who: "Maya", v: "w", de: "Ja, das sind meine Eltern.", t: ["Yes, those are my parents.", "हो, यी मेरा आमाबुवा हुन्।"] },
+      { who: "Anil", v: "m", de: "Wie heißt dein Vater?", t: ["What is your father's name?", "तिम्रो बुवाको नाम के हो?"] },
+      { who: "Maya", v: "w", de: "Mein Vater heißt Hari. Er ist fünfzig Jahre alt.", t: ["My father's name is Hari. He is fifty years old.", "मेरो बुवाको नाम हरि हो। उहाँ पचास वर्षको हुनुहुन्छ।"] },
+      { who: "Anil", v: "m", de: "Und deine Mutter?", t: ["And your mother?", "अनि तिम्री आमा?"] },
+      { who: "Maya", v: "w", de: "Meine Mutter heißt Sita.", t: ["My mother's name is Sita.", "मेरी आमाको नाम सीता हो।"] },
+    ],
+    gist: { ask: ["What do they look at?", "उनीहरू के हेर्छन्?"], o: [["A photo of Maya's parents", "मायाका आमाबुवाको फोटो"], ["A photo of the school", "स्कुलको फोटो"], ["A map of Germany", "जर्मनीको नक्सा"]] },
+    rule: { title: "mein Vater, meine Mutter", text: ["Every German noun is der, die or das. With der and das words you say mein and dein: mein Vater. With die words and with more than one person you say meine and deine: meine Mutter, meine Eltern.", "जर्मनमा हरेक नाम der, die वा das हुन्छ। der र das शब्दसँग mein र dein आउँछ: mein Vater। die शब्द र एकभन्दा बढी व्यक्तिसँग meine र deine: meine Mutter, meine Eltern।"], ex: ["*mein* Vater", "mein*e* Mutter", "mein*e* Eltern"] },
+    tasks: [
+      { k: "hear", line: 4, ask: ["How old is Maya's father?", "मायाका बुवा कति वर्षका हुनुहुन्छ?"], o: ["50", "15", "40"], why: ["fünfzig is 50, fünfzehn is 15.", "fünfzig ५०, fünfzehn १५ हो।"] },
+      { k: "pick", de: "Das ist ___ Mutter.", o: ["meine", "mein"], why: ["die Mutter: a die word needs meine.", "die Mutter: die शब्दसँग meine आउँछ।"] },
+      { k: "pick", de: "Wie heißt ___ Vater?", o: ["dein", "deine"], why: ["der Vater: a der word takes dein.", "der Vater: der शब्दसँग dein आउँछ।"] },
+      { k: "pick", de: "Meine Mutter und mein Vater sind meine ___.", o: ["Eltern", "Familien", "Väter"], why: ["Eltern means both parents. It has no form for one.", "Eltern को अर्थ आमाबुवा दुवै हो। यसको एकवचन हुँदैन।"] },
+      { k: "order", de: "Das sind meine Eltern.", t: ["These are my parents.", "यी मेरा आमाबुवा हुन्।"], why: ["For more than one person you say das sind.", "एकभन्दा बढी व्यक्तिका लागि das sind भनिन्छ।"] },
+      { k: "write", a: ["Das ist meine Familie"], t: ["This is my family.", "यो मेरो परिवार हो।"], why: ["die Familie, so meine Familie.", "die Familie, त्यसैले meine Familie।"] },
+    ],
+    say: { task: ["Show a photo of your family. Say who your parents are.", "आफ्नो परिवारको फोटो देखाउनुहोस्। आमाबुवा को हुन् भन्नुहोस्।"], help: ["Das ist meine Familie.", "Mein Vater heißt …", "Meine Mutter heißt …"], sample: "Das ist meine Familie. Mein Vater heißt Hari. Meine Mutter heißt Sita." },
+    can: [["show your family in a photo", "फोटोमा आफ्नो परिवार देखाउन"], ["name your parents", "आमाबुवाको नाम भन्न"], ["choose mein or meine", "mein वा meine छान्न"]],
+  },
+  {
+    at: "tea",
+    title: "Hast du Geschwister?",
+    place: ["Anil and Lena drink tea. They talk about brothers and sisters.", "अनिल र लेना चिया पिउँछन्। उनीहरू दाजुभाइ र दिदीबहिनीको कुरा गर्छन्।"],
+    talk: [
+      { who: "Lena", v: "w", de: "Anil, hast du Geschwister?", t: ["Anil, do you have brothers and sisters?", "अनिल, तिम्रा दाजुभाइ दिदीबहिनी छन्?"] },
+      { who: "Anil", v: "m", de: "Ja, ich habe eine Schwester. Und du?", t: ["Yes, I have a sister. And you?", "छन्, मेरी एउटी बहिनी छे। अनि तिम्रा?"] },
+      { who: "Lena", v: "w", de: "Ich habe einen Bruder. Er ist sehr nett.", t: ["I have a brother. He is very nice.", "मेरो एउटा भाइ छ। ऊ धेरै राम्रो स्वभावको छ।"] },
+      { who: "Anil", v: "m", de: "Wo wohnt dein Bruder?", t: ["Where does your brother live?", "तिम्रो भाइ कहाँ बस्छ?"] },
+      { who: "Lena", v: "w", de: "Er wohnt in Berlin. Oma und Opa wohnen auch dort.", t: ["He lives in Berlin. Grandma and grandpa live there too.", "ऊ बर्लिनमा बस्छ। हजुरआमा र हजुरबुवा पनि त्यहीँ बस्नुहुन्छ।"] },
+    ],
+    gist: { ask: ["Who has a brother?", "कसको भाइ छ?"], o: [["Lena", "लेनाको"], ["Anil", "अनिलको"], ["Both", "दुवैको"]] },
+    rule: { title: "haben: ich habe, du hast, er hat", text: ["The verb haben (to have) is special: ich habe, du hast, er hat, wir haben. In Nepali you say मेरो बहिनी छ, in German I have a sister. After haben, a der word takes einen: einen Bruder. A die word takes eine: eine Schwester.", "haben क्रिया फरक छ: ich habe, du hast, er hat, wir haben। नेपालीमा मेरो बहिनी छ भनिन्छ, जर्मनमा चाहिँ ich habe eine Schwester। haben पछि der शब्दसँग einen आउँछ: einen Bruder। die शब्दसँग eine: eine Schwester।"], ex: ["Ich *habe* eine Schwester.", "*Hast* du Geschwister?", "Lena *hat* einen Bruder."] },
+    tasks: [
+      { k: "hear", line: 2, ask: ["Who is in Anil's family?", "अनिलको परिवारमा को छ?"], o: [["A sister", "बहिनी"], ["A brother", "भाइ"], ["No brothers or sisters", "दाजुभाइ दिदीबहिनी छैनन्"]], why: ["You hear: eine Schwester.", "सुनिन्छ: eine Schwester."] },
+      { k: "pick", de: "___ du Geschwister?", o: ["Hast", "Habe", "Hat"], why: ["With du it is hast.", "du सँग hast हुन्छ।"] },
+      { k: "pick", de: "Lena ___ einen Bruder.", o: ["hat", "habe", "haben"], why: ["With a name it is hat.", "नामसँग hat हुन्छ।"] },
+      { k: "hear", line: 5, ask: ["Who lives in Berlin?", "बर्लिनमा को बस्छ?"], o: [["Her brother and grandparents", "उनको भाइ र हजुरआमा-हजुरबुवा"], ["Only her brother", "भाइ मात्र"], ["Her parents", "उनका आमाबुवा"]], why: ["Oma und Opa are grandma and grandpa. Auch means also.", "Oma र Opa हजुरआमा र हजुरबुवा हुन्। auch को अर्थ पनि हो।"] },
+      { k: "order", de: "Ich habe eine Schwester.", t: ["I have a sister.", "मेरी एउटी बहिनी छे।"], why: ["Person, then habe, then who.", "व्यक्ति, त्यसपछि habe, अनि को।"] },
+      { k: "write", a: ["Hast du Geschwister"], t: ["Do you have brothers and sisters? (to a friend)", "तिम्रा दाजुभाइ दिदीबहिनी छन्? (साथीलाई)"], why: ["The verb hast comes first. Geschwister means both brothers and sisters.", "hast क्रिया पहिले आउँछ। Geschwister ले दाजुभाइ र दिदीबहिनी दुवै जनाउँछ।"] },
+    ],
+    say: { task: ["Say if you have brothers and sisters and where one of them lives. Then ask a friend.", "तपाईंका दाजुभाइ दिदीबहिनी छन् कि छैनन्, र एक जना कहाँ बस्छन् भन्नुहोस्। त्यसपछि साथीलाई सोध्नुहोस्।"], help: ["Ich habe einen Bruder.", "Ich habe eine Schwester.", "Hast du Geschwister?"], sample: "Ich habe einen Bruder und eine Schwester. Mein Bruder wohnt in Pokhara. Hast du Geschwister?" },
+    can: [["talk about brothers and sisters", "दाजुभाइ दिदीबहिनीको कुरा गर्न"], ["use habe, hast and hat", "habe, hast र hat प्रयोग गर्न"], ["ask about somebody's family", "कसैको परिवारबारे सोध्न"]],
+  },
+  {
+    at: "office",
+    title: "Sind Sie verheiratet?",
+    place: ["Paul fills in a form in the office. Then he sees a photo on Frau Berger's desk.", "पल कार्यालयमा फाराम भर्छ। त्यसपछि ऊ फ्राउ बर्गरको टेबलमा एउटा फोटो देख्छ।"],
+    talk: [
+      { who: "Frau Berger", v: "w", de: "Sind Sie verheiratet oder ledig?", t: ["Are you married or single?", "तपाईं विवाहित हुनुहुन्छ कि अविवाहित?"] },
+      { who: "Paul", v: "m", de: "Ich bin ledig. Und Sie?", t: ["I am single. And you?", "म अविवाहित हुँ। अनि तपाईं?"] },
+      { who: "Frau Berger", v: "w", de: "Ich bin verheiratet. Das ist mein Mann.", t: ["I am married. This is my husband.", "म विवाहित हुँ। यो मेरो श्रीमान् हो।"] },
+      { who: "Paul", v: "m", de: "Haben Sie Kinder?", t: ["Do you have children?", "तपाईंका छोराछोरी छन्?"] },
+      { who: "Frau Berger", v: "w", de: "Ja, wir haben eine Tochter und einen Sohn.", t: ["Yes, we have a daughter and a son.", "छन्, हाम्रा एक छोरी र एक छोरा छन्।"] },
+      { who: "Paul", v: "m", de: "Wie alt ist das Kind hier?", t: ["How old is the child here?", "यहाँको बच्चा कति वर्षको हो?"] },
+      { who: "Frau Berger", v: "w", de: "Das ist meine Tochter. Sie ist zehn.", t: ["That is my daughter. She is ten.", "त्यो मेरी छोरी हो। ऊ दश वर्षकी हो।"] },
+    ],
+    gist: { ask: ["Who is married?", "विवाहित को हो?"], o: [["Frau Berger", "फ्राउ बर्गर"], ["Paul", "पल"], ["Both", "दुवै"]] },
+    rule: { title: "der, die, das", text: ["Learn every noun together with its article. For people it is often easy: der Mann, der Sohn, die Frau, die Tochter. But das Kind is for a boy or a girl. Mann also means husband, and Frau also means wife.", "हरेक नाम आफ्नो आर्टिकलसँगै सिक्नुहोस्। व्यक्तिका लागि प्रायः सजिलो छ: der Mann, der Sohn, die Frau, die Tochter। तर das Kind छोरा वा छोरी दुवैका लागि हो। Mann को अर्थ श्रीमान् र Frau को अर्थ श्रीमती पनि हो।"], ex: ["*der* Sohn", "*die* Tochter", "*das* Kind"] },
+    tasks: [
+      { k: "hear", line: 2, ask: ["Is Paul married?", "पल विवाहित हो?"], o: [["No, he is single", "होइन, अविवाहित हो"], ["Yes, he is married", "हो, विवाहित हो"]], why: ["ledig means single, verheiratet means married.", "ledig अविवाहित, verheiratet विवाहित हो।"] },
+      { k: "hear", line: 5, ask: ["Which children does she have?", "उनका कुन छोराछोरी छन्?"], o: [["A daughter and a son", "एक छोरी र एक छोरा"], ["Two sons", "दुई छोरा"], ["Two daughters", "दुई छोरी"]], why: ["You hear: eine Tochter und einen Sohn.", "सुनिन्छ: eine Tochter und einen Sohn."] },
+      { k: "pick", de: "___ Kind ist zehn Jahre alt.", o: ["Das", "Der", "Die"], why: ["It is always das Kind, for a boy and for a girl.", "छोरा होस् वा छोरी, सधैँ das Kind हुन्छ।"] },
+      { k: "pick", de: "Das ist mein ___. Er heißt Peter.", o: ["Mann", "Frau", "Tochter"], why: ["mein and er show that it is a der word.", "mein र er ले यो der शब्द हो भन्ने देखाउँछन्।"] },
+      { k: "order", de: "Sind Sie verheiratet?", t: ["Are you married? (formal)", "तपाईं विवाहित हुनुहुन्छ?"], why: ["A yes or no question starts with the verb.", "हो वा होइन जवाफ आउने प्रश्न क्रियाबाट सुरु हुन्छ।"] },
+      { k: "write", a: ["Haben Sie Kinder"], t: ["Do you have children? (formal)", "तपाईंका छोराछोरी छन्?"], why: ["With Sie it is haben. Kinder is more than one Kind.", "Sie सँग haben हुन्छ। Kinder भनेको एकभन्दा बढी Kind हो।"] },
+    ],
+    say: { task: ["You are in an office. Say if you are married and if you have children.", "तपाईं कार्यालयमा हुनुहुन्छ। विवाहित हुनुहुन्छ कि, र छोराछोरी छन् कि भन्नुहोस्।"], help: ["Ich bin ledig.", "Ich bin verheiratet.", "Ich habe eine Tochter."], sample: "Ich bin verheiratet. Mein Mann heißt Hari. Wir haben eine Tochter." },
+    can: [["say if you are married", "विवाहित हो कि होइन भन्न"], ["talk about children", "छोराछोरीको कुरा गर्न"], ["answer questions for a form", "फारामका प्रश्नको जवाफ दिन"]],
+  },
+  {
+    at: "home",
+    title: "Der Hund heißt Momo",
+    place: ["Paul visits Maya. A dog runs to the door, and two children are playing.", "पल मायाको घर आउँछ। एउटा कुकुर ढोकामा दौडेर आउँछ, अनि दुई जना बच्चा खेलिरहेका छन्।"],
+    talk: [
+      { who: "Paul", v: "m", de: "Oh, ein Hund! Wie heißt er?", t: ["Oh, a dog! What is his name?", "ओहो, कुकुर! यसको नाम के हो?"] },
+      { who: "Maya", v: "w", de: "Er heißt Momo. Wir haben auch eine Katze.", t: ["His name is Momo. We also have a cat.", "यसको नाम मोमो हो। हाम्रो बिरालो पनि छ।"] },
+      { who: "Paul", v: "m", de: "Und wer ist das Mädchen?", t: ["And who is the girl?", "अनि त्यो केटी को हो?"] },
+      { who: "Maya", v: "w", de: "Das ist Anu. Der Junge heißt Ravi.", t: ["That is Anu. The boy's name is Ravi.", "त्यो अनु हो। केटाको नाम रवि हो।"] },
+      { who: "Paul", v: "m", de: "Wohnt ihr alle zusammen?", t: ["Do you all live together?", "तिमीहरू सबै सँगै बस्छौ?"] },
+      { who: "Maya", v: "w", de: "Ja! Hier ist man nie allein.", t: ["Yes! Here you are never alone.", "हो! यहाँ कोही कहिल्यै एक्लो हुँदैन।"] },
+    ],
+    gist: { ask: ["What is Maya's home like?", "मायाको घर कस्तो छ?"], o: [["Full of people and animals", "मान्छे र जनावरले भरिएको"], ["Quiet and empty", "शान्त र खाली"], ["Very new", "एकदम नयाँ"]] },
+    rule: { title: "ein Hund, er. eine Katze, sie", text: ["When you talk about something for the first time, say ein for der and das words and eine for die words. After that you can say er for der, sie for die and es for das words. So a dog is er and a cat is sie.", "कुनै कुराको पहिलो पटक चर्चा गर्दा der र das शब्दसँग ein, die शब्दसँग eine भनिन्छ। त्यसपछि der का लागि er, die का लागि sie, das का लागि es भन्न सकिन्छ। त्यसैले Hund का लागि er, Katze का लागि sie हुन्छ।"], ex: ["Das ist *ein* Hund. *Er* heißt Momo.", "Das ist ein*e* Katze. *Sie* ist alt."] },
+    tasks: [
+      { k: "hear", line: 2, ask: ["Which animals does the family have?", "परिवारसँग कुन जनावर छन्?"], o: [["A dog and a cat", "कुकुर र बिरालो"], ["Two dogs", "दुई कुकुर"], ["Only a cat", "बिरालो मात्र"]], why: ["Momo is the dog, and there is also eine Katze.", "Momo कुकुर हो, अनि eine Katze पनि छ।"] },
+      { k: "pick", de: "Das ist ___ Katze.", o: ["eine", "ein"], why: ["die Katze is a die word, so eine.", "die Katze die शब्द हो, त्यसैले eine।"] },
+      { k: "pick", de: "Der Hund ist nett. ___ heißt Momo.", o: ["Er", "Sie", "Es"], why: ["der Hund, so you say er.", "der Hund, त्यसैले er भनिन्छ।"] },
+      { k: "pick", de: "Ravi ist ein ___.", o: ["Junge", "Mädchen", "Oma"], why: ["der Junge is a boy, das Mädchen is a girl.", "der Junge केटा, das Mädchen केटी हो।"] },
+      { k: "order", de: "Wir wohnen alle zusammen.", t: ["We all live together.", "हामी सबै सँगै बस्छौँ।"], why: ["The verb wohnen is in second place.", "wohnen क्रिया दोस्रो स्थानमा आउँछ।"] },
+      { k: "write", a: ["Ich wohne allein"], t: ["I live alone.", "म एक्लै बस्छु।"], why: ["allein means alone, zusammen means together.", "allein एक्लै, zusammen सँगै हो।"] },
+    ],
+    say: { task: ["Say who lives in your home. Do you have a dog or a cat?", "तपाईंको घरमा को-को बस्छन् भन्नुहोस्। कुकुर वा बिरालो छ?"], help: ["Wir wohnen zusammen.", "Ich wohne allein.", "Wir haben einen Hund."], sample: "Wir wohnen alle zusammen. Wir haben einen Hund und eine Katze. Der Hund heißt Momo." },
+    can: [["say who you live with", "कोसँग बस्नुहुन्छ भन्न"], ["talk about a dog or a cat", "कुकुर वा बिरालोको कुरा गर्न"], ["use er and sie for things and animals", "वस्तु र जनावरका लागि er र sie प्रयोग गर्न"]],
+  },
+  {
+    at: "evening",
+    title: "Alles Gute zum Geburtstag!",
+    place: ["It is Maya's birthday. In the evening Anil brings his friend Paul along.", "आज मायाको जन्मदिन हो। साँझ अनिल आफ्नो साथी पललाई लिएर आउँछन्।"],
+    talk: [
+      { who: "Anil", v: "m", de: "Alles Gute zum Geburtstag, Maya!", t: ["Happy birthday, Maya!", "जन्मदिनको शुभकामना, माया!"] },
+      { who: "Maya", v: "w", de: "Danke! Das ist meine Freundin Lena.", t: ["Thank you! This is my friend Lena.", "धन्यवाद! यो मेरी साथी लेना हो।"] },
+      { who: "Anil", v: "m", de: "Hallo Lena! Paul ist mein Freund.", t: ["Hello Lena! Paul is my friend.", "नमस्ते लेना! पल मेरो साथी हो।"] },
+      { who: "Lena", v: "w", de: "Paul, was bist du von Beruf?", t: ["Paul, what is your job?", "पल, तिम्रो पेसा के हो?"] },
+      { who: "Paul", v: "m", de: "Ich bin Koch. Ich arbeite in Kathmandu.", t: ["I am a cook. I work in Kathmandu.", "म भान्से हुँ। म काठमाडौँमा काम गर्छु।"] },
+      { who: "Lena", v: "w", de: "Du bist noch jung und schon Koch? Super!", t: ["You are still young and already a cook? Great!", "तिमी अझै युवा छौ, अनि भान्से भइसक्यौ? राम्रो!"] },
+    ],
+    gist: { ask: ["Why do they meet?", "उनीहरू किन भेट्छन्?"], o: [["It is Maya's birthday", "मायाको जन्मदिन हो"], ["They go to work", "उनीहरू काममा जान्छन्"], ["Paul is leaving", "पल जाँदै छ"]] },
+    rule: { title: "Freund, Freundin and jobs", text: ["Many words for women end in -in: der Freund, die Freundin, der Lehrer, die Lehrerin. For your job you say Ich bin Koch, without ein. Arbeiten gets an extra e: du arbeitest, er arbeitet.", "महिलाका लागि धेरै शब्दको अन्त्यमा -in आउँछ: der Freund, die Freundin, der Lehrer, die Lehrerin। पेसा भन्दा ein चाहिँदैन: Ich bin Koch। arbeiten मा थप e आउँछ: du arbeitest, er arbeitet।"], ex: ["die Freund*in*", "Ich *bin Koch*.", "Paul arbeit*et* in Kathmandu."] },
+    tasks: [
+      { k: "hear", line: 1, ask: ["When do you say this?", "यो कहिले भनिन्छ?"], o: [["On a birthday", "जन्मदिनमा"], ["In the morning", "बिहान"], ["When you leave", "बिदा हुँदा"]], why: ["Geburtstag is a birthday.", "Geburtstag को अर्थ जन्मदिन हो।"] },
+      { k: "pick", de: "Lena ist meine ___.", o: ["Freundin", "Freund", "Bruder"], why: ["Lena is a woman, so Freundin with -in.", "लेना महिला हुन्, त्यसैले -in सहित Freundin।"] },
+      { k: "hear", line: 5, ask: ["What is Paul's job?", "पलको पेसा के हो?"], o: [["Cook", "भान्से"], ["Teacher", "शिक्षक"], ["Doctor", "डाक्टर"]], why: ["Koch is a cook.", "Koch को अर्थ भान्से हो।"] },
+      { k: "pick", de: "Paul ___ in Kathmandu.", o: ["arbeitet", "arbeite", "arbeitest"], why: ["With a name the ending is -t, and here an extra e comes before it.", "नामसँग अन्त्यमा -t आउँछ, यहाँ त्यसअघि थप e पनि आउँछ।"] },
+      { k: "order", de: "Was bist du von Beruf?", t: ["What is your job? (to a friend)", "तिम्रो पेसा के हो?"], why: ["Question word, verb, person. von Beruf comes at the end.", "प्रश्नवाचक शब्द, क्रिया, व्यक्ति। von Beruf अन्त्यमा आउँछ।"] },
+      { k: "write", a: ["Alles Gute zum Geburtstag"], t: ["Happy birthday!", "जन्मदिनको शुभकामना!"], why: ["Learn it as one piece: Alles Gute zum Geburtstag!", "यसलाई एउटै वाक्यांशका रूपमा सिक्नुहोस्: Alles Gute zum Geburtstag!"] },
+    ],
+    say: { task: ["Introduce a friend: name, age and job.", "एक जना साथीलाई चिनाउनुहोस्: नाम, उमेर र पेसा।"], help: ["Das ist mein Freund …", "Das ist meine Freundin …", "Er arbeitet in …"], sample: "Das ist mein Freund Paul. Er ist noch jung. Er ist Koch und arbeitet in Kathmandu." },
+    can: [["wish somebody a happy birthday", "जन्मदिनको शुभकामना दिन"], ["introduce a friend", "साथीलाई चिनाउन"], ["ask about a job and say yours", "पेसा सोध्न र आफ्नो भन्न"]],
+  },
+];
+
+/** The two people in the picture: the learner of the story on the left, the first other speaker on the right. */
+export function pair(l: Lesson): [left: string, right: string] {
+  const left = ["Anil", "Maya", "Paul"].find((w) => l.talk.some((x) => x.who === w))!;
+  return [left, l.talk.find((x) => x.who !== left)!.who];
+}
+
 /** The lessons of a stage, by its number on the platform. Stages that are not here still have separate steps. */
-export const LESSONS: Record<number, Lesson[]> = { 101: STAGE_101 };
+export const LESSONS: Record<number, Lesson[]> = { 101: STAGE_101, 102: STAGE_102, 103: STAGE_103 };
 export const lineKey = (stage: number, lesson: number, line: number) => `le/${stage}-${lesson + 1}-${line + 1}`; // lesson and line from 0
-export const LESSON_DIALOGUES: Record<string, Line[]> = Object.fromEntries(Object.entries(LESSONS).flatMap(([n, ls]) => ls.flatMap((l, i) => l.talk.map((x, k) => [lineKey(Number(n), i, k), [[x.v, x.de]] as Line[]]))));
+const VOICES: Record<string, Line[0]> = { "Frau Berger": "b", Lena: "l" }; // so that three women do not sound the same
+export const LESSON_DIALOGUES: Record<string, Line[]> = Object.fromEntries(Object.entries(LESSONS).flatMap(([n, ls]) => ls.flatMap((l, i) => l.talk.map((x, k) => [lineKey(Number(n), i, k), [[VOICES[x.who] ?? x.v, x.de]] as Line[]]))));

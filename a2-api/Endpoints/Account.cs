@@ -83,6 +83,13 @@ public static partial class Account
             return new { me = View(u), recovery = code };
         });
         api.MapPost("auth/logout", async (Me me) => { await me.End(); return new { ok = true }; });
+        // answers per day, for the student's own profile
+        api.MapGet("me/days", async (Db db, Me me) =>
+        {
+            var u = await me.Need();
+            var from = Clock.Today - 200;
+            return new { days = await db.Activity.Where(a => a.UserId == u.Id && a.Day > from).GroupBy(a => a.Day).Select(g => new { d = g.Key, n = g.Sum(a => a.Answers) }).ToListAsync() };
+        });
         api.MapGet("me", async (Db db, Me me) =>
         {
             var u = await me.Find();

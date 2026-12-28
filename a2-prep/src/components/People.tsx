@@ -52,6 +52,12 @@ function Backdrop({ place }: { place: Place }) {
     <circle cx="106" cy="76" r="34" fill="#fff" stroke="#12312c" strokeWidth="6" /><path d="M106 76V54M106 76H122" stroke="#12312c" strokeWidth="5" strokeLinecap="round" />
     <rect x="502" y="44" width="92" height="64" rx="4" fill="#ffd84a" /><rect x="508" y="50" width="80" height="52" rx="2" fill="none" stroke="#12312c" strokeWidth="3" /><text x="548" y="84" textAnchor="middle" fontSize="22" fontWeight="700" fill="#12312c" fontFamily="var(--font-title)">Büro</text>
   </>;
+  if (place === "home") return <>
+    <rect width="640" height="300" fill="#ecd9c6" /><rect y="196" width="640" height="104" fill="#a9674a" />
+    {[[226, 34, 92, 74], [334, 34, 80, 100], [226, 122, 92, 56]].map(([x, y, w, h], k) => <g key={k}><rect x={x} y={y} width={w} height={h} fill="#fff" stroke="#8a4f33" strokeWidth="6" />{[0.32, 0.68].map((m, j) => <g key={m} fill={["#2f7f6b", "#c9412f", "#3f6f9c", "#f0a92e"][(k + j) % 4]}><path d={`M${x + w * m - 13} ${y + h - 4}q13-30 26 0z`} /><circle cx={x + w * m} cy={y + h - 27} r="8" fill="#c98d5e" /></g>)}</g>)}
+    <rect x="40" y="48" width="104" height="96" fill="#bfe0e8" stroke="#8a4f33" strokeWidth="7" /><path d="M44 140 78 88 98 116 112 100 140 140Z" fill="#7fb0c4" /><path d="M30 40H70Q66 100 34 150H30ZM154 40H114Q118 100 150 150H154Z" fill="#c9412f" />
+    <path d="M556 196V92" stroke="#8a4f33" strokeWidth="6" /><path d="M526 96 540 50H572L586 96Z" fill="#ffd84a" />
+  </>;
   return <>
     <rect width="640" height="300" fill="#1b3450" /><circle cx="520" cy="58" r="28" fill="#f3ecd2" /><path d="M0 190 110 90 180 150 270 70 380 170 460 120 640 210V300H0Z" fill="#2c4f68" />
     {[[30, 110, 96], [140, 130, 80], [232, 96, 70], [312, 124, 88], [410, 104, 78], [498, 128, 100]].map(([x, y, w], k) => <g key={x}><path d={`M${x} ${y + 60}h${w}v140h-${w}z`} fill={k % 2 ? "#5d6f7a" : "#6f6a66"} /><path d={`M${x - 6} ${y + 60}l${w / 2 + 6}-44 ${w / 2 + 6} 44z`} fill="#5b2f2b" /><path d={`M${x + 14} ${y + 76}h16v20h-16zM${x + w - 30} ${y + 76}h16v20h-16z`} fill="#ffd36b" /></g>)}

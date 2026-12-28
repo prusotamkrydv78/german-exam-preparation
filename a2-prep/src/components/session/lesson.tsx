@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { Check, CircleAlert, Play, Volume2, X } from "lucide-react";
 import { parts } from "@/data/core";
-import { LESSONS, lineKey, type Pair, type Task } from "@/data/lessons";
+import { LESSONS, lineKey, pair, type Pair, type Task } from "@/data/lessons";
 import { inLevel } from "@/data/levels";
 import { levelWords, stageWords } from "@/data/path";
 import { levelOf } from "@/data/levels";
@@ -12,6 +12,7 @@ import { checkText, type Verdict } from "@/lib/answer";
 import { sayLine, stopAudio } from "@/lib/audio";
 import { finish } from "@/lib/path";
 import { useMe } from "@/lib/me";
+import { useGuest } from "@/lib/plan";
 import { lang } from "@/lib/settings";
 import { shuffle } from "@/lib/speak";
 import { Face, Meeting } from "../People";
@@ -70,11 +71,11 @@ export function Scene({ stage, i, onNext }: { stage: number; i: number; onNext: 
   const [options] = useState(() => shuffle(l.gist.o));
   const [picked, setPicked] = useState<Pair | null>(null);
   const right = l.gist.o[0];
-  // Anil stands on the left. On the right is the last other person who spoke, or the first one who will.
-  const others = l.talk.slice(0, now === null ? 0 : now + 1).filter((x) => x.who !== "Anil"), partner = (others.at(-1) ?? l.talk.find((x) => x.who !== "Anil")!).who;
+  // Anil stands on the left when he is there. On the right is the last other person who spoke, or the first one who will.
+  const two = pair(l), partner = l.talk.slice(0, now === null ? 0 : now + 1).filter((x) => x.who !== two[0]).at(-1)?.who ?? two[1];
   return (
     <Frame how={l.title} foot={started && <Go onClick={onNext} disabled={!picked}>Continue</Go>}>
-      <Meeting place={l.at} left="Anil" right={partner} now={now === null ? null : l.talk[now].who} />
+      <Meeting place={l.at} left={two[0]} right={partner} now={now === null ? null : l.talk[now].who} />
       <Two t={l.place} className="mt-4 text-lg leading-snug" />
       <button onClick={() => { setStarted(true); void play(); }} className={`${started ? btn.secondary : `${btn.primary} h-14 text-lg`} mt-5 w-full`}><Play size={18} aria-hidden />{now !== null ? `${l.talk[now].who} is speaking` : started ? "Listen again" : "Play the dialogue"}</button>
       {!started && <p className="mt-3 text-center text-muted">You don&apos;t have to understand every word</p>}
@@ -100,7 +101,7 @@ export function Read({ stage, i, onNext }: { stage: number; i: number; onNext: (
       </div>
       <ul className="space-y-4">
         {l.talk.map((x, k) => {
-          const me = x.who === "Anil";
+          const me = x.who === pair(l)[0];
           return (
             <li key={k} className={`flex items-end gap-2.5 ${me ? "" : "flex-row-reverse"}`}>
               <Face who={x.who} />
@@ -251,19 +252,20 @@ export function SayIt({ stage, i, onNext }: { stage: number; i: number; onNext: 
 }
 
 export function LessonEnd({ cfg, right, total, slips, onClose, onOpen }: { cfg: SessionConfig; right: number; total: number; slips: number; onClose: () => void; onOpen: (c: SessionConfig) => void }) {
-  const { stage, i } = cfg.lesson!, l = LESSONS[stage][i], me = useMe();
+  const { stage, i } = cfg.lesson!, l = LESSONS[stage][i], me = useMe(), guest = useGuest();
   useEffect(() => finish(stage, `l${i + 1}`), [stage, i]);
   // the train leaves the stop of the last lesson and arrives at the one of this lesson
   const [at, setAt] = useState(i / LESSONS[stage].length);
   useEffect(() => { const t = setTimeout(() => setAt((i + 1) / LESSONS[stage].length), 350); return () => clearTimeout(t); }, [stage, i]);
   return (
-    <Frame how="Now you can" foot={<Foot><button onClick={onClose} className={`${btn.secondary} flex-1`}>Done</button>{cfg.next ? <button autoFocus onClick={() => onOpen(cfg.next!.config())} className={`${btn.primary} flex-[2]`}>{cfg.next.label}</button> : <Link href={`/learn/${stage}/grammar`} className={`${btn.primary} flex-[2]`}>Check yourself</Link>}</Foot>}>
+    <Frame how="Now you can" foot={<Foot><button onClick={onClose} className={`${btn.secondary} flex-1`}>Done</button>{guest ? <Link href={`/join?next=/learn/${stage}`} className={`${btn.primary} flex-[2]`}>Save and go on</Link> : cfg.next ? <button autoFocus onClick={() => onOpen(cfg.next!.config())} className={`${btn.primary} flex-[2]`}>{cfg.next.label}</button> : <Link href={`/learn/${stage}/grammar`} className={`${btn.primary} flex-[2]`}>Check yourself</Link>}</Foot>}>
       <Trip at={at} from="Hallo" to={`Stage ${inLevel(stage)}`} className="-mt-1 aspect-[16/6] rounded-xl" />
       <ul className="mt-5 divide-y divide-line border-y border-line">
         {l.can.map((c) => <li key={c[0]} className="flex gap-3 py-3.5"><Check size={20} strokeWidth={2} className="mt-0.5 shrink-0 text-good" aria-hidden /><Two t={c} className="text-lg" /></li>)}
       </ul>
       <p className="mt-5 text-muted">{right} of {total} right on the first try. The words come back tomorrow{slips > 0 ? `, and ${slips === 1 ? "the exercise you missed comes" : "the exercises you missed come"} back in a later lesson` : ""}.</p>
-      {!me && <div className="mt-5 rounded-xl border-2 border-ink p-4 text-center"><Two t={["Your progress is only on this device. Save it with a free account.", "तपाईंको प्रगति यही उपकरणमा मात्र छ। निःशुल्क खाता बनाएर सेभ गर्नुहोस्।"]} /><Link href={`/join?next=/learn/${stage}`} className={`${btn.secondary} mt-3`}>Create an account</Link></div>}
+      {guest && <p className="mt-5 text-lg font-medium">The next lesson opens with a free account. No email and no phone number.</p>}
+      {!me && !guest && <div className="mt-5 rounded-xl border-2 border-ink p-4 text-center"><Two t={["Your progress is only on this device. Save it with a free account.", "तपाईंको प्रगति यही उपकरणमा मात्र छ। निःशुल्क खाता बनाएर सेभ गर्नुहोस्।"]} /><Link href={`/join?next=/learn/${stage}`} className={`${btn.secondary} mt-3`}>Create an account</Link></div>}
       <p className="mt-2 text-sm text-muted">Lesson {i + 1} of {LESSONS[stage].length} in stage {inLevel(stage)}</p>
     </Frame>
   );

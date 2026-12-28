@@ -4,7 +4,7 @@
 import type { Gloss, Question } from "./lesen";
 import { HOEREN_A1 } from "./hoeren.a1";
 
-export type Line = ["m" | "w", string]; // a man or a woman speaks
+export type Line = ["m" | "w" | "b" | "l", string]; // a man, a woman, Frau Berger or Lena speaks
 export type Track = { id: string; lines: Line[] };
 export type Pic = { key: string; icon: string; label: string };
 export type HoerenQuestion = Question & { track: string; pics?: Pic[] };

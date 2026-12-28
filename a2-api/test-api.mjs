@@ -232,6 +232,18 @@ await test("removed members stay out; deleting an account hands the group on", a
   assert.equal((await b("me/delete", { password: P })).s, 200);
   assert.equal((await c("me/delete", { password: P })).s, 200);
 });
+await test("the plan is saved, and only the student sees the own days", async () => {
+  const s = student(), o = student(), day = Math.floor((Date.now() + 20_700_000) / 86_400_000), put = (i, d) => ({ k: "s", i, d, t: Date.now() });
+  await join(s, "pla"); await join(o, "plb");
+  await s("sync", { since: 0, device: "d1", days: [{ d: day, n: 12 }], items: [put("goal", "work"), put("minutes", "10"), put("days", "1357"), put("pace", "5")] });
+  await s("sync", { since: 0, device: "d2", days: [{ d: day, n: 5 }], items: [put("goal", "money"), put("minutes", "11"), put("days", "71")].map((x) => ({ ...x, t: x.t + 5000 })) });
+  const got = (await s("sync", { since: 0 })).items;
+  assert.deepEqual(["goal", "minutes", "days", "pace"].map((i) => got.find((x) => x.i === i)?.d), ["work", "10", "1357", "5"]);
+  assert.deepEqual((await s("me/days")).days, [{ d: day, n: 17 }]);
+  assert.deepEqual((await o("me/days")).days, []);
+  assert.equal((await student()("me/days")).s, 401);
+  for (const x of [s, o]) assert.equal((await x("me/delete", { password: P })).s, 200);
+});
 await test("password guessing is stopped", async () => {
   const s = student(); let last;
   for (let i = 0; i < 11; i++) last = await s("auth/login", { username: "nobody" + run, password: "x" });

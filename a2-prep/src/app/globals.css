@@ -252,7 +252,8 @@ button:not(:disabled) {
 /* The product page: no app menu for visitors, and never shown to students while the page wakes up. */
 html[data-student] .landing:not(.landing-on),
 html:not([data-student]) body:has(.landing) .app-chrome,
-body:has(.landing-on) .app-chrome {
+body:has(.landing-on) .app-chrome,
+body:has(.bare) .app-chrome {
   display: none;
 }
 

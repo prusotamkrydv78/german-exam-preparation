@@ -8,12 +8,14 @@ import { LESSONS, lineKey, type Pair } from "@/data/lessons";
 import { LEVELS, type LevelId } from "@/data/levels";
 import { levelWords } from "@/data/path";
 import { sayLine, stopAudio } from "@/lib/audio";
+import { hoerenId } from "@/data/hoeren";
 import { setLevel } from "@/lib/level";
 import { useMe } from "@/lib/me";
-import { INTERVALS } from "@/lib/schedule";
 import { lang } from "@/lib/settings";
 import { SITE } from "@/lib/site";
+import { Meeting } from "./People";
 import Scene from "./Scene";
+import { ArticleCard } from "./Try";
 import { Two } from "./session/lesson";
 import { btn } from "./ui";
 
@@ -36,8 +38,9 @@ export default function Landing({ shown }: { shown: boolean }) {
     <div className={`landing ${shown ? "landing-on" : ""} -mb-12`}>
       <Top />
       <Hero />
+      <Game />
+      <Story />
       <Levels />
-      <How />
       <ExamPart />
       <Questions />
       <End />
@@ -76,11 +79,11 @@ function Hero() {
           <h1 className="text-[3.25rem] font-extrabold leading-[0.95] tracking-[-0.035em] text-balance sm:text-7xl lg:text-[4.75rem]">Learn German, explained in Nepali</h1>
           <p lang="ne" className="mt-5 text-2xl font-medium leading-snug">जर्मन भाषा सिक्नुहोस्, नेपालीमा बुझेर।</p>
           <p className="mt-3 max-w-[44ch] text-lg leading-relaxed"><One t={[`From your first Hallo to the A2 exam: ${stages} stages and ${words} words with sound. Free, without advertisements.`, `पहिलो Hallo देखि A2 परीक्षासम्म: ${stages} चरण र आवाजसहित ${words} शब्द। निःशुल्क, विज्ञापन बिना।`]} /></p>
-          <a href="#start" className={`${btn.primary} mt-6 h-14 px-8 text-lg`}><One t={["Start learning", "सिक्न सुरु गर्नुहोस्"]} /></a>
+          <div className="mt-6 flex flex-col gap-x-6 gap-y-2 sm:flex-row sm:items-center"><Link href="/try/lesson" className={btn.go}><One t={["Try your first lesson", "पहिलो पाठ गरेर हेर्नुहोस्"]} /></Link><Link href="/try/level" className="flex h-11 items-center justify-center text-lg font-medium underline underline-offset-4"><One t={["What is my level?", "मेरो तह कुन हो?"]} /></Link></div>
         </div>
         <Talk onRight={leave} />
       </div>
-      <div id="trip" className="lg:-mt-28"><Scene at={at} from="Kathmandu" to="Berlin" className="h-56 sm:aspect-[16/4.6] sm:h-auto [&&]:bg-transparent" /></div>
+      <div id="trip" className="lg:-mt-16"><Scene at={at} from="Kathmandu" to="Berlin" className="h-56 sm:aspect-[16/4.6] sm:h-auto [&&]:bg-transparent" /></div>
     </section>
   );
 }
@@ -113,7 +116,7 @@ function Talk({ onRight }: { onRight: () => void }) {
       <div aria-live="polite" className="mt-4 min-h-20">
         {!picked && <p className="text-muted"><One t={["Give the right answer and the train leaves", "सही जवाफ दिनुहोस्, रेल चल्छ"]} /></p>}
         {note && <div key={picked} className="rise"><Two t={note} className="text-lg leading-relaxed" />
-          {right && <button onClick={() => { setLevel("a1"); router.push("/learn/101"); }} className={`${btn.primary} mt-4`}><One t={["Go on with lesson 1", "पाठ १ मा जानुहोस्"]} /></button>}
+          {right && <button onClick={() => { setLevel("a1"); router.push("/try/lesson"); }} className={`${btn.primary} mt-4`}><One t={["Go on with lesson 1", "पाठ १ मा जानुहोस्"]} /></button>}
         </div>}
       </div>
     </div>
@@ -154,69 +157,52 @@ function Levels() {
   );
 }
 
-const FORMS: [string, string, string][] = [["ich", "e", "म"], ["du", "st", "तिमी"], ["Maya", "t", "माया"], ["wir", "en", "हामी"]];
-/** The visitor changes the person and sees the ending change. */
-function Endings() {
+/** A round of the real game, without the clock. */
+function Game() {
+  const words = levelWords("a1").filter((w) => ["Apfel", "Lampe", "Kind", "Tisch", "Milch", "Haus"].includes(w.word));
   const [i, setI] = useState(0);
-  const [who, end] = FORMS[i];
-  return (
-    <div className="rounded-xl bg-surface p-6 sm:p-8">
-      <div role="group" aria-label="Person" className="flex flex-wrap gap-2">
-        {FORMS.map(([w, , ne], k) => <button key={w} onClick={() => setI(k)} aria-pressed={i === k} className={`flex min-h-12 items-baseline gap-2 rounded-lg px-4 pt-2.5 transition-colors ${i === k ? "bg-ink text-paper" : "bg-tint hover:bg-line"}`}><span lang="de" className="font-serif text-lg font-medium">{w}</span><span lang="ne" className="text-sm">{ne}</span></button>)}
-      </div>
-      <p lang="de" aria-live="polite" className="mt-8 font-serif text-4xl font-medium leading-tight sm:text-5xl">{who[0].toUpperCase() + who.slice(1)} wohn<mark key={i} className="rise inline-block rounded-md bg-mark px-1.5 text-on-mark">{end}</mark> in Kathmandu.</p>
-      <p lang="ne" className="mt-5 text-lg text-muted">व्यक्ति बदलिँदा क्रियाको अन्त्य बदलिन्छ।</p>
-    </div>
-  );
-}
-
-/** The card box, to try: a word that was known moves on, a forgotten one starts again. */
-function Boxes() {
-  const days = INTERVALS.slice(1, 6);
-  const [box, setBox] = useState(0);
-  return (
-    <div className="rounded-xl bg-surface p-6 sm:p-8">
-      <div className="relative">
-        <ol className="grid grid-cols-5 gap-1.5 sm:gap-2" aria-label="Days until the word comes back">
-          {days.map((d, i) => <li key={d} className={`flex h-40 flex-col justify-end rounded-lg p-2 sm:p-3 ${i === box ? "bg-mark text-on-mark" : "bg-tint"} transition-colors`}><span className="font-sign text-2xl font-bold leading-none sm:text-3xl">{d}</span><span className="text-sm">{d === 1 ? "day" : "days"}</span></li>)}
-        </ol>
-        <div className="pointer-events-none absolute left-0 top-3 w-1/5 px-1 transition-transform duration-500 sm:px-2" style={{ transform: `translateX(${box * 100}%)` }}>
-          <div className="rounded-md border border-line bg-surface px-1 py-2.5 text-center text-ink shadow-[0_3px_10px_rgb(18_49_44/0.18)]"><span lang="de" className="block font-serif text-base font-semibold sm:text-xl">Land</span><span lang="ne" className="block text-sm text-muted">देश</span></div>
-        </div>
-      </div>
-      <p aria-live="polite" className="mt-5 text-lg"><One t={[`This word comes back ${days[box] === 1 ? "tomorrow" : `in ${days[box]} days`}`, `यो शब्द ${days[box] === 1 ? "भोलि" : `${days[box]} दिनमा`} फर्कन्छ`]} /></p>
-      <div className="mt-4 flex gap-3">
-        <button onClick={() => setBox(0)} className={`${btn.secondary} flex-1`}><One t={["Forgot it", "बिर्सेँ"]} /></button>
-        <button onClick={() => setBox(Math.min(4, box + 1))} className={`${btn.primary} flex-1`}><One t={["I knew it", "थाहा थियो"]} /></button>
-      </div>
-    </div>
-  );
-}
-
-function How() {
+  const [picked, setPicked] = useState<string | null>(null);
   return (
     <section className="bg-tint py-16 sm:py-24">
-      <div className={`${wrap} space-y-16 sm:space-y-24`}>
-        <div className="grid items-center gap-8 md:grid-cols-[1fr_1.25fr] md:gap-14">
-          <div>
-            <Head t={["Tap a person and watch the verb", "व्यक्ति थिच्नुहोस्, क्रिया हेर्नुहोस्"]} />
-            <Two t={["You see how German works before you read the rule. Every rule is explained in Nepali, and a mistake in a lesson shows you the reason.", "नियम पढ्नुअघि नै जर्मन कसरी चल्छ देखिन्छ। हरेक नियम नेपालीमा बुझाइएको छ, र पाठमा गल्ती भएमा कारण देखिन्छ।"]} className="mt-4 text-lg leading-relaxed" />
-          </div>
-          <Endings />
+      <div className={`${wrap} grid items-center gap-8 md:grid-cols-[1fr_1.15fr] md:gap-16`}>
+        <div>
+          <Head t={["der, die or das? Guess", "der, die कि das? अनुमान गर्नुहोस्"]} />
+          <Two t={["Every German noun has an article and, here, a colour. So you remember both together.", "हरेक जर्मन नामको एउटा आर्टिकल हुन्छ, र यहाँ एउटा रङ पनि। त्यसैले दुवै सँगै सम्झिन्छ।"]} className="mt-4 text-lg leading-relaxed" />
+          <Link href="/try/artikel" className={`${btn.secondary} mt-6 h-14 text-lg`}><One t={["Play for one minute", "एक मिनेट खेल्नुहोस्"]} /></Link>
         </div>
-        <div className="grid items-center gap-8 md:grid-cols-[1.25fr_1fr] md:gap-14">
-          <div className="md:order-2">
-            <Head t={["Words come back before you forget them", "बिर्सनुअघि नै शब्द फर्कन्छन्"]} />
-            <Two t={["Know a word, and it returns later and later. Forget it, and it starts again tomorrow.", "शब्द याद भए त्यो झन् ढिलो फर्कन्छ। बिर्सिए भोलिबाट फेरि सुरु हुन्छ।"]} className="mt-4 text-lg leading-relaxed" />
-          </div>
-          <Boxes />
+        <div>
+          <ArticleCard w={words[i]} picked={picked} onPick={setPicked} />
+          <div className="mt-3 h-12">{picked && <button onClick={() => { setPicked(null); setI((i + 1) % words.length); }} className={`${btn.primary} w-full`}><One t={["Next word", "अर्को शब्द"]} /></button>}</div>
         </div>
       </div>
     </section>
   );
 }
 
+/** The five lessons of the first stage, as they look in the course. */
+function Story() {
+  return (
+    <section className="overflow-hidden py-16 sm:py-24">
+      <div className={wrap}>
+        <Head t={["Every lesson is a small scene", "हरेक पाठ एउटा सानो दृश्य हो"]} />
+        <Two t={["You listen to Anil and Maya, learn a few words from it, and then say it yourself.", "अनिल र मायाको कुरा सुन्नुहोस्, त्यसबाट केही शब्द सिक्नुहोस्, अनि आफैँ भन्नुहोस्।"]} className="mt-4 max-w-[52ch] text-lg leading-relaxed" />
+      </div>
+      <ol tabIndex={0} aria-label="Lessons of stage 1" className="mt-9 flex snap-x gap-5 overflow-x-auto px-4 pb-4 sm:px-[max(2rem,calc((100vw-72rem)/2+2rem))]">
+        {LESSONS[101].map((l, i) => (
+          <li key={l.title} className="w-[82vw] max-w-md shrink-0 snap-center">
+            <Meeting place={l.at} left="Anil" right={l.talk.find((x) => x.who !== "Anil")!.who} now={null} />
+            <p lang="de" className="mt-4 font-serif text-2xl font-medium leading-tight">{i + 1}. {l.title}</p>
+            <p className="mt-1 text-lg leading-snug text-muted"><One t={l.can[0]} /></p>
+          </li>
+        ))}
+      </ol>
+      <div className={`${wrap} mt-6`}><Link href="/try/lesson" className={btn.go}><One t={["Try lesson 1", "पाठ १ गरेर हेर्नुहोस्"]} /></Link></div>
+    </section>
+  );
+}
+
 function ExamPart() {
+  const audio = LEVELS[0].hoeren[0];
   const count = (k: "lesen" | "hoeren") => LEVELS.reduce((s, l) => s + l[k].reduce((n, t) => n + t.sets.length, 0), 0);
   const stages = LEVELS.reduce((s, l) => s + l.stages.length, 0);
   const rows: [string, Pair, string][] = [
@@ -231,8 +217,9 @@ function ExamPart() {
       <div>
         <Head t={["All four parts of the exam", "परीक्षाका चारै भाग"]} />
         <Two t={["Each level has one complete practice exam with a clock and points.", "हरेक तहमा समय र अङ्कसहित एउटा पूरा अभ्यास परीक्षा छ।"]} className="mt-4 text-lg leading-relaxed" />
+        <Link href={`/${hoerenId(audio.slug, audio.sets[0].slug)}`} className="mt-7 inline-flex min-h-14 items-center rounded-lg bg-white px-7 text-lg font-semibold text-[#12312c]"><One t={["Try a listening task", "सुन्ने अभ्यास गरेर हेर्नुहोस्"]} /></Link>
       </div>
-      <dl className="divide-y divide-white/20 border-y border-white/20">
+      <dl className="self-start divide-y divide-white/20 border-y border-white/20">
         {rows.map(([name, t, n]) => (
           <div key={name} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 py-5 sm:grid-cols-[11rem_1fr_auto]">
             <dt lang="de" className="font-serif text-3xl font-medium text-mark">{name}</dt>
@@ -249,7 +236,7 @@ function ExamPart() {
 function Questions() {
   const all: [Pair, Pair][] = [
     [["What does it cost?", "कति पर्छ?"], ["Nothing. There are no advertisements either.", "निःशुल्क छ। विज्ञापन पनि छैन।"]],
-    [["Do I need an account?", "खाता चाहिन्छ?"], ["No. Without one, your progress stays in this browser. With a free account it follows you to every device, and you can join groups. We don't ask for an email or phone number.", "चाहिँदैन। खाता नभए प्रगति यही ब्राउजरमा रहन्छ। निःशुल्क खाता बनाए जुनसुकै उपकरणमा पाइन्छ र समूहमा सहभागी हुन सकिन्छ। इमेल वा फोन नम्बर मागिँदैन।"]],
+    [["Do I need an account?", "खाता चाहिन्छ?"], ["Not to try it: lesson 1, the words and the exam tasks are open. From lesson 2 you need a free account, so your progress is safe on every device. We don't ask for an email or phone number.", "हेर्नका लागि चाहिँदैन: पाठ १, शब्द र परीक्षाका अभ्यास खुला छन्। पाठ २ देखि निःशुल्क खाता चाहिन्छ, ताकि तपाईंको प्रगति हरेक उपकरणमा सुरक्षित रहोस्। इमेल वा फोन नम्बर माग्दैनौँ।"]],
     [["Does it work without internet?", "इन्टरनेट बिना चल्छ?"], ["Yes, after you save the lessons and the sound once in Settings. Groups and the community need internet.", "चल्छ, Settings मा गएर पाठ र आवाज एक पटक सेभ गरेपछि। समूह र समुदायका लागि इन्टरनेट चाहिन्छ।"]],
     [["Has a teacher checked the texts?", "शिक्षकले पाठ जाँचेका छन्?"], ["Not yet. If something looks wrong, please tell us with the report button on the word cards.", "अझै छैन। कुनै कुरा गलत लागेमा शब्द कार्डमा भएको रिपोर्ट बटनबाट भन्नुहोस्।"]],
     [["Do you belong to the Goethe-Institut?", "यो Goethe-Institut को हो?"], ["No. This is an independent site. You register for the real exam at an exam centre.", "होइन। यो स्वतन्त्र साइट हो। वास्तविक परीक्षाको दर्ता परीक्षा केन्द्रमा हुन्छ।"]],
@@ -276,7 +263,7 @@ function End() {
     <section className={`${wrap} pb-14 pt-4`}>
       <div className="flex flex-wrap items-center justify-between gap-6">
         <p lang="de" className="font-sign text-6xl font-extrabold tracking-[-0.04em] sm:text-8xl">Los geht’s!</p>
-        <a href="#start" className={btn.primary}><One t={["Choose your level", "आफ्नो तह रोज्नुहोस्"]} /></a>
+        <Link href="/try/lesson" className={btn.go}><One t={["Try your first lesson", "पहिलो पाठ गरेर हेर्नुहोस्"]} /></Link>
       </div>
       <nav aria-label="About this site" className="mt-12 flex flex-wrap gap-x-6 text-ui text-muted">
         {[["/privacy", "Privacy"], ["/rules", "Community rules"], ["/credits", "Credits"], ["/join", "Create an account"]].map(([href, name]) => <Link key={href} href={href} className="flex h-11 items-center underline-offset-4 hover:text-ink hover:underline">{name}</Link>)}

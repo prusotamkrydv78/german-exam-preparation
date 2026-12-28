@@ -25,7 +25,7 @@ export default function CreditsPage() {
           <p>Found a mistake? Tap the flag on the word.</p>
         </Part>
         <Part title="Sound">
-          <p>The voices are made by a computer. They use the Piper speech program with the Thorsten voice, which its speaker, Thorsten Müller, gave to the public (CC0), and for the woman in the listening practice the Kerstin voice (CC0). They can say a word wrongly, so listen to a real speaker when you are unsure.</p>
+          <p>The voices are made by a computer. The man is the Thorsten voice, which its speaker, Thorsten Müller, gave to the public (CC0), in the Piper speech program. The women speak with Pocket TTS by Kyutai (CC BY 4.0). Their voices come from the VCTK recordings of the University of Edinburgh (CC BY 4.0). We cut the recordings and made them a little slower. They can say a word wrongly, so listen to a real speaker when you are unsure.</p>
         </Part>
         <Part title="Not an official product">
           <p>This is independent practice for learners preparing for the Goethe exams Start Deutsch 1 (A1) and Goethe-Zertifikat A2. It is not affiliated with or endorsed by the Goethe-Institut.</p>

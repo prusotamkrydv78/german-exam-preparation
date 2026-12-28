@@ -91,7 +91,7 @@ export function Sidebar() {
           ))}
         </ul>
       </nav>
-      <Link href={me ? "/account" : "/login"} className="mt-auto flex h-9 items-center gap-2.5 rounded-lg px-2 text-ui text-muted transition-colors hover:bg-tint hover:text-ink">
+      <Link href={me ? "/profile" : "/login"} className="mt-auto flex h-9 items-center gap-2.5 rounded-lg px-2 text-ui text-muted transition-colors hover:bg-tint hover:text-ink">
         <CircleUserRound size={18} strokeWidth={1.5} aria-hidden /><span className="truncate">{me ? me.name : "Log in"}</span>
       </Link>
       <Link href="/settings" className="flex h-9 items-center gap-2.5 rounded-lg px-2 text-ui text-muted transition-colors hover:bg-tint hover:text-ink">
@@ -110,7 +110,7 @@ export function MobileTop() {
       <Logo />
       <span className="flex items-center gap-1">
         <span className="text-sm tabular-nums text-muted max-[359px]:hidden">{days === null || over ? "" : days === 0 ? "Exam today" : `${days} ${days === 1 ? "day" : "days"}`}</span>
-        <Link href={me ? "/account" : "/login"} aria-label={me ? "Account" : "Log in"} className="flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-tint hover:text-ink"><CircleUserRound size={20} strokeWidth={1.5} aria-hidden /></Link>
+        <Link href={me ? "/profile" : "/login"} aria-label={me ? "Your profile" : "Log in"} className="flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-tint hover:text-ink"><CircleUserRound size={20} strokeWidth={1.5} aria-hidden /></Link>
         <Link href="/settings" aria-label="Settings" className="-mr-2.5 flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-tint hover:text-ink"><Settings size={20} strokeWidth={1.5} aria-hidden /></Link>
       </span>
     </header>

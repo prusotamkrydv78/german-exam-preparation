@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { Check, ChevronRight } from "lucide-react";
 import { GROUPS, TOPICS } from "@/data/vocab";
 import { CLASS_TOPICS } from "@/data/classWords";
 import { ALL_WORDS, TOPIC_WORDS } from "@/data/allWords";
@@ -12,13 +12,15 @@ import { countNewToday, countReviewedToday, isDue, isKnown, isStarted, pickWeake
 import { levelWords, topicOf } from "@/data/path";
 import { useLevel } from "@/lib/level";
 import { useMe } from "@/lib/me";
-import { usePath, useTrip } from "@/lib/path";
+import { useDone, usePath, useTrip } from "@/lib/path";
 import { isCore } from "@/data/core";
 import { isStubborn, useMarks } from "@/lib/marks";
 import { FINAL_WEEK, PACES, newLeftToday, reachable, reviewPlan } from "@/lib/schedule";
 import { useAllBest } from "@/lib/scores";
 import { setExamDate, setPace, useDaysLeft, useExamDate, useExamOver, usePace } from "@/lib/examDate";
-import { LESSONS } from "@/data/lessons";
+import { LESSONS, pair } from "@/data/lessons";
+import { answersFor, learnDays, minutes, useGuest, useToday, useWeek } from "@/lib/plan";
+import { useRouter } from "next/navigation";
 import { useSession } from "./session/Session";
 import { lessonConfig } from "./session/lesson";
 import { LEARN_SIZE, lessonSize, mixedBatch } from "./session/build";
@@ -42,6 +44,7 @@ export default function Dashboard() {
   const marks = useMarks();
   const me = useMe();
   const { open, node } = useSession();
+  const router = useRouter(), done = useDone(), guest = useGuest(), today = useToday(), week = useWeek();
 
   const met = ALL_WORDS.filter((w) => isStarted(p, w.id));
   const due = met.filter((w) => isDue(p, w.id));
@@ -79,6 +82,10 @@ export default function Dashboard() {
   const batch = step === "review" ? pickWeakest(due, p, Math.min(20, plan.left)) : step === "learn" ? fresh : pickWeakest(met, p, 20);
   const n = `${batch.length} ${batch.length === 1 ? "word" : "words"}`;
   const learn = (words: typeof fresh) => open({ title: "New words", mode: "learn", words, pool: a1 ? course : TOPIC_WORDS });
+  // A visitor has one lesson for free. Reviews of what they learned always stay open.
+  const locked = guest && (met.length > 0 || Object.keys(done).length > 0), join = () => router.push("/join?next=/");
+  const didLesson = Object.entries(done).some(([k, t]) => /-l\d+$/.test(k) && Math.floor((t - new Date(t).getTimezoneOffset() * 60_000) / 86_400_000) === today);
+  const free = learnDays.use() !== "" && !week.list.some((d) => d.today && d.planned) && week.today === 0;
   const view = {
     review: { kicker: plan.behind ? "Welcome back" : "First, before they fade", title: `Review ${n}`, note: plan.behind ? `Only ${plan.left} today, the weakest first. The rest is spread over the next days, and new words wait` : `${due.length} due today, the weakest first`, button: "Start review", run: () => open({ title: "Review", mode: "review", words: batch, pool: ALL_WORDS }) },
     learn: lesson ? { kicker: `Stage ${inLevel(path.current)}, lesson ${at + 1}`, title: lesson.title, note: `${lesson.rule.title}. ${here.words.length - at === 1 ? "The last lesson in this stage, about 10 minutes" : `${here.words.length - at} lessons left in this stage, about 10 minutes each`}`, button: "Start lesson", run: () => open(lessonConfig(path.current, at)) } : { kicker: "New words", title: `Learn ${n}`, note: useful ? `The next words of your course: ${from.join(", ")}` : `A mix from ${from.join(", ")}`, button: "Start lesson", run: () => learn(fresh) },
@@ -90,12 +97,14 @@ export default function Dashboard() {
       run: () => open({ title: "Weakest words", mode: "cards", words: met, pool: ALL_WORDS }),
     },
   }[step];
+  if (step === "learn" && locked) Object.assign(view, { button: "Go on with a free account", run: join });
+  if (step === "learn" && free) Object.assign(view, { kicker: "A free day in your plan. If you like:" });
 
   const nouns = batch.filter((w) => ["der", "die", "das"].includes(w.art) && w.word.length < 11);
   // one card per article when the lesson has them
   const firsts = ["der", "die", "das"].flatMap((a) => nouns.find((w) => w.art === a) ?? []);
   const sample = [...firsts, ...nouns.filter((w) => !firsts.includes(w))].slice(0, 3);
-  const story = step === "learn" && lesson, partner = story ? story.talk.find((x) => x.who !== "Anil")!.who : "";
+  const story = step === "learn" && lesson, two = story ? pair(story) : ["", ""];
 
   return (
     <>
@@ -110,10 +119,10 @@ export default function Dashboard() {
             <p className="mt-4 max-w-[34ch] text-lg leading-snug">{view.note}</p>
             {(batch.length > 0 || story) && <button onClick={view.run} className={`${step === "done" ? `${btn.secondary} h-14` : "inline-flex h-14 items-center justify-center rounded-lg bg-mark font-semibold text-on-mark transition-transform active:scale-[0.98]"} mt-6 w-full px-9 text-lg sm:w-auto`}>{view.button}</button>}
             {step === "done" && !finalWeek && !plan.behind && unseen > 0 && (
-              <button onClick={() => (lesson ? open(lessonConfig(path.current, at)) : learn(lessonOf(LEARN_SIZE)))} className="mt-3 block h-9 text-left underline underline-offset-4">{lesson ? "Do the next lesson anyway" : "Learn 12 more anyway"}</button>
+              <button onClick={() => (locked ? join() : lesson ? open(lessonConfig(path.current, at)) : learn(lessonOf(LEARN_SIZE)))} className="mt-3 block h-9 text-left underline underline-offset-4">{lesson ? "Do the next lesson anyway" : "Learn 12 more anyway"}</button>
             )}
           </div>
-          {story ? <Meeting place={story.at} left="Anil" right={partner} now={null} className="hidden border-[6px] border-white lg:block" /> : sample.length === 3 && (
+          {story ? <Meeting place={story.at} left={two[0]} right={two[1]} now={null} className="hidden border-[6px] border-white lg:block" /> : sample.length === 3 && (
             <div aria-hidden className="hidden justify-center lg:flex">
               {sample.map((w, i) => (
                 <div key={w.id} className={`flex h-56 w-36 shrink-0 flex-col rounded-xl p-4 text-surface shadow-[0_6px_18px_rgba(0,0,0,0.22)] ${FILL[w.art]} ${["-rotate-6", "z-10 -mx-2 -translate-y-3", "rotate-6"][i]}`}>
@@ -129,6 +138,15 @@ export default function Dashboard() {
 
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <div className="mt-10 grid items-start gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <div className="min-w-0 space-y-10">
+          <section aria-label="Today's plan">
+            <h2 className="mb-3 text-3xl font-bold">Your plan for today</h2>
+            <ol className="grid gap-2.5 sm:grid-cols-3">
+              <Part n={1} title="Review" text={due.length ? `${Math.min(due.length, plan.left)} words waiting` : "Nothing is waiting"} done={plan.left === 0} />
+              <Part n={2} title={real || lesson ? "Lesson" : "New words"} text={didLesson || (step !== "learn" && left === 0) ? "Done for today" : plan.behind ? "Waits until the reviews are done" : lesson ? lesson.title : `${fresh.length} words`} done={didLesson || (!plan.behind && left === 0 && newToday > 0)} />
+              <Part n={3} title="Use it" text={set ? `Read: ${set.s.title}` : audio ? `Listen: ${audio.s.title}` : "Speak or write"} href={set ? `/lesen/${set.t.slug}/${set.s.slug}` : audio ? `/${audio.id}` : "/sprechen"} />
+            </ol>
+          </section>
           <section>
             <h2 className="mb-2 text-3xl font-bold">More to do</h2>
             <ul className="divide-y divide-line">
@@ -142,7 +160,8 @@ export default function Dashboard() {
               {kapitel && <Row href={`/class/${kapitel.id}`} kind="Class" title={kapitel.title} meta={`${kapitel.words.filter((w) => isKnown(p, w.id)).length} / ${kapitel.words.length} known`} />}
             </ul>
           </section>
-          <ExamPanel days={days} unseen={unseen} newToday={newToday} pace={pace} />
+          </div>
+          <div className="space-y-5"><WeekPanel /><ExamPanel days={days} unseen={unseen} newToday={newToday} pace={pace} /></div>
         </div>
 
         <section className="mt-12">
@@ -159,9 +178,32 @@ export default function Dashboard() {
   );
 }
 
+function Part({ n, title, text, done = false, href }: { n: number; title: string; text: string; done?: boolean; href?: string }) {
+  const inside = <><span aria-hidden className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-sign text-lg font-bold ${done ? "bg-good text-surface" : "bg-tint"}`}>{done ? <Check size={20} strokeWidth={3} /> : n}</span><span className="min-w-0"><span className="block font-sign text-xl font-bold leading-snug">{title}{done && <span className="sr-only"> (done)</span>}</span><span className="block leading-snug text-muted">{text}</span></span></>;
+  const cls = `${panel} flex h-full items-start gap-3 p-4`;
+  return <li>{href ? <Link href={href} className={`${cls} transition-colors hover:bg-tint`}>{inside}</Link> : <div className={cls}>{inside}</div>}</li>;
+}
+
+/** The habit: days this week. A missed day takes nothing away. */
+function WeekPanel() {
+  const w = useWeek(), m = minutes.use(), me = useMe(), aim = answersFor(Number(m || 10));
+  return (
+    <section aria-label="This week" className={`${panel} p-6`}>
+      <p className="font-sign text-3xl font-bold leading-tight"><span className="text-7xl font-extrabold leading-none tabular-nums">{w.days}</span> {w.days === 1 ? "day" : "days"} this week</p>
+      <ol className="mt-4 grid grid-cols-7 gap-1.5">
+        {w.list.map((d) => <li key={d.name} className="text-center text-sm"><span aria-hidden className={`mx-auto flex h-8 w-8 items-center justify-center rounded-full border-2 ${d.n > 0 ? "border-ink bg-ink text-paper" : d.planned ? "border-ink/50" : "border-line"}`}>{d.n > 0 && <Check size={16} strokeWidth={3} />}</span><span aria-hidden className={d.today ? "font-bold" : "text-muted"}>{d.name.slice(0, 2)}</span><span className="sr-only">{d.name}: {d.n > 0 ? "practised" : d.planned ? "planned" : "free"}</span></li>)}
+      </ol>
+      <p className="mt-4 flex justify-between text-sm"><span className="text-muted">Answers today</span><span className="tabular-nums">{w.today} / {aim}</span></p>
+      <Bar value={Math.min(w.today, aim)} total={aim} className="mt-2 h-2.5!" />
+      <p className="mt-3 text-sm text-muted">{m ? `Your goal: about ${m} minutes${w.planned ? `, ${w.planned} days a week` : ""}. ` : ""}<Link href={me ? (m ? "/profile" : "/welcome") : "/join"} className="underline underline-offset-4 hover:text-ink">{m ? "Your profile" : "Make your own plan"}</Link></p>
+    </section>
+  );
+}
+
 function ExamPanel({ days, unseen, newToday, pace }: { days: number | null; unseen: number; newToday: number; pace: number }) {
   const exam = useExamDate(), over = useExamOver();
-  const more = days === null ? 0 : reachable(pace, days, newToday, unseen);
+  const perWeek = learnDays.use().length || 7;
+  const more = days === null ? 0 : Math.round(reachable((pace * perWeek) / 7, days, newToday, unseen));
   const about = more > 50 ? Math.round(more / 10) * 10 : more;
   const finalWeek = days !== null && days > 0 && days <= FINAL_WEEK;
   return (

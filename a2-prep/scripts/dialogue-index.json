@@ -649,7 +649,7 @@
 ],
 "le/101-4-1": [
 [
-"w",
+"b",
 "Guten Tag! Wie ist Ihr Name, bitte?"
 ]
 ],
@@ -661,8 +661,8 @@
 ],
 "le/101-4-3": [
 [
-"w",
-"Ist Rai Ihr Vorname?"
+"b",
+"Rai? Ist das Ihr Vorname?"
 ]
 ],
 "le/101-4-4": [
@@ -673,7 +673,7 @@
 ],
 "le/101-4-5": [
 [
-"w",
+"b",
 "Woher kommen Sie, Herr Rai?"
 ]
 ],
@@ -685,7 +685,7 @@
 ],
 "le/101-5-1": [
 [
-"w",
+"b",
 "Guten Abend, Herr Rai! Nepal ist ein schönes Land."
 ]
 ],
@@ -697,7 +697,7 @@
 ],
 "le/101-5-3": [
 [
-"w",
+"b",
 "Auf Wiedersehen, bis morgen!"
 ]
 ],
@@ -711,6 +711,366 @@
 [
 "m",
 "Tschüss, Maya! Bis morgen!"
+]
+],
+"le/102-1-1": [
+[
+"w",
+"Anil, wie ist deine Telefonnummer?"
+]
+],
+"le/102-1-2": [
+[
+"m",
+"Meine Nummer ist null, eins, zwei, drei, vier."
+]
+],
+"le/102-1-3": [
+[
+"w",
+"Und dann?"
+]
+],
+"le/102-1-4": [
+[
+"m",
+"Dann fünf, zwei, zwei."
+]
+],
+"le/102-1-5": [
+[
+"w",
+"Danke! Ist das dein Handy?"
+]
+],
+"le/102-1-6": [
+[
+"m",
+"Ja, das ist mein Handy."
+]
+],
+"le/102-2-1": [
+[
+"b",
+"Wie ist Ihr Name, bitte?"
+]
+],
+"le/102-2-2": [
+[
+"w",
+"Mein Name ist Maya Gurung."
+]
+],
+"le/102-2-3": [
+[
+"b",
+"Können Sie das buchstabieren?"
+]
+],
+"le/102-2-4": [
+[
+"w",
+"Ja, ich buchstabiere: G, U, R, U, N, G."
+]
+],
+"le/102-2-5": [
+[
+"b",
+"Danke. Und wie ist Ihre E-Mail?"
+]
+],
+"le/102-2-6": [
+[
+"w",
+"Maya, sechs, sieben, acht, at post Punkt de."
+]
+],
+"le/102-3-1": [
+[
+"l",
+"Anil, wie alt bist du? Siebzehn?"
+]
+],
+"le/102-3-2": [
+[
+"m",
+"Nein! Ich bin einundzwanzig Jahre alt."
+]
+],
+"le/102-3-3": [
+[
+"l",
+"Und du, Maya?"
+]
+],
+"le/102-3-4": [
+[
+"w",
+"Ich bin zwanzig."
+]
+],
+"le/102-3-5": [
+[
+"m",
+"Wir sind zwölf Studenten im Kurs."
+]
+],
+"le/102-3-6": [
+[
+"l",
+"Nein, dreizehn! Paul ist auch hier."
+]
+],
+"le/102-4-1": [
+[
+"b",
+"Herr Rai, wie ist Ihre Adresse?"
+]
+],
+"le/102-4-2": [
+[
+"m",
+"Meine Adresse ist Gartenstraße dreißig."
+]
+],
+"le/102-4-3": [
+[
+"b",
+"Ist die Zahl dreizehn oder dreißig?"
+]
+],
+"le/102-4-4": [
+[
+"m",
+"Dreißig. Drei, null."
+]
+],
+"le/102-4-5": [
+[
+"b",
+"Und die Stadt?"
+]
+],
+"le/102-4-6": [
+[
+"m",
+"Die Stadt ist Kathmandu."
+]
+],
+"le/102-5-1": [
+[
+"m",
+"Maya, sprichst du Englisch?"
+]
+],
+"le/102-5-2": [
+[
+"w",
+"Ja, ich spreche Nepali und Englisch."
+]
+],
+"le/102-5-3": [
+[
+"m",
+"Und Deutsch?"
+]
+],
+"le/102-5-4": [
+[
+"w",
+"Ein bisschen. Ich kenne schon hundert Wörter!"
+]
+],
+"le/102-5-5": [
+[
+"m",
+"Super! Die Sprache hat aber viele tausend Wörter."
+]
+],
+"le/102-5-6": [
+[
+"w",
+"Oh nein!"
+]
+],
+"le/103-1-1": [
+[
+"m",
+"Maya, ist das deine Familie?"
+]
+],
+"le/103-1-2": [
+[
+"w",
+"Ja, das sind meine Eltern."
+]
+],
+"le/103-1-3": [
+[
+"m",
+"Wie heißt dein Vater?"
+]
+],
+"le/103-1-4": [
+[
+"w",
+"Mein Vater heißt Hari. Er ist fünfzig Jahre alt."
+]
+],
+"le/103-1-5": [
+[
+"m",
+"Und deine Mutter?"
+]
+],
+"le/103-1-6": [
+[
+"w",
+"Meine Mutter heißt Sita."
+]
+],
+"le/103-2-1": [
+[
+"l",
+"Anil, hast du Geschwister?"
+]
+],
+"le/103-2-2": [
+[
+"m",
+"Ja, ich habe eine Schwester. Und du?"
+]
+],
+"le/103-2-3": [
+[
+"l",
+"Ich habe einen Bruder. Er ist sehr nett."
+]
+],
+"le/103-2-4": [
+[
+"m",
+"Wo wohnt dein Bruder?"
+]
+],
+"le/103-2-5": [
+[
+"l",
+"Er wohnt in Berlin. Oma und Opa wohnen auch dort."
+]
+],
+"le/103-3-1": [
+[
+"b",
+"Sind Sie verheiratet oder ledig?"
+]
+],
+"le/103-3-2": [
+[
+"m",
+"Ich bin ledig. Und Sie?"
+]
+],
+"le/103-3-3": [
+[
+"b",
+"Ich bin verheiratet. Das ist mein Mann."
+]
+],
+"le/103-3-4": [
+[
+"m",
+"Haben Sie Kinder?"
+]
+],
+"le/103-3-5": [
+[
+"b",
+"Ja, wir haben eine Tochter und einen Sohn."
+]
+],
+"le/103-3-6": [
+[
+"m",
+"Wie alt ist das Kind hier?"
+]
+],
+"le/103-3-7": [
+[
+"b",
+"Das ist meine Tochter. Sie ist zehn."
+]
+],
+"le/103-4-1": [
+[
+"m",
+"Oh, ein Hund! Wie heißt er?"
+]
+],
+"le/103-4-2": [
+[
+"w",
+"Er heißt Momo. Wir haben auch eine Katze."
+]
+],
+"le/103-4-3": [
+[
+"m",
+"Und wer ist das Mädchen?"
+]
+],
+"le/103-4-4": [
+[
+"w",
+"Das ist Anu. Der Junge heißt Ravi."
+]
+],
+"le/103-4-5": [
+[
+"m",
+"Wohnt ihr alle zusammen?"
+]
+],
+"le/103-4-6": [
+[
+"w",
+"Ja! Hier ist man nie allein."
+]
+],
+"le/103-5-1": [
+[
+"m",
+"Alles Gute zum Geburtstag, Maya!"
+]
+],
+"le/103-5-2": [
+[
+"w",
+"Danke! Das ist meine Freundin Lena."
+]
+],
+"le/103-5-3": [
+[
+"m",
+"Hallo Lena! Paul ist mein Freund."
+]
+],
+"le/103-5-4": [
+[
+"l",
+"Paul, was bist du von Beruf?"
+]
+],
+"le/103-5-5": [
+[
+"m",
+"Ich bin Koch. Ich arbeite in Kathmandu."
+]
+],
+"le/103-5-6": [
+[
+"l",
+"Du bist noch jung und schon Koch? Super!"
 ]
 ],
 "sp/1": [

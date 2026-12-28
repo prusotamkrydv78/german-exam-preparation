@@ -4,7 +4,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, X } from "lucide-react";
 import type { Stage } from "@/data/course";
 import { grammarNe } from "@/data/grammar.ne";
 import { getStage, inLevel, levelOf } from "@/data/levels";
@@ -15,7 +14,7 @@ import { useMe } from "@/lib/me";
 import { finish } from "@/lib/path";
 import { lang } from "@/lib/settings";
 import { countWords, lengthOf } from "@/lib/writing";
-import { GO } from "./session/parts";
+import Quiz from "./Quiz";
 import { Form } from "./social";
 import { Meeting } from "./People";
 import Recorder from "./Recorder";
@@ -41,55 +40,16 @@ export function Grammar({ n }: { n: number }) {
           {g.ex.map(([de, en]) => <li key={de} className="border-b border-white/20 py-4 last:border-0"><p lang="de" className="font-serif text-2xl font-medium leading-tight sm:text-3xl">{de}</p><p className="mt-1.5 text-white/85">{en}</p></li>)}
         </ul>
       </div>
-      <Questions n={n} />
+      <div className="mt-8">
+        <Quiz q={g.q} onAll={() => finish(n, "grammar")} end={(right, again) => (
+          <>
+            <p className="mt-2 text-lg">{right === g.q.length ? "All right. You can use this rule now" : "Read the board once more, then try again"}</p>
+            <div className="mt-6 flex flex-wrap gap-3"><Back n={n} />{right < g.q.length && <button onClick={again} className={`${btn.secondary} h-14`}>Try again</button>}</div>
+          </>
+        )} />
+      </div>
       <NotChecked />
     </>
-  );
-}
-
-function Questions({ n }: { n: number }) {
-  const { q } = getStage(n)!.grammar;
-  const [i, setI] = useState(0);
-  const [picks, setPicks] = useState<string[]>([]);
-  const right = q.filter((x, k) => picks[k] === x.o[0]).length;
-  const pick = (o: string) => {
-    if (picks[i]) return;
-    setPicks([...picks, o]);
-    countActivity();
-    if (i === q.length - 1) finish(n, "grammar");
-  };
-  const x = q[i], picked = picks[i], ok = x && picked === x.o[0];
-  return (
-    <section className={`${panel} mt-8 overflow-hidden`} aria-label="Try it">
-      {!x ? (
-        <div role="status" className="p-5 sm:p-8">
-          <p className="font-sign text-6xl font-bold tabular-nums">{right}<span className="text-muted"> / {q.length}</span></p>
-          <p className="mt-2 text-lg">{right === q.length ? "All right. You can use this rule now" : "Read the board once more, then try again"}</p>
-          <div className="mt-6 flex flex-wrap gap-3"><Back n={n} />{right < q.length && <button onClick={() => { setPicks([]); setI(0); }} className={`${btn.secondary} h-14`}>Try again</button>}</div>
-        </div>
-      ) : (
-        <>
-          <div key={i} className="rise p-5 sm:p-8">
-            <div className="flex items-baseline justify-between gap-4"><h2 className="text-2xl font-bold">Fill the gap</h2><span className="tabular-nums text-muted">{i + 1} of {q.length}</span></div>
-            <p lang="de" className="mt-5 font-serif text-3xl font-medium leading-tight sm:text-5xl">{x.s.split("___")[0]}{picked ? <span className="rounded-md bg-mark px-1.5 text-on-mark">{x.o[0]}</span> : <span aria-label="gap" className="inline-block w-20 border-b-4 border-ink sm:w-28" />}{x.s.split("___")[1]}</p>
-            <div className={`mt-7 grid gap-2.5 ${x.o.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
-              {[...x.o].sort((a, b) => a.localeCompare(b, "de")).map((o) => {
-                const good = !!picked && o === x.o[0], bad = picked === o && !good;
-                return <button key={o} lang="de" disabled={!!picked} onClick={() => pick(o)} className={`flex min-h-16 items-center justify-between gap-3 rounded-lg border-2 px-5 text-left font-serif text-xl font-medium transition-colors ${good ? "border-good bg-good-soft" : bad ? "border-bad bg-bad-soft" : "border-line hover:bg-tint disabled:opacity-50"}`}>{o}{good && <Check size={22} strokeWidth={2.5} className="shrink-0 text-good" aria-label="right" />}{bad && <X size={22} strokeWidth={2.5} className="shrink-0 text-bad" aria-label="wrong" />}</button>;
-              })}
-            </div>
-          </div>
-          <div aria-live="polite" className={picked ? (ok ? "bg-good text-surface" : "bg-bad text-surface") : "h-20"}>
-            {picked && (
-              <div className="rise flex min-h-20 flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3 sm:px-8">
-                <p className="flex-1"><span className="font-sign text-2xl font-bold">{ok ? "Richtig" : "Noch nicht"}</span>{!ok && <span className="block">The right answer: <span lang="de" className="font-serif text-lg font-medium">{x.o[0]}</span></span>}</p>
-                <button autoFocus onClick={() => setI(i + 1)} className={GO}>{i === q.length - 1 ? "See the result" : "Continue"}</button>
-              </div>
-            )}
-          </div>
-        </>
-      )}
-    </section>
   );
 }
 

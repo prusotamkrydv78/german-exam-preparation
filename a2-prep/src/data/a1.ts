@@ -29,10 +29,12 @@ export const A1_STAGES: A1Stage[] = [
   },
   {
     title: "Numbers, address, phone", can: "Give your age, address and phone number, and spell your name",
-    words: [
-      "numbers-null numbers-eins numbers-zwei numbers-drei numbers-vier numbers-fuenf numbers-sechs numbers-sieben numbers-acht numbers-neun numbers-zehn",
-      "numbers-elf numbers-zwoelf numbers-dreizehn numbers-sechzehn numbers-siebzehn numbers-zwanzig numbers-einundzwanzig numbers-dreissig numbers-fuenfzig numbers-hundert numbers-tausend numbers-zahl-die",
-      "person-adresse-die person-telefonnummer-die media-handy-das media-e-mail-die city-strasse-die city-stadt-die school-buchstabieren person-sprache-die countries-deutsch countries-englisch countries-nepali media-sprechen",
+    words: [ // one list for each lesson in lessons.ts
+      "numbers-null numbers-eins numbers-zwei numbers-drei numbers-vier numbers-fuenf person-telefonnummer-die media-handy-das",
+      "numbers-sechs numbers-sieben numbers-acht numbers-neun numbers-zehn school-buchstabieren media-e-mail-die",
+      "numbers-elf numbers-zwoelf numbers-dreizehn numbers-sechzehn numbers-siebzehn numbers-zwanzig numbers-einundzwanzig",
+      "person-adresse-die city-strasse-die city-stadt-die numbers-zahl-die numbers-dreissig numbers-fuenfzig",
+      "media-sprechen person-sprache-die countries-deutsch countries-englisch countries-nepali numbers-hundert numbers-tausend",
     ],
     grammar: { title: "Asking questions", text: "There are two kinds of questions. With a question word (wer, wie, wo, woher, was, wann) the verb is in second place: Wo wohnst du? Without a question word the verb comes first, and the answer is ja or nein: Wohnst du in Pokhara?",
       ex: [["Wie ist Ihre Telefonnummer?", "What is your phone number?"], ["Woher kommst du?", "Where do you come from?"], ["Sprechen Sie Deutsch?", "Do you speak German?"]],
@@ -44,10 +46,12 @@ export const A1_STAGES: A1Stage[] = [
   },
   {
     title: "My family", can: "Talk about your family",
-    words: [
-      "person-familie-die person-eltern-pl person-vater-der person-mutter-die person-sohn-der person-tochter-die person-bruder-der person-schwester-die person-geschwister-pl person-kind-das",
-      "person-oma-die person-opa-der person-mann-der person-frau-die person-junge-der person-maedchen-das person-freund-der person-freundin-die little-mein little-dein person-verheiratet person-ledig",
-      "verbs-haben person-alt person-jung person-zusammen person-allein person-geburtstag-der person-beruf-der routine-arbeiten nature-hund-der nature-katze-die feelings-nett",
+    words: [ // one list for each lesson in lessons.ts
+      "person-familie-die person-eltern-pl person-vater-der person-mutter-die little-mein little-dein person-alt",
+      "verbs-haben person-geschwister-pl person-bruder-der person-schwester-die person-oma-die person-opa-der feelings-nett",
+      "person-verheiratet person-ledig person-mann-der person-frau-die person-kind-das person-sohn-der person-tochter-die",
+      "nature-hund-der nature-katze-die person-junge-der person-maedchen-das person-zusammen person-allein",
+      "person-geburtstag-der person-freund-der person-freundin-die person-beruf-der routine-arbeiten person-jung",
     ],
     grammar: { title: "der, die, das and mein, meine", text: "Every German noun is der, die or das, so learn it together with the noun. A or an is ein for der and das words, and eine for die words. My and your work in the same way: mein Vater, mein Kind, but meine Mutter and meine Eltern (plural).",
       ex: [["Das ist mein Bruder.", "This is my brother."], ["Meine Schwester ist verheiratet.", "My sister is married."], ["Ich habe eine Tochter.", "I have a daughter."], ["Wo wohnen deine Eltern?", "Where do your parents live?"]],

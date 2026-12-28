@@ -2,17 +2,19 @@
 
 import { type ReactNode } from "react";
 import Link from "next/link";
-import { BookOpenText, Check, ChevronLeft, ChevronRight, Flag, Languages, MessageCircle, PenLine, Shapes } from "lucide-react";
+import { BookOpenText, Check, ChevronLeft, ChevronRight, Flag, Languages, Lock, MessageCircle, PenLine, Shapes } from "lucide-react";
 import { getLevel, getStage, inLevel, levelOf } from "@/data/levels";
 import { levelWords, stageWords, topicOf } from "@/data/path";
 import { setLevel, useChosen, useLevel } from "@/lib/level";
 import { usePath } from "@/lib/path";
 import { isStarted, useProgress } from "@/lib/vocabProgress";
-import { LESSONS } from "@/data/lessons";
+import { LESSONS, pair } from "@/data/lessons";
+import { useGuest } from "@/lib/plan";
 import { useSession } from "./session/Session";
 import { lessonConfig } from "./session/lesson";
 import { Meeting } from "./People";
 import { Landscape, Train } from "./Scene";
+import { SaveNudge } from "./Guest";
 import { Road, Stop } from "./Route";
 import { btn } from "./ui";
 
@@ -95,7 +97,7 @@ export function StageSteps({ n }: { n: number }) {
   const p = useProgress();
   const { open, node } = useSession();
   const rows: { Icon: typeof Check; title: string; meta: string; done: boolean; pic?: ReactNode; href?: string; run?: () => void }[] = [
-    ...(LESSONS[n] ?? []).map((l, i) => ({ Icon: BookOpenText, title: `Lesson ${i + 1}: ${l.title}`, meta: `${l.rule.title}, ${lessons[i].length} words, about 10 minutes`, done: st.words[i], pic: <Meeting place={l.at} left="Anil" right={l.talk.find((x) => x.who !== "Anil")!.who} now={null} />, run: () => open(lessonConfig(n, i)) })),
+    ...(LESSONS[n] ?? []).map((l, i) => ({ Icon: BookOpenText, title: `Lesson ${i + 1}: ${l.title}`, meta: `${l.rule.title}, ${lessons[i].length} words, about 10 minutes`, done: st.words[i], pic: <Meeting place={l.at} left={pair(l)[0]} right={pair(l)[1]} now={null} />, run: () => open(lessonConfig(n, i)) })),
     ...(LESSONS[n] ? [] : lessons).map((words, i) => ({
       Icon: Languages, title: `Words ${i + 1}`, meta: [...new Set(words.map(topicOf))].slice(0, 2).join(", ") + (words.some((w) => isStarted(p, w.id)) && !st.words[i] ? `, ${words.filter((w) => isStarted(p, w.id)).length} of ${words.length} met` : ` and more, ${words.length} words`), done: st.words[i],
       run: () => open({ title: `Stage ${inLevel(n)}, words ${i + 1}`, mode: st.words[i] ? "cards" : "learn", words, pool: levelWords(level.id) }),
@@ -106,12 +108,16 @@ export function StageSteps({ n }: { n: number }) {
     { Icon: MessageCircle, title: "Speaking", meta: `Sprechen Teil ${s.speak.teil}, with a partner or alone`, done: st.steps.speak, href: `/learn/${n}/speak` },
   ];
   const next = rows.findIndex((r) => !r.done);
+  // a visitor can do the first step of a level; the rest opens with a free account
+  const guest = useGuest(), locked = (i: number) => guest && (i > 0 || inLevel(n) > 1), join = `/join?next=/learn/${n}`;
   return (
     <>
       <StageHead n={n} total={rows.length} count={rows.filter((r) => r.done).length} />
       <div className="mx-auto max-w-5xl px-4 pt-8 sm:px-8">
+      {guest && (inLevel(n) > 1 || rows[0].done) && <SaveNudge text="Go on with a free account: your progress stays safe, and you get your own plan" />}
+      {guest && inLevel(n) === 1 && !rows[0].done && <p className="mb-3 flex items-center gap-2 text-lg"><Lock size={18} strokeWidth={1.75} aria-hidden />The first step is open for everyone. The rest opens with a free account</p>}
       <Road>
-        {rows.map((r, i) => <Stop key={r.title} state={i === next ? "here" : r.done ? "done" : "ahead"} mark={<r.Icon size={16} strokeWidth={1.75} />} title={r.title} meta={r.meta} pic={r.pic} href={r.href} run={r.run} />)}
+        {rows.map((r, i) => locked(i) && !r.done ? <Stop key={r.title} state={i === next ? "here" : "ahead"} mark={<Lock size={16} strokeWidth={1.75} />} title={r.title} meta={<>{r.meta}<span className="sr-only">. Opens with a free account</span></>} href={join} /> : <Stop key={r.title} state={i === next ? "here" : r.done ? "done" : "ahead"} mark={<r.Icon size={16} strokeWidth={1.75} />} title={r.title} meta={r.meta} pic={r.pic} href={r.href} run={r.run} />)}
       </Road>
       {next < 0 && inLevel(n) < level.stages.length && <Link href={`/learn/${n + 1}`} className={`${btn.primary} mt-5`}>Go to stage {inLevel(n + 1)}: {getStage(n + 1)!.title}</Link>}
       {next < 0 && level.id === "a1" && inLevel(n) === level.stages.length && <Link href="/learn" onClick={() => setLevel("a2")} className={`${btn.primary} mt-5`}>Go on with A2</Link>}

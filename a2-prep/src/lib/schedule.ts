@@ -7,7 +7,7 @@
 export const INTERVALS = [0, 1, 2, 4, 8, 16, 30]; // days until the next review, per slot
 export const FINAL_WEEK = 6; // days before the exam: no new words, every word once more
 export const DEFAULT_PACE = 20;
-export const PACES = [10, 15, 20, 25, 30];
+export const PACES = [5, 10, 15, 20, 25, 30];
 
 export type Entry = {
   box: number;

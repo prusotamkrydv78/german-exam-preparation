@@ -28,13 +28,18 @@ const session = (p) => p.locator('div[role="dialog"][aria-modal="true"]');
 const button = (p, name) => p.getByRole("button", { name, exact: true });
 /** The server shows the A2 list first, then the page changes to the student's level: wait for the right number. */
 const stages = (p, n) => p.waitForFunction((n) => document.querySelectorAll("main ol > li").length === n, n);
-const signUp = async (p, user) => {
+/** Someone who learned before the course needed an account. */
+const before = (p) => p.addInitScript(() => { if (!localStorage.getItem("a2prep:level")) localStorage.setItem("a2prep:level", "a2"); });
+const signUp = async (p, user, plan = false) => {
   await p.getByLabel("Username").fill(user + run);
   await p.getByLabel("Name for other students").fill("Test " + user);
   await p.getByLabel("Password").fill(PASSWORD);
   await p.getByRole("checkbox", { name: /I accept/ }).check();
   await button(p, "Create account").click();
   await button(p, "I saved it").click();
+  await p.waitForURL(/\/welcome/);
+  if (plan) return;
+  await p.getByRole("link", { name: "Skip the questions" }).click();
   await p.waitForURL(site + "/");
 };
 const logIn = async (p, user) => {
@@ -75,13 +80,14 @@ await Promise.all([
     await signUp(p, "pic");
     await p.goto(site + "/learn/1/write");
     await p.getByLabel("Your text").fill("Hallo Lena, viele Grüße!");
+    assert.equal((await saved(p, "drafts"))["1"].x, "Hallo Lena, viele Grüße!");
     await p.goto(site + "/account");
     await button(p, "Log out").click();
     await p.waitForURL(site + "/");
     assert.equal(await saved(p, "drafts"), null);
     await logIn(p, "pic");
     await p.goto(site + "/learn/1/write");
-    assert.equal(await p.getByLabel("Your text").inputValue(), "Hallo Lena, viele Grüße!");
+    await p.waitForFunction(() => document.querySelector("textarea")?.value === "Hallo Lena, viele Grüße!"); // the page first has to wake up
     p.on("dialog", (d) => void d.accept());
     await p.goto(site + "/settings");
     await context.setOffline(true);
@@ -174,6 +180,7 @@ await Promise.all([
     assert.equal((await saved(p, "lesen-best"))["exam/1"], undefined);
   }),
   test("the writing checklist sees what is missing", async (p) => {
+    await before(p);
     await p.goto(site + "/learn/4/write");
     await p.getByLabel("Your text").fill("Hallo, hast du die Wohnung noch?");
     const list = p.getByRole("group", { name: "Checklist" });
@@ -186,6 +193,7 @@ await Promise.all([
     await context.grantPermissions(["microphone"]);
     const sent = [];
     p.on("request", (r) => { if (r.method() === "POST") sent.push(r.url()); });
+    await before(p);
     await p.goto(site + "/learn/1/speak");
     await button(p, "Record yourself").click();
     await p.waitForTimeout(1200);
@@ -249,7 +257,11 @@ await Promise.all([
     await session(p).waitFor();
     await p.goto(site + "/learn");
     await stages(p, 12);
-    await p.goto(site + "/learn/101/speak");
+    await p.goto(site + "/learn/101/speak"); // a visitor is asked for an account here
+    await p.getByRole("heading", { name: "Go on with a free account" }).waitFor();
+    assert.equal(await button(p, "I said it").count(), 0);
+    await p.evaluate(() => localStorage.removeItem("a2prep:guest")); // a student from before is not
+    await p.reload();
     for (let i = 0; i < 4; i++) await button(p, "I said it").click();
     assert.ok((await saved(p, "path"))["101-speak"]);
     await p.getByRole("group", { name: "Level" }).getByRole("button", { name: "A2" }).first().click();
@@ -320,7 +332,9 @@ await Promise.all([
     await p.getByText("That means good night").waitFor();
     await button(p, "Ich heiße Maya.").click();
     await button(p, "Go on with lesson 1").click();
-    await p.getByRole("button", { name: /Lesson 1: Hallo/ }).waitFor();
+    await p.waitForURL(site + "/try/lesson");
+    await button(p, "Start lesson 1").click();
+    await button(session(p), "Play the dialogue").waitFor();
     const plain = await context.browser().newContext({ javaScriptEnabled: false }), q = await plain.newPage(); // like a search engine
     await q.goto(site + "/");
     assert.ok(await q.getByRole("heading", { name: "Learn German, explained in Nepali" }).isVisible());
@@ -357,6 +371,54 @@ await Promise.all([
     await p.goto(site + "/exam");
     await p.getByText("The exam Start Deutsch 1").waitFor();
   }),
+  test("from visitor to student: level check, lesson 1, account, five questions, plan, profile", async (p) => {
+    await p.goto(site + "/try/level");
+    for (let i = 0; i < 10; i++) {
+      await p.getByRole("region", { name: "Try it" }).locator(".grid button").first().click();
+      await p.getByRole("button", { name: /^(Continue|See the result)$/ }).click();
+    }
+    await p.getByRole("button", { name: /^Start A[12]$/ }).waitFor();
+    // lesson 1 is finished: the next one asks for an account
+    await p.evaluate(() => { localStorage.setItem("a2prep:level", "a1"); localStorage.setItem("a2prep:path", JSON.stringify({ "101-l1": Date.now() })); });
+    await p.goto(site + "/");
+    await button(p, "Go on with a free account").waitFor();
+    await p.goto(site + "/learn/101");
+    await p.getByRole("link", { name: /Lesson 2: .*Opens with a free account/ }).click();
+    await p.waitForURL(/\/join\?next=\/learn\/101/);
+    await signUp(p, "wel", true);
+    await button(p, "Work in Germany").click();
+    await p.getByRole("button", { name: /Nothing, or a few words/ }).click();
+    await p.getByRole("button", { name: /Not yet/ }).click();
+    await p.goBack(); // the phone's back button is one question back
+    await p.getByText("Question 3 of 5").waitFor();
+    await p.getByRole("button", { name: /Not yet/ }).click();
+    await p.getByRole("button", { name: /^10 minutes/ }).click();
+    await button(p, "Sunday").click();
+    await button(p, "Tuesday").click();
+    await button(p, "See my plan").click();
+    await p.getByText("Your goal: work in Germany").waitFor();
+    await p.getByText("Monday, Wednesday, Thursday, Friday, Saturday, Sunday").waitFor();
+    assert.deepEqual(await p.evaluate(() => ["goal", "minutes", "pace", "days", "level"].map((k) => localStorage.getItem("a2prep:" + k))), ["work", "10", "10", "134567", "a1"]);
+    await p.getByRole("link", { name: "Start learning" }).click();
+    await p.waitForURL(site + "/learn/101");
+    await p.getByRole("button", { name: /Lesson 2: / }).waitFor(); // open now
+    await p.goto(site + "/profile");
+    await p.getByText("10 minutes a day, 6 days a week").waitFor();
+    await p.getByText(/^1 day and 10 answers this week/).waitFor();
+    assert.equal(await deleteAccount(p), 200);
+  }),
+  test("the article game counts, ends after a minute and keeps the best", async (p) => {
+    await p.clock.install();
+    await p.goto(site + "/try/artikel");
+    await button(p, "Start the minute").click();
+    await p.getByRole("group", { name: "Article" }).getByRole("button", { name: "die" }).click();
+    await p.clock.runFor(2000);
+    await p.getByRole("group", { name: "Article" }).getByRole("button", { name: "der" }).click();
+    await p.clock.runFor(61_000);
+    await button(p, "Play again").waitFor();
+    assert.match(await p.getByRole("status").innerText(), /right in one minute/);
+    assert.equal(await saved(p, "vocab"), null);
+  }),
   test("words: look through without a grade, then a short lesson; grammar one question at a time", async (p) => {
     await p.goto(site + "/vocab/person");
     const deck = p.getByRole("region", { name: "Look through the words" });
@@ -373,6 +435,7 @@ await Promise.all([
     await p.goBack();
     await button(p, "Learn 6 new words").click();
     await session(p).waitFor();
+    await p.evaluate(() => { localStorage.setItem("a2prep:level", "a2"); localStorage.removeItem("a2prep:guest"); });
     await p.goto(site + "/learn/1/grammar");
     for (const right of ["fahre ich", "Kommst", "hören wir"]) {
       await button(p, right).click();
@@ -388,6 +451,7 @@ await Promise.all([
     assert.equal(file.suggestedFilename(), "deutsch-lernen.ics");
     await button(p, "नेपाली").click();
     await p.getByRole("link", { name: "परीक्षा" }).waitFor();
+    await p.evaluate(() => { localStorage.setItem("a2prep:level", "a2"); localStorage.removeItem("a2prep:guest"); });
     await p.goto(site + "/learn/1/grammar");
     await p.getByText("क्रिया सधैँ दोस्रो स्थानमा").waitFor();
     assert.equal(await p.getByText("In a normal sentence the verb").count(), 0);

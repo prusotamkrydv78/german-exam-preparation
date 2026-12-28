@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Account" };
 export default function P() {
   return (
     <Page>
-      <PageHead title="Account" back={{ href: "/settings", label: "Settings" }} />
+      <PageHead title="Account" back={{ href: "/profile", label: "Your profile" }} />
       <AccountPage />
     </Page>
   );

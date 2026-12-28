@@ -19,6 +19,8 @@ public static partial class Sync
     [GeneratedRegex("^[A-Za-z0-9]{1,20}$")] private static partial Regex GoodDevice();
     [GeneratedRegex(@"^\d{4}-\d{2}-\d{2}$")] private static partial Regex GoodDate();
 
+    [GeneratedRegex(@"\A1?2?3?4?5?6?7?\z")] private static partial Regex GoodDays();
+
     static double? Num(JsonElement e, string k) => e.ValueKind == JsonValueKind.Object && e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.Number && v.TryGetDouble(out var n) && Math.Abs(n) < 1e9 ? n : null;
 
     /// <summary>Only known fields with sensible values are stored.</summary>
@@ -42,7 +44,8 @@ public static partial class Sync
                 return "1";
             case "s":
                 var s = d.ValueKind == JsonValueKind.String ? d.GetString()! : "";
-                var ok = item switch { "exam-date" => GoodDate().IsMatch(s), "pace" => s is "10" or "15" or "20" or "25" or "30", "lang" => s is "both" or "ne" or "en", "level" => Levels.IsLevel(s), _ => false };
+                var ok = item switch { "exam-date" => GoodDate().IsMatch(s), "pace" => s is "5" or "10" or "15" or "20" or "25" or "30", "lang" => s is "both" or "ne" or "en", "level" => Levels.IsLevel(s),
+                    "goal" => s is "work" or "study" or "family" or "exam" or "fun", "minutes" => s is "5" or "10" or "20", "days" => s.Length > 0 && GoodDays().IsMatch(s), _ => false };
                 return ok ? JsonSerializer.Serialize(s) : null;
             case "d":
                 if (!int.TryParse(item, out var stage) || !Levels.IsStage(stage) || d.ValueKind != JsonValueKind.String) return null;

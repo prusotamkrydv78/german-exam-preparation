@@ -21,7 +21,7 @@ export function Auth({ mode }: { mode: "join" | "login" | "recover" }) {
   const router = useRouter();
   const words = Object.keys(useProgress()).length;
   const set = (k: keyof typeof v) => (e: { target: { value: string } }) => setV({ ...v, [k]: e.target.value });
-  const go = () => router.replace(safeNext(next));
+  const go = () => router.replace(mode === "join" ? `/welcome?next=${encodeURIComponent(safeNext(next))}` : safeNext(next));
   const send = async () => {
     const r = await api<In>(mode === "join" ? "auth/signup" : `auth/${mode}`, mode === "join" ? { ...v, accept } : v);
     if (r.recovery) setRecovery(r.recovery);

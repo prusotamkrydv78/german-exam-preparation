@@ -1,18 +1,22 @@
-"""Makes one MP3 per dialogue, with a man's and a woman's voice that run on this computer.
+"""Makes one MP3 per dialogue, with voices that run on this computer.
 
-Voices: Piper "de_DE-thorsten-medium" and "de_DE-kerstin-low", both CC0 (public domain).
+Man: Piper "de_DE-thorsten-medium", CC0 (public domain).
+Women: Pocket TTS "german_24l" by Kyutai (CC BY 4.0) with the ready-made voices anna, mary and jane.
+These come from the VCTK recordings (CC BY 4.0). The licences ask us to name both: see src/app/credits.
 Only new or changed dialogues are recorded; scripts/dialogue-index.json remembers what was said.
 
-  pip install piper-tts faster-whisper      (and ffmpeg, or set FFMPEG to its path)
+  pip install piper-tts pocket-tts faster-whisper      (and ffmpeg, or set FFMPEG to its path)
   node --experimental-strip-types scripts/dialogue-texts.mjs > dialogues.json
   python scripts/make-dialogues.py dialogues.json path/to/voices
 """
-import io, json, os, re, subprocess, sys, wave
+import io, json, os, queue, re, subprocess, sys, wave
 from concurrent.futures import ThreadPoolExecutor
 from difflib import SequenceMatcher
 from pathlib import Path
 import numpy as np
 from piper_tts import PiperVoice, SynthesisConfig
+from pocket_tts import TTSModel
+import torch
 try:
     from faster_whisper import WhisperModel  # optional: picks the clearest of several takes
 except ImportError:
@@ -24,21 +28,15 @@ out = root.parent / "public" / "audio"
 index = root / "dialogue-index.json"
 ffmpeg = os.environ.get("FFMPEG", "ffmpeg")
 RATE = 22050
-VOICES = {"m": ("de_DE-thorsten-medium", 1.12), "w": ("de_DE-kerstin-low", 1.12)}
-loaded = {who: PiperVoice.load(str(Path(sys.argv[2]) / f"{name}.onnx")) for who, (name, _) in VOICES.items()}
-
-
-def whole_ch(voice):
-    """The program splits ç (the sound in "ich") into c and a cedilla. Kerstin's voice only knows the whole sign."""
-    split = voice.phonemize
-    def phonemize(text):
-        return [list("".join(s).replace("c\u0327", "\u00e7")) for s in split(text)]
-    if "\u0327" not in voice.config.phoneme_id_map:
-        voice.phonemize = phonemize
-
-
-for v in loaded.values():
-    whole_ch(v)
+man = PiperVoice.load(str(Path(sys.argv[2]) / "de_DE-thorsten-medium.onnx"))
+WOMEN = {"w": "anna", "b": "mary", "l": "jane"}
+SAY = {"G, U, R, U, N, G": "Geh, Uh, Err, Uh, Enn, Geh", "Rai": "Rei"}  # how the women's program must read it
+SPEED = 0.92  # the women speak a little slower, for beginners
+torch.set_num_threads(4)
+women = queue.Queue()  # each copy of the program speaks one sentence at a time
+for _ in range(4):
+    program = TTSModel.load_model(language="german_24l")
+    women.put((program, {who: program.get_state_for_audio_prompt(name) for who, name in WOMEN.items()}))
 done = json.loads(index.read_text(encoding="utf-8")) if index.exists() else {}
 
 
@@ -56,11 +54,24 @@ def plain(text):
 
 def take(who, text, slow):
     """One sentence as raw sound, without the silence around it."""
-    buf = io.BytesIO()
-    with wave.open(buf, "wb") as f:
-        loaded[who].synthesize_wav(text, f, syn_config=SynthesisConfig(length_scale=VOICES[who][1] + slow, noise_scale=0.55, noise_w_scale=0.6))
+    buf, tempo = io.BytesIO(), ""
+    if who == "m":
+        with wave.open(buf, "wb") as f:
+            man.synthesize_wav(text, f, syn_config=SynthesisConfig(length_scale=1.12 + slow, noise_scale=0.55, noise_w_scale=0.6))
+    else:
+        for word, sound in SAY.items():
+            text = text.replace(word, sound)
+        program, states = women.get()
+        try:
+            x = program.generate_audio(states[who], text).numpy()
+        finally:
+            women.put((program, states))
+        with wave.open(buf, "wb") as f:
+            f.setnchannels(1); f.setsampwidth(2); f.setframerate(program.sample_rate)
+            f.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
+        tempo = f",atempo={SPEED}"
     cut = "silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.06"
-    return subprocess.run([ffmpeg, "-v", "error", "-i", "-", "-af", f"{cut},areverse,{cut},areverse", "-ar", str(RATE), "-ac", "1", "-f", "s16le", "-"],
+    return subprocess.run([ffmpeg, "-v", "error", "-i", "-", "-af", f"{cut},areverse,{cut},areverse{tempo}", "-ar", str(RATE), "-ac", "1", "-f", "s16le", "-"],
                           input=buf.getvalue(), capture_output=True, check=True).stdout
 
 
@@ -71,9 +82,9 @@ def heard(sound):
 
 
 def sentence(who, text):
-    """Records a sentence up to five times and keeps the take the speech recogniser understands best."""
+    """Records a sentence up to eight times and keeps the take the speech recogniser understands best."""
     best = (-1, b"", "")
-    for n in range(5 if ears else 1):
+    for n in range(8 if ears else 1):
         sound = take(who, text, 0.05 * (n % 3))
         if not ears:
             return sound

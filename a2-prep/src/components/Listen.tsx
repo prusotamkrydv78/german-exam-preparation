@@ -11,6 +11,7 @@ import { countActivity } from "@/lib/activity";
 import { evidence } from "@/lib/evidence";
 import { saveBest } from "@/lib/scores";
 import { Text } from "./Passage";
+import { SaveNudge } from "./Guest";
 import { btn, panel } from "./ui";
 
 export const PICTURES: Record<string, LucideIcon> = {
@@ -194,6 +195,7 @@ export default function Listen({ id, set, teil, next }: { id: string; set: Hoere
         })}
       </ol>
 
+      {checked && <SaveNudge />}
       {checked ? (
         <section className="mt-6" aria-label="Words">
           <h2 className="text-xl font-bold">Words from the recordings</h2>

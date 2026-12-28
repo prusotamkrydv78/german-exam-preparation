@@ -8,8 +8,10 @@ const EVENT = "a2prep:exam-date";
 export const DEFAULT_EXAM = "2027-01-31";
 /** Learning from the time before students chose a level. The app assumed one exam date for them. */
 export const hasOldProgress = () => ["vocab", "path", "lesen-best", "drafts"].some((k) => (localStorage.getItem("a2prep:" + k) ?? "{}") !== "{}");
+/** A visitor who only tried some words is not a student from that time. */
+const visitor = () => localStorage.getItem("a2prep:guest") === "1" && !localStorage.getItem("a2prep:me");
 /** The date of the exam, or "" for a student who has none. */
-const readExam = () => localStorage.getItem(KEY) || (!localStorage.getItem("a2prep:level") && hasOldProgress() ? DEFAULT_EXAM : "");
+const readExam = () => localStorage.getItem(KEY) || (!localStorage.getItem("a2prep:level") && !visitor() && hasOldProgress() ? DEFAULT_EXAM : "");
 
 export function setExamDate(v: string) {
   localStorage.setItem(KEY, v);

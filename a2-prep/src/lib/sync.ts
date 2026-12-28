@@ -15,7 +15,7 @@ import { PACES } from "./schedule";
 type Row = { k: string; i: string; d: unknown; t: number };
 type State = { since: number; sent: number; set: Record<string, string>; device: string };
 const KEY = "a2prep:sync";
-const SETTINGS = ["exam-date", "pace", "lang", "level"];
+const SETTINGS = ["exam-date", "pace", "lang", "level", "goal", "minutes", "days"];
 export const unread = createStore<boolean>("a2prep:unread", false, (raw) => raw === "true");
 
 const state = (): State => {
@@ -66,7 +66,7 @@ function merge(rows: Row[]) {
     if (r.k === "p" && !done[r.i]) { done[r.i] = r.t; p = true; }
     if (r.k === "d" && typeof r.d === "string" && r.t > (drafts[r.i]?.t ?? 0)) { drafts[r.i] = { x: r.d, t: r.t }; d = true; }
     if (r.k === "s" && SETTINGS.includes(r.i) && typeof r.d === "string" && localStorage.getItem(`a2prep:${r.i}`) !== r.d && (r.i !== "pace" || PACES.includes(Number(r.d))))
-      put(`a2prep:${r.i}`, r.d, r.i === "lang" || r.i === "level" ? `a2prep:${r.i}` : "a2prep:exam-date");
+      put(`a2prep:${r.i}`, r.d, r.i !== "pace" && r.i !== "exam-date" ? `a2prep:${r.i}` : "a2prep:exam-date");
   }
   if (w) put("a2prep:vocab", JSON.stringify(words));
   if (m) put("a2prep:marks", JSON.stringify(marks));

@@ -9,6 +9,7 @@ import { saveBest } from "@/lib/scores";
 import { countActivity } from "@/lib/activity";
 import { passageText } from "@/lib/passage";
 import Passage from "./Passage";
+import { SaveNudge } from "./Guest";
 import { btn, panel } from "./ui";
 
 type Props = { id: string; set: PracticeSet; teilNumber: number; minutes: number; next: { href: string; label: string } | null };
@@ -165,6 +166,7 @@ export default function Practice({ id, set, teilNumber, minutes, next }: Props) 
         </section>
       </div>
 
+      {checked && <SaveNudge />}
       {!checked && (
         <div className="sticky bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-10 -mx-4 mt-6 flex items-center gap-3 border-t border-line bg-paper px-4 py-3 md:bottom-0">
           <div className="flex flex-1 gap-1.5" role="group" aria-label="Go to question">
