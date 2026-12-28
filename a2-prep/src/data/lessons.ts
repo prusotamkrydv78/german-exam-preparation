@@ -13,7 +13,7 @@ export type Task = { why: Pair } & (
   | { k: "order"; de: string; t: Pair } // put the words in order
   | { k: "write"; a: string[]; t: Pair } // write it in German
 );
-export type Place = "class" | "tea" | "office" | "evening" | "home"; // drawn in People.tsx
+export type Place = "class" | "tea" | "office" | "evening" | "home" | "market"; // drawn in People.tsx
 export type Lesson = {
   at: Place;
   title: string;
@@ -407,6 +407,130 @@ const STAGE_103: Lesson[] = [
   },
 ];
 
+const STAGE_104: Lesson[] = [
+  {
+    at: "home",
+    title: "Was isst du zum Frühstück?",
+    place: ["It is morning in Patan. Lena slept at Maya's home. Now they want to have breakfast.", "पाटनमा बिहान भयो। लेना राति मायाको घरमा बसेकी थिइन्। अब उनीहरू बिहानको खाजा खान चाहन्छन्।"],
+    talk: [
+      { who: "Maya", v: "w", de: "Guten Morgen, Lena! Was isst du zum Frühstück?", t: ["Good morning, Lena! What do you eat for breakfast?", "शुभ प्रभात, लेना! तिमी बिहानको खाजामा के खान्छौ?"] },
+      { who: "Lena", v: "w", de: "Ich esse Brot mit Butter und Käse.", t: ["I eat bread with butter and cheese.", "म बटर र चिजसँग पाउरोटी खान्छु।"] },
+      { who: "Maya", v: "w", de: "Isst du auch ein Ei?", t: ["Do you eat an egg too?", "अन्डा पनि खान्छौ?"] },
+      { who: "Lena", v: "w", de: "Ja, bitte! Und was trinkst du?", t: ["Yes, please! And what do you drink?", "हुन्छ, देऊ न! अनि तिमी के पिउँछौ?"] },
+      { who: "Maya", v: "w", de: "Ich trinke Tee.", t: ["I drink tea.", "म चिया पिउँछु।"] },
+    ],
+    gist: { ask: ["Which meal is it?", "यो कुन बेलाको खाना हो?"], o: [["Breakfast", "बिहानको खाजा"], ["Lunch", "दिउँसोको खाना"], ["Dinner", "बेलुकाको खाना"]] },
+    rule: { title: "ich esse, du isst, er isst", text: ["Essen changes its vowel, like sprechen: ich esse, du isst, er isst, wir essen. Trinken is regular: ich trinke, du trinkst, er trinkt. Mit means with: Brot mit Käse.", "essen को स्वर sprechen जस्तै बदलिन्छ: ich esse, du isst, er isst, wir essen। trinken नियमित छ: ich trinke, du trinkst, er trinkt। mit को अर्थ सँग हो: Brot mit Käse।"], ex: ["Ich *e*sse Brot.", "Was *i*sst du?", "Maya trink*t* Tee."] },
+    tasks: [
+      { k: "hear", line: 2, ask: ["What does Lena eat?", "लेना के खान्छिन्?"], o: [["Bread with butter and cheese", "बटर र चिजसँग पाउरोटी"], ["Rice with vegetables", "तरकारीसँग भात"], ["Only bread", "पाउरोटी मात्र"]], why: ["You hear: Brot mit Butter und Käse.", "सुनिन्छ: Brot mit Butter und Käse."] },
+      { k: "pick", de: "Was ___ du zum Frühstück?", o: ["isst", "esse", "esst"], why: ["With du the e becomes i: du isst.", "du सँग e बदलिएर i हुन्छ: du isst."] },
+      { k: "pick", de: "Ich ___ Tee.", o: ["trinke", "trinkst", "trinkt"], why: ["With ich the verb ends in -e.", "ich सँग क्रियाको अन्त्यमा -e आउँछ।"] },
+      { k: "hear", line: 3, ask: ["What does Maya offer?", "माया के खान दिन खोज्छिन्?"], o: [["An egg", "अन्डा"], ["Cheese", "चिज"], ["Milk", "दूध"]], why: ["das Ei is an egg. It sounds like the English word eye.", "das Ei को अर्थ अन्डा हो। उच्चारण आइ जस्तो हुन्छ।"] },
+      { k: "order", de: "Ich esse Brot mit Käse.", t: ["I eat bread with cheese.", "म चिजसँग पाउरोटी खान्छु।"], why: ["The verb is second, in Nepali it is last.", "जर्मनमा क्रिया दोस्रो स्थानमा, नेपालीमा अन्तिममा आउँछ।"] },
+      { k: "write", a: ["Was trinkst du"], t: ["What do you drink? (to a friend)", "तिमी के पिउँछौ? (साथीलाई)"], why: ["Question word, then the verb with -st.", "पहिले प्रश्नवाचक शब्द, त्यसपछि -st भएको क्रिया।"] },
+    ],
+    say: { task: ["Say what you eat and drink for breakfast. Then ask a friend.", "बिहानको खाजामा के खानुहुन्छ र के पिउनुहुन्छ भन्नुहोस्। त्यसपछि साथीलाई सोध्नुहोस्।"], help: ["Ich esse …", "Ich trinke …", "Was isst du zum Frühstück?"], sample: "Ich esse Brot mit Butter und ein Ei. Ich trinke Tee. Was isst du zum Frühstück?" },
+    can: [["say what you eat for breakfast", "बिहानको खाजामा के खानुहुन्छ भन्न"], ["ask what a friend eats and drinks", "साथी के खान्छ र पिउँछ भनेर सोध्न"], ["use esse and isst", "esse र isst प्रयोग गर्न"]],
+  },
+  {
+    at: "tea",
+    title: "Ich möchte einen Kaffee",
+    place: ["Anil and Paul sit in a café. They tell each other what they would like.", "अनिल र पल क्याफेमा बसेका छन्। उनीहरू आफूलाई के चाहिन्छ भन्छन्।"],
+    talk: [
+      { who: "Paul", v: "m", de: "Was möchtest du trinken, Anil?", t: ["What would you like to drink, Anil?", "तिमी के पिउन चाहन्छौ, अनिल?"] },
+      { who: "Anil", v: "m", de: "Ich möchte einen Kaffee mit Milch.", t: ["I would like a coffee with milk.", "मलाई दूध हालेको एउटा कफी चाहिन्छ।"] },
+      { who: "Paul", v: "m", de: "Mit Zucker?", t: ["With sugar?", "चिनी हालेर?"] },
+      { who: "Anil", v: "m", de: "Nein, danke. Und du?", t: ["No, thank you. And you?", "पर्दैन, धन्यवाद। अनि तिमी?"] },
+      { who: "Paul", v: "m", de: "Ich möchte einen Tee und ein Wasser.", t: ["I would like a tea and a water.", "मलाई एउटा चिया र एउटा पानी चाहिन्छ।"] },
+      { who: "Anil", v: "m", de: "Und einen Kuchen, bitte!", t: ["And a cake, please!", "अनि एउटा केक पनि!"] },
+    ],
+    gist: { ask: ["What are they doing?", "उनीहरू के गर्दै छन्?"], o: [["Choosing drinks and cake", "पिउने कुरा र केक छान्दै"], ["Cooking a meal", "खाना पकाउँदै"], ["Paying the bill", "बिल तिर्दै"]] },
+    rule: { title: "ich möchte einen, eine, ein", text: ["Ich möchte is the polite way to say what you want. After it, der words take einen: der Kaffee, einen Kaffee. Die words take eine and das words take ein: eine Milch, ein Wasser. The same happens after haben, essen and trinken.", "आफूलाई चाहिएको कुरा आदरपूर्वक भन्न ich möchte प्रयोग हुन्छ। त्यसपछि der शब्दसँग einen आउँछ: der Kaffee, einen Kaffee। die शब्दसँग eine र das शब्दसँग ein: eine Milch, ein Wasser। haben, essen र trinken पछि पनि यस्तै हुन्छ।"], ex: ["Ich möchte ein*en* Kaffee.", "Ich möchte ein*e* Milch.", "Ich möchte *ein* Wasser."] },
+    tasks: [
+      { k: "hear", line: 2, ask: ["What does Anil want?", "अनिललाई के चाहिन्छ?"], o: [["Coffee with milk", "दूध हालेको कफी"], ["Tea with milk", "दूध हालेको चिया"], ["Coffee with sugar", "चिनी हालेको कफी"]], why: ["You hear: einen Kaffee mit Milch.", "सुनिन्छ: einen Kaffee mit Milch."] },
+      { k: "pick", de: "Ich möchte ___ Tee.", o: ["einen", "eine", "ein"], why: ["der Tee: a der word takes einen here.", "der Tee: der शब्दसँग यहाँ einen आउँछ।"] },
+      { k: "pick", de: "Ich möchte ___ Wasser.", o: ["ein", "einen", "eine"], why: ["das Wasser: das words keep ein.", "das Wasser: das शब्दसँग ein नै रहन्छ।"] },
+      { k: "hear", line: 3, ask: ["What is a good answer?", "राम्रो जवाफ कुन हो?"], o: ["Nein, danke.", "Guten Tag!", "Ich heiße Paul."], why: ["He offers sugar. You say ja, bitte or nein, danke.", "उनले चिनी चाहिन्छ कि सोधे। ja, bitte वा nein, danke भनिन्छ।"] },
+      { k: "order", de: "Ich möchte einen Kaffee mit Milch.", t: ["I would like a coffee with milk.", "मलाई दूध हालेको एउटा कफी चाहिन्छ।"], why: ["Person, möchte, then what you want.", "व्यक्ति, möchte, त्यसपछि चाहिएको कुरा।"] },
+      { k: "write", a: ["Ich möchte einen Kuchen", "Ich möchte einen Kuchen, bitte"], t: ["I would like a cake.", "मलाई एउटा केक चाहिन्छ।"], why: ["der Kuchen, so einen Kuchen.", "der Kuchen, त्यसैले einen Kuchen।"] },
+    ],
+    say: { task: ["You are in a café. Order something to drink and a cake.", "तपाईं क्याफेमा हुनुहुन्छ। केही पिउने कुरा र एउटा केक मगाउनुहोस्।"], help: ["Ich möchte einen …", "mit Milch, mit Zucker", "bitte"], sample: "Guten Tag! Ich möchte einen Tee mit Zucker und einen Kuchen, bitte." },
+    can: [["order a drink politely", "आदरपूर्वक पिउने कुरा मगाउन"], ["say with milk or with sugar", "दूध वा चिनीसहित भन्न"], ["choose einen, eine or ein", "einen, eine वा ein छान्न"]],
+  },
+  {
+    at: "market",
+    title: "Magst du Tomaten?",
+    place: ["Maya and Anil are at the market. They buy fruit and vegetables for dinner.", "माया र अनिल बजारमा छन्। उनीहरू बेलुकाको खानाका लागि फलफूल र तरकारी किन्छन्।"],
+    talk: [
+      { who: "Maya", v: "w", de: "Wir brauchen Gemüse. Magst du Tomaten?", t: ["We need vegetables. Do you like tomatoes?", "हामीलाई तरकारी चाहिन्छ। तिमीलाई गोलभेँडा मन पर्छ?"] },
+      { who: "Anil", v: "m", de: "Ja, ich mag Tomaten und Kartoffeln.", t: ["Yes, I like tomatoes and potatoes.", "हो, मलाई गोलभेँडा र आलु मन पर्छ।"] },
+      { who: "Maya", v: "w", de: "Gut. Und Obst?", t: ["Good. And fruit?", "राम्रो। अनि फलफूल?"] },
+      { who: "Anil", v: "m", de: "Ich möchte eine Banane und einen Apfel.", t: ["I would like a banana and an apple.", "मलाई एउटा केरा र एउटा स्याउ चाहिन्छ।"] },
+      { who: "Maya", v: "w", de: "Nur einen Apfel? Ich nehme zehn Äpfel!", t: ["Only one apple? I'll take ten apples!", "एउटा मात्र स्याउ? म त दश वटा स्याउ लिन्छु!"] },
+    ],
+    gist: { ask: ["What do they buy?", "उनीहरू के किन्छन्?"], o: [["Fruit and vegetables", "फलफूल र तरकारी"], ["Meat and fish", "मासु र माछा"], ["Bread and cheese", "पाउरोटी र चिज"]] },
+    rule: { title: "ich mag, du magst, and more than one", text: ["Mögen means to like: ich mag, du magst, er mag. For things you like in general, use the plural without an article: Ich mag Tomaten. Many die words get -n: Tomate, Tomaten. Some change inside: Apfel, Äpfel. Learn the plural with each word.", "mögen को अर्थ मन पर्नु हो: ich mag, du magst, er mag। सामान्य रूपमा मन पर्ने चीज आर्टिकलबिना बहुवचनमा भनिन्छ: Ich mag Tomaten। धेरै die शब्दमा -n थपिन्छ: Tomate, Tomaten। केही शब्द भित्रै बदलिन्छन्: Apfel, Äpfel। हरेक शब्दको बहुवचन सँगै सिक्नुहोस्।"], ex: ["Ich *mag* Tomate*n*.", "*Magst* du Obst?", "ein Apfel, zehn *Ä*pfel"] },
+    tasks: [
+      { k: "hear", line: 2, ask: ["What does Anil like?", "अनिललाई के मन पर्छ?"], o: [["Tomatoes and potatoes", "गोलभेँडा र आलु"], ["Only potatoes", "आलु मात्र"], ["Tomatoes and bananas", "गोलभेँडा र केरा"]], why: ["You hear: Tomaten und Kartoffeln.", "सुनिन्छ: Tomaten und Kartoffeln."] },
+      { k: "pick", de: "___ du Obst?", o: ["Magst", "Mag", "Mögen"], why: ["With du it is magst.", "du सँग magst हुन्छ।"] },
+      { k: "pick", de: "Eine Banane ist ___.", o: ["Obst", "Gemüse", "Brot"], why: ["Obst is fruit, Gemüse is vegetables.", "Obst फलफूल, Gemüse तरकारी हो।"] },
+      { k: "pick", de: "Ich möchte ___ Apfel.", o: ["einen", "eine", "ein"], why: ["der Apfel, so einen Apfel.", "der Apfel, त्यसैले einen Apfel।"] },
+      { k: "order", de: "Ich mag Tomaten und Kartoffeln.", t: ["I like tomatoes and potatoes.", "मलाई गोलभेँडा र आलु मन पर्छ।"], why: ["In German the person who likes something comes first: ich mag.", "जर्मनमा मन पराउने व्यक्ति पहिले आउँछ: ich mag. नेपालीको मलाई जस्तो हुँदैन।"] },
+      { k: "write", a: ["Magst du Gemüse"], t: ["Do you like vegetables? (to a friend)", "तिमीलाई तरकारी मन पर्छ? (साथीलाई)"], why: ["The verb magst comes first. Gemüse needs no article here.", "magst क्रिया पहिले आउँछ। यहाँ Gemüse सँग आर्टिकल चाहिँदैन।"] },
+    ],
+    say: { task: ["You are at the market. Say which fruit and vegetables you like and what you would like today.", "तपाईं बजारमा हुनुहुन्छ। कुन फलफूल र तरकारी मन पर्छ, र आज के चाहिन्छ भन्नुहोस्।"], help: ["Ich mag …", "Ich möchte …", "Kartoffeln, Tomaten, Äpfel"], sample: "Ich mag Tomaten und Bananen. Ich möchte zehn Kartoffeln und einen Apfel, bitte." },
+    can: [["name fruit and vegetables", "फलफूल र तरकारीको नाम भन्न"], ["say what you like", "के मन पर्छ भन्न"], ["buy food at the market", "बजारमा खानेकुरा किन्न"]],
+  },
+  {
+    at: "class",
+    title: "Isst du gern Fisch?",
+    place: ["It is noon. The students have their lunch in the classroom and look at what the others eat.", "मध्याह्न भयो। विद्यार्थीहरू कक्षामै खाना खाँदै अरूले के खान्छन् हेर्छन्।"],
+    talk: [
+      { who: "Lena", v: "w", de: "Anil, was isst du zum Mittagessen?", t: ["Anil, what are you eating for lunch?", "अनिल, तिमी दिउँसो के खान्छौ?"] },
+      { who: "Anil", v: "m", de: "Reis mit Fleisch. Ich esse gern Reis.", t: ["Rice with meat. I like eating rice.", "मासुसँग भात। मलाई भात खान मन पर्छ।"] },
+      { who: "Lena", v: "w", de: "Isst du auch gern Fisch?", t: ["Do you like eating fish too?", "माछा खान पनि मन पर्छ?"] },
+      { who: "Anil", v: "m", de: "Nein, nicht so gern. Und du?", t: ["No, not so much. And you?", "होइन, त्यति मन पर्दैन। अनि तिमीलाई?"] },
+      { who: "Lena", v: "w", de: "Ich esse eine Suppe und einen Salat.", t: ["I'm having a soup and a salad.", "म सुप र सलाद खान्छु।"] },
+    ],
+    gist: { ask: ["Which food does Anil like?", "अनिललाई के खान मन पर्छ?"], o: [["Rice", "भात"], ["Fish", "माछा"], ["Salad", "सलाद"]] },
+    rule: { title: "gern: I like doing it", text: ["To say that you like doing something, put gern after the verb: Ich esse gern Reis. For no, say nicht gern: Ich esse nicht gern Fisch. Ich mag Reis means nearly the same, but mögen goes with a thing and gern goes with an action.", "केही गर्न मन पर्छ भन्न क्रियापछि gern राख्नुहोस्: Ich esse gern Reis। मन पर्दैन भन्न nicht gern: Ich esse nicht gern Fisch। Ich mag Reis को अर्थ लगभग उस्तै हो, तर mögen चीजसँग र gern कामसँग आउँछ।"], ex: ["Ich esse *gern* Reis.", "Trinkst du *gern* Tee?", "Ich esse *nicht gern* Fisch."] },
+    tasks: [
+      { k: "hear", line: 2, ask: ["What does Anil eat with his rice?", "अनिल भातसँग के खान्छन्?"], o: [["Meat", "मासु"], ["Fish", "माछा"], ["Vegetables", "तरकारी"]], why: ["You hear: Reis mit Fleisch.", "सुनिन्छ: Reis mit Fleisch."] },
+      { k: "pick", de: "Ich esse ___ Reis.", t: ["I like eating rice.", "मलाई भात खान मन पर्छ।"], o: ["gern", "mag", "bitte"], why: ["There is already a verb, esse. So you add gern.", "esse क्रिया पहिल्यै छ। त्यसैले gern थपिन्छ।"] },
+      { k: "pick", de: "Lena isst ___ Suppe.", o: ["eine", "einen", "ein"], why: ["die Suppe: die words take eine.", "die Suppe: die शब्दसँग eine आउँछ।"] },
+      { k: "hear", line: 4, ask: ["Does Anil like fish?", "अनिललाई माछा मन पर्छ?"], o: [["Not very much", "त्यति मन पर्दैन"], ["Yes, very much", "धेरै मन पर्छ"]], why: ["nicht so gern is a friendly way to say that you don't like it much.", "nicht so gern भनेको त्यति मन पर्दैन भन्ने नम्र तरिका हो।"] },
+      { k: "order", de: "Isst du gern Fleisch?", t: ["Do you like eating meat?", "तिमीलाई मासु खान मन पर्छ?"], why: ["Verb, person, gern, then the food.", "क्रिया, व्यक्ति, gern, त्यसपछि खानेकुरा।"] },
+      { k: "write", a: ["Ich trinke gern Tee"], t: ["I like drinking tea.", "मलाई चिया पिउन मन पर्छ।"], why: ["gern comes right after the verb.", "gern क्रियाको ठीक पछि आउँछ।"] },
+    ],
+    say: { task: ["Say what you like to eat and what you don't like to eat. Then ask a friend.", "के खान मन पर्छ र के खान मन पर्दैन भन्नुहोस्। त्यसपछि साथीलाई सोध्नुहोस्।"], help: ["Ich esse gern …", "Ich esse nicht gern …", "Isst du gern …?"], sample: "Ich esse gern Reis mit Fleisch. Ich esse nicht gern Fisch. Isst du gern Salat?" },
+    can: [["say what you like to eat", "के खान मन पर्छ भन्न"], ["say politely what you don't like", "के मन पर्दैन नम्र भएर भन्न"], ["talk about lunch", "दिउँसोको खानाको कुरा गर्न"]],
+  },
+  {
+    at: "home",
+    title: "Ich habe Hunger!",
+    place: ["In the evening Maya has cooked for Paul. They sit down at the table.", "साँझ मायाले पलका लागि खाना पकाएकी छिन्। उनीहरू टेबलमा बस्छन्।"],
+    talk: [
+      { who: "Paul", v: "m", de: "Hallo Maya! Ich habe Hunger!", t: ["Hello Maya! I am hungry!", "नमस्ते माया! मलाई भोक लाग्यो!"] },
+      { who: "Maya", v: "w", de: "Gut, das Abendessen ist fertig. Hast du auch Durst?", t: ["Good, dinner is ready. Are you thirsty too?", "राम्रो, बेलुकाको खाना तयार छ। तिर्खा पनि लाग्यो?"] },
+      { who: "Paul", v: "m", de: "Ja! Ich möchte einen Saft, bitte.", t: ["Yes! I would like a juice, please.", "लाग्यो! मलाई एउटा जुस देऊ न।"] },
+      { who: "Maya", v: "w", de: "Guten Appetit! Wie ist das Essen?", t: ["Enjoy your meal! How is the food?", "मिठो मानेर खाऊ! खाना कस्तो छ?"] },
+      { who: "Paul", v: "m", de: "Sehr gut! Hast du noch Salz?", t: ["Very good! Do you have some more salt?", "धेरै मिठो! अलिकति नुन छ?"] },
+    ],
+    gist: { ask: ["How does Paul like the food?", "पललाई खाना कस्तो लाग्छ?"], o: [["Very good, but he wants salt", "धेरै मिठो, तर नुन चाहिन्छ"], ["He does not eat it", "ऊ खाँदैन"], ["It is too cold", "धेरै चिसो छ"]] },
+    rule: { title: "Ich habe Hunger, ich habe Durst", text: ["In German you have hunger and you have thirst: Ich habe Hunger. Ich habe Durst. There is no article. Before a meal people say Guten Appetit! In Germany almost everybody says it, so wait for it before you start to eat.", "जर्मनमा भोक र तिर्खा हुन्छ भनेर haben प्रयोग गरिन्छ: Ich habe Hunger. Ich habe Durst. आर्टिकल चाहिँदैन। खानुअघि Guten Appetit! भनिन्छ। जर्मनीमा प्रायः सबैले यो भन्छन्, त्यसैले खान सुरु गर्नुअघि यो सुन्न पर्खनुहोस्।"], ex: ["Ich *habe* Hunger.", "*Hast* du Durst?", "*Guten Appetit!*"] },
+    tasks: [
+      { k: "hear", line: 1, ask: ["What does Paul want to say?", "पल के भन्न चाहन्छ?"], o: [["He is hungry", "भोक लाग्यो"], ["He is tired", "थाकेको छ"], ["He is thirsty", "तिर्खा लाग्यो"]], why: ["Hunger is hunger, Durst is thirst.", "Hunger भोक, Durst तिर्खा हो।"] },
+      { k: "pick", de: "Ich ___ Durst.", o: ["habe", "bin", "möchte"], why: ["In English you are thirsty, in German you have thirst.", "जर्मनमा तिर्खा लाग्यो भन्न habe आउँछ, bin होइन।"] },
+      { k: "pick", de: "Ich habe Durst. Ich möchte einen ___.", o: ["Saft", "Salz", "Reis"], why: ["You drink juice when you are thirsty.", "तिर्खा लाग्दा जुस पिइन्छ।"] },
+      { k: "hear", line: 4, ask: ["What is a good answer?", "राम्रो जवाफ कुन हो?"], o: ["Sehr gut, danke!", "Nein, ich bin ledig.", "Auf Wiedersehen!"], why: ["She asks how the food is.", "उनी खाना कस्तो छ भनेर सोध्छिन्।"] },
+      { k: "order", de: "Das Abendessen ist fertig.", t: ["Dinner is ready.", "बेलुकाको खाना तयार छ।"], why: ["The verb ist is in second place.", "ist क्रिया दोस्रो स्थानमा आउँछ।"] },
+      { k: "write", a: ["Ich habe Hunger"], t: ["I am hungry.", "मलाई भोक लाग्यो।"], why: ["habe, and Hunger with a capital letter, because it is a noun.", "habe आउँछ, र Hunger नाम भएकाले ठूलो अक्षरले लेखिन्छ।"] },
+    ],
+    say: { task: ["You are a guest at dinner. Say that you are hungry, ask for a drink and praise the food.", "तपाईं बेलुकाको खानामा पाहुना हुनुहुन्छ। भोक लागेको भन्नुहोस्, पिउने कुरा माग्नुहोस् र खानाको प्रशंसा गर्नुहोस्।"], help: ["Ich habe …", "Ich möchte einen Saft.", "Das Essen ist sehr gut!"], sample: "Ich habe Hunger! Ich möchte einen Saft, bitte. Danke, das Essen ist sehr gut!" },
+    can: [["say that you are hungry or thirsty", "भोक वा तिर्खा लागेको भन्न"], ["wish people a good meal", "Guten Appetit भन्न"], ["praise the food as a guest", "पाहुना हुँदा खानाको प्रशंसा गर्न"]],
+  },
+];
+
 /** The two people in the picture: the learner of the story on the left, the first other speaker on the right. */
 export function pair(l: Lesson): [left: string, right: string] {
   const left = ["Anil", "Maya", "Paul"].find((w) => l.talk.some((x) => x.who === w))!;
@@ -414,7 +538,7 @@ export function pair(l: Lesson): [left: string, right: string] {
 }
 
 /** The lessons of a stage, by its number on the platform. Stages that are not here still have separate steps. */
-export const LESSONS: Record<number, Lesson[]> = { 101: STAGE_101, 102: STAGE_102, 103: STAGE_103 };
+export const LESSONS: Record<number, Lesson[]> = { 101: STAGE_101, 102: STAGE_102, 103: STAGE_103, 104: STAGE_104 };
 export const lineKey = (stage: number, lesson: number, line: number) => `le/${stage}-${lesson + 1}-${line + 1}`; // lesson and line from 0
 const VOICES: Record<string, Line[0]> = { "Frau Berger": "b", Lena: "l" }; // so that three women do not sound the same
 export const LESSON_DIALOGUES: Record<string, Line[]> = Object.fromEntries(Object.entries(LESSONS).flatMap(([n, ls]) => ls.flatMap((l, i) => l.talk.map((x, k) => [lineKey(Number(n), i, k), [[VOICES[x.who] ?? x.v, x.de]] as Line[]]))));

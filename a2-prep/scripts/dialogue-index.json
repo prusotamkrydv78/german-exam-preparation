@@ -1073,6 +1073,162 @@
 "Du bist noch jung und schon Koch? Super!"
 ]
 ],
+"le/104-1-1": [
+[
+"w",
+"Guten Morgen, Lena! Was isst du zum Frühstück?"
+]
+],
+"le/104-1-2": [
+[
+"l",
+"Ich esse Brot mit Butter und Käse."
+]
+],
+"le/104-1-3": [
+[
+"w",
+"Isst du auch ein Ei?"
+]
+],
+"le/104-1-4": [
+[
+"l",
+"Ja, bitte! Und was trinkst du?"
+]
+],
+"le/104-1-5": [
+[
+"w",
+"Ich trinke Tee."
+]
+],
+"le/104-2-1": [
+[
+"m",
+"Was möchtest du trinken, Anil?"
+]
+],
+"le/104-2-2": [
+[
+"m",
+"Ich möchte einen Kaffee mit Milch."
+]
+],
+"le/104-2-3": [
+[
+"m",
+"Mit Zucker?"
+]
+],
+"le/104-2-4": [
+[
+"m",
+"Nein, danke. Und du?"
+]
+],
+"le/104-2-5": [
+[
+"m",
+"Ich möchte einen Tee und ein Wasser."
+]
+],
+"le/104-2-6": [
+[
+"m",
+"Und einen Kuchen, bitte!"
+]
+],
+"le/104-3-1": [
+[
+"w",
+"Wir brauchen Gemüse. Magst du Tomaten?"
+]
+],
+"le/104-3-2": [
+[
+"m",
+"Ja, ich mag Tomaten und Kartoffeln."
+]
+],
+"le/104-3-3": [
+[
+"w",
+"Gut. Und Obst?"
+]
+],
+"le/104-3-4": [
+[
+"m",
+"Ich möchte eine Banane und einen Apfel."
+]
+],
+"le/104-3-5": [
+[
+"w",
+"Nur einen Apfel? Ich nehme zehn Äpfel!"
+]
+],
+"le/104-4-1": [
+[
+"l",
+"Anil, was isst du zum Mittagessen?"
+]
+],
+"le/104-4-2": [
+[
+"m",
+"Reis mit Fleisch. Ich esse gern Reis."
+]
+],
+"le/104-4-3": [
+[
+"l",
+"Isst du auch gern Fisch?"
+]
+],
+"le/104-4-4": [
+[
+"m",
+"Nein, nicht so gern. Und du?"
+]
+],
+"le/104-4-5": [
+[
+"l",
+"Ich esse eine Suppe und einen Salat."
+]
+],
+"le/104-5-1": [
+[
+"m",
+"Hallo Maya! Ich habe Hunger!"
+]
+],
+"le/104-5-2": [
+[
+"w",
+"Gut, das Abendessen ist fertig. Hast du auch Durst?"
+]
+],
+"le/104-5-3": [
+[
+"m",
+"Ja! Ich möchte einen Saft, bitte."
+]
+],
+"le/104-5-4": [
+[
+"w",
+"Guten Appetit! Wie ist das Essen?"
+]
+],
+"le/104-5-5": [
+[
+"m",
+"Sehr gut! Hast du noch Salz?"
+]
+],
 "sp/1": [
 [
 "w",

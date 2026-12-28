@@ -52,6 +52,11 @@ function Backdrop({ place }: { place: Place }) {
     <circle cx="106" cy="76" r="34" fill="#fff" stroke="#12312c" strokeWidth="6" /><path d="M106 76V54M106 76H122" stroke="#12312c" strokeWidth="5" strokeLinecap="round" />
     <rect x="502" y="44" width="92" height="64" rx="4" fill="#ffd84a" /><rect x="508" y="50" width="80" height="52" rx="2" fill="none" stroke="#12312c" strokeWidth="3" /><text x="548" y="84" textAnchor="middle" fontSize="22" fontWeight="700" fill="#12312c" fontFamily="var(--font-title)">Büro</text>
   </>;
+  if (place === "market") return <>
+    <rect width="640" height="300" fill="#cfe8ee" /><path d="M0 150 96 84 170 140 262 66 372 146 470 92 640 160V300H0Z" fill="#8fbccb" /><rect y="226" width="640" height="74" fill="#d9b98a" />
+    <path d="M128 60V262M512 60V262" stroke="#8a5a3b" strokeWidth="8" />{[0, 1, 2, 3, 4, 5, 6, 7].map((k) => <path key={k} d={`M${112 + k * 52} 30h52v50q-26 22-52 0z`} fill={k % 2 ? "#fff6e0" : "#c9412f"} />)}
+    <rect x="120" y="170" width="400" height="12" fill="#8a5a3b" />{["#d9402f", "#f2c230", "#6fa53a", "#c78f4e"].map((f, k) => <g key={f}>{[0, 1, 2, 3, 4].map((j) => <circle key={j} cx={150 + k * 94 + (j % 3) * 22 + (j > 2 ? 11 : 0)} cy={j > 2 ? 140 : 158} r="11" fill={f} />)}<path d={`M${134 + k * 94} 160h78l-7 22h-64z`} fill="#a9703f" /></g>)}
+  </>;
   if (place === "home") return <>
     <rect width="640" height="300" fill="#ecd9c6" /><rect y="196" width="640" height="104" fill="#a9674a" />
     {[[226, 34, 92, 74], [334, 34, 80, 100], [226, 122, 92, 56]].map(([x, y, w, h], k) => <g key={k}><rect x={x} y={y} width={w} height={h} fill="#fff" stroke="#8a4f33" strokeWidth="6" />{[0.32, 0.68].map((m, j) => <g key={m} fill={["#2f7f6b", "#c9412f", "#3f6f9c", "#f0a92e"][(k + j) % 4]}><path d={`M${x + w * m - 13} ${y + h - 4}q13-30 26 0z`} /><circle cx={x + w * m} cy={y + h - 27} r="8" fill="#c98d5e" /></g>)}</g>)}

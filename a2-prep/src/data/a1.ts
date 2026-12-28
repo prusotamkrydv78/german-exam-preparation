@@ -63,10 +63,12 @@ export const A1_STAGES: A1Stage[] = [
   },
   {
     title: "Food and drink", can: "Say what you like and order something",
-    words: [
-      "food-essen-das routine-essen routine-trinken food-brot-das food-butter-die food-kaese-der food-ei-das food-milch-die food-kaffee-der food-tee-der food-wasser-das",
-      "food-reis-der food-gemuese-das food-obst-das food-apfel-der food-banane-die food-kartoffel-die food-tomate-die food-fleisch-das food-fisch-der food-salat-der food-suppe-die",
-      "routine-fruehstueck-das routine-mittagessen-das routine-abendessen-das food-kuchen-der food-saft-der food-zucker-der food-salz-das food-hunger-der food-durst-der shopping-moechten feelings-moegen feelings-gern",
+    words: [ // one list for each lesson in lessons.ts
+      "routine-fruehstueck-das routine-essen routine-trinken food-brot-das food-butter-die food-kaese-der food-ei-das",
+      "shopping-moechten food-kaffee-der food-tee-der food-milch-die food-zucker-der food-wasser-das food-kuchen-der",
+      "food-gemuese-das food-obst-das food-tomate-die food-kartoffel-die food-apfel-der food-banane-die feelings-moegen",
+      "routine-mittagessen-das feelings-gern food-reis-der food-fleisch-das food-fisch-der food-suppe-die food-salat-der",
+      "food-hunger-der food-durst-der routine-abendessen-das food-essen-das food-saft-der food-salz-das",
     ],
     grammar: { title: "I would like a coffee: einen, eine, ein", text: "After verbs like möchten, haben, kaufen, essen and trinken, the thing is in the Akkusativ. Only der words change: der becomes den, and ein becomes einen. Die and das words stay the same. To say that you like doing something, put gern after the verb.",
       ex: [["Ich möchte einen Kaffee.", "I would like a coffee."], ["Ich möchte eine Suppe und ein Wasser.", "I would like a soup and a water."], ["Ich esse gern Reis.", "I like eating rice."]],
