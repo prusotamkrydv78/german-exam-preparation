@@ -165,10 +165,12 @@ export const A1_STAGES: A1Stage[] = [
   },
   {
     title: "At the doctor", can: "Say what hurts and make an appointment",
-    words: [
-      "body-koerper-der body-kopf-der body-auge-das body-ohr-das body-mund-der body-zahn-der body-hals-der body-bauch-der body-ruecken-der body-hand-die body-bein-das body-fuss-der",
-      "body-krank body-gesund body-kopfschmerzen-pl body-fieber-das body-husten-der body-wehtun body-muede body-arzt-der body-aerztin-die body-krankenhaus-das body-medikament-das",
-      "verbs-muessen verbs-duerfen verbs-sollen body-termin-der body-tablette-die body-gute-besserung travel-bleiben verbs-helfen routine-zu-hause services-warten media-anrufen body-schlecht",
+    words: [ // one list for each lesson in lessons.ts
+      "body-koerper-der body-kopf-der body-hals-der body-bauch-der body-ruecken-der body-wehtun body-krank",
+      "body-fieber-das body-husten-der body-kopfschmerzen-pl body-muede body-tablette-die body-gute-besserung routine-zu-hause",
+      "body-termin-der body-arzt-der body-aerztin-die media-anrufen services-warten body-schlecht body-krankenhaus-das",
+      "body-auge-das body-ohr-das body-mund-der body-zahn-der body-medikament-das verbs-sollen travel-bleiben",
+      "body-hand-die body-bein-das body-fuss-der verbs-muessen verbs-duerfen verbs-helfen body-gesund",
     ],
     grammar: { title: "must, may, should: müssen, dürfen, sollen", text: "Müssen means must or have to. Dürfen means to be allowed to, so nicht dürfen means must not. Sollen is for what another person, such as a doctor, tells you to do. As with können, the second verb goes to the end: Ich muss heute im Bett bleiben.",
       ex: [["Ich muss zum Arzt gehen.", "I have to go to the doctor."], ["Hier dürfen Sie nicht rauchen.", "You must not smoke here."], ["Ich soll viel Tee trinken.", "I should drink a lot of tea (the doctor says)."]],
@@ -180,10 +182,12 @@ export const A1_STAGES: A1Stage[] = [
   },
   {
     title: "Work and German course", can: "Talk about jobs and fill in a form",
-    words: [
-      "work-job-der work-firma-die work-buero-das work-chef-der work-kollege-der work-kollegin-die work-koch-der work-verkaeufer-der work-verkaeuferin-die work-kellner-der work-fahrer-der",
-      "school-schule-die school-kurs-der school-lernen work-lehrer-der work-lehrerin-die school-buch-das school-wort-das school-frage-die school-antwort-die school-schreiben school-verstehen school-pruefung-die",
-      "person-formular-das person-ausfuellen person-unterschreiben work-urlaub-der routine-pause-die routine-einkaufen verbs-anfangen verbs-aufhoeren verbs-mitkommen shopping-geoeffnet shopping-geschlossen",
+    words: [ // one list for each lesson in lessons.ts
+      "work-job-der work-koch-der work-kellner-der work-verkaeufer-der work-verkaeuferin-die work-fahrer-der work-firma-die",
+      "work-buero-das work-chef-der work-kollege-der work-kollegin-die routine-pause-die verbs-anfangen verbs-aufhoeren",
+      "school-verstehen school-wort-das school-frage-die school-antwort-die school-schreiben work-lehrer-der work-lehrerin-die",
+      "person-formular-das person-ausfuellen person-unterschreiben school-kurs-der school-schule-die school-lernen school-pruefung-die",
+      "school-buch-das work-urlaub-der routine-einkaufen verbs-mitkommen shopping-geoeffnet shopping-geschlossen",
     ],
     grammar: { title: "Verbs in two parts: anfangen, einkaufen", text: "Some verbs have a small part in front that goes to the end of the sentence: Der Kurs fängt um neun Uhr an. Ich kaufe heute ein. After können, müssen or wollen the verb stays in one piece: Ich muss heute einkaufen.",
       ex: [["Wann fängt der Film an?", "When does the film start?"], ["Ich stehe um sechs Uhr auf.", "I get up at six."], ["Kommst du mit?", "Are you coming along?"], ["Bitte füllen Sie das Formular aus.", "Please fill in the form."]],
@@ -195,10 +199,12 @@ export const A1_STAGES: A1Stage[] = [
   },
   {
     title: "Travel and weather", can: "Talk about the weather, a trip and what you did",
-    words: [
-      "time-januar-der time-februar-der time-maerz-der time-april-der time-mai-der time-juni-der time-juli-der time-august-der time-september-der time-oktober-der time-november-der time-dezember-der",
-      "nature-wetter-das nature-sonne-die nature-regen-der nature-regnen nature-schnee-der nature-heiss food-kalt food-warm nature-fruehling-der nature-sommer-der nature-herbst-der nature-winter-der",
-      "travel-reise-die travel-reisen travel-koffer-der travel-reisepass-der travel-meer-das city-berg-der transport-flugzeug-das transport-fliegen transport-abfahrt-die transport-ankunft-die routine-ankommen",
+    words: [ // one list for each lesson in lessons.ts
+      "nature-wetter-das nature-sonne-die nature-regen-der nature-regnen nature-heiss food-warm food-kalt",
+      "nature-fruehling-der nature-sommer-der nature-herbst-der nature-winter-der nature-schnee-der time-dezember-der time-januar-der",
+      "time-februar-der time-maerz-der time-april-der time-mai-der time-juni-der time-juli-der time-august-der",
+      "travel-reise-die travel-reisen travel-koffer-der travel-reisepass-der travel-meer-das city-berg-der time-september-der",
+      "transport-flugzeug-das transport-fliegen routine-ankommen transport-abfahrt-die transport-ankunft-die time-oktober-der time-november-der",
     ],
     grammar: { title: "Yesterday: war, hatte and ich habe gemacht", text: "For the past of sein say ich war, du warst, er war, wir waren. For haben say ich hatte, du hattest, er hatte, wir hatten. Other verbs use haben and a form at the end: Ich habe gelernt, ich habe gegessen. Verbs of going use sein: Ich bin nach Pokhara gefahren.",
       ex: [["Gestern war ich zu Hause.", "Yesterday I was at home."], ["Wir hatten schönes Wetter.", "We had nice weather."], ["Ich habe viele Fotos gemacht.", "I took many photos."], ["Wir sind nach Berlin gefahren.", "We went to Berlin."]],

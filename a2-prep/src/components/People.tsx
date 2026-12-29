@@ -8,6 +8,7 @@ const LOOKS: Record<string, Look> = {
   "Frau Berger": { skin: "#f0c8a4", hair: "#a9aeb0", top: "#3f6f9c", collar: "#ffffff", style: "bob" },
   Lena: { skin: "#f3cfae", hair: "#d8a13c", top: "#c9553f", collar: "#fbe8d3", style: "tail" },
   Paul: { skin: "#eec2a0", hair: "#8a4a2b", top: "#5c6b8a", collar: "#e9edf5", style: "beard" },
+  "Dr. Klein": { skin: "#b97c50", hair: "#33211c", top: "#ffffff", collar: "#7fb0c4", style: "tail" },
 };
 
 /** Head and shoulders in a box of 100 by 110. */
@@ -31,7 +32,7 @@ function Figure({ who, talking }: { who: string; talking: boolean }) {
   );
 }
 
-const BACK: Record<string, string> = { Anil: "#cfe6dd", Maya: "#fbe3b5", "Frau Berger": "#cfdfee", Lena: "#f6d6cc", Paul: "#d9deea" };
+const BACK: Record<string, string> = { Anil: "#cfe6dd", Maya: "#fbe3b5", "Frau Berger": "#cfdfee", Lena: "#f6d6cc", Paul: "#d9deea", "Dr. Klein": "#cfe3e6" };
 export function Face({ who, className = "h-12 w-12" }: { who: string; className?: string }) {
   return <svg viewBox="4 10 92 92" className={`shrink-0 rounded-full ${className}`} style={{ background: BACK[who] }} aria-hidden><Figure who={who} talking={false} /></svg>;
 }
@@ -77,6 +78,17 @@ function Backdrop({ place }: { place: Place }) {
     {[20, 104, 246, 330, 446].map((x) => <rect key={x} x={x} y="130" width="64" height="38" rx="5" fill="#bfe0e8" />)}<rect x="186" y="126" width="44" height="90" fill="#e9edf0" stroke="#8a2c20" strokeWidth="3" />
     <rect x="228" y="42" width="184" height="42" rx="5" fill="#3f6f9c" /><text x="320" y="71" textAnchor="middle" fontSize="25" fontWeight="700" fill="#fff" fontFamily="var(--font-title)">Bahnhof</text><circle cx="500" cy="66" r="26" fill="#fff" stroke="#12312c" strokeWidth="5" /><path d="M500 66V50M500 66H512" stroke="#12312c" strokeWidth="4" strokeLinecap="round" />
     <rect y="218" width="640" height="14" fill="#4a5a60" /><rect y="232" width="640" height="68" fill="#c3cfc0" /><path d="M0 240H640" stroke="#fff" strokeWidth="5" />
+  </>;
+  if (place === "doctor") return <>
+    <rect width="640" height="300" fill="#dcebec" /><rect y="244" width="640" height="56" fill="#b9ced2" /><rect x="36" y="38" width="112" height="150" rx="4" fill="#fff" stroke="#7f999e" strokeWidth="5" />{["E", "F P", "T O Z", "L P E D"].map((x, k) => <text key={x} x="92" y={76 + k * 30} textAnchor="middle" fontSize={34 - k * 6} fontWeight="700" fill="#12312c" fontFamily="var(--font-title)">{x}</text>)}
+    <rect x="214" y="150" width="212" height="20" rx="8" fill="#3f6f9c" /><rect x="214" y="136" width="54" height="20" rx="8" fill="#fff" /><path d="M232 170V244M408 170V244" stroke="#7f999e" strokeWidth="8" />
+    <rect x="282" y="34" width="76" height="76" rx="12" fill="#c9412f" /><path d="M320 50V94M298 72H342" stroke="#fff" strokeWidth="14" />
+    <rect x="486" y="40" width="120" height="96" fill="#fff" stroke="#7f999e" strokeWidth="5" /><path d="M486 88H606" stroke="#7f999e" strokeWidth="4" />{["#c9553f", "#2f7f6b", "#f0a92e", "#3f6f9c", "#2f7f6b", "#c9553f"].map((f, k) => <rect key={k} x={500 + (k % 3) * 34} y={k < 3 ? 56 : 102} width="22" height="30" rx="4" fill={f} />)}
+  </>;
+  if (place === "lake") return <>
+    <rect width="640" height="300" fill="#bfe0e8" /><circle cx="536" cy="52" r="26" fill="#ffd84a" /><path d="M0 176 92 92 156 138 250 60 318 20 392 96 452 74 548 142 640 110V190H0Z" fill="#7fb0c4" /><path d="M318 20 352 55 334 50 320 68 304 50 284 60ZM92 92 112 107 98 107 88 118 74 108Z" fill="#fff" />
+    <path d="M0 178Q80 140 170 170T360 168 520 164 640 172V200H0Z" fill="#2f7f6b" /><rect y="194" width="640" height="106" fill="#4f93ae" /><path d="M40 222H130M250 214H372M470 232H590M180 262H280M400 268H470" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".45" />
+    <path d="M268 226H372L352 250H288Z" fill="#c9412f" /><path d="M320 226V166" stroke="#5b2f2b" strokeWidth="5" /><path d="M325 170Q366 192 362 218H325Z" fill="#fff6e0" />
   </>;
   if (place === "home") return <>
     <rect width="640" height="300" fill="#ecd9c6" /><rect y="196" width="640" height="104" fill="#a9674a" />

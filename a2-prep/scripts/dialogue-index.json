@@ -2093,6 +2093,528 @@
 "Ja, gern! Bis Samstag!"
 ]
 ],
+"le/110-1-1": [
+[
+"w",
+"Paul, was hast du? Bist du krank?"
+]
+],
+"le/110-1-2": [
+[
+"m",
+"Ja. Mein Kopf tut weh."
+]
+],
+"le/110-1-3": [
+[
+"w",
+"Oh nein! Tut dein Hals auch weh?"
+]
+],
+"le/110-1-4": [
+[
+"m",
+"Ja, mein Hals, mein Bauch und mein Rücken!"
+]
+],
+"le/110-1-5": [
+[
+"w",
+"Dein Körper sagt: Geh nach Hause!"
+]
+],
+"le/110-2-1": [
+[
+"m",
+"Hallo Paul! Wie geht es dir?"
+]
+],
+"le/110-2-2": [
+[
+"m",
+"Nicht gut. Ich habe Fieber und Husten."
+]
+],
+"le/110-2-3": [
+[
+"m",
+"Hast du auch Kopfschmerzen?"
+]
+],
+"le/110-2-4": [
+[
+"m",
+"Ja, und ich bin sehr müde."
+]
+],
+"le/110-2-5": [
+[
+"m",
+"Hier sind Tee und eine Tablette. Heute bist du zu Hause!"
+]
+],
+"le/110-2-6": [
+[
+"m",
+"Danke, Anil!"
+]
+],
+"le/110-2-7": [
+[
+"m",
+"Gute Besserung!"
+]
+],
+"le/110-3-1": [
+[
+"l",
+"Paul, geht es dir schlecht?"
+]
+],
+"le/110-3-2": [
+[
+"m",
+"Ja. Ich brauche einen Termin beim Arzt."
+]
+],
+"le/110-3-3": [
+[
+"l",
+"Ich rufe die Ärztin an. Hast du heute Zeit?"
+]
+],
+"le/110-3-4": [
+[
+"m",
+"Ja. Oder soll ich ins Krankenhaus gehen?"
+]
+],
+"le/110-3-5": [
+[
+"l",
+"Nein, nein! Du hast um elf Uhr einen Termin."
+]
+],
+"le/110-3-6": [
+[
+"m",
+"Danke! Dann warte ich hier."
+]
+],
+"le/110-4-1": [
+[
+"b",
+"Guten Tag! Tun Ihre Augen oder Ihre Ohren weh?"
+]
+],
+"le/110-4-2": [
+[
+"m",
+"Nein, aber mein Hals und ein Zahn."
+]
+],
+"le/110-4-3": [
+[
+"b",
+"Den Mund bitte auf! Oh, der Hals ist sehr rot."
+]
+],
+"le/110-4-4": [
+[
+"m",
+"Was soll ich machen?"
+]
+],
+"le/110-4-5": [
+[
+"b",
+"Hier ist ein Medikament. Und Sie sollen im Bett bleiben."
+]
+],
+"le/110-5-1": [
+[
+"b",
+"Guten Tag! Kann ich Ihnen helfen?"
+]
+],
+"le/110-5-2": [
+[
+"m",
+"Ja, mein Fuß und mein Bein tun weh. Und die Hand auch."
+]
+],
+"le/110-5-3": [
+[
+"b",
+"Die Hand ist gesund. Aber der Fuß ist nicht gut."
+]
+],
+"le/110-5-4": [
+[
+"m",
+"Darf ich morgen Fußball spielen?"
+]
+],
+"le/110-5-5": [
+[
+"b",
+"Nein, Sie dürfen nicht spielen! Sie müssen zwei Wochen warten."
+]
+],
+"le/111-1-1": [
+[
+"b",
+"Anil, was sind Sie von Beruf?"
+]
+],
+"le/111-1-2": [
+[
+"m",
+"Ich bin Koch. Mein Job macht Spaß!"
+]
+],
+"le/111-1-3": [
+[
+"b",
+"Und Ihre Schwester?"
+]
+],
+"le/111-1-4": [
+[
+"m",
+"Sie ist Verkäuferin. Mein Bruder ist Fahrer."
+]
+],
+"le/111-1-5": [
+[
+"b",
+"Und was möchten Sie in Deutschland machen?"
+]
+],
+"le/111-1-6": [
+[
+"m",
+"Ich möchte als Kellner arbeiten. Oder in einer Firma."
+]
+],
+"le/111-2-1": [
+[
+"m",
+"Lena, wann fängt die Arbeit an?"
+]
+],
+"le/111-2-2": [
+[
+"l",
+"Um acht Uhr. Der Chef ist immer früh im Büro."
+]
+],
+"le/111-2-3": [
+[
+"m",
+"Oh! Und wann haben wir Pause?"
+]
+],
+"le/111-2-4": [
+[
+"l",
+"Um zwölf Uhr. Die Kollegen sind sehr nett."
+]
+],
+"le/111-2-5": [
+[
+"m",
+"Und wann hört die Arbeit auf?"
+]
+],
+"le/111-2-6": [
+[
+"l",
+"Um fünf. Meine Kollegin geht oft um vier!"
+]
+],
+"le/111-3-1": [
+[
+"w",
+"Frau Berger, ich habe eine Frage."
+]
+],
+"le/111-3-2": [
+[
+"b",
+"Ja, bitte, Maya?"
+]
+],
+"le/111-3-3": [
+[
+"w",
+"Ich verstehe das Wort nicht. Was bedeutet Antwort?"
+]
+],
+"le/111-3-4": [
+[
+"b",
+"Sie fragen, und ich sage etwas. Das ist die Antwort!"
+]
+],
+"le/111-3-5": [
+[
+"w",
+"Ah, danke! Wie schreibt man das?"
+]
+],
+"le/111-3-6": [
+[
+"b",
+"Ich schreibe es hier. Eine Lehrerin hilft gern!"
+]
+],
+"le/111-4-1": [
+[
+"m",
+"Guten Tag! Ich möchte hier Deutsch lernen."
+]
+],
+"le/111-4-2": [
+[
+"b",
+"Gern! Bitte füllen Sie das Formular aus."
+]
+],
+"le/111-4-3": [
+[
+"m",
+"Wann fängt der Kurs an?"
+]
+],
+"le/111-4-4": [
+[
+"b",
+"Am Montag. Die Prüfung ist im Mai, hier in der Schule."
+]
+],
+"le/111-4-5": [
+[
+"m",
+"Gut. Muss ich auch unterschreiben?"
+]
+],
+"le/111-4-6": [
+[
+"b",
+"Ja, unterschreiben Sie bitte hier."
+]
+],
+"le/111-5-1": [
+[
+"w",
+"Ich habe Urlaub! Ich gehe einkaufen. Kommst du mit?"
+]
+],
+"le/111-5-2": [
+[
+"l",
+"Ja, ich komme mit. Ich brauche ein Buch."
+]
+],
+"le/111-5-3": [
+[
+"w",
+"Oh, das Geschäft ist geschlossen!"
+]
+],
+"le/111-5-4": [
+[
+"l",
+"Heute ist Sonntag. In Deutschland ist am Sonntag alles geschlossen."
+]
+],
+"le/111-5-5": [
+[
+"w",
+"Und wann ist es geöffnet?"
+]
+],
+"le/111-5-6": [
+[
+"l",
+"Morgen, von neun bis acht Uhr."
+]
+],
+"le/112-1-1": [
+[
+"m",
+"Das Wetter ist schön! Die Sonne scheint."
+]
+],
+"le/112-1-2": [
+[
+"w",
+"Ja, es ist sehr warm."
+]
+],
+"le/112-1-3": [
+[
+"m",
+"Warm? Es ist heiß! In Deutschland ist es jetzt kalt."
+]
+],
+"le/112-1-4": [
+[
+"w",
+"Oh nein, es regnet!"
+]
+],
+"le/112-1-5": [
+[
+"m",
+"Super! Ich mag Regen!"
+]
+],
+"le/112-2-1": [
+[
+"m",
+"Lena! Wo warst du im Dezember?"
+]
+],
+"le/112-2-2": [
+[
+"l",
+"Ich war in Berlin. Der Winter war sehr kalt!"
+]
+],
+"le/112-2-3": [
+[
+"m",
+"Hattet ihr Schnee?"
+]
+],
+"le/112-2-4": [
+[
+"l",
+"Ja, im Januar hatten wir viel Schnee."
+]
+],
+"le/112-2-5": [
+[
+"m",
+"Ich mag den Sommer. Und du?"
+]
+],
+"le/112-2-6": [
+[
+"l",
+"Ich mag den Frühling und den Herbst."
+]
+],
+"le/112-3-1": [
+[
+"l",
+"Paul, wann hast du Geburtstag?"
+]
+],
+"le/112-3-2": [
+[
+"m",
+"Am dritten April. Und du?"
+]
+],
+"le/112-3-3": [
+[
+"l",
+"Im August, am zehnten August."
+]
+],
+"le/112-3-4": [
+[
+"m",
+"Und wer hat im Februar oder im März Geburtstag?"
+]
+],
+"le/112-3-5": [
+[
+"l",
+"Maya im März. Und Anil am ersten Mai!"
+]
+],
+"le/112-3-6": [
+[
+"m",
+"Super! Im Juni und im Juli haben wir Pause."
+]
+],
+"le/112-4-1": [
+[
+"w",
+"Paul, deine Reise ist morgen! Hast du den Koffer gepackt?"
+]
+],
+"le/112-4-2": [
+[
+"m",
+"Ja, ich habe alles gepackt."
+]
+],
+"le/112-4-3": [
+[
+"w",
+"Und wo ist dein Reisepass?"
+]
+],
+"le/112-4-4": [
+[
+"m",
+"Mein Reisepass? Oh nein! Er ist im Koffer!"
+]
+],
+"le/112-4-5": [
+[
+"w",
+"Paul! Fährst du ans Meer oder in die Berge?"
+]
+],
+"le/112-4-6": [
+[
+"m",
+"Ans Meer. Ich reise gern im September."
+]
+],
+"le/112-5-1": [
+[
+"w",
+"Anil! Bist du gut angekommen?"
+]
+],
+"le/112-5-2": [
+[
+"m",
+"Ja! Ich bin zehn Stunden geflogen. Das Flugzeug war sehr groß."
+]
+],
+"le/112-5-3": [
+[
+"w",
+"Und dann bist du mit dem Zug gefahren?"
+]
+],
+"le/112-5-4": [
+[
+"m",
+"Ja. Die Abfahrt war um neun, die Ankunft um elf Uhr."
+]
+],
+"le/112-5-5": [
+[
+"w",
+"Im Oktober hast du Hallo gesagt, und im November arbeitest du hier!"
+]
+],
+"le/112-5-6": [
+[
+"m",
+"Ja! Wir haben viel gelernt!"
+]
+],
 "sp/1": [
 [
 "w",
