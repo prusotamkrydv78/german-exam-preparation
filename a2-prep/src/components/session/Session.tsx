@@ -1,13 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type RefObject } from "react";
-import { X } from "lucide-react";
+import { BookA, X } from "lucide-react";
 import { label, type Word } from "@/data/vocab";
 import { grade, isKnown, logAnswer, readProgress, useProgress } from "@/lib/vocabProgress";
 import { countMiss, isStubborn, readMarks, setMark } from "@/lib/marks";
 import { saveBest } from "@/lib/scores";
 import type { Verdict } from "@/lib/answer";
-import { onBack } from "@/lib/back";
+import { onBack, openStep } from "@/lib/back";
+import { openDict } from "@/lib/dict";
 import { saySentence, sayWord, stopAudio } from "@/lib/audio";
 import { genderText } from "../IndexCard";
 import { useMeaning } from "../Meaning";
@@ -42,10 +43,11 @@ export function useSession() {
   const [run, setRun] = useState(0);
   const isOpen = cfg !== null;
   const guardRef = useRef<(() => boolean) | null>(null);
+  const stepRef = useRef(0);
 
   useEffect(() => {
     if (!isOpen) return;
-    const onPop = onBack(guardRef, () => setCfg(null));
+    const onPop = onBack(guardRef, stepRef, () => setCfg(null));
     window.addEventListener("popstate", onPop);
     document.documentElement.style.overflow = "hidden";
     return () => {
@@ -56,7 +58,7 @@ export function useSession() {
 
   const open = useCallback(
     (c: SessionConfig) => {
-      if (!isOpen) window.history.pushState(window.history.state, "");
+      if (!isOpen) stepRef.current = openStep();
       setCfg(c);
       setRun((r) => r + 1);
     },
@@ -207,7 +209,7 @@ function Session({ cfg, guardRef, onClose, onOpen }: { cfg: SessionConfig; guard
   }, [hasFb]);
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={cfg.title} className="fixed inset-0 z-50 flex h-dvh flex-col bg-paper">
+    <div role="dialog" aria-modal="true" aria-label={cfg.title} data-no-dict={(test || quiz) && !finished ? "" : undefined} className="fixed inset-0 z-50 flex h-dvh flex-col bg-paper">
       <header className="shrink-0 bg-[var(--scene-sky)]"><div className="mx-auto flex h-16 w-full max-w-3xl items-center gap-3 px-4">
         <button onClick={onClose} aria-label="Close" className="-ml-2 flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-surface/50">
           <X size={22} strokeWidth={2} aria-hidden />
@@ -219,6 +221,9 @@ function Session({ cfg, guardRef, onClose, onOpen }: { cfg: SessionConfig; guard
           <span className="scene-train absolute bottom-[9px] left-0 block w-16" style={{ "--at": queue.length ? Math.min(1, i / queue.length) : 1 } as React.CSSProperties}><Train /></span>
         </div>
         <span className="min-w-16 text-right text-sm font-medium tabular-nums">{cfg.lesson && step ? partOf(step) : `${Math.min(i + 1, queue.length)}/${queue.length}`}</span>
+        {(!(test || quiz) || finished) && (
+          <button onMouseDown={(e) => e.preventDefault()} onClick={openDict} aria-label="Open the dictionary" title="Dictionary (Ctrl K)" className="-mr-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink transition-colors hover:bg-surface/50"><BookA size={22} strokeWidth={1.75} aria-hidden /></button>
+        )}
       </div></header>
 
       {finished && quiz ? (

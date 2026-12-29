@@ -473,6 +473,44 @@ await Promise.all([
     await p.getByText("3 / 3").waitFor();
     assert.ok((await saved(p, "path"))["1-grammar"]);
   }),
+  test("dictionary: a form finds its word, tables, last words; not in a test; back closes only the dictionary", async (p) => {
+    await before(p);
+    await p.goto(site + "/vocab/person");
+    await button(p, "Open the dictionary").click();
+    const d = p.getByRole("dialog", { name: "Dictionary" });
+    await d.getByLabel("German or English word").fill("ging");
+    await d.getByRole("button", { name: /ging is a form of\s*gehen/ }).click();
+    await d.getByText("In your course: gehen").waitFor();
+    assert.equal(await d.locator("mark").first().innerText(), "ging");
+    await d.getByText("ist gegangen", { exact: true }).waitFor();
+    await d.getByLabel("German or English word").fill("table");
+    await d.getByLabel("German or English word").press("Enter");
+    await d.getByRole("row", { name: /Dativ dem Tisch/ }).waitFor();
+    await button(d, "Clear").click();
+    await button(d, "Tisch").waitFor(); // the last words
+    await p.keyboard.press("Escape");
+    assert.equal(await d.count(), 0);
+    // in a lesson: Escape and the keys stay in the dictionary
+    await p.getByRole("button", { name: /Write it/ }).click();
+    await button(session(p), "Open the dictionary").click();
+    await d.getByLabel("German or English word").fill("1");
+    await p.keyboard.press("Escape");
+    assert.equal(await d.count(), 0);
+    await session(p).waitFor();
+    await p.setViewportSize({ width: 390, height: 800 });
+    await button(session(p), "Open the dictionary").click();
+    await d.waitFor();
+    await p.goBack();
+    await d.waitFor({ state: "detached" });
+    await p.getByLabel("Your answer in German").waitFor(); // the lesson is still there
+    await p.goBack();
+    await p.getByLabel("Your answer in German").waitFor({ state: "detached" }); // now the lesson closes
+    assert.equal(p.url(), site + "/vocab/person");
+    await p.goto(site + "/exam/a1");
+    await p.locator("main h1, main h2").first().waitFor();
+    await p.keyboard.press("Control+k");
+    assert.equal(await d.count() + await button(p, "Open the dictionary").count(), 0);
+  }),
   test("settings: a reminder file; Nepali menu and grammar", async (p) => {
     await p.goto(site + "/settings");
     const [file] = await Promise.all([p.waitForEvent("download"), button(p, "Add to my calendar").click()]);

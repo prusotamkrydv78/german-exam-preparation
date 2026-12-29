@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Figtree, Gabarito, Source_Serif_4 } from "next/font/google";
 import { BottomNav, MobileTop, Sidebar } from "@/components/Nav";
+import Dictionary from "@/components/Dictionary";
 import Offline, { Sync } from "@/components/Offline";
 import { SITE, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </div>
         <BottomNav />
+        <Dictionary />
         <Offline />
         <Sync />
       </body>

@@ -338,5 +338,25 @@ console.log(`${n} tests passed`);
     assert.equal(readiness(best, { "101-write": 1 }, "a1")[2].next, "/learn/102/write");
     assert.equal(readiness(best, { "101-write": 1 }, "a2")[2].level, "new");
   });
+  {
+    const D = await import(src + "lib/dict.ts"), { readFileSync, existsSync } = await import("node:fs");
+    const real = globalThis.fetch, dir = join(import.meta.dirname, "../public");
+    globalThis.fetch = async (p) => (existsSync(dir + p) ? new Response(readFileSync(dir + p)) : new Response("", { status: 404 }));
+    const de = async (q) => (await D.search(q)).german.map((r) => r.word), en = async (q) => (await D.search(q)).english.map((r) => r.word);
+    for (const [q, word] of Object.entries({ ging: "gehen", Häuser: "Haus", aufgestanden: "aufstehen", isst: "essen", besser: "gut", "der Tisch": "Tisch", "ich gehe": "gehen", schoen: "schön", strasse: "Straße", Nachname: "Nachname", die: "die", Sie: "Sie", Essen: "Essen", essen: "essen", "Fußball spielen": "Fußball spielen" })) assert.equal((await de(q))[0], word, q);
+    for (const [q, word] of Object.entries({ table: "Tisch", "to go": "gehen", house: "Haus", bread: "Brot", doctor: "Arzt", cheap: "billig" })) assert.ok((await en(q)).slice(0, 3).includes(word), `${q}: ${await en(q)}`);
+    assert.equal((await D.search("bread")).first, "english"); assert.equal((await D.search("Häuser")).first, "german");
+    assert.deepEqual((await D.search("  ?! ")).german, []);
+    const missing = [];
+    for (const x of ALL_WORDS) { const q = x.word.replace(/\(.*?\)/g, "").trim(); if (D.norm(q) && !(await D.search(q)).german.length) missing.push(x.word); }
+    assert.deepEqual(missing, []);
+    const all = async (w, helper) => { const v = (await D.entries(w)).find((e) => e.v).v; return Object.fromEntries(D.tenses(w, v, helper).map((t) => [t.name, t.rows.map((r) => r[1])])); };
+    const up = await all("aufstehen");
+    assert.equal(up.Präsens[0], "stehe auf"); assert.equal(up.Perfekt[2], "ist aufgestanden"); assert.equal(up.Futur[0], "werde aufstehen"); assert.equal(up.Imperativ[2], "stehen Sie auf!");
+    assert.equal((await all("sein")).Imperativ[2], "seien Sie!"); assert.equal((await all("kaufen")).Plusquamperfekt[3], "hatten gekauft");
+    assert.ok(readFileSync(dir + "/dict/v1/LICENSE.txt", "utf8").includes("CC BY-SA 4.0"));
+    globalThis.fetch = real;
+    test("dictionary: every form finds its word, every course word is there, all tenses", () => {});
+  }
   console.log(`${n} rule tests in all`);
 }

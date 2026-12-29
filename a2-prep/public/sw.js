@@ -3,6 +3,7 @@
 // Build files and recordings never change under the same name, so the saved copy is used first.
 const PAGES = "a2prep-pages";
 const AUDIO = "a2prep-audio";
+const DICT = "a2prep-dict";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
@@ -53,5 +54,6 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
   if (e.request.mode === "navigate") e.respondWith(page(e.request));
   else if (url.pathname.startsWith("/audio/") && url.pathname.endsWith(".mp3")) e.respondWith(firstSaved(e.request, AUDIO));
+  else if (url.pathname.startsWith("/dict/")) e.respondWith(firstSaved(e.request, DICT));
   else if (url.pathname.startsWith("/_next/static/")) e.respondWith(firstSaved(e.request, PAGES));
 });

@@ -134,11 +134,13 @@ await test("days to the exam are calendar days and never negative", () => {
 });
 await test("the back button asks the session first, and stays when told to", () => {
   let closed = 0, asked = 0, stay = true;
-  const back = onBack({ current: () => { asked++; return !stay; } }, () => closed++);
-  back();
+  const back = onBack({ current: () => { asked++; return !stay; } }, { current: 7 }, () => closed++);
+  back({ state: { session: 7 } }); // the dictionary above the session was closed
+  assert.deepEqual([asked, closed, win.history.pushed.length], [0, 0, 0]);
+  back({ state: null });
   assert.deepEqual([asked, closed, win.history.pushed.length], [1, 0, 1]);
   stay = false;
-  back();
+  back({ state: { session: 3 } }); // an old session from before a reload
   assert.deepEqual([asked, closed, win.history.pushed.length], [2, 1, 1]);
 });
 console.log(`${n} account tests passed`);

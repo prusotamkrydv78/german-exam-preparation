@@ -27,6 +27,10 @@ export default function CreditsPage() {
         <Part title="Sound">
           <p>The voices are made by a computer. The man is the Thorsten voice, which its speaker, Thorsten Müller, gave to the public (CC0), in the Piper speech program. The women speak with Pocket TTS by Kyutai (CC BY 4.0). Their voices come from the VCTK recordings of the University of Edinburgh (CC BY 4.0). We cut the recordings and made them a little slower. They can say a word wrongly, so listen to a real speaker when you are unsure.</p>
         </Part>
+        <Part title="Dictionary">
+          <p>The dictionary has more than 100,000 German words from the English <a href="https://en.wiktionary.org/" className="underline underline-offset-2">Wiktionary</a>, written by its volunteers and prepared by <a href="https://kaikki.org/" className="underline underline-offset-2">Wiktextract (kaikki.org)</a>. How common a word is comes from <a href="https://github.com/hermitdave/FrequencyWords" className="underline underline-offset-2">FrequencyWords</a> by Hermit Dave, counted in film subtitles from OpenSubtitles.</p>
+          <p>Both are free to use under <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline underline-offset-2">CC BY-SA 4.0</a>, and our dictionary files are too. We shortened the entries and put the forms into tables. The lines “In your course” are our own.</p>
+        </Part>
         <Part title="Not an official product">
           <p>This is independent practice for learners preparing for the Goethe exams Start Deutsch 1 (A1) and Goethe-Zertifikat A2. It is not affiliated with or endorsed by the Goethe-Institut.</p>
         </Part>

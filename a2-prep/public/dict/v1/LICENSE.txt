@@ -1,0 +1,4 @@
+The dictionary files in this folder are made from the English Wiktionary (https://en.wiktionary.org), read out by Wiktextract (https://kaikki.org),
+and from FrequencyWords by Hermit Dave (https://github.com/hermitdave/FrequencyWords).
+They are shared under CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+Changes: shortened, sorted, old quotations and surnames left out.
