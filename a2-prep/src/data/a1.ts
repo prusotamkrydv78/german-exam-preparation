@@ -114,10 +114,12 @@ export const A1_STAGES: A1Stage[] = [
   },
   {
     title: "My home", can: "Describe your flat and your room",
-    words: [
-      "home-wohnung-die home-haus-das home-zimmer-das home-kueche-die home-bad-das home-wohnzimmer-das home-schlafzimmer-das home-toilette-die home-balkon-der home-garten-der",
-      "home-tisch-der home-stuhl-der home-bett-das home-schrank-der home-lampe-die home-sofa-das home-fenster-das home-tuer-die home-bild-das home-kuehlschrank-der home-schluessel-der",
-      "looks-gross looks-klein looks-neu feelings-schoen feelings-laut feelings-ruhig looks-hell looks-dunkel home-miete-die home-nachbar-der verbs-es-gibt little-es",
+    words: [ // one list for each lesson in lessons.ts
+      "home-wohnung-die home-zimmer-das home-kueche-die home-bad-das home-balkon-der looks-gross looks-klein",
+      "verbs-es-gibt little-es home-haus-das home-garten-der home-wohnzimmer-das home-schlafzimmer-das home-toilette-die",
+      "home-schluessel-der home-tisch-der home-stuhl-der home-bett-das home-schrank-der home-sofa-das home-lampe-die",
+      "home-fenster-das home-tuer-die home-bild-das home-kuehlschrank-der looks-hell looks-dunkel",
+      "home-miete-die home-nachbar-der looks-neu feelings-schoen feelings-laut feelings-ruhig",
     ],
     grammar: { title: "er, sie, es for things, and plurals", text: "Things also have er, sie or es: der Tisch is er, die Lampe is sie, das Bett is es. For several things say sie. Nouns make their plural in different ways: der Stuhl, die Stühle; die Lampe, die Lampen; das Haus, die Häuser. The article in the plural is always die.",
       ex: [["Der Tisch ist neu. Er ist groß.", "The table is new. It is big."], ["Die Küche ist klein, aber sie ist schön.", "The kitchen is small, but it is nice."], ["Es gibt zwei Fenster.", "There are two windows."]],
@@ -129,10 +131,12 @@ export const A1_STAGES: A1Stage[] = [
   },
   {
     title: "In the city", can: "Ask the way and travel by bus and train",
-    words: [
-      "transport-zug-der transport-u-bahn-die transport-bus-der transport-auto-das transport-taxi-das transport-fahrrad-das transport-fahrkarte-die routine-fahren transport-zu-fuss transport-langsam transport-schnell",
-      "city-bahnhof-der city-haltestelle-die city-museum-das city-kino-das city-restaurant-das city-hotel-das city-park-der city-platz-der services-bank-die services-post-die body-apotheke-die",
-      "city-weg-der city-links city-rechts city-geradeaus city-hier city-dort city-neben city-zwischen city-suchen city-ampel-die little-wohin little-welcher",
+    words: [ // one list for each lesson in lessons.ts
+      "routine-fahren transport-bus-der transport-zug-der transport-auto-das transport-fahrrad-das transport-taxi-das transport-u-bahn-die",
+      "city-bahnhof-der transport-fahrkarte-die city-haltestelle-die little-wohin transport-zu-fuss transport-schnell transport-langsam",
+      "city-suchen services-post-die services-bank-die body-apotheke-die city-neben city-hier city-dort",
+      "city-weg-der city-links city-rechts city-geradeaus city-ampel-die city-platz-der city-hotel-das",
+      "little-welcher city-museum-das city-kino-das city-park-der city-restaurant-das city-zwischen",
     ],
     grammar: { title: "Go left, please: giving instructions", text: "With Sie, put the verb first and Sie after it: Gehen Sie links. With du, take the du form without du and without -st: Geh links. Komm hier! Bitte makes it friendly. By bus or train is mit dem Bus, mit dem Zug, but mit der U-Bahn. On foot is zu Fuß.",
       ex: [["Gehen Sie geradeaus, dann links.", "Go straight on, then left."], ["Nehmen Sie den Bus.", "Take the bus."], ["Fahr bitte langsam!", "Please drive slowly!"], ["Ich fahre mit dem Zug.", "I go by train."]],
@@ -144,10 +148,12 @@ export const A1_STAGES: A1Stage[] = [
   },
   {
     title: "Free time and invitations", can: "Invite friends, say yes or no and talk about hobbies",
-    words: [
-      "freetime-freizeit-die freetime-hobby-das freetime-sport-der freetime-fussball-der freetime-spielen freetime-schwimmen freetime-tanzen freetime-singen freetime-musik-die routine-lesen routine-fernsehen",
-      "verbs-koennen verbs-wollen verbs-machen events-kommen freetime-sich-treffen freetime-lust-haben time-zeit-die freetime-spazieren-gehen media-film-der freetime-konzert-das feelings-spass-der",
-      "events-party-die events-feiern events-geschenk-das media-einladung-die media-einladen events-mitbringen feelings-leider feelings-lustig feelings-toll feelings-langweilig little-mit little-aber",
+    words: [ // one list for each lesson in lessons.ts
+      "freetime-freizeit-die freetime-hobby-das freetime-sport-der freetime-fussball-der freetime-spielen freetime-musik-die routine-lesen",
+      "verbs-koennen freetime-tanzen freetime-singen freetime-schwimmen feelings-lustig feelings-toll feelings-langweilig",
+      "verbs-wollen time-zeit-die freetime-lust-haben media-film-der freetime-konzert-das feelings-spass-der routine-fernsehen",
+      "feelings-leider little-aber little-mit events-kommen verbs-machen freetime-sich-treffen freetime-spazieren-gehen",
+      "events-party-die events-feiern events-geschenk-das media-einladung-die media-einladen events-mitbringen",
     ],
     grammar: { title: "can and want: können and wollen", text: "Können means can, wollen means want to. They go in second place, and the other verb goes to the end in its basic form. Ich and er have no ending: ich kann, du kannst, er kann, wir können. Ich will, du willst, er will, wir wollen.",
       ex: [["Ich kann gut schwimmen.", "I can swim well."], ["Willst du heute ins Kino gehen?", "Do you want to go to the cinema today?"], ["Am Sonntag kann er leider nicht kommen.", "Unfortunately he can't come on Sunday."]],

@@ -1577,6 +1577,522 @@
 "Um zehn Uhr. Komm doch auch!"
 ]
 ],
+"le/107-1-1": [
+[
+"m",
+"Lena, wie ist deine Wohnung?"
+]
+],
+"le/107-1-2": [
+[
+"l",
+"Sie ist klein, aber schön."
+]
+],
+"le/107-1-3": [
+[
+"m",
+"Wie viele Zimmer hat sie?"
+]
+],
+"le/107-1-4": [
+[
+"l",
+"Sie hat zwei Zimmer, eine Küche und ein Bad."
+]
+],
+"le/107-1-5": [
+[
+"m",
+"Hast du auch einen Balkon?"
+]
+],
+"le/107-1-6": [
+[
+"l",
+"Ja, der Balkon ist groß!"
+]
+],
+"le/107-2-1": [
+[
+"w",
+"Ist das Ihr Haus, Frau Berger?"
+]
+],
+"le/107-2-2": [
+[
+"b",
+"Ja. Hier ist das Wohnzimmer. Es ist sehr hell."
+]
+],
+"le/107-2-3": [
+[
+"w",
+"Gibt es auch einen Garten?"
+]
+],
+"le/107-2-4": [
+[
+"b",
+"Ja, es gibt einen Garten. Er ist groß."
+]
+],
+"le/107-2-5": [
+[
+"w",
+"Und wie viele Schlafzimmer gibt es?"
+]
+],
+"le/107-2-6": [
+[
+"b",
+"Es gibt drei Schlafzimmer und zwei Toiletten."
+]
+],
+"le/107-3-1": [
+[
+"m",
+"Maya, wo ist mein Schlüssel?"
+]
+],
+"le/107-3-2": [
+[
+"w",
+"Ist er auf dem Tisch?"
+]
+],
+"le/107-3-3": [
+[
+"m",
+"Nein. Auf dem Stuhl ist er auch nicht."
+]
+],
+"le/107-3-4": [
+[
+"w",
+"Ist er im Schrank oder im Bett?"
+]
+],
+"le/107-3-5": [
+[
+"m",
+"Nein! Hast du eine Lampe?"
+]
+],
+"le/107-3-6": [
+[
+"w",
+"Hier. Ah, der Schlüssel ist auf dem Sofa!"
+]
+],
+"le/107-4-1": [
+[
+"m",
+"Das Zimmer ist hell! Es gibt zwei Fenster."
+]
+],
+"le/107-4-2": [
+[
+"l",
+"Ja, aber die Küche ist dunkel."
+]
+],
+"le/107-4-3": [
+[
+"m",
+"Hast du einen Kühlschrank?"
+]
+],
+"le/107-4-4": [
+[
+"l",
+"Ja, er ist hier. Aber ich brauche noch vier Stühle."
+]
+],
+"le/107-4-5": [
+[
+"m",
+"Und zwei Lampen! Sind die Bilder neu?"
+]
+],
+"le/107-4-6": [
+[
+"l",
+"Ja. Ein Bild ist für die Tür."
+]
+],
+"le/107-5-1": [
+[
+"m",
+"Paul, wie ist die neue Wohnung?"
+]
+],
+"le/107-5-2": [
+[
+"m",
+"Sie ist schön, aber die Miete ist zu teuer."
+]
+],
+"le/107-5-3": [
+[
+"m",
+"Und wie sind die Nachbarn?"
+]
+],
+"le/107-5-4": [
+[
+"m",
+"Sie sind nett, aber sehr laut!"
+]
+],
+"le/107-5-5": [
+[
+"m",
+"Oh! Meine Wohnung ist alt, aber ruhig."
+]
+],
+"le/108-1-1": [
+[
+"w",
+"Anil, wie kommst du zum Kurs?"
+]
+],
+"le/108-1-2": [
+[
+"m",
+"Ich fahre mit dem Bus. Und du?"
+]
+],
+"le/108-1-3": [
+[
+"w",
+"Ich fahre mit dem Fahrrad."
+]
+],
+"le/108-1-4": [
+[
+"m",
+"Hast du kein Auto?"
+]
+],
+"le/108-1-5": [
+[
+"w",
+"Nein, ein Auto ist teuer. Und ein Taxi auch!"
+]
+],
+"le/108-1-6": [
+[
+"m",
+"In Berlin fahre ich mit der U-Bahn oder mit dem Zug."
+]
+],
+"le/108-2-1": [
+[
+"l",
+"Hallo Anil! Wohin fährst du?"
+]
+],
+"le/108-2-2": [
+[
+"m",
+"Ich fahre nach Hamburg. Ist das der Bahnhof?"
+]
+],
+"le/108-2-3": [
+[
+"l",
+"Ja. Hast du eine Fahrkarte?"
+]
+],
+"le/108-2-4": [
+[
+"m",
+"Ja, hier. Ist der Zug schnell?"
+]
+],
+"le/108-2-5": [
+[
+"l",
+"Ja, sehr schnell. Der Bus ist langsam."
+]
+],
+"le/108-2-6": [
+[
+"m",
+"Und wohin fährst du? Oder gehst du zu Fuß?"
+]
+],
+"le/108-2-7": [
+[
+"l",
+"Ich gehe zu Fuß zur Haltestelle."
+]
+],
+"le/108-3-1": [
+[
+"m",
+"Entschuldigung, ich suche die Post."
+]
+],
+"le/108-3-2": [
+[
+"b",
+"Anil! Sie sind hier? Die Post ist dort, neben der Bank."
+]
+],
+"le/108-3-3": [
+[
+"m",
+"Danke, Frau Berger! Gibt es hier auch eine Apotheke?"
+]
+],
+"le/108-3-4": [
+[
+"b",
+"Ja, die Apotheke ist neben dem Supermarkt."
+]
+],
+"le/108-3-5": [
+[
+"m",
+"Vielen Dank! Auf Wiedersehen!"
+]
+],
+"le/108-4-1": [
+[
+"b",
+"Paul, ich suche mein Hotel. Kennen Sie den Weg?"
+]
+],
+"le/108-4-2": [
+[
+"m",
+"Ja! Gehen Sie hier geradeaus."
+]
+],
+"le/108-4-3": [
+[
+"b",
+"Und dann an der Ampel links?"
+]
+],
+"le/108-4-4": [
+[
+"m",
+"Nein, an der Ampel gehen Sie rechts."
+]
+],
+"le/108-4-5": [
+[
+"b",
+"Gut. Und wo ist das Hotel?"
+]
+],
+"le/108-4-6": [
+[
+"m",
+"Das Hotel ist am Platz, neben der Bank."
+]
+],
+"le/108-5-1": [
+[
+"w",
+"Welcher Bus fährt zum Museum?"
+]
+],
+"le/108-5-2": [
+[
+"l",
+"Der Bus Nummer fünf. Das Museum ist im Park."
+]
+],
+"le/108-5-3": [
+[
+"w",
+"Schön! Und wo essen wir?"
+]
+],
+"le/108-5-4": [
+[
+"l",
+"Es gibt ein Restaurant zwischen dem Kino und der Post."
+]
+],
+"le/108-5-5": [
+[
+"w",
+"Super! Welche Haltestelle ist das?"
+]
+],
+"le/108-5-6": [
+[
+"l",
+"Die Haltestelle heißt Stadtpark."
+]
+],
+"le/109-1-1": [
+[
+"m",
+"Maya, was machst du in der Freizeit?"
+]
+],
+"le/109-1-2": [
+[
+"w",
+"Ich lese gern. Und ich höre Musik."
+]
+],
+"le/109-1-3": [
+[
+"m",
+"Was liest du gern?"
+]
+],
+"le/109-1-4": [
+[
+"w",
+"Bücher aus Nepal. Und was ist dein Hobby?"
+]
+],
+"le/109-1-5": [
+[
+"m",
+"Mein Hobby ist Sport. Ich spiele oft Fußball."
+]
+],
+"le/109-2-1": [
+[
+"l",
+"Anil, kannst du singen?"
+]
+],
+"le/109-2-2": [
+[
+"m",
+"Nein, ich kann nicht singen. Aber ich kann gut tanzen!"
+]
+],
+"le/109-2-3": [
+[
+"l",
+"Toll! Tanzen ist lustig."
+]
+],
+"le/109-2-4": [
+[
+"m",
+"Und du? Was kannst du?"
+]
+],
+"le/109-2-5": [
+[
+"l",
+"Ich kann gut schwimmen."
+]
+],
+"le/109-2-6": [
+[
+"m",
+"Schwimmen? Auf der Party? Das ist nicht langweilig!"
+]
+],
+"le/109-3-1": [
+[
+"m",
+"Lena, wollen wir heute ins Kino gehen?"
+]
+],
+"le/109-3-2": [
+[
+"l",
+"Hm, ich habe keine Lust. Welcher Film ist das?"
+]
+],
+"le/109-3-3": [
+[
+"m",
+"Ein Film aus Nepal. Oder willst du fernsehen?"
+]
+],
+"le/109-3-4": [
+[
+"l",
+"Nein! Ich will ins Konzert gehen. Hast du Zeit?"
+]
+],
+"le/109-3-5": [
+[
+"m",
+"Ja, gern! Ein Konzert macht Spaß."
+]
+],
+"le/109-4-1": [
+[
+"w",
+"Paul, was machst du am Samstag? Ich gehe spazieren. Kommst du mit?"
+]
+],
+"le/109-4-2": [
+[
+"m",
+"Am Samstag kann ich leider nicht. Ich muss arbeiten."
+]
+],
+"le/109-4-3": [
+[
+"w",
+"Schade! Und am Sonntag?"
+]
+],
+"le/109-4-4": [
+[
+"m",
+"Am Sonntag habe ich Zeit, aber nur am Nachmittag."
+]
+],
+"le/109-4-5": [
+[
+"w",
+"Gut! Wir treffen uns um drei Uhr im Park."
+]
+],
+"le/109-5-1": [
+[
+"m",
+"Lena, ich mache eine Party. Ich möchte dich einladen!"
+]
+],
+"le/109-5-2": [
+[
+"l",
+"Danke für die Einladung! Was feierst du?"
+]
+],
+"le/109-5-3": [
+[
+"m",
+"Meine Prüfung! Wir feiern am Samstag."
+]
+],
+"le/109-5-4": [
+[
+"l",
+"Toll! Ich bringe ein Geschenk mit."
+]
+],
+"le/109-5-5": [
+[
+"m",
+"Nein, nein! Kannst du bitte einen Salat mitbringen?"
+]
+],
+"le/109-5-6": [
+[
+"l",
+"Ja, gern! Bis Samstag!"
+]
+],
 "sp/1": [
 [
 "w",

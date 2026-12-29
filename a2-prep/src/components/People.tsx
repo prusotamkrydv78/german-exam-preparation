@@ -62,6 +62,22 @@ function Backdrop({ place }: { place: Place }) {
     <rect x="36" y="40" width="250" height="198" fill="#7f999e" /><rect x="46" y="50" width="230" height="188" fill="#f6f3e8" />{[0, 1, 2].map((r) => <g key={r}><rect x="46" y={104 + r * 58} width="230" height="7" fill="#7f999e" />{[0, 1, 2, 3, 4, 5, 6].map((k) => (r === 1 ? <path key={k} d={`M${56 + k * 31} 162v-26l6-8v-9h8v9l6 8v26z`} fill={["#3f6f9c", "#2f7f6b", "#c9553f"][k % 3]} /> : <rect key={k} x={54 + k * 31} y={(k % 2 ? 70 : 64) + r * 58} width="25" height={k % 2 ? 34 : 40} fill={["#f0a92e", "#c9412f", "#2f7f6b", "#5c6b8a"][(k + r) % 4]} />))}</g>)}
     <path d="M356 62H604M366 62V238M594 62V238" stroke="#7f999e" strokeWidth="7" strokeLinecap="round" />{["#3f6f9c", "#ffffff", "#c9412f", "#231a17"].map((f, k) => <g key={f}><path d={`M${405 + k * 50} 62v14`} stroke="#5d6f7a" strokeWidth="3" /><path d={`M${391 + k * 50} 78h28l12 16-10 9-3-4v50h-26v-50l-3 4-10-9z`} fill={f} /></g>)}
   </>;
+  if (place === "street") return <>
+    <rect width="640" height="300" fill="#cfe8ee" /><rect y="232" width="640" height="68" fill="#aab4b5" /><rect y="226" width="640" height="10" fill="#e7e2d6" />
+    {[["#f0d9a0", "#ffd84a", "Post"], ["#e9b8a2", "#c9412f", "Apotheke"], ["#cddbc3", "#3f6f9c", "Bank"], ["#f3e2bd", "#2f7f6b", "Hotel"]].map(([wall, sign, name], k) => { const x = k * 160; return <g key={name}>
+      <rect x={x} y={54 + (k % 2) * 16} width="160" height="180" fill={wall} /><path d={`M${x - 4} ${54 + (k % 2) * 16}L${x + 80} ${12 + (k % 2) * 16} ${x + 164} ${54 + (k % 2) * 16}Z`} fill="#8a4f33" />
+      {[22, 66, 110].map((w) => <rect key={w} x={x + w} y="82" width="28" height="36" fill="#7fb0c4" stroke="#fff" strokeWidth="4" />)}
+      <rect x={x + 16} y="132" width="128" height="26" rx="4" fill={sign} /><text x={x + 80} y="151" textAnchor="middle" fontSize="18" fontWeight="700" fill={k ? "#fff" : "#12312c"} fontFamily="var(--font-title)">{name}</text>
+      <rect x={x + 18} y="168" width="70" height="46" fill="#bfe0e8" stroke="#fff" strokeWidth="4" /><rect x={x + 104} y="168" width="36" height="58" fill="#5b2f2b" /></g>; })}
+    <path d="M320 236V96" stroke="#12312c" strokeWidth="7" /><rect x="306" y="60" width="28" height="66" rx="8" fill="#12312c" />{["#c9412f", "#f0a92e", "#2f7f6b"].map((f, k) => <circle key={f} cx="320" cy={74 + k * 19} r="7" fill={f} />)}
+  </>;
+  if (place === "station") return <>
+    <rect width="640" height="300" fill="#d5e4e6" /><path d="M0 46Q320-26 640 46V0H0Z" fill="#5d6f7a" />{[60, 220, 420, 580].map((x) => <path key={x} d={`M${x} 28V244`} stroke="#7f999e" strokeWidth="8" />)}
+    <rect x="0" y="112" width="560" height="106" fill="#c9412f" /><path d="M560 112q62 14 76 106h-76z" fill="#c9412f" /><path d="M0 196H630" stroke="#fff" strokeWidth="8" /><path d="M574 128q30 12 40 44h-40z" fill="#bfe0e8" />
+    {[20, 104, 246, 330, 446].map((x) => <rect key={x} x={x} y="130" width="64" height="38" rx="5" fill="#bfe0e8" />)}<rect x="186" y="126" width="44" height="90" fill="#e9edf0" stroke="#8a2c20" strokeWidth="3" />
+    <rect x="228" y="42" width="184" height="42" rx="5" fill="#3f6f9c" /><text x="320" y="71" textAnchor="middle" fontSize="25" fontWeight="700" fill="#fff" fontFamily="var(--font-title)">Bahnhof</text><circle cx="500" cy="66" r="26" fill="#fff" stroke="#12312c" strokeWidth="5" /><path d="M500 66V50M500 66H512" stroke="#12312c" strokeWidth="4" strokeLinecap="round" />
+    <rect y="218" width="640" height="14" fill="#4a5a60" /><rect y="232" width="640" height="68" fill="#c3cfc0" /><path d="M0 240H640" stroke="#fff" strokeWidth="5" />
+  </>;
   if (place === "home") return <>
     <rect width="640" height="300" fill="#ecd9c6" /><rect y="196" width="640" height="104" fill="#a9674a" />
     {[[226, 34, 92, 74], [334, 34, 80, 100], [226, 122, 92, 56]].map(([x, y, w, h], k) => <g key={k}><rect x={x} y={y} width={w} height={h} fill="#fff" stroke="#8a4f33" strokeWidth="6" />{[0.32, 0.68].map((m, j) => <g key={m} fill={["#2f7f6b", "#c9412f", "#3f6f9c", "#f0a92e"][(k + j) % 4]}><path d={`M${x + w * m - 13} ${y + h - 4}q13-30 26 0z`} /><circle cx={x + w * m} cy={y + h - 27} r="8" fill="#c98d5e" /></g>)}</g>)}
